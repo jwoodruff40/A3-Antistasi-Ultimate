@@ -13,7 +13,16 @@ possible, but deprecated. Using VS Code as an editor is recommended along with t
 ### First time setup
 
 * Install HEMTT following the [installation instructions](https://hemtt.dev/installation/).
-  On Windows, use `winget install hemtt`.
+  On Windows, use `winget install hemtt`. If WinGet is unavailable, run the
+  per-user installer below from the repository root. It verifies and installs
+  the latest official Windows x64 build under `%LOCALAPPDATA%\Programs\HEMTT`
+  and adds that folder to your user PATH. No administrator rights are needed.
+
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\Tools\install-hemtt.ps1
+  ```
+
+  Open a new terminal after installation if `hemtt` is not found.
 * CI uses **HEMTT 1.23.1**. Use the same version to reproduce its diagnostics;
   versioned downloads are available on the [HEMTT releases page](https://github.com/BrettMayson/HEMTT/releases/tag/v1.23.1).
   Check your installed version with `hemtt --version`.
@@ -81,6 +90,15 @@ To produce a release, run from the repository root with HEMTT 1.25.0:
 
 ```powershell
 pwsh -File .\Tools\hemtt-release.ps1
+```
+
+Alternatively, use the `Tools\hemtt-release.exe` AU builder GUI,
+which offers the same options in a graphical form.
+To compile it from source on 64-bit Windows, install
+.NET Framework 4.x and run
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\Tools\build-hemtt-release-launcher.ps1
 ```
 
 The release includes the repository's `README.md`, `LICENSE`, and
