@@ -118,7 +118,7 @@
 #define _LOG_ServerMessage(LEVEL,MESSAGE) \
 if (isServer) then { _LOG_Message(LEVEL,MESSAGE) } else { \
 private _LOG_LogLine = _LOG_STANDARD_FORMAT(LEVEL,MESSAGE) + format [" | Client: %1 [%2]", player, clientOwner]; \
-_LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
+_LOG_breakUpLogLine(_LOG_logLine) remoteExec [QFUNCMAIN(localLog), 2]; \
 };
 
 //log macros

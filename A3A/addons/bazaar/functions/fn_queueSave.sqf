@@ -20,7 +20,7 @@ if !(missionNamespace getVariable ["ABZ_loaded", false]) exitWith {};
 ABZ_saveDirty = true;
 if (isNil "ABZ_saveLoop") then {
 	ABZ_saveLoop = true;
-	private _withAU = (call ABZ_fnc_isAntistasi) && {!isNil "A3A_fnc_saveLoop"} && {!isNil "A3A_fnc_returnSavedStat"} && {!isNil "A3A_saveTarget"};
+	private _withAU = (call ABZ_fnc_isAntistasi) && {!isNil QFUNCMAIN(saveLoop)} && {!isNil QFUNCMAIN(returnSavedStat)} && {!isNil "A3A_saveTarget"};
 	if (_withAU) then {
 		ABZ_saveStampLast = call ABZ_fnc_saveStamp;	// the save just restored
 		ABZ_saveEH = addMissionEventHandler ["EachFrame", { call ABZ_fnc_syncCommit }];

@@ -45,7 +45,7 @@ private _fnc_in = {
 };
 
 private _reb = _all getOrDefault ["vehiclesReb", []];
-if (_reb isEqualType [] && {_class in _reb} && {!isNil "A3A_fnc_vehiclePrice"}) exitWith {
+if (_reb isEqualType [] && {_class in _reb} && {!isNil QFUNCMAIN(vehiclePrice)}) exitWith {
 	([_class] call FUNCMAIN(vehiclePrice)) / 2
 };
 switch (true) do {

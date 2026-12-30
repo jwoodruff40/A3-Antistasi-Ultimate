@@ -38,7 +38,7 @@ private _groupTraitor = createGroup Occupants;
 private _arrayAirports = airportsX select {sidesX getVariable [_x,sideUnknown] == Occupants};
 
 if (_arrayAirports isEqualTo []) exitWith {
-	["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+	["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
     Info("No airport left, rerolling another AS mission.");
 };
 
@@ -78,7 +78,7 @@ private _taskId = "AS" + str A3A_taskCount;
 	"Kill",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 traitorIntel = false; publicVariable "traitorIntel";
 
@@ -162,7 +162,7 @@ if (!alive _traitor || {traitorIntel}) then {
 	[_taskId, "AS", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 	if(traitorIntel && (alive _traitor)) then {
 		private _targets = [500, 0, _traitor, teamPlayer] call FUNCMAIN(distanceUnits);
-		[petros, "hint", localize "STR_hints_AS_traitor_intel"] remoteExec["A3A_fnc_commsMP", _targets];
+		[petros, "hint", localize "STR_hints_AS_traitor_intel"] remoteExec[QFUNCMAIN(commsMP), _targets];
 
 		moveOut _traitor;
 		_traitor join grpNull;
@@ -180,8 +180,8 @@ if (!alive _traitor || {traitorIntel}) then {
 	private _factor = 1;
 	if(_difficultX) then {_factor = 2;};
     Debug("aggroEvent | Rebels won a traitor mission");
-	[Occupants, 15 * _factor, 120] remoteExec ["A3A_fnc_addAggression",2];
-	[0,300 * _factor] remoteExec ["A3A_fnc_resourcesFIA",2];
+	[Occupants, 15 * _factor, 120] remoteExec [QFUNCMAIN(addAggression),2];
+	[0,300 * _factor] remoteExec [QFUNCMAIN(resourcesFIA),2];
 	{
 		[300 * _factor,_x] call FUNCMAIN(addMoneyPlayer);
 		[15 * _factor,_x] call FUNCMAIN(addScorePlayer);
@@ -196,7 +196,7 @@ else
 	if (dateToNumber date > _dateLimitNum) then {
 		private _hrT = server getVariable "hr";
 		private _resourcesFIAT = server getVariable "resourcesFIA";
-		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec [QFUNCMAIN(resourcesFIA),2];
 	}
 	else {
 		// Add some rebel HQ info to occupants. Must be done on server.

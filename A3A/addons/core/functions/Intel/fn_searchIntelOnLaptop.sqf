@@ -23,7 +23,7 @@ if(_isTrap) exitWith
     _intel setObjectTextureGlobal [0, QPATHTOFOLDER(Pictures\Intel\laptop_die.paa)];
 
     private _targets = [50, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
-    [petros, "hint", localize "STR_intel_laptop_prepare_to_die_hint_description", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
+    [petros, "hint", localize "STR_intel_laptop_prepare_to_die_hint_description", localize "STR_intel_search_intel_header"] remoteExec[QFUNCMAIN(commsMP), _targets];
 
     private _timeOut = time + 2 + (random 3);
 	waitUntil {_timeOut < time};
@@ -101,7 +101,7 @@ private _attack = selectRandomWeighted ["No", _noAttackChance, "Small", 0.6, "La
 private _isLargeAttack = (_attack == "Large");
 if((_attack != "No")) then
 {
-//    [[_marker, _side, _isLargeAttack],"A3A_fnc_singleAttack"] remoteExec ["A3A_fnc_scheduler",2];
+//    [[_marker, _side, _isLargeAttack],QFUNCMAIN(singleAttack)] remoteExec [QFUNCMAIN(scheduler),2];
 };
 
 _intel setVariable ["ActionNeeded", false, true];
@@ -123,7 +123,7 @@ while {_pointSum <= _neededPoints} do
     {
         _pointSum = 0;
         private _targets = [50, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
-        [petros, "hint", localize "STR_intel_laptop_no_range_description", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
+        [petros, "hint", localize "STR_intel_laptop_no_range_description", localize "STR_intel_search_intel_header"] remoteExec[QFUNCMAIN(commsMP), _targets];
     };
 
     //Checking if the terminal should throw some error
@@ -222,7 +222,7 @@ while {_pointSum <= _neededPoints} do
 
     if(_actionNeeded) then
     {
-        [petros, "intelError", _errorText] remoteExec["A3A_fnc_commsMP", _playerList]
+        [petros, "intelError", _errorText] remoteExec[QFUNCMAIN(commsMP), _playerList]
     }
     else
     {
@@ -236,7 +236,7 @@ while {_pointSum <= _neededPoints} do
             _pointSum = _pointSum + (_pointsPerSecond * _timeDiff);
         };
 
-        [petros, "hintS", format[localize "STR_intel_laptop_download_progress", (round ((_pointSum/_neededPoints) * 10000))/ 100, "%"], localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _playerList];
+        [petros, "hintS", format[localize "STR_intel_laptop_download_progress", (round ((_pointSum/_neededPoints) * 10000))/ 100, "%"], localize "STR_intel_search_intel_header"] remoteExec[QFUNCMAIN(commsMP), _playerList];
     };
 };
 
@@ -245,11 +245,11 @@ _intel setVariable ["ActionNeeded", nil, true];
 if(_pointSum >= _neededPoints) then
 {
     _intel setObjectTextureGlobal [0,  QPATHTOFOLDER(Pictures\Intel\laptop_complete.paa)];
-    ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+    ["Large", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
 
     private _targets = [50, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
 
-    [petros, "hint", localize "STR_intel_laptop_success", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
+    [petros, "hint", localize "STR_intel_laptop_success", localize "STR_intel_search_intel_header"] remoteExec[QFUNCMAIN(commsMP), _targets];
 
     _targets apply {
         [10,_x] call FUNCMAIN(addScorePlayer);
@@ -264,5 +264,5 @@ else
     //Players failed to retrieve the intel
     _intel setObjectTextureGlobal [0, "a3\structures_f\items\electronics\data\electronics_screens_laptop_co.paa"];
     _intel remoteExec ["removeAllActions", [teamPlayer, civilian], _intel];
-    [_intel, "Intel_Large"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _intel];
+    [_intel, "Intel_Large"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian], _intel];
 };

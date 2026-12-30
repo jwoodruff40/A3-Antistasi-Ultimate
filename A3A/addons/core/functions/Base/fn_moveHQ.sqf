@@ -88,7 +88,7 @@ if (count _garrison > 0) then
         _hr = _hr + 1;
         _costs = _costs + (server getVariable _x);
     } forEach _garrison;
-    [_hr,_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
+    [_hr,_costs] remoteExec [QFUNCMAIN(resourcesFIA),2];
     garrison setVariable ["Synd_HQ",[],true];
     [localize "STR_antistasi_journal_entry_header_commander_5", format [localize "STR_A3A_Base_moveHq_garrison_2",_costs,_hr, A3A_faction_civ get "currencySymbol"]] call FUNCMAIN(customHint);
 };

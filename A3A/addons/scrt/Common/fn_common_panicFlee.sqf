@@ -72,15 +72,15 @@ _unit switchMove "ApanPercMsprSnonWnonDf";
 
 if !(_unit getVariable "isRival") then {
 	if (_unitSide == Occupants ) then {
-		[-2, 0, getPos _unit] remoteExec ["A3A_fnc_citySupportChange", 2];
+		[-2, 0, getPos _unit] remoteExec [QFUNCMAIN(citySupportChange), 2];
 	} else {
-		[0, 1, getPos _unit] remoteExec ["A3A_fnc_citySupportChange", 2];
+		[0, 1, getPos _unit] remoteExec [QFUNCMAIN(citySupportChange), 2];
 	};
 };
 
 // check for zone capture
 private _markerX = _unit getVariable "markerX";
-if (!isNil "_markerX") then { [_markerX, _unitSide] remoteExec ["A3A_fnc_zoneCheck",2] };
+if (!isNil "_markerX") then { [_markerX, _unitSide] remoteExec [QFUNCMAIN(zoneCheck),2] };
 
 // // timed cleanup functions
 [_unit] call FUNCMAIN(preparePostMortem);

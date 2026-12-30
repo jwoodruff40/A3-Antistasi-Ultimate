@@ -42,7 +42,7 @@ private ["_hr","_unit"];
 	deleteVehicle _x;
 } forEach units _newGroup;
 
-[_hr,0] remoteExec ["A3A_fnc_resourcesFIA",2]; 
+[_hr,0] remoteExec [QFUNCMAIN(resourcesFIA),2]; 
 [_resourcesFIA] call FUNCMAIN(resourcesPlayer);
 
 { boxX addItemCargoGlobal [_x, 1] } forEach (_items);

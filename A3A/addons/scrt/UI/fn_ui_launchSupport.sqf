@@ -143,17 +143,17 @@ switch (supportType) do {
     case ("VEH_AIRDROP"): {
         supportPoints = supportPoints - 1;
         publicVariable "supportPoints";
-        [0,-200] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,-200] remoteExec [QFUNCMAIN(resourcesFIA),2];
     };
     case ("PARADROP"): {
         supportPoints = supportPoints - 1;
         publicVariable "supportPoints";
-        [0,-500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,-500] remoteExec [QFUNCMAIN(resourcesFIA),2];
     };
     case ("LOOTHELI"): {
         supportPoints = supportPoints - 1;
         publicVariable "supportPoints";
-        [0,-2000] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,-2000] remoteExec [QFUNCMAIN(resourcesFIA),2];
     };
     case ("NAPALM");
     case ("HE");

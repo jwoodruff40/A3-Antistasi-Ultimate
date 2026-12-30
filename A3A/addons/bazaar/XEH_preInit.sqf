@@ -99,7 +99,7 @@ if (hasInterface) then {
 		params [["_text", "", [""]]];
 		// through Antistasi's own notification queue when it's there - a plain
 		// hint gets painted over by Antistasi's hint renderer
-		if (!isNil "A3A_fnc_customHint") then {
+		if (!isNil QFUNCMAIN(customHint)) then {
 			if (!isNil "A3A_customHint_MSGs" && {A3A_customHint_MSGs isEqualType []}) then {
 				private _old = A3A_customHint_MSGs findIf { (_x param [0, ""]) isEqualTo "Bazaar rumours" };
 				if (_old > -1) then { A3A_customHint_MSGs deleteAt _old };

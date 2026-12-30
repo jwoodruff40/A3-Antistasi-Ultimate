@@ -27,7 +27,7 @@ while {!alive petros} do {
 
         A3A_playerPlacingPetros = getPlayerID _bossPlayer;
         publicVariable "A3A_playerPlacingPetros";
-        [] remoteExec ["A3A_fnc_placementSelection", _bossPlayer];
+        [] remoteExec [QFUNCMAIN(placementSelection), _bossPlayer];
     };
     sleep 5;
 };

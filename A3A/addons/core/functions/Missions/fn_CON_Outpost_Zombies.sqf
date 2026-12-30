@@ -16,7 +16,7 @@ private _limit = if (_difficultX) then {
 
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
 if !(_civNonHuman) exitWith {
-	["CON"] remoteExec ["A3A_fnc_missionRequest",2];
+	["CON"] remoteExec [QFUNCMAIN(missionRequest),2];
     Info("Current civ faction is not non-human. Rerolling");
 };
 
@@ -57,7 +57,7 @@ private _taskId = "CON" + str A3A_taskCount;
 	"Target",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "CON", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "CON", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {
 	sleep 5;
@@ -88,9 +88,9 @@ if (dateToNumber date > _dateLimitNum) then {
 	[_taskId, "CON", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 
 	if (_difficultX) then {
-		[0,800] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0,20,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-		[1800, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[0,800] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0,20,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[1800, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		{ 
 			[450, _x] call FUNCMAIN(addMoneyPlayer);
 			[20, _x] call FUNCMAIN(addScorePlayer);
@@ -98,9 +98,9 @@ if (dateToNumber date > _dateLimitNum) then {
 		[20, theBoss] call FUNCMAIN(addScorePlayer);
         [200,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	} else {
-		[0,600] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-		[1200, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[0,600] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0,10,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[1200, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		{ 
 			[250, _x] call FUNCMAIN(addMoneyPlayer);
 			[10, _x] call FUNCMAIN(addScorePlayer);

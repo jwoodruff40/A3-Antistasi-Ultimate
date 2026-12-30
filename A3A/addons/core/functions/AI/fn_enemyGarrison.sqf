@@ -16,7 +16,7 @@ params ["_group", "_marker"];
 
 if (!local _group) exitWith {
     Error("Called with non-local group");
-    _this remoteExec ["A3A_fnc_enemyGarrison", leader _group];
+    _this remoteExec [QFUNCMAIN(enemyGarrison), leader _group];
 };
 if (sidesX getVariable _marker != side _group) exitWith {
     Error("Target marker changed side, switching to RTB");
@@ -38,12 +38,12 @@ ServerDebug_2("Adding group %1 to garrison at %2",_group,_marker);
 
 // Add units to the garrison list
 private _unitTypes = units _group apply { _x getVariable "unitType" };
-[_unitTypes, side _group, _marker, 0] remoteExec ["A3A_fnc_garrisonUpdate", 2];
+[_unitTypes, side _group, _marker, 0] remoteExec [QFUNCMAIN(garrisonUpdate), 2];
 
 // Pay resource cost now if units were from the legacy/ambient pool
 // Probably shouldn't happen, but whatever
 if (leader _group getVariable ["A3A_resPool", "legacy"] == "legacy") then {
-    [count units _group * -10, side _group, "legacy"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+    [count units _group * -10, side _group, "legacy"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 };
 
 // Mark units as garrison

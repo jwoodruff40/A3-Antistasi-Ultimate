@@ -21,7 +21,7 @@ if (_typeX isEqualType "") then {
 
     private _unit = [_groupX, _typeX, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
     [_unit,_markerX] call FUNCMAIN(FIAinitBases);
-    if (_typeX isEqualTo FactionGet(reb,"unitRifle")) then { [_markerX] remoteExec ["A3A_fnc_updateRebelStatics", 2] };
+    if (_typeX isEqualTo FactionGet(reb,"unitRifle")) then { [_markerX] remoteExec [QFUNCMAIN(updateRebelStatics), 2] };
 
     if (_typeX == FactionGet(reb,"unitCrew")) then {
         private _veh = (FactionGet(reb,"staticMortars")) # 0 createVehicle _positionX;

@@ -65,7 +65,7 @@ switch (supportType) do {
 			params ["_pos", "_pilot"];
 			waitUntil {sleep 0.1; ((_pos distance2D _pilot) < 250) || {isNull (objectParent _pilot)}};
 			if(isNull (objectParent _pilot)) exitWith {};
-			(_pilot getVariable 'bombParams') remoteExec ["A3A_fnc_airbomb", 2];
+			(_pilot getVariable 'bombParams') remoteExec [QFUNCMAIN(airbomb), 2];
 		};
 	};
 };
@@ -84,7 +84,7 @@ sleep 50;
 
 if (canMove _plane && {alive _plane}) then {
 	private _targets = [1000, _positionDestination] call SCRT_fnc_common_getNearPlayers;
-	[petros, "support", _text] remoteExec["A3A_fnc_commsMP", _targets];
+	[petros, "support", _text] remoteExec[QFUNCMAIN(commsMP), _targets];
 };
 
 

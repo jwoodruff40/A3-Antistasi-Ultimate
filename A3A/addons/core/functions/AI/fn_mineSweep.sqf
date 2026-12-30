@@ -7,7 +7,7 @@ private _typeExp = FactionGet(reb,"unitExp");
 private _typeVeh = (FactionGet(reb,"vehiclesLightUnarmed")) # 0;
 _costs = (server getVariable _typeExp) + ([_typeVeh] call FUNCMAIN(vehiclePrice));
 
-[-1,-1*_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
+[-1,-1*_costs] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 _groupX = createGroup teamPlayer;
 
@@ -40,7 +40,7 @@ while {alive _unit} do
 			{
 			if ((magazineCargo _truckX isNotEqualTo []) and (_unit distance (getMarkerPos respawnTeamPlayer) < 50)) then
 				{
-				[_truckX,boxX] remoteExec ["A3A_fnc_ammunitionTransfer",2];
+				[_truckX,boxX] remoteExec [QFUNCMAIN(ammunitionTransfer),2];
 				sleep 30;
 				};
 			};

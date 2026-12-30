@@ -70,7 +70,7 @@ if (units _groupX findIf {alive _x} == -1) then {
 	roadblocksFIA = roadblocksFIA - [_markerX]; publicVariable "roadblocksFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_roadblock_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };

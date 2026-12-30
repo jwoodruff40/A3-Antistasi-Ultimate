@@ -155,7 +155,7 @@ if (_powCd == 0) then {
 		removeAllWeapons _unit;
 		removeAllAssignedItems _unit;
 		_POWS pushBack _unit;
-		[_unit,"prisonerFlee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+		[_unit,"prisonerFlee"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 		[_unit] call FUNCMAIN(reDress);
 	};
 

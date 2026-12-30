@@ -11,10 +11,10 @@ while {shouldRunDebuggingLoop} do {
 	//IT MAY BREAK OTHER SCRIPTS (Due to indiscriminately deleteing empty groups)
 	if (debug_shouldCleanGroups && serverTime > (_lastGroupCleanTime + debug_cleanGroupDelay)) then {
         Debug("Cleaning groups");
-		[teamPlayer] remoteExec ["A3A_fnc_deleteEmptyGroupsOnSide", 0];
-		[civilian] remoteExec ["A3A_fnc_deleteEmptyGroupsOnSide", 0];
-		[Occupants] remoteExec ["A3A_fnc_deleteEmptyGroupsOnSide", 0];
-		[Invaders] remoteExec ["A3A_fnc_deleteEmptyGroupsOnSide", 0];
+		[teamPlayer] remoteExec [QFUNCMAIN(deleteEmptyGroupsOnSide), 0];
+		[civilian] remoteExec [QFUNCMAIN(deleteEmptyGroupsOnSide), 0];
+		[Occupants] remoteExec [QFUNCMAIN(deleteEmptyGroupsOnSide), 0];
+		[Invaders] remoteExec [QFUNCMAIN(deleteEmptyGroupsOnSide), 0];
 		_lastGroupCleanTime = serverTime;
 	};
 

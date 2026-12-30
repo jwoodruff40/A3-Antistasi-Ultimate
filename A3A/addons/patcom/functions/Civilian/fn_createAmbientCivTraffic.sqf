@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [[_marker], "A3A_fnc_createAmbientCivTraffic"] call FUNCMAIN(scheduler);
+        [[_marker], QFUNCMAIN(createAmbientCivTraffic)] call FUNCMAIN(scheduler);
 
     License: MIT License
 

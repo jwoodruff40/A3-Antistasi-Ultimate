@@ -113,16 +113,16 @@ private _fnc_pickSquadType = {
 		Debug_3("Reinforcing garrison %1 from %2 with %3 troops",_target,_source,_numTroops);
 		if (_source == _target) then {
 			// Self-reinforce. Already know that we're not spawned, so this is fine
-			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 0] remoteExec ["A3A_fnc_garrisonUpdate",2];
+			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 0] remoteExec [QFUNCMAIN(garrisonUpdate),2];
 			continue;
 		};
 		if ([distanceSPWN1, 1, getMarkerPos _target, teamPlayer] call FUNCMAIN(distanceUnits)) then {
 			// If rebels are near the target, send a real reinforcement
-			[[_target, _source, _numTroops, _side], "A3A_fnc_patrolReinf"] call FUNCMAIN(scheduler);
+			[[_target, _source, _numTroops, _side], QFUNCMAIN(patrolReinf)] call FUNCMAIN(scheduler);
 			sleep 10;		// Might re-use this marker shortly, avoid collisions
 		} else {
 			// Otherwise just add troops directly
-			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 2] remoteExec ["A3A_fnc_garrisonUpdate", 2];
+			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 2] remoteExec [QFUNCMAIN(garrisonUpdate), 2];
 		};
 	};
 } forEach [Occupants, Invaders];

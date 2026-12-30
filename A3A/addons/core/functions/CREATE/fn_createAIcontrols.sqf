@@ -314,7 +314,7 @@ if (spawner getVariable _markerX != 2) then
     {
         if (_winner == Invaders) then
         {
-            [-5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [-5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
             sidesX setVariable [_markerX,Invaders,true];
         }
         else
@@ -328,12 +328,12 @@ if (spawner getVariable _markerX != 2) then
         if (_winner == Occupants) then
         {
             sidesX setVariable [_markerX,Occupants,true];
-            [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
         }
         else
         {
             sidesX setVariable [_markerX,teamPlayer,true];
-            [0,5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [0,5,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
         };
     };
 };

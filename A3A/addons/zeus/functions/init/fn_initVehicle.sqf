@@ -65,7 +65,7 @@ if (isNil "_typeX") exitWith {
 private _veh = _typeX createVehicle _pos;
 [_veh, _side] call FUNCMAIN(AIVEHinit);
 
-private _crewFunc = [A3A_fnc_createVehicleCrew, A3A_fnc_RivalsCreateVehicleCrew] select (_vehFaction isEqualTo "riv");
+private _crewFunc = [FUNCMAIN(createVehicleCrew), FUNCMAIN(RivalsCreateVehicleCrew)] select (_vehFaction isEqualTo "riv");
 if (_withCrew) then { [_side, _veh] call _crewFunc };
 
 // Respect plane loadouts for occupant and invader planes

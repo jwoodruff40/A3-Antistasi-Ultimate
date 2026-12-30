@@ -39,7 +39,7 @@ private _taskId = "DES" + str A3A_taskCount;
 	"Destroy",
 	true
 	] call BIS_fnc_taskCreate;
-[_taskId, "DES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "DES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 waitUntil {sleep 1; dateToNumber date > _dateLimitNum or {!alive _antenna or {(sidesX getVariable [_markerX,sideUnknown] != Occupants)}}};
 
 private _bonus = [1, 2] select (_difficultX);
@@ -47,12 +47,12 @@ private _bonus = [1, 2] select (_difficultX);
 if (dateToNumber date > _dateLimitNum) then {
 	[_taskId, "DES", "FAILED"] call FUNCMAIN(taskSetState);
 	[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
-    [_side, -5, 60] remoteExec ["A3A_fnc_addAggression", 2];
+    [_side, -5, 60] remoteExec [QFUNCMAIN(addAggression), 2];
 } else {
 	sleep 15;
 	[_taskId, "DES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-    [_side, 15, 90] remoteExec ["A3A_fnc_addAggression", 2];
-	[600*_bonus, _side] remoteExec ["A3A_fnc_timingCA",2];
+    [_side, 15, 90] remoteExec [QFUNCMAIN(addAggression), 2];
+	[600*_bonus, _side] remoteExec [QFUNCMAIN(timingCA),2];
     { 
 		[10*_bonus,_x] call FUNCMAIN(addScorePlayer);
     	[400*_bonus,_x] call FUNCMAIN(addMoneyPlayer);

@@ -70,7 +70,7 @@ if (_newBombRuns > _maxQuantity) then {
 
 bombRuns = _newBombRuns;
 publicVariable "bombRuns";
-[] remoteExec ["A3A_fnc_statistics", theBoss];
+[] remoteExec [QFUNCMAIN(statistics), theBoss];
 
 [localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_success"] call FUNCMAIN(customHint);
 playSound "A3AP_UiSuccess";

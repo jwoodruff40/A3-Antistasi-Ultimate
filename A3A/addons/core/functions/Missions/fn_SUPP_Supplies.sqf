@@ -7,7 +7,7 @@ if (!isServer and hasInterface) exitWith{};
 
 // Prevent spamming multiple supply missions
 if (missionNamespace getVariable ["A3A_supplyMissionActive", false]) exitWith {
-	[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", localize "STR_A3U_supplies_already_active", true] remoteExec ["A3A_fnc_customHint", theBoss];
+	[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", localize "STR_A3U_supplies_already_active", true] remoteExec [QFUNCMAIN(customHint), theBoss];
 };
 missionNamespace setVariable ["A3A_supplyMissionActive", true, true];
 
@@ -27,7 +27,7 @@ _limit params ["_dateLimitNum", "_displayTime"];
 private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _taskId = "SUPP" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_SUPP_Supplies_task_desc",_nameDest,_displayTime],format [localize "STR_A3A_Missions_SUPP_Supplies_task_header", _nameDest],_markerX],_positionX,false,0,true,"Heal",true] call BIS_fnc_taskCreate;
-[_taskId, "SUPP", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "SUPP", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 //Creating the box
 private _pos = (getMarkerPos respawnTeamPlayer) findEmptyPosition [1,50,"Land_FoodSacks_01_cargo_brown_F"];
@@ -38,7 +38,7 @@ _truckX allowDamage false;
 _truckX addAction ["Delivery infos",
 	{
 		private _text = format [localize "STR_A3A_Missions_SUPP_Supplies_tip",(_this select 0) getVariable "destinationX"];
-		[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", _text] remoteExecCall ["A3A_fnc_customHint",_this select 2];
+		[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", _text] remoteExecCall [QFUNCMAIN(customHint),_this select 2];
 	},
 	nil,
 	0,
@@ -72,7 +72,7 @@ waitUntil {sleep 1; (dateToNumber date > _dateLimitNum) or ((_truckX distance _p
 private _bonus = [1, 2] select (_difficultX);
 if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 	[_taskId, "SUPP", "FAILED"] call FUNCMAIN(taskSetState);
-	[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5*_bonus,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 } else {
 	private _countX = [180, 90] select (_difficultX);
@@ -144,8 +144,8 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 				// Clear the timer and push a standard custom hint warning
 				{
 					if (isPlayer _x) then {
-						[true] remoteExec ["A3A_fnc_customHintDismiss", _x];
-						[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", "Stay close to the crate, and clean all BLUFOR presence in the surroundings or count will restart", false] remoteExec ["A3A_fnc_customHint", _x];
+						[true] remoteExec [QFUNCMAIN(customHintDismiss), _x];
+						[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", "Stay close to the crate, and clean all BLUFOR presence in the surroundings or count will restart", false] remoteExec [QFUNCMAIN(customHint), _x];
 					};
 				} forEach ([100,0,_truckX,teamPlayer] call FUNCMAIN(distanceUnits));
 
@@ -158,12 +158,12 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 	// Clean up the timer from the hint box when completed
 	{
 		if (isPlayer _x) then {
-			[true] remoteExec ["A3A_fnc_customHintDismiss", _x];
+			[true] remoteExec [QFUNCMAIN(customHintDismiss), _x];
 		};
 	} forEach ([100,0,_truckX,teamPlayer] call FUNCMAIN(distanceUnits));
 
 	if ((dateToNumber date < _dateLimitNum) and !(isNull _truckX)) then {
-		[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", format [localize "STR_A3A_Missions_SUPP_Supplies_success", _nameDest], false] remoteExec ["A3A_fnc_customHint",[teamPlayer,civilian]];
+		[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", format [localize "STR_A3A_Missions_SUPP_Supplies_success", _nameDest], false] remoteExec [QFUNCMAIN(customHint),[teamPlayer,civilian]];
 		[_taskId, "SUPP", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		{ 
 			[15*_bonus,_x] call FUNCMAIN(addScorePlayer);
@@ -171,12 +171,12 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 		[5*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     	[100*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
-		[0,5*_bonus,_markerX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,5*_bonus,_markerX] remoteExec [QFUNCMAIN(citySupportChange),2];
 		Debug("aggroEvent | Rebels won a supply mission");
-		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
+		[Occupants, -10, 60] remoteExec [QFUNCMAIN(addAggression),2];
 	} else {
 		[_taskId, "SUPP", "FAILED"] call FUNCMAIN(taskSetState);
-		[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[5*_bonus,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 		[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 	};
 };

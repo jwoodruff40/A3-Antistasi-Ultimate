@@ -50,7 +50,7 @@ private _cargoGroup = [_posOrigin, _side, _groupType, true, false] call FUNCMAIN
 	[_x, nil, false, "defence"] call FUNCMAIN(NATOinit);
 } forEach units _cargoGroup;
 
-[-10*count units _cargoGroup, _side, "defence"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+[-10*count units _cargoGroup, _side, "defence"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
 private _landPad = objNull;
 if (_isLand) then {

@@ -249,7 +249,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_assassination_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""AS"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""AS"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
 		};
 
 		class convoyButton: SimpleButton
@@ -258,7 +258,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_convoy_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""CONVOY"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""CONVOY"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
 		};
 
 		class destroyButton: SimpleButton
@@ -267,7 +267,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_destroy_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""DES"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""DES"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
 		};
 
 		class logButton: SimpleButton
@@ -276,7 +276,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_logistics_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""LOG"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""LOG"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class resButton: SimpleButton
@@ -285,7 +285,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_rescue_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""RES"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""RES"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class conButton: SimpleButton
@@ -294,7 +294,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_conquest_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""CON"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""CON"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class suppButton: SimpleButton
@@ -303,7 +303,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_supply_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""SUPP"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""SUPP"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class randomButton: SimpleButton
@@ -312,7 +312,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_random_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""RAN"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""RAN"", clientOwner] remoteExec ["QFUNCMAIN(missionRequest)", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 	};
 };
@@ -682,7 +682,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_resign_tooltip";
-			action = "closeDialog 0; [player, cursorTarget] remoteExec ['A3A_fnc_theBossToggleEligibility', 2];";
+			action = "closeDialog 0; [player, cursorTarget] remoteExec [QFUNCMAIN(theBossToggleEligibility), 2];";
 		};
 
 		class l5Button: SimpleButton
@@ -712,7 +712,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_open_clean_garbage_tooltip";
-			action = "if (player isEqualTo theBoss) then {closedialog 0;[] remoteExecCall [""A3A_fnc_garbageCleaner"",2]} else {[localize 'STR_antistasi_journal_entry_header_Options_7', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "if (player isEqualTo theBoss) then {closedialog 0;[] remoteExecCall ["QFUNCMAIN(garbageCleaner)",2]} else {[localize 'STR_antistasi_journal_entry_header_Options_7', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class r3Button: SimpleButton
@@ -732,7 +732,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_sell_vehicle_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall [""A3A_fnc_sellVehicle"",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall ["QFUNCMAIN(sellVehicle)",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class r5Button: SimpleButton
@@ -742,7 +742,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.682 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_moveout_crew_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall [""A3A_fnc_moveOutCrew"",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall ["QFUNCMAIN(moveOutCrew)",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 	};
 };

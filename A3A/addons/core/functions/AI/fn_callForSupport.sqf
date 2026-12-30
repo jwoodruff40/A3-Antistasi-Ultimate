@@ -63,7 +63,7 @@ if(_groupLeader call FUNCMAIN(canFight)) then
     private _precision = if !(_target isEqualType objNull) then [{ 0 }, { _group knowsAbout _target }];
     //Starting the support
     ServerDebug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
-    [_side, _target, getPosATL _groupLeader, _precision, _revealed] remoteExec ["A3A_fnc_requestSupport", 2];
+    [_side, _target, getPosATL _groupLeader, _precision, _revealed] remoteExec [QFUNCMAIN(requestSupport), 2];
 }
 else
 {

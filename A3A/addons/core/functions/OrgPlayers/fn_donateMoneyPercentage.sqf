@@ -40,7 +40,7 @@ if (_resourcesPlayer <= 0) exitWith {
 };
 
 if (_target isEqualTo objNull && {_donateToPlayer isEqualTo false}) exitWith {
-    [0, _amount] remoteExec ["A3A_fnc_resourcesFIA",2];
+    [0, _amount] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
     _pointsXJC = round (_resourcesPlayer / 250);
     _pointsXJ = (_unit getVariable "score") + _pointsXJC;
@@ -56,6 +56,6 @@ if ((!isPlayer _target || _target isEqualTo objNull) && {_donateToPlayer}) exitW
 };
 
 [-_amount] call FUNCMAIN(resourcesPlayer);
-[_amount] remoteExec ["A3A_fnc_resourcesPlayer", _target];
+[_amount] remoteExec [QFUNCMAIN(resourcesPlayer), _target];
 
 [localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_player", name _target, A3A_faction_civ get "currencySymbol",_amount]] call FUNCMAIN(customHint);

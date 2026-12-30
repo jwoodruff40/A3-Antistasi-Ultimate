@@ -71,7 +71,7 @@ _unit addEventHandler ["Killed", {
     };
 
     if (_victim == _killer) then {
-        [-1,-1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+        [-1,-1,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
     } else {
         if (isPlayer _killer) then {
             if (_victim getVariable "unitType" == FactionGet(civ,"unitWorker")) then {_killer addRating 1000};
@@ -83,15 +83,15 @@ _unit addEventHandler ["Killed", {
             //Must be group, in case they're undercover.
             case (side group _killer == teamPlayer): {
                 ServerDebug("aggroEvent | Rebels killed a civilian");
-                [Occupants, 10 * _multiplier, 60] remoteExec ["A3A_fnc_addAggression",2];
-                [1,0,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                [Occupants, 10 * _multiplier, 60] remoteExec [QFUNCMAIN(addAggression),2];
+                [1,0,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
             case (side group _killer == Occupants): {
-                [Occupants, -5 * _multiplier, 60] remoteExec ["A3A_fnc_addAggression",2];
-                [0,1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                [Occupants, -5 * _multiplier, 60] remoteExec [QFUNCMAIN(addAggression),2];
+                [0,1,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
             case (side group _killer == Invaders): {
-                [0,1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                [0,1,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
         };
     };

@@ -106,7 +106,7 @@ for "_i" from 1 to (_pointsCount - 1) do
           _roadBlockCountdown = 60;
           if (!([_currentRoadBlock] call BIS_fnc_taskExists)) then
           {
-            [_currentRoadBlock, _convoySide, teamPlayer, false] remoteExec ["A3A_fnc_underAttack",2]
+            [_currentRoadBlock, _convoySide, teamPlayer, false] remoteExec [QFUNCMAIN(underAttack),2]
           };
         };
       };

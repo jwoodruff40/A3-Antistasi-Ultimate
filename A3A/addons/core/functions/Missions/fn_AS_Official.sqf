@@ -30,7 +30,7 @@ private _taskString = format [
 
 private _taskId = "AS" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[_taskString,format [localize "STR_A3A_Missions_AS_Official_task_header", _faction get "name"],_markerX],_positionX,false,0,true,"Kill",true] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _grp = createGroup _sideX;
 private _officialClass = _faction get "unitOfficial";
@@ -56,8 +56,8 @@ waitUntil {sleep 1; (dateToNumber date > _dateLimitNum) or (not alive _official)
 if (!alive _official) then {
 	[_taskId, "AS", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 	if (_difficultX) then {
-		[0,600] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[2400, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+		[0,600] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[2400, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 		{
 			[45,_x] call FUNCMAIN(addScorePlayer);
     		[800,_x] call FUNCMAIN(addMoneyPlayer);
@@ -66,8 +66,8 @@ if (!alive _official) then {
 		[400,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 		[_markerX,60] call FUNCMAIN(addTimeForIdle);
 	} else {
-		[0,300] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+		[0,300] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[1800, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 		{
 			[25,_x] call FUNCMAIN(addScorePlayer);
     		[500,_x] call FUNCMAIN(addMoneyPlayer);
@@ -79,11 +79,11 @@ if (!alive _official) then {
 } else {
 	[_taskId, "AS", "FAILED"] call FUNCMAIN(taskSetState);
 	if (_difficultX) then {
-		[-1200, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+		[-1200, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 		[-40,theBoss] call FUNCMAIN(addScorePlayer);
 		[_markerX,-60] call FUNCMAIN(addTimeForIdle);
 	} else {
-		[-600, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+		[-600, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 		[-20,theBoss] call FUNCMAIN(addScorePlayer);
 		[_markerX,-30] call FUNCMAIN(addTimeForIdle);
 	};

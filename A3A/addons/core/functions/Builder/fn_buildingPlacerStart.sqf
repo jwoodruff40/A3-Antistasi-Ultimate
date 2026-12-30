@@ -35,7 +35,7 @@ if (!_eligibleTL and !_eligibleEng and player != theBoss) exitWith {
 };
 
 // Now attempt to take ownership of the builder box and wait for that
-[_builderBox, player, true] remoteExecCall ["A3A_fnc_lockBuilderBox", 2];
+[_builderBox, player, true] remoteExecCall [QFUNCMAIN(lockBuilderBox), 2];
 
 private _timeout = time + 5;
 private _owner = objNull;

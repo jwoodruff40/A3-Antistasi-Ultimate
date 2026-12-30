@@ -14,7 +14,7 @@ Arguments:
     <NUMBER> Optional, minimum delay in seconds before setup (Default: Calculated based on tier/aggro).
 
 Examples:
-    [Occupants, getposATL _rebelUnit, "attack", 1, 0, 300] remoteExec ["A3A_fnc_requestArtillery", 2];
+    [Occupants, getposATL _rebelUnit, "attack", 1, 0, 300] remoteExec [QFUNCMAIN(requestArtillery), 2];
 */
 #include "..\..\script_component.hpp"
 
@@ -59,8 +59,8 @@ private _availParams = [_target, _side, 200, keys _supportTypesHM];
     if (_class != "AREA") then { continue };            // only care about area-effect for requestArtillery
 
     // call the availability function for each support type
-    private _availFunc = missionNamespace getVariable format ["A3A_fnc_SUP_%1Available", _x];
-    private _targWeight = _availParams call _availFunc;
+    private _availFunc = format ["SUP_%1Available", _x];
+    private _targWeight = _availParams call FUNCMAIN(_availFunc);
     if (_targWeight <= 0) then { continue };         // support type unavailable
 
     private _finalWeight = _typeWeight * _targWeight;

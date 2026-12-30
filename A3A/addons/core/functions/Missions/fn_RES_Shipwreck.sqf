@@ -34,7 +34,7 @@ private _shorePosition = [
 
 if (_shorePosition isEqualTo [0,0,0]) exitWith {
     Error("Problems with shore position, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _shoreMarker = createMarkerLocal ["ShoreMarker", _shorePosition];
@@ -85,7 +85,7 @@ if (!(surfaceIsWater _shipPosition) || {_outOfBounds}) then {
 if (_shipPosition isEqualTo [0,0,0]) exitWith {
     Error("Problems with ship position, rerequesting new rescue mission.");
     deleteVehicle _ship;
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 
@@ -126,7 +126,7 @@ private _taskId = "RES" + str A3A_taskCount;
     "boat",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {sleep 1;dateToNumber date > _dateLimitNum or {(call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_shorePosition, distanceSPWN1, distanceSPWN1] isNotEqualTo []}};
 
@@ -149,7 +149,7 @@ for "_i" from 0 to _smugglerCount do {
 	removeAllAssignedItems _unit;
 	sleep 1;
 	_POWS pushBack _unit;
-	[_unit,"prisonerX"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+	[_unit,"prisonerX"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 	[_unit] call FUNCMAIN(reDress);
 };
 
@@ -168,7 +168,7 @@ private _infantrySquadArray = [
 
 if (isNil "_infantrySquadArray" || {isNil "_boatClass"} || {isNil "_officerClass"} || {isNil "_truckClass"}) exitWith {
     Error("Problems with unit templates, rerequesting new rescue mission.");
-	["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+	["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _searchBoatPosition = [
@@ -370,11 +370,11 @@ if (_POWs findIf {alive _x} == -1) then {
 
 	private _countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
 	private _resourcesFIA = 100 * _countX * _bonus;
-	[_countX, _resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[0, 10 *_bonus, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[_countX, _resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[0, 10 *_bonus, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
     private _aggroValue = -(_countX * 1.5);
-    [_sideX, _aggroValue, 90] remoteExec ["A3A_fnc_addAggression",2];
+    [_sideX, _aggroValue, 90] remoteExec [QFUNCMAIN(addAggression),2];
 
 	{ 
         [_countX*10,_x] call FUNCMAIN(addMoneyPlayer);
@@ -398,7 +398,7 @@ if (_POWs findIf {alive _x} == -1) then {
     clearWeaponCargoGlobal _ammoBox;
     _ammoBox hideObjectGlobal false;
 
-    [localize "STR_A3A_Missions_RES_Shipwreck_task_header", localize "STR_A3A_Missions_RES_Shipwreck_tip_1"] remoteExecCall ["A3A_fnc_customHint", teamPlayer];
+    [localize "STR_A3A_Missions_RES_Shipwreck_task_header", localize "STR_A3A_Missions_RES_Shipwreck_tip_1"] remoteExecCall [QFUNCMAIN(customHint), teamPlayer];
 };
 
 //////////////

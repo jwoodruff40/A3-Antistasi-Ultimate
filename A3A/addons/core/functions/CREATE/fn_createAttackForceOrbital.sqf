@@ -71,7 +71,7 @@ for "_i" from 1 to _vehCount do {
         case (_vehType == "CASDIVE");
         case (_vehType == "CAS"): {
             // no reveal because it's a sub-support, delay because it's faster than the helis
-            [_vehType, _side, _resPool, 500, false, _targPos, 0, 60] remoteExec ["A3A_fnc_createSupport", 2];
+            [_vehType, _side, _resPool, 500, false, _targPos, 0, 60] remoteExec [QFUNCMAIN(createSupport), 2];
         };
 
         default {

@@ -36,4 +36,4 @@ private _revealText = [
 	format [(localize "STR_antistasi_rivals_reveal_location_city_hint_text"), A3A_faction_riv get "name", _name]
 ] select (_location in citiesX);
 
-[petros, "support", _revealText] remoteExec ["A3A_fnc_commsMP", [teamPlayer, civilian]];
+[petros, "support", _revealText] remoteExec [QFUNCMAIN(commsMP), [teamPlayer, civilian]];

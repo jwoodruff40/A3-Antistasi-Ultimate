@@ -24,7 +24,7 @@ Examples:
     if (hasInterface) then {
         [player] call FUNCMAIN(punishment_FF_addEH); // Recommended to add to "onPlayerRespawn.sqf"
     };
-    [cursorObject,true] remoteExecCall ["A3A_fnc_punishment_FF_addEH",cursorObject,false];
+    [cursorObject,true] remoteExecCall [QFUNCMAIN(punishment_FF_addEH),cursorObject,false];
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -55,7 +55,7 @@ _unit addEventHandler ["Killed", {
     HANDLE_ZEUS_EXCEPTION(_suspect);
 
 
-    [[_instigator,_killer], 60, 0.4, _unit] remoteExecCall ["A3A_fnc_punishment_evaluateEvent",2,false];
+    [[_instigator,_killer], 60, 0.4, _unit] remoteExecCall [QFUNCMAIN(punishment_evaluateEvent),2,false];
 }];
 _unit addEventHandler ["Hit", {
     params ["_unit", "_source", "_damage", "_instigator"];
@@ -63,7 +63,7 @@ _unit addEventHandler ["Hit", {
     private _suspect = [_instigator, _source] select isNull _instigator;
     HANDLE_ZEUS_EXCEPTION(_suspect);
 
-    [[_instigator,_source], 60, 0.4, _unit] remoteExecCall ["A3A_fnc_punishment_evaluateEvent",2,false];
+    [[_instigator,_source], 60, 0.4, _unit] remoteExecCall [QFUNCMAIN(punishment_evaluateEvent),2,false];
 }];
 
 if (_isAI) exitWith {true};
@@ -100,7 +100,7 @@ if (A3A_hasACE) then {
     }];
 };
 
-[getPlayerUID player] remoteExecCall ["A3A_fnc_punishment_checkStatus",2,false];
+[getPlayerUID player] remoteExecCall [QFUNCMAIN(punishment_checkStatus),2,false];
 Debug_1("Punishment Event Handlers Added to: %1",name _unit);
 true;
 

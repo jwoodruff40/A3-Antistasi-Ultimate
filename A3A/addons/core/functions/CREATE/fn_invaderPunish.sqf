@@ -38,7 +38,7 @@ private _size = [_mrkDest] call FUNCMAIN(sizeMarker);
 private _nameDest = [_mrkDest] call FUNCMAIN(localizar);
 private _taskId = "invaderPunish" + str A3A_taskCount;
 [[teamPlayer,civilian,Occupants],_taskId,[format [localize "STR_invaderPunish_desc",_nameDest,FactionGet(inv,"name")],format [localize "STR_invaderPunish_task",FactionGet(inv,"name")],_mrkDest],_posDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
-[_taskId, "invaderPunish", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "invaderPunish", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 
 if (isNil "_delay") then {
@@ -123,7 +123,7 @@ if (({_x call FUNCMAIN(canFight)} count _soldiers < count _soldiers / 3) or (tim
     [_taskId, "invaderPunish", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     [_posDest, 30, 3000] call _fnc_adjustNearCities;
 
-    [Occupants, -10, 90] remoteExec ["A3A_fnc_addAggression",2];
+    [Occupants, -10, 90] remoteExec [QFUNCMAIN(addAggression),2];
     {
         [round (7*tierWar), _x] call FUNCMAIN(addScorePlayer);
         [round (75*tierWar), _x] call FUNCMAIN(addMoneyPlayer);
@@ -138,7 +138,7 @@ if (({_x call FUNCMAIN(canFight)} count _soldiers < count _soldiers / 3) or (tim
 
     // Invaders pay extra to destroy a city
     private _citypop = (server getVariable _mrkDest) select 0;
-    [-4 * _citypop * A3A_balancePlayerScale, Invaders, "attack"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+    [-4 * _citypop * A3A_balancePlayerScale, Invaders, "attack"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
     destroyedSites pushBackUnique _mrkDest;
     publicVariable "destroyedSites";

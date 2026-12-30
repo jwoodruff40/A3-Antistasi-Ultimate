@@ -61,7 +61,7 @@ if (_winner == teamPlayer) then
 {
 	// Old garrison surrender
 	private _oldGarrison = units _loser select { _x getVariable ["markerX", ""] == _markerX };
-	{ [_x] remoteExec ["A3A_fnc_surrenderAction", _x] } forEach _oldGarrison;
+	{ [_x] remoteExec [QFUNCMAIN(surrenderAction), _x] } forEach _oldGarrison;
 
 	// Remove AI from UAVs (radar, SAM, etc) on marker capture, so rebel AI doesn't destroy captured zone UAVs
 	private _uavs = allUnitsUAV select { side _x isEqualTo _loser && {_x inArea _markerX}};
@@ -80,7 +80,7 @@ if (_winner == teamPlayer) then
 	private _reveal = [markerPos _markerX] call FUNCMAIN(calculateSupportCallReveal);
 	_reveal = [_loser, markerPos _markerX, _reveal] call FUNCMAIN(useRadioKey);
 
-	[[_markerX, _loser, _vehCount, _reveal], "A3A_fnc_singleAttack"] call FUNCMAIN(scheduler);
+	[[_markerX, _loser, _vehCount, _reveal], QFUNCMAIN(singleAttack)] call FUNCMAIN(scheduler);
 
 	// just estimates here. 
 	A3A_supportStrikes pushBack [_loser, "TROOPS", markerPos _markerX, time + 2700, 2700, _resources];
@@ -140,7 +140,7 @@ _other = _sides select 0;
 switch (true) do {
 	case (_markerX in airportsX): {
 		if (_winner == teamPlayer) then {
-			[0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+			[0,10,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 			Debug("aggroEvent | Rebels took an airport");
 			if (_loser == Occupants) then
 			{
@@ -157,11 +157,11 @@ switch (true) do {
 			[_markerX,60] call FUNCMAIN(addTimeForIdle);
 			if (_winner == Occupants) then
 			{
-				[10,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+				[10,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 			}
 			else
 			{
-				[-10,-10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2]
+				[-10,-10,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2]
 			};
 			if (_loser == teamPlayer) then
 			{
@@ -268,7 +268,7 @@ switch (true) do {
 	};
 	case (_markerX in milbases): {
 		if (_winner == teamPlayer) then {
-			[0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+			[0,10,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 			Debug("aggroEvent | Rebels took a military base");
 
 			if (_loser == Occupants) then {
@@ -283,10 +283,10 @@ switch (true) do {
 			server setVariable [_markerX,dateToNumber date,true];
 			[_markerX,60] call FUNCMAIN(addTimeForIdle);
 			if (_winner == Occupants) then {
-				[10,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+				[10,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 			}
 			else {
-				[-10,-10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2]
+				[-10,-10,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2]
 			};
 
 			if (_loser == teamPlayer) then {
@@ -336,10 +336,10 @@ if (_winner == teamPlayer) then {
 
 	if (!isNull _flagX) then
 	{
-		[_flagX,"SDKFlag"] remoteExec ["A3A_fnc_flagaction",0,_flagX];
+		[_flagX,"SDKFlag"] remoteExec [QFUNCMAIN(flagaction),0,_flagX];
 		[_flagX,FactionGet(reb,"flagTexture")] remoteExec ["setFlagTexture",_flagX];
 		sleep 2;
-		if (_markerX in seaports) then {[_flagX,"seaport"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_flagX]};
+		if (_markerX in seaports) then {[_flagX,"seaport"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_flagX]};
 	};
     [Occupants, _prestigeOccupants#0, _prestigeOccupants#1, true] spawn FUNCMAIN(addAggression);
     [Invaders, _prestigeInvaders#0, _prestigeInvaders#1, true] spawn FUNCMAIN(addAggression);
@@ -366,9 +366,9 @@ else
 		//_flagX setVariable ["isGettingCaptured", nil, true];
 		if (_loser == teamPlayer) then
 		{
-			[_flagX,"remove"] remoteExec ["A3A_fnc_flagaction",0,_flagX];
+			[_flagX,"remove"] remoteExec [QFUNCMAIN(flagaction),0,_flagX];
 			sleep 2;
-			[_flagX,"take"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_flagX];
+			[_flagX,"take"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_flagX];
 		};
 		if (_winner == Occupants) then
 		{

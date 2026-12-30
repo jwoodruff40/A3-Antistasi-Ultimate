@@ -88,7 +88,7 @@ else {
 	if (units group _unit findIf {isPlayer _x} != -1) then {_inPlayerGroup = true};
 	_unit stop true;
 	if (_inPlayerGroup) then {
-		[_unit,"heal1"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+		[_unit,"heal1"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 
 		if (_injurer != Invaders) then {
 			_unit setCaptive true
@@ -97,7 +97,7 @@ else {
 	else {
 		if (allPlayers findIf { _x distance _unit < distanceSPWN2 } != -1) then {
 				_playersX = true;
-				[_unit,"heal"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+				[_unit,"heal"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 			if (_unit != petros && {_injurer != Invaders}) then {
 			    _unit setCaptive true
 			};
@@ -114,7 +114,7 @@ _unit setFatigue 1;
 sleep 2;
 if (_isPlayer) then {
 	group _unit setCombatMode "YELLOW";
-	[_unit,"heal1"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+	[_unit,"heal1"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 
 	if (isDiscordRichPresenceActive) then {
 		private _possibleMarkers = outposts + airportsX + resourcesX + factories + seaports + milbases + ["NATO_carrier", "CSAT_carrier"];
@@ -205,13 +205,13 @@ if (_isPlayer) then {
 
 if (_isPlayer) then {
 	(findDisplay 46) displayRemoveEventHandler ["KeyDown", respawnMenu];
-	[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+	[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 	[] call _fnc_selfReviveCountdownStop;
 }
 else {
 	_unit stop false;
 	if (_inPlayerGroup or _playersX) then {
-		[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+		[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 	};
 };
 

@@ -24,7 +24,7 @@
 params ["_cargo", "_vehicle", "_node", "_weapon", ["_instant", false, [true]]];
 
 if (_vehicle getVariable ["LoadingCargo", false]) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_load_alreadyloading"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]; 
+    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_load_alreadyloading"] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner]; 
     nil
 };
 _vehicle setVariable ["LoadingCargo",true,true];

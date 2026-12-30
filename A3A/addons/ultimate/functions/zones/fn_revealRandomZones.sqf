@@ -70,6 +70,6 @@ private _markerGrids = _message+"<br/><br/>The following zones have been reveale
 
 Info("Marker(s) were revealed.");
 
-["Zone Information", _markerGrids] remoteExec ["A3A_fnc_customHint", 0, false];
+["Zone Information", _markerGrids] remoteExec [QFUNCMAIN(customHint), 0, false];
 
 _message;

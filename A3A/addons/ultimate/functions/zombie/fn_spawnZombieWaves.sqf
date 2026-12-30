@@ -30,7 +30,7 @@ _sources pushBack _soundSourceQuake;
 		_waves, 
 		_craterWaves
 	]
-] remoteExec ["A3A_fnc_customHint", 0, false];
+] remoteExec [QFUNCMAIN(customHint), 0, false];
 
 uiSleep 60;
 

@@ -57,7 +57,7 @@ private _largeAttackChance = switch (true) do {
 private _attack = selectRandomWeighted ["No", _noAttackChance, "Small", 0.6, "Large", _largeAttackChance];
 if (_attack != "No") then {
     private _isLargeAttack = (_attack == "Large");
-//    [[_marker, _side, _isLargeAttack],"A3A_fnc_singleAttack"] remoteExec ["A3A_fnc_scheduler",2];
+//    [[_marker, _side, _isLargeAttack],QFUNCMAIN(singleAttack)] remoteExec [QFUNCMAIN(scheduler),2];
 };
 
 //decryption proccess
@@ -77,7 +77,7 @@ while {_pointSum <= _neededPoints} do {
     {
         _pointSum = 0;
         private _targets = [50,0,_intel,teamPlayer] call FUNCMAIN(distanceUnits);
-        [petros, "hint", localize "STR_hints_intel_no_one_in_range", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
+        [petros, "hint", localize "STR_hints_intel_no_one_in_range", localize "STR_intel_search_intel_header"] remoteExec[QFUNCMAIN(commsMP), _targets];
     };
 
     //action not needed, random chance increasing over time to add a action to do
@@ -141,19 +141,19 @@ while {_pointSum <= _neededPoints} do {
         [
             localize "STR_intel_search_intel_header"
             , _errorText
-        ] remoteExec ["A3A_fnc_customHint", (_intel nearEntities ["CAManBase", 25]) select {isPlayer _x}];
+        ] remoteExec [QFUNCMAIN(customHint), (_intel nearEntities ["CAManBase", 25]) select {isPlayer _x}];
     } else {
         //else tick up pointsum and notify nearby players of progress
         _pointSum = _pointSum + (_pointsPerSecond * _timeDiff);
         [
             localize "STR_intel_search_intel_header", 
             format [localize "STR_intel_decrypt_progress", str (round (_pointSum/_neededPoints * 100) min 100)]
-        ] remoteExec ["A3A_fnc_customHint", (_intel nearEntities ["CAManBase", 25]) select {isPlayer _x}];
+        ] remoteExec [QFUNCMAIN(customHint), (_intel nearEntities ["CAManBase", 25]) select {isPlayer _x}];
     };
 };
 
 if (_pointSum >= _neededPoints) then {
-    ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+    ["Large", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
     {
         [localize "STR_intel_search_intel_header", localize "STR_intel_decrypt_success"] call FUNCMAIN(customHint);
         [10,_x] call FUNCMAIN(addScorePlayer);
@@ -163,5 +163,5 @@ if (_pointSum >= _neededPoints) then {
     [100, theBoss, true] call FUNCMAIN(addMoneyPlayer);
 } else {
     _intel remoteExecCall ["removeAllActions", 0, _intel];
-    [_intel, "Intel_Large"] remoteExec ["A3A_fnc_flagaction",0, _intel];
+    [_intel, "Intel_Large"] remoteExec [QFUNCMAIN(flagaction),0, _intel];
 };

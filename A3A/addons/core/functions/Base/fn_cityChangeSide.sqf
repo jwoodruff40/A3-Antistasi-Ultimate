@@ -9,7 +9,7 @@ if (isNil "_city" || {_city isEqualTo ""}) exitWith {Error("Function was called 
 if (_rebel) then {
     ["TaskSucceeded", ["", format [localize "STR_notifiers_city_joined",_city,FactionGet(reb,"name")]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
     sidesX setVariable [_city,teamPlayer,true];
-    [Occupants, 10, 60] remoteExec ["A3A_fnc_addAggression",2];
+    [Occupants, 10, 60] remoteExec [QFUNCMAIN(addAggression),2];
     garrison setVariable [_city,[],true];
     [_city] call FUNCMAIN(mrkUpdate);
 
@@ -25,7 +25,7 @@ if (_rebel) then {
 } else {
     ["TaskFailed", ["", format [localize "STR_notifiers_city_joined",_city,FactionGet(occ,"name")]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
     sidesX setVariable [_city,Occupants,true];
-    [Occupants, -10, 45] remoteExec ["A3A_fnc_addAggression",2];
+    [Occupants, -10, 45] remoteExec [QFUNCMAIN(addAggression),2];
     garrison setVariable [_city,[],true];
     [_city] call FUNCMAIN(mrkUpdate);
     sleep 5;

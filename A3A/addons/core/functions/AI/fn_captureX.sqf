@@ -5,7 +5,7 @@ private _playerX = _this select 1;
 private _recruiting = _this select 3 select 0;
 private _recruitToSquad = _this select 3 select 1;
 
-[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 
 if (!alive _unit) exitWith {};
 
@@ -93,14 +93,14 @@ if (_joinPlyGroup) then {
 	sleep 1;
 	_recruit setVariable ["unitType", "loadouts_reb_militia_Rifleman", true]; // * allows the AI to be dismissed or garrisoned. Needs to be set AFTER FIAinit so we don't equip the rebel.
 } else {
-	[_unit, _fleeSide] remoteExec ["A3A_fnc_fleeToSide", _unit];
+	[_unit, _fleeSide] remoteExec [QFUNCMAIN(fleeToSide), _unit];
 
 	private _group = group _unit;		// Group should be surrender-specific now
 	sleep 100;
 	if (alive _unit && {!(_unit getVariable ["incapacitated", false])}) then
 	{
-		([_sideX] + _modAggro) remoteExec ["A3A_fnc_addAggression",2];
-		if (_modHR) then { [1,0] remoteExec ["A3A_fnc_resourcesFIA",2] };
+		([_sideX] + _modAggro) remoteExec [QFUNCMAIN(addAggression),2];
+		if (_modHR) then { [1,0] remoteExec [QFUNCMAIN(resourcesFIA),2] };
 	};
 
 	deleteVehicle _unit;

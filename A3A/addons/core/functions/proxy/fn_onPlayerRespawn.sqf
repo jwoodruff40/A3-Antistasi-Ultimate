@@ -87,7 +87,7 @@ if (side group _newUnit == teamPlayer) then
 
 			if(tierWar >= 2) exitWith
 			{
-				[-1,0] remoteExec ["A3A_fnc_resourcesFIA",2];
+				[-1,0] remoteExec [QFUNCMAIN(resourcesFIA),2];
 			};
         };
 
@@ -98,7 +98,7 @@ if (side group _newUnit == teamPlayer) then
 
 			if(tierWar >= 2) exitWith
 			{
-				[-1,0] remoteExec ["A3A_fnc_resourcesFIA",2];
+				[-1,0] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 				_deathPenaltyNum = "-1";
 
@@ -122,7 +122,7 @@ if (side group _newUnit == teamPlayer) then
 	disableUserInput false;
 	if (_oldUnit == theBoss) then
 	{
-		[_newUnit, true] remoteExec ["A3A_fnc_theBossTransfer", 2];
+		[_newUnit, true] remoteExec [QFUNCMAIN(theBossTransfer), 2];
 	};
 	//Give them a map, in case they're commander and need to replace petros.
 	_newUnit setUnitLoadout [[],[],[],[selectRandom ((A3A_faction_civ get "uniforms") + (A3A_faction_reb get "uniforms")), []],[],[],[],"",[],

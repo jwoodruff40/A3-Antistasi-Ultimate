@@ -47,10 +47,10 @@ if (_potentials isNotEqualTo []) then {
 private _taskId = "RES" + str A3A_taskCount;
 if (_potentials isNotEqualTo []) then {
 	[[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_RES_Deserters_task_desc",_nameDest,_displayTime],localize "STR_A3A_Missions_RES_Deserters_task_header",_markerX],_spawnPos,false,0,true,"run",true] call BIS_fnc_taskCreate;///add stringtables
-	[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+	[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 } else {
 	[[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_RES_Deserters_task_desc",_nameDest,_displayTime],localize "STR_A3A_Missions_RES_Deserters_task_header",_markerX],_positionX,false,0,true,"run",true] call BIS_fnc_taskCreate;
-	[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+	[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 };
 waitUntil {
     sleep 1;
@@ -145,7 +145,7 @@ for "_i" from 0 to _countX do {
 	_unit setBehaviour "CARELESS";
 	_unit allowFleeing 0;
 	_Deserters pushBack _unit;
-	[_unit,"deserter"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+	[_unit,"deserter"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 };
 sleep 5;
 waitUntil {
@@ -166,7 +166,7 @@ sleep 30;
 
 if (count _soldersPatrol <= (count (_soldersPatrol))/2) then { ///doesn't work , maybe just send it anyway?
 	private _reveal = [_spawnPos , _sideX] call FUNCMAIN(calculateSupportCallReveal);
-    [_spawnPos, 4, ["QRF"], _sideX, _reveal] remoteExec ["A3A_fnc_createSupport", 2];
+    [_spawnPos, 4, ["QRF"], _sideX, _reveal] remoteExec [QFUNCMAIN(createSupport), 2];
 };//sending QRF if things didn't go well for patrol group	
 	
 //};
@@ -186,9 +186,9 @@ if (_Deserters findIf {alive _x} == -1) then {
 	_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _Deserters;
 	private _hr = ceil((2 * _countX) * _invertedMultiplier);
 	private _resourcesFIA = 100 * _countX*_bonus;
-	[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-	[Occupants, -(_countX * 1.5), 90] remoteExec ["A3A_fnc_addAggression",2];
+	[_hr,_resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[0,5*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+	[Occupants, -(_countX * 1.5), 90] remoteExec [QFUNCMAIN(addAggression),2];
 	{
 		[_countX, _x] call FUNCMAIN(addScorePlayer);
 		[_countX*10,_x] call FUNCMAIN(addMoneyPlayer);

@@ -1,6 +1,6 @@
 params ["_unit", "_caller", "_actionId", "_recruiting"];
 
-[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 
 if (!alive _unit) exitWith {};
 
@@ -24,7 +24,7 @@ if (random 100 < _chance) exitWith {
 		format [localize "STR_imprison_action_response_failure_three_text", A3A_faction_riv get "name"]
 	]);
 
-	[_unit, Rivals, true] remoteExec ["A3A_fnc_fleeToSide", _unit];
+	[_unit, Rivals, true] remoteExec [QFUNCMAIN(fleeToSide), _unit];
 
 	// Group should be surrender-specific now
 	sleep 100;

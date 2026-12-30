@@ -111,12 +111,12 @@ private _processOccupantMarker = {
             {
                 case (_marker in citiesX):
                 {
-                    [[_marker], "A3A_fnc_createAICities"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAICities)] call FUNCMAIN(scheduler);
                 };
 
                 case (_marker in controlsX):
                 {
-                    [[_marker], "A3A_fnc_createAIcontrols"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIcontrols)] call FUNCMAIN(scheduler);
                 };
 
                 // Prevent other routines taking spawn places 
@@ -124,29 +124,29 @@ private _processOccupantMarker = {
 
                 case (_marker in airportsX):
                 {
-                    [[_marker], "A3A_fnc_createAIAirplane"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIAirplane)] call FUNCMAIN(scheduler);
                 };
 
                 case (_marker in resourcesX);
                 case (_marker in factories):
                 {
-                    [[_marker], "A3A_fnc_createAIresources"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIresources)] call FUNCMAIN(scheduler);
                 };
 
                 case (_marker in outposts);
                 case (_marker in seaports):
                 {
-                    [[_marker], "A3A_fnc_createAIOutposts"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIOutposts)] call FUNCMAIN(scheduler);
                 };
 
                 case(_marker in milbases): 
                 {
-                    [[_marker],"A3A_fnc_createAIMilbase"] call FUNCMAIN(scheduler);
+                    [[_marker],QFUNCMAIN(createAIMilbase)] call FUNCMAIN(scheduler);
                 };
 
                 case (_marker in milAdministrationsX):
                 {
-                    [[_marker], "A3A_fnc_createAIMilAdmin"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIMilAdmin)] call FUNCMAIN(scheduler);
                 };
             };
         };
@@ -249,7 +249,7 @@ private _processFIAMarker = {
                 };
 
                 case !(_marker in controlsX): {
-                    [[_marker], "A3A_fnc_createSDKGarrisons"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createSDKGarrisons)] call FUNCMAIN(scheduler);
                 };
             };
         };
@@ -329,12 +329,12 @@ private _processInvaderMarker = {
             {
                 case (_marker in citiesX):
                 {
-                    [[_marker], "A3A_fnc_createAICities"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAICities)] call FUNCMAIN(scheduler);
                 };
 
                 case (_marker in controlsX):
                 {
-                    [[_marker], "A3A_fnc_createAIcontrols"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIcontrols)] call FUNCMAIN(scheduler);
                 };
 
                 // Prevent other routines taking spawn places 
@@ -342,24 +342,24 @@ private _processInvaderMarker = {
 
                 case (_marker in airportsX):
                 {
-                    [[_marker], "A3A_fnc_createAIAirplane"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIAirplane)] call FUNCMAIN(scheduler);
                 };
 
                 case (_marker in resourcesX);
                 case (_marker in factories):
                 {
-                    [[_marker], "A3A_fnc_createAIresources"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIresources)] call FUNCMAIN(scheduler);
                 };
 
                 case (_marker in outposts);
                 case (_marker in seaports):
                 {
-                    [[_marker], "A3A_fnc_createAIOutposts"] call FUNCMAIN(scheduler);
+                    [[_marker], QFUNCMAIN(createAIOutposts)] call FUNCMAIN(scheduler);
                 };
 
                 case(_marker in milbases): 
                 {
-                    [[_marker],"A3A_fnc_createAIMilbase"] call FUNCMAIN(scheduler);
+                    [[_marker],QFUNCMAIN(createAIMilbase)] call FUNCMAIN(scheduler);
                 };
             };
         };
@@ -399,8 +399,8 @@ private _processCityCivMarker = {
 
             if !(_marker in destroyedSites) then
             {
-                [[_marker], "A3A_fnc_createAmbientCiv"] call FUNCMAIN(scheduler);
-                [[_marker], "A3A_fnc_createAmbientCivTraffic"] call FUNCMAIN(scheduler);
+                [[_marker], QFUNCMAIN(createAmbientCiv)] call FUNCMAIN(scheduler);
+                [[_marker], QFUNCMAIN(createAmbientCivTraffic)] call FUNCMAIN(scheduler);
                 [[_marker], "SCRT_fnc_rivals_trySpawnWanderingGroup"] call FUNCMAIN(scheduler);
             };
         };

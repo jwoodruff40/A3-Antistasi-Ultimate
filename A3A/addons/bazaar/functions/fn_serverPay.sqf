@@ -10,7 +10,7 @@ private _done = false;
 if ((missionNamespace getVariable ["ABZ_funds", 0]) == 1) then {
 	private _srv = missionNamespace getVariable ["server", objNull];
 	private _f = if (isNull _srv) then { -1 } else { _srv getVariable ["resourcesFIA", -1] };
-	if (_f isEqualType 0 && {_f >= 0} && {!isNil "A3A_fnc_resourcesFIA"}) then {
+	if (_f isEqualType 0 && {_f >= 0} && {!isNil QFUNCMAIN(resourcesFIA)}) then {
 		_done = true;
 		// in the same step as the sale (see fn_serverCharge); fn_serverSell
 		// refuses while Antistasi is halfway through a change, so the queued

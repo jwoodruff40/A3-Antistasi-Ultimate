@@ -842,7 +842,7 @@ class commanderMenu
 					h = "3 * pixelGridNoUIScale * pixelH";		
 					sizeEx = "((pixelH * (pixelGridNoUIScale) * 2) * 1.25) * 0.5";	
 					shadow = 2;	
-					action = "if (player isEqualTo theBoss) then {closedialog 0;[] remoteExecCall [""A3A_fnc_garbageCleaner"",2]} else {[localize 'STR_antistasi_journal_entry_header_Options_7', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";		
+					action = "if (player isEqualTo theBoss) then {closedialog 0;[] remoteExecCall ["QFUNCMAIN(garbageCleaner)",2]} else {[localize 'STR_antistasi_journal_entry_header_Options_7', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";		
 				};
 			};
 		};

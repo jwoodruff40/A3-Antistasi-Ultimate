@@ -54,7 +54,7 @@ private _rebelPlayers = allUnits select {side _x in [teamPlayer, civilian] && {_
     _x setVariable ["compromised", 0, true];
     _x setVariable ["carryUndercoverBreak", false, true];
     if !(A3A_hasACEMedical) then {
-        [true] remoteExecCall ["A3A_fnc_selfReviveReset", 0];
+        [true] remoteExecCall [QFUNCMAIN(selfReviveReset), 0];
     };
 } forEach _rebelPlayers;
 

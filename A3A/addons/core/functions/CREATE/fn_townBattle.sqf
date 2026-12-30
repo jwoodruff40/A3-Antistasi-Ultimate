@@ -94,7 +94,7 @@ private _factionName = _faction get "name";
 private _nameDest = [_mrkDest] call FUNCMAIN(localizar);
 private _taskId = format ["townBattle_%1_%2", _mrkDest, A3A_taskCount];
 [[teamPlayer,civilian,Occupants],_taskId,[format [localize "STR_townBattle_desc",_nameDest,_factionName],format [localize "STR_townBattle_task",_nameDest,_factionName],_mrkDest],_posDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
-[_taskId, "townBattle", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "townBattle", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _closestAdminMarker = [milAdministrationsX, _posDest] call BIS_fnc_nearestPosition;
 townSkirmishes append [_mrkDest, _closestAdminMarker]; // Should probably move to A3A_townData in future
@@ -131,7 +131,7 @@ private _unitType = [_unitTypeOcc, _unitTypeCiv] select (A3A_customUnitTypes get
 private _identity = [A3A_faction_civ, _unitType] call FUNCMAIN(createRandomIdentity);
 private _vip = [_groupVIP, _unitType, _nearestRoad, [], 0, "NONE", _identity] call FUNCMAIN(createUnit);
 [_vip, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call FUNCMAIN(setIdentity);
-[_vip, "townVIP"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_vip];
+[_vip, "townVIP"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_vip];
 [_vip, false, false] call FUNCMAIN(FIAinit);
 _vip setVariable ["spawner",false,true];
 _vip setUnitPos "UP";
@@ -231,7 +231,7 @@ if (time > _missionExpireTime) exitWith {
 
     [_vipVehicle] spawn FUNCMAIN(VEHDespawner);
     deleteVehicle(_effectsUnits + _effectsVehicle + _effectsFire);
-    { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
+    { [_x] remoteExec [QFUNCMAIN(repairRuinedBuilding), 2] } forEach _damagedBuildings;
 };
 
 if ((_vip distance2D _posDest > _sizeFail) || !([_vip] call FUNCMAIN(canFight))) exitWith {
@@ -240,7 +240,7 @@ if ((_vip distance2D _posDest > _sizeFail) || !([_vip] call FUNCMAIN(canFight)))
 
     [_vipVehicle] spawn FUNCMAIN(VEHDespawner);
     deleteVehicle(_effectsUnits + _effectsVehicle + _effectsFire);
-    { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
+    { [_x] remoteExec [QFUNCMAIN(repairRuinedBuilding), 2] } forEach _damagedBuildings;
 };
 
 [1, _side, "QRFLAND", getPosATL player, 300] call FUNCMAIN(showInterceptedSetupCall);
@@ -295,7 +295,7 @@ if (_canSucceed) then {
     [_posDest, 10, 3000] call _fnc_adjustNearCities;
     [_mrkDest, true] call FUNCMAIN(cityChangeSide);
 
-    [_side, -10, 90] remoteExec ["A3A_fnc_addAggression",2];
+    [_side, -10, 90] remoteExec [QFUNCMAIN(addAggression),2];
     {
         [round (7*tierWar), _x] call FUNCMAIN(addScorePlayer);
         [round (75*tierWar), _x] call FUNCMAIN(addMoneyPlayer);
@@ -309,7 +309,7 @@ if (_canSucceed) then {
     private _baseBattleReward = (_numCiv / 100) * _invertedMultiplier;
     private _hrAdd = round (_baseBattleReward);
     private _resourcesFIA = round (100 * _baseBattleReward);
-    [_hrAdd,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
+    [_hrAdd,_resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];
 } else {
     Info_2("Rebels lost a town attack against %1, %2",_side,_mrkDest);
     [_taskId, "townBattle", "FAILED"] call FUNCMAIN(taskSetState);
@@ -317,7 +317,7 @@ if (_canSucceed) then {
     [_mrkDest, false] call FUNCMAIN(citySupportReset);
 
     // Side pay extra to attack a city
-    [-4 * _numCiv * A3A_balancePlayerScale, _side, "attack"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+    [-4 * _numCiv * A3A_balancePlayerScale, _side, "attack"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 };
 
 sleep 60;
@@ -333,7 +333,7 @@ private _groupsEnemy = _crewGroups + _cargoGroups;
 { [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehicles;
 { [_x] spawn FUNCMAIN(VEHDespawner) } forEach _effectsVehicle;
 { [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach _groupsEnemy;
-{ [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings; // This doesn't seem to work so err... lol
+{ [_x] remoteExec [QFUNCMAIN(repairRuinedBuilding), 2] } forEach _damagedBuildings; // This doesn't seem to work so err... lol
 
 // When the city marker is despawned, get rid of everything
 waitUntil {sleep 5; (spawner getVariable _mrkDest == 2)};

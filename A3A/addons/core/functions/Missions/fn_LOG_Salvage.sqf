@@ -51,10 +51,10 @@ private _title = localize "STR_A3A_Missions_LOG_Salvage_task_header";
 private _text = format [localize "STR_A3A_Missions_LOG_Salvage_task_desc", _nameDest, _displayTime];
 private _taskId = "LOG" + str A3A_taskCount;
 [[teamPlayer, civilian], _taskId, [ _text, _title, [_mrk1, _mrk2, _mrk3]], _positionX, false, 0, true, "rearm", true] call BIS_fnc_taskCreate;
-[_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 //salvageRope action
-[] remoteExec ["A3A_fnc_SalvageRope", 0, true];
+[] remoteExec [QFUNCMAIN(SalvageRope), 0, true];
 
 Debug("Mission created, waiting for players to get near");
 waitUntil {sleep 1;(dateToNumber date > _dateLimitNum) or ((spawner getVariable _markerX != 2) and (sidesX getVariable [_markerX,sideUnknown] != teamPlayer))};
@@ -173,7 +173,7 @@ if (_timeout && alive _box) then {
 	deleteVehicle _box;
 } else {
 	[_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-	[0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+	[0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
 	{ 
 		[30,_x] call FUNCMAIN(addScorePlayer);
     	[300 * _bonus,_x] call FUNCMAIN(addMoneyPlayer);

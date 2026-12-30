@@ -21,7 +21,7 @@ private _taskId = "REP" + str A3A_taskCount;
 	getPos _antennaDead,
 	false, 0, true, "Destroy", true
 ] call BIS_fnc_taskCreate;
-[_taskId, "REP", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "REP", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {sleep 1;(dateToNumber date > _dateLimitNum) or (spawner getVariable _markerX != 2)};
 
@@ -54,9 +54,9 @@ if (spawner getVariable _markerX != 2) then {
 
 	if (not alive _veh) then {
 		[_taskId, "REP", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-        [Occupants, 15, 90] remoteExec ["A3A_fnc_addAggression", 2];
-        [Invaders, 5, 60] remoteExec ["A3A_fnc_addAggression", 2];
-		[1200, Occupants] remoteExec ["A3A_fnc_timingCA",2];
+        [Occupants, 15, 90] remoteExec [QFUNCMAIN(addAggression), 2];
+        [Invaders, 5, 60] remoteExec [QFUNCMAIN(addAggression), 2];
+		[1200, Occupants] remoteExec [QFUNCMAIN(timingCA),2];
 		{
 			[10,_x] call FUNCMAIN(addScorePlayer);
     		[250,_x] call FUNCMAIN(addMoneyPlayer);
@@ -70,9 +70,9 @@ if (spawner getVariable _markerX != 2) then {
 if (dateToNumber date > _dateLimitNum) then {
 	if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
 		[_taskId, "REP", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-        [Occupants, 15, 90] remoteExec ["A3A_fnc_addAggression", 2];
-        [Invaders, 5, 60] remoteExec ["A3A_fnc_addAggression", 2];
-		[1200, Occupants] remoteExec ["A3A_fnc_timingCA",2];
+        [Occupants, 15, 90] remoteExec [QFUNCMAIN(addAggression), 2];
+        [Invaders, 5, 60] remoteExec [QFUNCMAIN(addAggression), 2];
+		[1200, Occupants] remoteExec [QFUNCMAIN(timingCA),2];
 		{ 
 			[10,_x] call FUNCMAIN(addScorePlayer);
     	   	[250,_x] call FUNCMAIN(addMoneyPlayer); 
@@ -81,11 +81,11 @@ if (dateToNumber date > _dateLimitNum) then {
 		[150,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	} else {
 		[_taskId, "REP", "FAILED"] call FUNCMAIN(taskSetState);
-		//[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-		[-600, Occupants] remoteExec ["A3A_fnc_timingCA",2];
+		//[5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[-600, Occupants] remoteExec [QFUNCMAIN(timingCA),2];
 		[-10,theBoss] call FUNCMAIN(addScorePlayer);
 	};
-	[_antennaDead] remoteExec ["A3A_fnc_rebuildRadioTower", 2];
+	[_antennaDead] remoteExec [QFUNCMAIN(rebuildRadioTower), 2];
 };
 
 [_taskId, "REP", 30] spawn FUNCMAIN(taskDelete);

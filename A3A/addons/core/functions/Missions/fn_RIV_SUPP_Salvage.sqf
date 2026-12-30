@@ -54,7 +54,7 @@ private _routeNodes = ([_spawnPosition, _positionX] call FUNCMAIN(findPath)) app
 
 if (_routeNodes isEqualTo []) exitWith {
 	Error_1("Couldn't find path from starting position to %1, aborting and rerolling ordinary supplies mission.",_markerX);
-	["SUPP"] remoteExec ["A3A_fnc_missionRequest", 2];
+	["SUPP"] remoteExec [QFUNCMAIN(missionRequest), 2];
 };
 #if __A3_DEBUG__
 	{ 
@@ -170,7 +170,7 @@ private _taskId = "SUPP" + str A3A_taskCount;
 		localize "STR_A3A_Missions_RIV_SUPP_Salvage_task_header",
 		_markerX
 	],_startingRoadPosition,false,0,true,"truck",true] call BIS_fnc_taskCreate;
-[_taskId, "SUPP", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "SUPP", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 Info("Waiting until players will be near the zone.");
 
@@ -321,12 +321,12 @@ switch(true) do {
 	case (dateToNumber date > _dateLimitNum): {
 		Info("Failure, time is out.");
 		[_taskId, "SUPP", "FAILED"] call FUNCMAIN(taskSetState);
-		[5*_factor,-5*_factor,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[5*_factor,-5*_factor,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 		[-10*_factor, theBoss] call FUNCMAIN(addScorePlayer);
 	};
 	case (_foodSacks inArea [_positionX, 50, 50, 0, false, -1] && {isNull attachedTo _foodSacks and isNull ropeAttachedTo _foodSacks }): {
 		Info("Success, box is in the city.");
-		[petros,"hint", format [localize "STR_A3A_Missions_SUPP_Supplies_success", _nameDest], localize "STR_A3A_Missions_SUPP_Supplies_tip_header"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[petros,"hint", format [localize "STR_A3A_Missions_SUPP_Supplies_success", _nameDest], localize "STR_A3A_Missions_SUPP_Supplies_tip_header"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 		[_taskId, "SUPP", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		{ 
 			[round (15*_factor),_x] call FUNCMAIN(addScorePlayer);
@@ -334,11 +334,11 @@ switch(true) do {
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 		[5*_factor,theBoss] call FUNCMAIN(addScorePlayer);
     	[round (100*_factor), theBoss, true] call FUNCMAIN(addMoneyPlayer);
-		[-15*_factor, 15*_factor , _markerX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[-15*_factor, 15*_factor , _markerX] remoteExec [QFUNCMAIN(citySupportChange),2];
 		Debug("aggroEvent | Rebels won a supply mission");
-		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
+		[Occupants, -10, 60] remoteExec [QFUNCMAIN(addAggression),2];
 
-		[0, round (300 * _factor)] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[0, round (300 * _factor)] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 		[20*_factor, (100/baseRivalsDecay)] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
 		[10*_factor] remoteExecCall ["SCRT_fnc_rivals_addProgressToRivalsLocationReveal", 2];

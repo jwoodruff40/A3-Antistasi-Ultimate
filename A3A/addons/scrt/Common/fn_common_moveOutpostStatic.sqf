@@ -31,7 +31,7 @@ private _fnc_placeObject = {
 
 	_target setVariable ["objectBeingMoved", false];
 
-    [_target,"Move_Outpost_Static"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _target];
+    [_target,"Move_Outpost_Static"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian], _target];
 };
 
 private _actionX = _caller addAction [(localize "STR_antistasi_actions_drop_here"), {
@@ -44,7 +44,7 @@ private _markerX = [(atpostsFIA + aapostsFIA + hmgpostsFIA), _caller] call BIS_f
 private _markerSize = [_markerX] call FUNCMAIN(sizeMarker);
 private _markerPosition = getMarkerPos _markerX;
 
-[_target, "remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_target];
+[_target, "remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_target];
 
 waitUntil {sleep 1; (_caller != attachedTo _target) or (!isNull objectParent _caller) or (_caller distance2D _markerPosition > (_markerSize + 4)) or !([_caller] call FUNCMAIN(canFight)) or (!isPlayer _caller)};
 

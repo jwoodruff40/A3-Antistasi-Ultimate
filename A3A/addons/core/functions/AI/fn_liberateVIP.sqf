@@ -9,7 +9,7 @@ if ((side _playerX) isEqualTo civilian) exitWith {
     [_unit, (localize _failMessage)] remoteExec ["globalChat", _playerX];
 };
 
-[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 
 _unit call BIS_fnc_ambientAnim__terminate; // The __ is intended... ty bohemia!
 

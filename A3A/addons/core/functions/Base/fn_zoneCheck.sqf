@@ -64,5 +64,5 @@ if (_enemy1UnitCount > 3 * _defenderUnitCount || {_enemy2UnitCount > 3 * _defend
 {
     private _winner = [_enemy2, _enemy1] select (_enemy1UnitCount > _enemy2UnitCount);
     if (_winner isEqualTo teamPlayer) exitWith {Debug_2("Rebel auto capture of %1 was blocked, %1 remains side %2",_marker,_side)};
-    [_winner,_marker] remoteExec ["A3A_fnc_markerChange",2];
+    [_winner,_marker] remoteExec [QFUNCMAIN(markerChange),2];
 };

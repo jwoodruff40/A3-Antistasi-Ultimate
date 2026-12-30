@@ -10,7 +10,7 @@ private _timeOut = time + 30;
 waitUntil {sleep 1; time > _timeOut };
 
 private _targets = [500, _positionOrigin] call SCRT_fnc_common_getNearPlayers;
-[petros, "support", localize "STR_comms_mp_smokes"] remoteExec["A3A_fnc_commsMP", _targets];
+[petros, "support", localize "STR_comms_mp_smokes"] remoteExec[QFUNCMAIN(commsMP), _targets];
 
 for "_i" from 1 to _smokeCount do {
     private _randomizedPosition = [(_positionOrigin select 0) + random 15, (_positionOrigin select 1) + random 15, (_positionOrigin select 2) + random [90,110,125]];

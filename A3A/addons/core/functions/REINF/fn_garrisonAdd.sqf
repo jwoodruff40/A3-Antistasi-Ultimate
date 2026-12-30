@@ -36,10 +36,10 @@ if (_limit != -1 && {count _garrison >= _limit}) exitWith {
 };
 
 
-[-1,-_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
+[-1,-_costs] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 private _countX = count _garrison;
-[_unitType,teamPlayer,_markerX,1] remoteExec ["A3A_fnc_garrisonUpdate",2];
+[_unitType,teamPlayer,_markerX,1] remoteExec [QFUNCMAIN(garrisonUpdate),2];
 waitUntil {(_countX < count (garrison getVariable [_markerX, []])) or (sidesX getVariable [_markerX,sideUnknown] != teamPlayer)};
 
 if(((server getVariable ["hr",0]) <= 10) && (loseHROnDeath isEqualTo 2)) then { 
@@ -52,6 +52,6 @@ if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
 	[localize "STR_garrison_garrison_header", _garrisonInfo] call SCRT_fnc_ui_showDynamicTextMessage;
 
 	if (spawner getVariable _markerX != 2) then {
-		[_markerX,_unitType] remoteExec ["A3A_fnc_createSDKGarrisonsTemp",2];
+		[_markerX,_unitType] remoteExec [QFUNCMAIN(createSDKGarrisonsTemp),2];
 	};
 };

@@ -2,7 +2,7 @@ private _truckX = vehicle player;
 private _objectsX = [];
 private _todo = [];
 
-[driver _truckX,"remove"] remoteExec ["A3A_fnc_flagaction",driver _truckX];
+[driver _truckX,"remove"] remoteExec [QFUNCMAIN(flagaction),driver _truckX];
 
 _objectsX = nearestObjects [_truckX, ["ReammoBox_F"], 20];
 
@@ -11,7 +11,7 @@ private _boxX = _objectsX select 0;
 
 if (_boxX == boxX and {player!=theBoss}) exitWith {
 	[localize "STR_A3A_ammunition_transfer_header", localize "STR_A3A_ammunition_transfer_reject_only_commander"] call FUNCMAIN(customHint); 
-	[driver _truckX,"truckX"] remoteExec ["A3A_fnc_flagaction",driver _truckX]
+	[driver _truckX,"truckX"] remoteExec [QFUNCMAIN(flagaction),driver _truckX]
 };
 
 
@@ -42,7 +42,7 @@ if (_countX > 0) then {
 		_countX = _countX -1;
 		sleep 1;
 		if (_countX == 0) then {
-			[_boxX,_truckX] remoteExec ["A3A_fnc_ammunitionTransfer",2];
+			[_boxX,_truckX] remoteExec [QFUNCMAIN(ammunitionTransfer),2];
 			_proceed = true;
 		};
 		if ((_truckX != vehicle player) or (speed _truckX != 0)) then {
@@ -52,4 +52,4 @@ if (_countX > 0) then {
 	};
 };
 
-if (_proceed) then {[driver _truckX,"truckX"] remoteExec ["A3A_fnc_flagaction",driver _truckX]};
+if (_proceed) then {[driver _truckX,"truckX"] remoteExec [QFUNCMAIN(flagaction),driver _truckX]};

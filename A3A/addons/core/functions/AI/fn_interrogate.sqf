@@ -48,7 +48,7 @@ if (random 100 < _chance) then {
         if (_unit getVariable ["isRival", false]) then {
             [] remoteExecCall ["SCRT_fnc_rivals_selectIntel", 2];
         } else {
-            ["Small", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+            ["Small", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
         };
     } else {
         _unit globalChat (selectRandom [

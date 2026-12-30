@@ -119,7 +119,7 @@ switch _special do {
     };
 };
 
-[- _costHR, - _cost] remoteExec ["A3A_fnc_resourcesFIA", 2];
+[- _costHR, - _cost] remoteExec [QFUNCMAIN(resourcesFIA), 2];
 
 if !(_bypassAI) then {_group spawn FUNCMAIN(attackDrillAI)};
 

@@ -43,7 +43,7 @@ if(_moneyEarned > 0) then {
     	} forEach _allPlayers;
     };
 
-    [localize "STR_antistasi_actions_common_notifications_money_found_title", localize "STR_antistasi_actions_common_notifications_money_found_text"] remoteExecCall ["A3A_fnc_customHint", teamPlayer];
+    [localize "STR_antistasi_actions_common_notifications_money_found_title", localize "STR_antistasi_actions_common_notifications_money_found_text"] remoteExecCall [QFUNCMAIN(customHint), teamPlayer];
 };
 
 
@@ -61,8 +61,8 @@ if (count _this == 0) then {
 };
 
 if (count _this == 2) then {
-	[_truckX,boxX,true] remoteExec ["A3A_fnc_ammunitionTransfer",2];
+	[_truckX,boxX,true] remoteExec [QFUNCMAIN(ammunitionTransfer),2];
 }
 else {
-	[_truckX,boxX] remoteExec ["A3A_fnc_ammunitionTransfer",2];
+	[_truckX,boxX] remoteExec [QFUNCMAIN(ammunitionTransfer),2];
 };

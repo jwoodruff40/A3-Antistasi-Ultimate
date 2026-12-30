@@ -19,8 +19,8 @@ Returns:
 	<BOOLEAN> true if it hasn't crashed; false if invalid params; nil if it has crashed.
 
 Examples:
-	[_UID,"add"] call ["A3A_fnc_punishment_oceanGulag",2,false];
-	[_UID,"remove"] call ["A3A_fnc_punishment_oceanGulag",2,false];
+	[_UID,"add"] call [QFUNCMAIN(punishment_oceanGulag),2,false];
+	[_UID,"remove"] call [QFUNCMAIN(punishment_oceanGulag),2,false];
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community

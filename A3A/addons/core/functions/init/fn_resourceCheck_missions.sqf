@@ -26,7 +26,7 @@ if (_numWreckedAntennas > 0 && {_shouldSpawnRepairThisTick && {!("REP" in A3A_ac
     } forEach antennasDead;
     if (_potentials isNotEqualTo []) then {
         private _potential = selectRandom _potentials;
-        [[_potential select 0,_potential select 1],"A3A_fnc_REP_Antenna"] call FUNCMAIN(scheduler);
+        [[_potential select 0,_potential select 1],QFUNCMAIN(REP_Antenna)] call FUNCMAIN(scheduler);
     };
 } else {
     private _changingX = false;

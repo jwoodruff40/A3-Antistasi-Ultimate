@@ -33,7 +33,7 @@ _truckX setVariable ["destinationX", _nameDest, true];
 _truckX addEventHandler ["GetIn", {
 	if (_this select 1 == "driver") then {
 		private _textX = format [localize "STR_hints_LOG_objective",(_this select 0) getVariable "destinationX"];
-		[localize "STR_hints_LOG_Bank_header", _textX] remoteExecCall ["A3A_fnc_customHint", _this select 2];
+		[localize "STR_hints_LOG_Bank_header", _textX] remoteExecCall [QFUNCMAIN(customHint), _this select 2];
 	};
 }];
 
@@ -47,7 +47,7 @@ private _taskId = "LOG" + str A3A_taskCount;
     localize "STR_A3A_Missions_LOG_Bank_task_header", _mrkFinal],
     _positionX, false, 0, true, "Interact", true
 ] call BIS_fnc_taskCreate;
-[_taskId, "LOG", "CREATED"] remoteExec ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExec [QFUNCMAIN(taskUpdate), 2];
 
 // Creating guards
 private _groups = [];
@@ -79,13 +79,13 @@ waitUntil {
 private _bonus = [1, 2] select _difficultX;
 if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
     [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
-    [-(1800 * _bonus), Occupants] remoteExec ["A3A_fnc_timingCA", 2];
+    [-(1800 * _bonus), Occupants] remoteExec [QFUNCMAIN(timingCA), 2];
     [-10 * _bonus, theBoss] call FUNCMAIN(addScorePlayer);
 } else {
     private _countX = 120 * _bonus;
     private _reveal = [_positionX, Occupants] call FUNCMAIN(calculateSupportCallReveal);
-    [Occupants, _truckX, _positionX, 4, _reveal] remoteExec ["A3A_fnc_requestSupport", 2];
-    [10 * _bonus, 0, _markerX] remoteExec ["A3A_fnc_citySupportChange", 2];
+    [Occupants, _truckX, _positionX, 4, _reveal] remoteExec [QFUNCMAIN(requestSupport), 2];
+    [10 * _bonus, 0, _markerX] remoteExec [QFUNCMAIN(citySupportChange), 2];
     ["TaskFailed", ["", format [localize "STR_A3A_fn_mission_log_bank_alert", _nameDest]]] remoteExec ["BIS_fnc_showNotification", Occupants];
 
     // Removing disguise from players
@@ -101,7 +101,7 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
             private _formatX = format ["%1", _countX];
             {
                 if (isPlayer _x) then {
-                    [petros, "countdown", _formatX] remoteExec ["A3A_fnc_commsMP", _x]
+                    [petros, "countdown", _formatX] remoteExec [QFUNCMAIN(commsMP), _x]
                 };
             } forEach ([80, 0, _truckX, teamPlayer] call FUNCMAIN(distanceUnits));
             sleep 1;
@@ -111,7 +111,7 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
             if (_truckX distance _positionX > _bankDistMax) then {
                 {
                     if (isPlayer _x) then {
-                        [petros, "hint", localize "STR_A3A_Missions_LOG_Bank_task_tip_1", localize "STR_A3A_Missions_LOG_Bank_task_header"] remoteExec ["A3A_fnc_commsMP", _x]
+                        [petros, "hint", localize "STR_A3A_Missions_LOG_Bank_task_tip_1", localize "STR_A3A_Missions_LOG_Bank_task_header"] remoteExec [QFUNCMAIN(commsMP), _x]
                     };
                 } forEach ([200, 0, _truckX, teamPlayer] call FUNCMAIN(distanceUnits));
             };
@@ -120,7 +120,7 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
             if (alive _truckX) then {
                 {
                     if (isPlayer _x) then {
-                        [petros, "hint", localize "STR_A3A_Missions_LOG_Bank_task_tip_2", localize "STR_A3A_Missions_LOG_Bank_task_header"] remoteExec ["A3A_fnc_commsMP", _x]
+                        [petros, "hint", localize "STR_A3A_Missions_LOG_Bank_task_tip_2", localize "STR_A3A_Missions_LOG_Bank_task_header"] remoteExec [QFUNCMAIN(commsMP), _x]
                     };
                 } forEach ([80, 0, _truckX, teamPlayer] call FUNCMAIN(distanceUnits));
                 _exit = true;
@@ -139,9 +139,9 @@ waitUntil {
 
 if (_truckX distance _posbase < 50 && dateToNumber date < _dateLimitNum) then {
     [_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-    [0, 5000 * _bonus] remoteExec ["A3A_fnc_resourcesFIA", 2];
-    [Occupants, 20 * _bonus, 120] remoteExec ["A3A_fnc_addAggression", 2];
-    [1800 * _bonus, Occupants] remoteExec ["A3A_fnc_timingCA", 2];
+    [0, 5000 * _bonus] remoteExec [QFUNCMAIN(resourcesFIA), 2];
+    [Occupants, 20 * _bonus, 120] remoteExec [QFUNCMAIN(addAggression), 2];
+    [1800 * _bonus, Occupants] remoteExec [QFUNCMAIN(timingCA), 2];
     
     {
         [20 * _bonus, _x] call FUNCMAIN(addScorePlayer);
@@ -154,7 +154,7 @@ if (_truckX distance _posbase < 50 && dateToNumber date < _dateLimitNum) then {
     [_truckX] call FUNCMAIN(empty);
 } else {
     [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
-    [1800 * _bonus, Occupants] remoteExec ["A3A_fnc_timingCA", 2];
+    [1800 * _bonus, Occupants] remoteExec [QFUNCMAIN(timingCA), 2];
     [-25 * _bonus, theBoss] call FUNCMAIN(addScorePlayer);
 };
 

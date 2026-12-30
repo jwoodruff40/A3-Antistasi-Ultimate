@@ -10,7 +10,7 @@ if (_owner in hcArray) then
 		A3A_HCErrorHandle = [] spawn {
 			while {true} do
 			{
-				[petros,"hint",localize "STR_hints_hc_restart", localize "STR_hints_hc_header"] remoteExec ["A3A_fnc_commsMP"];
+				[petros,"hint",localize "STR_hints_hc_restart", localize "STR_hints_hc_header"] remoteExec [QFUNCMAIN(commsMP)];
 				sleep 30;
 			};
 		};

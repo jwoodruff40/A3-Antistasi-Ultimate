@@ -2,7 +2,7 @@
 //["factory_4"] spawn FUNCMAIN(cycleSpawn);
 //["airport_4"] spawn FUNCMAIN(cycleSpawn);
 
-//[[],"A3A_fnc_reinforcementsAI"] call FUNCMAIN(scheduler);
+//[[],QFUNCMAIN(reinforcementsAI)] call FUNCMAIN(scheduler);
 
 ==========================================================
 

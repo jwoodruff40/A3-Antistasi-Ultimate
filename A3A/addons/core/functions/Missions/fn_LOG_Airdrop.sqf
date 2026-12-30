@@ -45,11 +45,11 @@ private _taskId = "LOG" + str A3A_taskCount;
     "plane",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {sleep 1; (call SCRT_fnc_misc_getRebelPlayers) findIf {_x inArea [_positionX, 75, 75, 0, false]} != -1 or {dateToNumber date > _dateLimitNum}};
 
-[petros,"sideChat",localize "STR_chats_airdrop_pilot_drop_cargo_zone"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];   
+[petros,"sideChat",localize "STR_chats_airdrop_pilot_drop_cargo_zone"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];   
 
 Info("Setting things in motion...");
 
@@ -60,7 +60,7 @@ private _escortClass = if(_difficultX) then {
 };
 
 if (isNil "_escortClass") exitWith {
-	["LOG"] remoteExec ["A3A_fnc_missionRequest",2];
+	["LOG"] remoteExec [QFUNCMAIN(missionRequest),2];
     Error("Problems with faction templates, rerequesting new logistics mission.");
 };
 
@@ -206,7 +206,7 @@ if(_smokes isNotEqualTo []) then {
 
     sleep 2;
     private _textX = format [localize "STR_chats_airdrop_pilot_smoke", mapGridPosition _positionX];
-    [driver _planeVeh,"sideChat",_textX] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];   
+    [driver _planeVeh,"sideChat",_textX] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];   
 };
 
 waitUntil {
@@ -220,7 +220,7 @@ private _airDropHappened = false;
 
 if(alive _planeVeh) then {
     Info("Airdropping cargo.");
-    [driver _planeVeh,"sideChat",localize "STR_chats_airdrop_pilot_drop_cargo"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+    [driver _planeVeh,"sideChat",localize "STR_chats_airdrop_pilot_drop_cargo"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 
     private _boxType = [
         "CargoNet_01_barrels_F",
@@ -264,7 +264,7 @@ if(alive _planeVeh) then {
     };
 
     sleep 5;
-    [driver _planeVeh,"sideChat",localize "STR_chats_airdrop_pilot_drop_cargo_end"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+    [driver _planeVeh,"sideChat",localize "STR_chats_airdrop_pilot_drop_cargo_end"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
     private _finalPosition = [_positionX, 3000, random 360] call BIS_fnc_relPos;
     private _wp2 = group _planeVeh addWaypoint [_finalPosition, 1];
     _wp2 setWaypointSpeed "FULL";

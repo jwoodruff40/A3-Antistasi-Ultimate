@@ -25,7 +25,7 @@ private _taskId = "DES" + str A3A_taskCount;
 	],
 	_positionX,false,0,true,"Destroy",true
 ] call BIS_fnc_taskCreate;
-[_taskId, "DES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "DES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _groupX = grpNull;
 private _veh = objNull;
@@ -77,11 +77,11 @@ if (_spawned) then {
 
 if (_spawned && {call _vehicleDestroyedOrStolen}) then {
 	[_taskId, "DES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-	[0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[_sideX, 10, 60] remoteExec ["A3A_fnc_addAggression", 2];
+	[0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[_sideX, 10, 60] remoteExec [QFUNCMAIN(addAggression), 2];
 	private _support = [5, 10] select (_sideX == Invaders);
-	[0,_support*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-	[1200*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+	[0,_support*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+	[1200*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 	{
 		[15*_bonus, _x] call FUNCMAIN(addScorePlayer);
 		[300*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
@@ -90,9 +90,9 @@ if (_spawned && {call _vehicleDestroyedOrStolen}) then {
 	[200*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 } else {
 	[_taskId, "DES", "FAILED"] call FUNCMAIN(taskSetState);
-	[-5*_bonus,-100*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-	[-600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+	[-5*_bonus,-100*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[5*_bonus,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+	[-600*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 	[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 };
 

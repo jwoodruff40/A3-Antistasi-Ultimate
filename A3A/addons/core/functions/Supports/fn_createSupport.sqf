@@ -50,7 +50,7 @@ private _supportName = format ["%1%2", _type, A3A_supportCount];
 _reveal = [_side, _targPos, _reveal] call FUNCMAIN(useRadioKey);
 
 try {
-    private _createFunc = missionNamespace getVariable ("A3A_fnc_SUP_" + _type);
+    private _createFunc = missionNamespace getVariable (QFUNCMAIN(SUP_) + _type);
 
     if (isNil "_createFunc") then { throw format['"A3A_fnc_SUP_%1" not found', _type] };
 

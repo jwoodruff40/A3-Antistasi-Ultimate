@@ -26,7 +26,7 @@ if (_tierWar != tierWar) then {
     if !(_silent) then {
         [CBA_EVENT_SERVER_TIERWAR_CHANGED, [_tierWar, tierWar]] call FUNCMAIN(triggerLocalEvent);
 		// Delay until next frame to allow propagation of public variable below
-		[{ [petros, "tier", ""] remoteExec["A3A_fnc_commsMP", [teamPlayer, civilian]] }] call CBA_fnc_execNextFrame;
+		[{ [petros, "tier", ""] remoteExec[QFUNCMAIN(commsMP), [teamPlayer, civilian]] }] call CBA_fnc_execNextFrame;
     };
 
     tierWar = _tierWar;

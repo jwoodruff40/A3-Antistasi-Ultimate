@@ -46,7 +46,7 @@ if (!isNil "_enemyUnits" && {_enemyUnits isNotEqualTo []}) then {
     };
 };
 
-[petros, "support", _revealText] remoteExec["A3A_fnc_commsMP", [500, _position] call SCRT_fnc_common_getNearPlayers];
+[petros, "support", _revealText] remoteExec[QFUNCMAIN(commsMP), [500, _position] call SCRT_fnc_common_getNearPlayers];
 
 waitUntil {sleep 1; time > _timeOut};
 

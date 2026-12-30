@@ -85,7 +85,7 @@ private _taskId = "RIV_ATT" + str A3A_taskCount;
     "destroy",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RIV_ATT", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RIV_ATT", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {
     sleep 1;
@@ -319,7 +319,7 @@ switch(true) do {
     case (!isNil "_lootContainer" && {(!alive _lootContainer || {_lootContainer inArea [getMarkerPos respawnTeamPlayer, 50, 50, 0, false]})}): {
         Info("Hideout cache destroyed or stolen, success.");
         [_taskId, "RIV_ATT", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-        [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0, 1500] remoteExec [QFUNCMAIN(resourcesFIA),2];
         { 
             [50,_x] call FUNCMAIN(addScorePlayer);
             [800,_x] call FUNCMAIN(addMoneyPlayer);

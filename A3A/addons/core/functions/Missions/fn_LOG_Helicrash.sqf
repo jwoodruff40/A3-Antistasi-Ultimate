@@ -86,7 +86,7 @@ if (isNil "_pilotClass" ||
     {isNil "_infantrySquadArray"} ||
     {isNil "_specOpsArray"}) 
 exitWith {
-	["LOG"] remoteExec ["A3A_fnc_missionRequest",2];
+	["LOG"] remoteExec [QFUNCMAIN(missionRequest),2];
     Error("Problems with faction template, rerequesting new logistics mission.");
 };
 
@@ -186,7 +186,7 @@ private _rebelTaskText = format [
     "heli",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 //loiter helicopter
 private _searchHeliData = [[(_crashPosition select 0) + random 100, (_crashPosition select 1) + random 100, 300 + random 500], 0, _searchHeliClass, _sideX] call FUNCMAIN(spawnVehicle);
@@ -431,20 +431,20 @@ switch(true) do {
 
         [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
 
-        [-900, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [-900, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
         [-10,theBoss] call FUNCMAIN(addScorePlayer);
     };
     case(!alive _box): {
         Info("Box has been destroyed, mission canceled.");
         [_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
-        [-300, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [-300, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
     };
     case(_box distance (getMarkerPos respawnTeamPlayer) < 50): {
         Info("Box has been delivered to HQ, mission completed.");
         [_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
-        [0, 600] remoteExec ["A3A_fnc_resourcesFIA",2];
-        [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [0, 600] remoteExec [QFUNCMAIN(resourcesFIA),2];
+        [1800, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
         { 
             [20*_bonus,_x] call FUNCMAIN(addScorePlayer);
             [350*_bonus,_x] call FUNCMAIN(addMoneyPlayer);

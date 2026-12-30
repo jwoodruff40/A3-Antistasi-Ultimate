@@ -21,7 +21,7 @@ private _promoted = false;
 	if (_pointsX >= _promotionThreshold) then {
 		Info_3("Promoting %1 player (Current Rank: %2) to new %3.",(name _player),_rank,_newRank);
 		_promoted = true;
-		[_player,_newRank] remoteExec ["A3A_fnc_ranksMP"];
+		[_player,_newRank] remoteExec [QFUNCMAIN(ranksMP)];
 		_player setVariable ["rankX",_newRank,true];
 		_textX = format ["%1%2: %3.<br/>",_textX, name _player, _newRank];
 		sleep 5;
@@ -32,5 +32,5 @@ Debug(_textX);
 
 if (_promoted) then {
 	_textX = format [localize "STR_hints_promotion_congrats",_textX];
-	[petros,"hint",_textX, localize "STR_hints_promotion_header"] remoteExec ["A3A_fnc_commsMP"];
+	[petros,"hint",_textX, localize "STR_hints_promotion_header"] remoteExec [QFUNCMAIN(commsMP)];
 };

@@ -33,7 +33,7 @@ private _taskId = "wavedAttack" + str A3A_taskCount;
 if (_targside == teamPlayer) then {
     private _taskStr = format [localize "STR_wavedattack_desc", _nameEnemy, _nameDest];
     [true,_taskId,[_taskStr,format [localize "STR_wavedattack_task",_nameEnemy],_mrkDest],markerPos _mrkDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
-    [_taskId, "rebelAttack", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+    [_taskId, "rebelAttack", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 } else {
     private _text = format [localize "STR_notifiers_wavedattack", _nameEnemy, Faction(_targside) get "name", _nameDest];
     ["RadioIntercepted", [_text]] remoteExec ["BIS_fnc_showNotification", 0];
@@ -123,7 +123,7 @@ while {_wave <= _maxWaves and !_victory} do
         _attackHelis append _data#1;
         _crewGroups append _data#2;
 
-        [-(_data#0), _side, "attack"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, "attack"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_1("Spawn performed: Attack helis %1",(_data#1) apply {typeOf _x});
     };
@@ -168,7 +168,7 @@ while {_wave <= _maxWaves and !_victory} do
         };
 
         // Attempt to flip marker
-        [_mrkDest, _markerSide] remoteExec ["A3A_fnc_zoneCheck", 2];
+        [_mrkDest, _markerSide] remoteExec [QFUNCMAIN(zoneCheck), 2];
         sleep 10;
     };
     _wave = _wave + 1;

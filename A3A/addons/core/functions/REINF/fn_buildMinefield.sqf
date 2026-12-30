@@ -10,7 +10,7 @@ private _typeExp = FactionGet(reb,"unitExp");
 private _typeTruck = FactionGet(reb,"vehiclesTruck") # 0;
 
 private _costs = 2*(server getVariable _typeExp) + ([_typeTruck] call FUNCMAIN(vehiclePrice));
-[-2,(-1*_costs)] remoteExec ["A3A_fnc_resourcesFIA",2];
+[-2,(-1*_costs)] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 private _index = _mine call jn_fnc_arsenal_itemType;
 [_index,_mine,_quantity] call jn_fnc_arsenal_removeItem;
@@ -25,7 +25,7 @@ _mrk setMarkerText (localize "STR_marker_minefield");
 
 private _taskId = "Mines" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_reinf_minefield_task_desc",_quantity],"Minefield Deploy",_mrk],_positionTel,false,0,true,"map",true] call BIS_fnc_taskCreate;
-[_taskId, "Mines", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "Mines", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _groupX = createGroup teamPlayer;
 
@@ -64,7 +64,7 @@ if ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} !=
 		sleep 5;
 		};
 	theBoss hcRemoveGroup _groupX;
-	[petros,"hint",localize "STR_hints_build_minefield_engie_start"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[petros,"hint",localize "STR_hints_build_minefield_engie_start"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 
 	[_groupX, "Patrol_Area", 25, 50, 100, true, _positionTel, true] call FUNCMAIN(patrolLoop);
 	
@@ -81,7 +81,7 @@ if ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} !=
 		[_taskId, "Mines", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		sleep 15;
 		[_taskId, "Mines", 0] spawn FUNCMAIN(taskDelete);
-		[2,_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[2,_costs] remoteExec [QFUNCMAIN(resourcesFIA),2];
 		}
 	else
 		{

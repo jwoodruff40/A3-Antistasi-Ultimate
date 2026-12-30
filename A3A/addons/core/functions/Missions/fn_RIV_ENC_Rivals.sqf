@@ -190,7 +190,7 @@ private _laptop = [
 	_laptopPosition,
 	(random 360)
 ] call SCRT_fnc_misc_createBelonging;
-[_laptop, "rivals_quest"] remoteExec ["A3A_fnc_flagaction", [teamPlayer,civilian], _laptop];
+[_laptop, "rivals_quest"] remoteExec [QFUNCMAIN(flagaction), [teamPlayer,civilian], _laptop];
 
 private _rivalsGroup = createGroup Rivals;
 private _rivalsClasses = selectRandom (A3A_faction_riv get "groupsSentry"); 
@@ -231,7 +231,7 @@ for "_i" from 0 to count _rivalsClasses - 1 do {
 
 _groups pushBack _rivalsGroup;
 
-[format [(localize "STR_rivals_intel"), A3A_faction_occ get "name"], true] remoteExec ["A3A_fnc_showIntel", [teamPlayer, civilian]];
+[format [(localize "STR_rivals_intel"), A3A_faction_occ get "name"], true] remoteExec [QFUNCMAIN(showIntel), [teamPlayer, civilian]];
 
 sleep 2;
 
@@ -255,7 +255,7 @@ private _intelLeaderPosition = position _intelLeader;
     "navigate",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RIV_ENC", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RIV_ENC", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {
     sleep 2;
@@ -283,7 +283,7 @@ sleep 8;
 	sleep 60;
 	[
 		format [(localize "STR_rivals_intel_first_task"), ([] call SCRT_fnc_misc_getWorldName), A3A_faction_riv get "name", A3A_faction_riv get "nameLeader"], true
-	] remoteExec ["A3A_fnc_showIntel", [teamPlayer, civilian]];
+	] remoteExec [QFUNCMAIN(showIntel), [teamPlayer, civilian]];
 };
 
 //laptop may be changed in the rivals_searchData thus why global var is used there
@@ -333,7 +333,7 @@ sleep 2;
     "navigate",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RIV_ENC", "ASSIGNED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RIV_ENC", "ASSIGNED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 _taskId call BIS_fnc_taskSetCurrent;
 
 private _group1Position = [
@@ -430,7 +430,7 @@ switch (true) do {
 };
 
 if (dateToNumber date < _dateLimitNum && {(call SCRT_fnc_misc_getRebelPlayers) findIf {alive _x && {_x distance2D _intelLeaderPosition < 1000}} != -1}) then {
-	[0,10,_markerPosition] remoteExec ["A3A_fnc_citySupportChange",2];
+	[0,10,_markerPosition] remoteExec [QFUNCMAIN(citySupportChange),2];
 	{ 
 		[10,_x] call FUNCMAIN(addScorePlayer);
     	[300,_x] call FUNCMAIN(addMoneyPlayer);

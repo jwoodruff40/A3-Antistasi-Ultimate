@@ -23,7 +23,7 @@ if (_d isEqualTo []) then {
 };
 // through Antistasi's notification queue when it's there (a plain hint is
 // painted over by its renderer); fn_notify passes markup through untouched
-if (!isNil "A3A_fnc_customHint") then {
+if (!isNil QFUNCMAIN(customHint)) then {
 	[_body, _header] call ABZ_fnc_notify;
 } else {
 	hint parseText (format ["<t size='1.1' color='#f1c27d'>%1</t><br/><br/>", toUpper _header] + _body);

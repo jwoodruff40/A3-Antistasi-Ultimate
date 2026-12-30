@@ -39,7 +39,7 @@ private _unlockedMessages = "The following vehicles have been unlocked at the Ar
     _unlockedMessages = _unlockedMessages + "<br/>" + _vehicleType; // <br/> vehicleType <br/>
 } forEach _vehicleTypesUnlocked;
 
-[localize "STR_marker_arms_dealer", _unlockedMessages] remoteExec ["A3A_fnc_customHint", 0, false];
+[localize "STR_marker_arms_dealer", _unlockedMessages] remoteExec [QFUNCMAIN(customHint), 0, false];
 
 unlockedVehicleTypes = _vehicleTypesUnlocked;
 

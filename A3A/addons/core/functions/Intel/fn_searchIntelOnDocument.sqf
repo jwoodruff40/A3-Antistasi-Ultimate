@@ -11,7 +11,7 @@ params ["_intel"];
 //Take intel from desk
 private _side = _intel getVariable "side";
 [(localize "STR_intel_search_intel_header"), (localize "STR_intel_documents_taken_description")] call FUNCMAIN(customHint);
-["Medium", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+["Medium", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
 {
     [5,_x] call FUNCMAIN(addScorePlayer);
     [100,_x] call FUNCMAIN(addMoneyPlayer);

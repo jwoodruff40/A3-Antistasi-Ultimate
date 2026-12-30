@@ -108,8 +108,8 @@ if (_friendliesInArea isEqualTo []) then {
 };
 
 _friendliesInArea apply {
-    [round (2 * tierWar), _x] remoteExec ["A3A_fnc_addScorePlayer", _x];
-    [round (100 * tierWar), _x] remoteExec ["A3A_fnc_addMoneyPlayer", _x];
+    [round (2 * tierWar), _x] remoteExec [QFUNCMAIN(addScorePlayer), _x];
+    [round (100 * tierWar), _x] remoteExec [QFUNCMAIN(addMoneyPlayer), _x];
 
     if (captive _x) then {
         [_x, false] remoteExec ["setCaptive", _x];
@@ -117,4 +117,4 @@ _friendliesInArea apply {
 };
 
 ServerInfo_3("Outpost at %1 (%2): Flag capture completed by %3",_outpostGridSquare,_markerX,str player);
-[teamPlayer,_markerX] remoteExec ["A3A_fnc_markerChange",2];
+[teamPlayer,_markerX] remoteExec [QFUNCMAIN(markerChange),2];

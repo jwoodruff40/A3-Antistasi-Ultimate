@@ -7,7 +7,7 @@ if (!isServer and hasInterface) exitWith {};
 
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
 if !(_civNonHuman) exitWith {
-	["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+	["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
     Info("Current civ faction is not non-human. Rerolling");
 };
 
@@ -20,7 +20,7 @@ if (_sideX isNotEqualTo teamPlayer) exitWith {
 	private _citiesPlayer = citiesX select {sidesX getVariable [_x, sideUnknown] == teamPlayer};
 
 	if (_citiesPlayer isEqualTo []) then {
-		["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+		["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
 		Info("No suitable city was found. Rerolling");
 	} else {
 		_markerX = selectRandom _citiesPlayer;
@@ -56,7 +56,7 @@ private _taskId = "AS" + str A3A_taskCount;
 	"Kill",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 // Wait until players are close enough to the city to trigger mission
 waitUntil {
@@ -92,16 +92,16 @@ if (dateToNumber date > _dateLimitNum) then {
 	[_taskId, "AS", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 
 	if (_difficultX) then {
-		[0, 2000] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0, 20, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0, 2000] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0, 20, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
 		{ 
 			[20, _x] call FUNCMAIN(addScorePlayer);
 			[500, _x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 	} else {
-		[0, 1000] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0, 10, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0, 1000] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0, 10, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
 		{ 
 			[10, _x] call FUNCMAIN(addScorePlayer);

@@ -41,4 +41,4 @@ if (!isServer && hasInterface) exitWith {
     Error("Server-side function was not called on the server? Aborting");
 };
 
-[_unit] remoteExecCall ["A3A_fnc_dialogCiv", 0, _unit];
+[_unit] remoteExecCall [QFUNCMAIN(dialogCiv), 0, _unit];

@@ -35,7 +35,7 @@ if ((count units group player) + (count units stragglers) > 9) exitWith {[locali
 
 private _unit = [group player, _typeUnit, position player, [], 0, "NONE"] call FUNCMAIN(createUnit);
 
-[-1, 0] remoteExec ["A3A_fnc_resourcesFIA",2];
+[-1, 0] remoteExec [QFUNCMAIN(resourcesFIA),2];
 [- _costs] call FUNCMAIN(resourcesPlayer);
 [localize "STR_A3A_reinf_reinfPlayer_header", localize "STR_A3A_reinf_reinfPlayer_success"] call FUNCMAIN(customHint);
 

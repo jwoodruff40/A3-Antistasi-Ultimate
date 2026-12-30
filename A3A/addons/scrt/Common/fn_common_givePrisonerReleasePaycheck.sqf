@@ -49,6 +49,6 @@ if(_releasePaycheck > 0) then {
             A3A_faction_civ get "currencySymbol"
         ];
 
-        [petros,"income",_textX] remoteExec ["A3A_fnc_commsMP", _playerX];
+        [petros,"income",_textX] remoteExec [QFUNCMAIN(commsMP), _playerX];
     };
 };

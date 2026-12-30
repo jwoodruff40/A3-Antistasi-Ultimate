@@ -75,4 +75,4 @@ switch (_source) do
     };
 };
 
-[petros, "announce", _text] remoteExec ["A3A_fnc_commsMP", 0];
+[petros, "announce", _text] remoteExec [QFUNCMAIN(commsMP), 0];

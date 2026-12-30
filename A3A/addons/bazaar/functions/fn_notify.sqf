@@ -8,7 +8,7 @@
 params [["_msg", "", [""]], ["_header", "Bazaar", [""]]];
 if (_msg == "" || {!hasInterface}) exitWith {};
 
-if (!isNil "A3A_fnc_customHint") then {
+if (!isNil QFUNCMAIN(customHint)) then {
 	// our messages use the two-character sequence \n for line breaks
 	private _body = _msg;
 	private _i = _body find "\n";

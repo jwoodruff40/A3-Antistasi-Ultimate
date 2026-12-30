@@ -49,7 +49,7 @@ if(_potentialSites isNotEqualTo []) then {
 };
 
 if (isNil "_destinationSite") exitWith {
-    ["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
     Error("Problems with finding proper delivery site, rerequesting new AS mission.");
 };
 
@@ -76,7 +76,7 @@ private _infantrySquadArray = selectRandom ([_faction, "groupsTierSquads"] call 
 
 if (isNil "_officerClass" || {isNil "_officerVehicleClass" || {isNil "_escortVehicleClass" || {isNil "_infantrySquadArray"}}}) exitWith {
     Error("Classname problems, rerequesting new AS mission.");
-    ["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 Info_4("Officer: %1, officer vehicle: %2, escort vehicle: %3, infantry squad: %4",_officerClass,_officerVehicleClass,_escortVehicleClass,str _infantrySquadArray);
@@ -119,7 +119,7 @@ private _taskId = "AS" + str A3A_taskCount;
     "car",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 
 //spawning escort
@@ -203,14 +203,14 @@ switch(true) do {
 
         [_taskId, "AS", "FAILED"] call FUNCMAIN(taskSetState);
 
-        [-900, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [-900, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
         [-10,theBoss] call FUNCMAIN(addScorePlayer);
     };
     case (!alive _officer): {
         Info("Officer died, success.");
         [_taskId, "AS", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-        [0, 600] remoteExec ["A3A_fnc_resourcesFIA",2];
-        [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [0, 600] remoteExec [QFUNCMAIN(resourcesFIA),2];
+        [1800, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
         { 
             [20,_x] call FUNCMAIN(addScorePlayer);
             [400,_x] call FUNCMAIN(addMoneyPlayer);

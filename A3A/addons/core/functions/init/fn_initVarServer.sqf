@@ -486,7 +486,7 @@ DECLARE_SERVER_VAR(undercoverVehicles,_undercoverVehicles);
 Info("Generating forbidden items list");
 [] call A3U_fnc_grabForbiddenItems;
 Info("Scanning config entries for items");
-[A3A_fnc_equipmentIsValidForCurrentModset] call FUNCMAIN(configSort);
+[FUNCMAIN(equipmentIsValidForCurrentModset)] call FUNCMAIN(configSort);
 Info("Categorizing vehicle classes");
 [] call FUNCMAIN(vehicleSort);
 Info("Categorizing equipment classes");

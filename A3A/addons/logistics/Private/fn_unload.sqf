@@ -30,11 +30,11 @@ if !(
     ((gunner _cargo) isEqualTo _cargo)
     or ((gunner _cargo) isEqualTo objNull)
 ) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner]
 };
 
 if (_vehicle getVariable ["LoadingCargo", false]) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner]
 };
 _vehicle setVariable ["LoadingCargo",true,true];
 

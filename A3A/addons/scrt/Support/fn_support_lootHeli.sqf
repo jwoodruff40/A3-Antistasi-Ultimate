@@ -21,7 +21,7 @@ private _groupHeli = _heliData select 2;
 
 if (_heliType isEqualTo []) exitWith {
 	["Support", "A helicopter is not available due to template issues. Apologies! You have been refunded."] call FUNCMAIN(customHint);
-	[0,2000] remoteExec ["A3A_fnc_resourcesFIA",2];
+	[0,2000] remoteExec [QFUNCMAIN(resourcesFIA),2];
 };
 
 _heli setPosATL [getPosATL _heli select 0, getPosATL _heli select 1, 300];
@@ -102,7 +102,7 @@ deleteMarker _areaMarker;
 deleteMarker "LootHeliAreaGlobalMarker";
 
 private _targets = [250, _positionDestination] call SCRT_fnc_common_getNearPlayers;
-[petros, "support", format[localize "STR_comms_mp_loot_heli", A3A_faction_reb get "name"]] remoteExec["A3A_fnc_commsMP", _targets];
+[petros, "support", format[localize "STR_comms_mp_loot_heli", A3A_faction_reb get "name"]] remoteExec[QFUNCMAIN(commsMP), _targets];
 
 private _para = createVehicle ["B_parachute_02_F", [0,0,0], [], 0, "NONE"];
 _para setDir getDir _lootCrate;

@@ -47,15 +47,15 @@ private _min = missionNamespace getVariable ["minWeaps", -1];
 if !(_min isEqualType 0) then { _min = -1 };
 if (_min >= 0) then {
 	// unlocks ON: Antistasi's own unlock pass runs right away (the caller spawns it once)
-	_manage = !isNil "A3A_fnc_arsenalManage";
+	_manage = !isNil QFUNCMAIN(arsenalManage);
 	if (_min > 0 && {_count >= _min}) then { _msg = _msg + localize "STR_A3U_Bazaar_Notify_FullUnlock" };
 } else {
 	// unlocks DISABLED on this server (minWeaps = -1)
-	if ((missionNamespace getVariable ["ABZ_bulkUnlockAnyway", false]) && {_count >= (call ABZ_fnc_bulkSize)} && {!isNil "A3A_fnc_unlockEquipment"}) then {
+	if ((missionNamespace getVariable ["ABZ_bulkUnlockAnyway", false]) && {_count >= (call ABZ_fnc_bulkSize)} && {!isNil QFUNCMAIN(unlockEquipment)}) then {
 		// the server wants crates to be the one unlock path - honor Antistasi's
 		// own "never unlock" rules first
 		private _forbidden = missionNamespace getVariable ["A3U_forbiddenItems", []];
-		private _cats = if (!isNil "A3A_fnc_equipmentClassToCategories") then { _class call FUNCMAIN(equipmentClassToCategories) } else { [] };
+		private _cats = if (!isNil QFUNCMAIN(equipmentClassToCategories)) then { _class call FUNCMAIN(equipmentClassToCategories) } else { [] };
 		private _blocked = (_forbidden isEqualType [] && {_class in _forbidden})
 			|| {("MissileLaunchers" in _cats) && {(missionNamespace getVariable ["allowGuidedLaunchers", 1]) == 0}}
 			|| {("Explosives" in _cats) && {(missionNamespace getVariable ["allowUnlockedExplosives", 1]) == 0}}

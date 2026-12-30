@@ -17,7 +17,7 @@ if (_type in ["", "RAN"]) then {
 };
 if (isNil "_type" || {leader group petros != petros}) exitWith { A3A_missionRequestInProgress = nil };
 if (_type in A3A_activeTasks) exitWith {
-	if (!_silent) then {[petros, "globalChat", localize "STR_chats_mission_request_already_type"] remoteExec ["A3A_fnc_commsMP",_requester]};
+	if (!_silent) then {[petros, "globalChat", localize "STR_chats_mission_request_already_type"] remoteExec [QFUNCMAIN(commsMP),_requester]};
 	A3A_missionRequestInProgress = nil;
 };
 
@@ -48,8 +48,8 @@ switch (_type) do {
 
 		if (_possibleMarkers isEqualTo []) then {
 			if (!_silent) then {
-				[petros,"globalChat", localize "STR_chats_mission_request_no_AS"] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros,"hint", format [localize "STR_chats_mission_request_no_AS_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros,"globalChat", localize "STR_chats_mission_request_no_AS"] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros,"hint", format [localize "STR_chats_mission_request_no_AS_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		} else {
 			private _site = selectRandom _possibleMarkers;
@@ -58,25 +58,25 @@ switch (_type) do {
 			{
 				case ((random 100) < 15): 
 				{
-					[[_site],"A3A_fnc_AS_Ambush"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(AS_Ambush)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 				case (_site in airportsX): 
 				{
-					[[_site],"A3A_fnc_AS_Official"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(AS_Official)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 				case (_site in citiesX): 
 				{
 					if (([_site] call _checkRivalsTaskPossibility)) then {
-						[[_site],"A3A_fnc_RIV_AS_Traitor"] remoteExec ["A3A_fnc_scheduler",2];
+						[[_site],QFUNCMAIN(RIV_AS_Traitor)] remoteExec [QFUNCMAIN(scheduler),2];
 					} else {
-						private _assassinationMissions = ["A3A_fnc_AS_Traitor", 0.5, "A3A_fnc_AS_Smasher", 0.3, "A3A_fnc_AS_Zombies", 0.3];
+						private _assassinationMissions = [QFUNCMAIN(AS_Traitor), 0.5, QFUNCMAIN(AS_Smasher), 0.3, QFUNCMAIN(AS_Zombies), 0.3];
 						private _assassinationMission = selectRandomWeighted _assassinationMissions;
-						[[_site],_assassinationMission] remoteExec ["A3A_fnc_scheduler", 2];
+						[[_site],_assassinationMission] remoteExec [QFUNCMAIN(scheduler), 2];
 					};
 				};
 				default 
 				{
-					[[_site],"A3A_fnc_AS_SpecOP"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(AS_SpecOP)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 			};
 		};
@@ -88,24 +88,24 @@ switch (_type) do {
 		
 		if (_possibleMarkers isEqualTo []) exitWith {
 			if (!_silent) then {
-				[petros, "globalChat", localize "STR_chats_mission_request_no_CON"] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros,"hint",format [localize "STR_chats_mission_request_no_CON_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros, "globalChat", localize "STR_chats_mission_request_no_CON"] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros,"hint",format [localize "STR_chats_mission_request_no_CON_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		};
 		
 		private _milAdmins = _possibleMarkers select {_x in milAdministrationsX };
 		if (_milAdmins isNotEqualTo []) exitWith {
 			private _site = selectRandom _milAdmins;
-			[[_site],"A3A_fnc_CON_MilAdmin"] remoteExec ["A3A_fnc_scheduler",2];
+			[[_site],QFUNCMAIN(CON_MilAdmin)] remoteExec [QFUNCMAIN(scheduler),2];
 		};
 
 		private _possibleFrontlineMarkers = ([airportsX + milbases + outposts + seaports + factories + resourcesX, petros, true] call FUNCMAIN(findIfNearAndHostile)) select {_x call FUNCMAIN(isFrontlineNoFia)};
 		if (_possibleFrontlineMarkers isNotEqualTo []) then {
 			private _site = selectRandom _possibleFrontlineMarkers;
-			[[_site],"A3A_fnc_CON_Outpost_Compet"] remoteExec ["A3A_fnc_scheduler",2];
+			[[_site],QFUNCMAIN(CON_Outpost_Compet)] remoteExec [QFUNCMAIN(scheduler),2];
 		} else {
 			private _site = selectRandom _possibleMarkers;
-			[[_site],"A3A_fnc_CON_Outpost"] remoteExec ["A3A_fnc_scheduler",2];
+			[[_site],QFUNCMAIN(CON_Outpost)] remoteExec [QFUNCMAIN(scheduler),2];
 		};
 	};
 
@@ -138,24 +138,24 @@ switch (_type) do {
 
 		if (_possibleMarkers isEqualTo []) then {
 			if (!_silent) then {
-				[petros, "globalChat", localize "STR_chats_mission_request_no_DES"] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros,"hint",format [localize "STR_chats_mission_request_no_DES_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros, "globalChat", localize "STR_chats_mission_request_no_DES"] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros,"hint",format [localize "STR_chats_mission_request_no_DES_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		} else {
 			private _site = selectRandom _possibleMarkers;
 			switch (true) do {
 				case (_site in airportsX): {
 					if (random 10 < 5) then {
-						[[_site],"A3A_fnc_DES_Vehicle"] remoteExec ["A3A_fnc_scheduler",2];
+						[[_site],QFUNCMAIN(DES_Vehicle)] remoteExec [QFUNCMAIN(scheduler),2];
 					} else {
-						[[_site],"A3A_fnc_DES_Heli"] remoteExec ["A3A_fnc_scheduler",2];
+						[[_site],QFUNCMAIN(DES_Heli)] remoteExec [QFUNCMAIN(scheduler),2];
 					};
 				};
 				case (_site in antennas): {
-					[[_site],"A3A_fnc_DES_antenna"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(DES_antenna)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 				case (_site in controlsX): {
-					[[_site],"A3A_fnc_DES_Artillery"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(DES_Artillery)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 			};
 		};
@@ -182,25 +182,25 @@ switch (_type) do {
 
 		if (_possibleMarkers isEqualTo []) then {
 			if (!_silent) then {
-				[petros, "globalChat", localize "STR_chats_mission_request_no_LOG"] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros,"hint", format [localize "STR_chats_mission_request_no_LOG_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros, "globalChat", localize "STR_chats_mission_request_no_LOG"] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros,"hint", format [localize "STR_chats_mission_request_no_LOG_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		} else {
 			private _site = selectRandom _possibleMarkers;
 			switch(true) do {
                 case(_site in outposts): {
-                    [[_site],"A3A_fnc_LOG_Ammo"] remoteExec ["A3A_fnc_scheduler", 2];
+                    [[_site],QFUNCMAIN(LOG_Ammo)] remoteExec [QFUNCMAIN(scheduler), 2];
                 };
                 case(_site in banks): {
-                    [[_site],"A3A_fnc_LOG_Bank"] remoteExec ["A3A_fnc_scheduler", 2];
+                    [[_site],QFUNCMAIN(LOG_Bank)] remoteExec [QFUNCMAIN(scheduler), 2];
                 };
                 case(_site in seaports): {
-                    [[_site],"A3A_fnc_LOG_Salvage"] remoteExec ["A3A_fnc_scheduler", 2];
+                    [[_site],QFUNCMAIN(LOG_Salvage)] remoteExec [QFUNCMAIN(scheduler), 2];
                 };
                 case(_site in controlsX): {
-					private _logMissions = ["A3A_fnc_LOG_Airdrop", 0.35, "A3A_fnc_LOG_Helicrash", 0.35, "A3A_fnc_LOG_Crashsite", 0.5];
+					private _logMissions = [QFUNCMAIN(LOG_Airdrop), 0.35, QFUNCMAIN(LOG_Helicrash), 0.35, QFUNCMAIN(LOG_Crashsite), 0.5];
 					private _logMission = selectRandomWeighted _logMissions;
-					[[_site],_logMission] remoteExec ["A3A_fnc_scheduler", 2];
+					[[_site],_logMission] remoteExec [QFUNCMAIN(scheduler), 2];
                 };
                 default {};
             };
@@ -222,17 +222,17 @@ switch (_type) do {
 
 		if (_possibleMarkers isEqualTo []) then {
 			if (!_silent) then {
-				[petros, "globalChat", localize "STR_chats_mission_request_no_SUPP"] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros,"hint",format [localize "STR_chats_mission_request_no_SUPP_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros, "globalChat", localize "STR_chats_mission_request_no_SUPP"] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros,"hint",format [localize "STR_chats_mission_request_no_SUPP_hint_text", str distanceMission], localize "STR_chats_mission_request_header"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		} else {
             Debug_1("City weights: %1",_weightedMarkers);
 			private _site = selectRandomWeighted _weightedMarkers;
 
 			if (([_site] call _checkRivalsTaskPossibility)) then {
-				[[_site],"A3A_fnc_RIV_SUPP_Salvage"] remoteExec ["A3A_fnc_scheduler",2];	
+				[[_site],QFUNCMAIN(RIV_SUPP_Salvage)] remoteExec [QFUNCMAIN(scheduler),2];	
 			} else {
-				[[_site],"A3A_fnc_SUPP_Supplies"] remoteExec ["A3A_fnc_scheduler",2];
+				[[_site],QFUNCMAIN(SUPP_Supplies)] remoteExec [QFUNCMAIN(scheduler),2];
 			};
 		};
 	};
@@ -246,8 +246,8 @@ switch (_type) do {
 
 		if (_possibleMarkers isEqualTo []) then {
 			if (!_silent) then {
-				[petros,"globalChat","I have no rescue missions for you. Move our HQ closer to the enemy."] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros,"hint","Rescue Missions require Cities or Airports closer than 4Km from your HQ.", "Missions"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros,"globalChat","I have no rescue missions for you. Move our HQ closer to the enemy."] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros,"hint","Rescue Missions require Cities or Airports closer than 4Km from your HQ.", "Missions"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		} else {
 			private _site = selectRandom _possibleMarkers;
@@ -269,27 +269,27 @@ switch (_type) do {
 
 			switch (true) do {
 				case (_shipwreckPosition isNotEqualTo [0,0,0]): {
-					[[_site],"A3A_fnc_RES_Shipwreck"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(RES_Shipwreck)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 				case (_site in citiesX && {tierWar > 3 && {sunOrMoon < 1}}): {
-					[[_site],"A3A_fnc_RES_Informer"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(RES_Informer)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 				case (_site in citiesX): {
-					[[_site],"A3A_fnc_RES_Refugees"] remoteExec ["A3A_fnc_scheduler",2];
+					[[_site],QFUNCMAIN(RES_Refugees)] remoteExec [QFUNCMAIN(scheduler),2];
 				};
 				default {
 					if ([_site] call _checkRivalsTaskPossibility) then {
-						[[_site],"A3A_fnc_RIV_RES_Prisoners"] remoteExec ["A3A_fnc_scheduler",2];
+						[[_site],QFUNCMAIN(RIV_RES_Prisoners)] remoteExec [QFUNCMAIN(scheduler),2];
 					} else {
 						if (tierWar >= 5) then {
 							private _roll = round random 100;
 							if(_roll < 50) then {
-								[[_site],"A3A_fnc_RES_Deserters"] remoteExec ["A3A_fnc_scheduler",2];
+								[[_site],QFUNCMAIN(RES_Deserters)] remoteExec [QFUNCMAIN(scheduler),2];
 							} else {
-								[[_site],"A3A_fnc_RES_Prisoners"] remoteExec ["A3A_fnc_scheduler",2];
+								[[_site],QFUNCMAIN(RES_Prisoners)] remoteExec [QFUNCMAIN(scheduler),2];
 							};
 						} else {
-							[[_site],"A3A_fnc_RES_Prisoners"] remoteExec ["A3A_fnc_scheduler",2];
+							[[_site],QFUNCMAIN(RES_Prisoners)] remoteExec [QFUNCMAIN(scheduler),2];
 						};
 					};
 				};
@@ -300,8 +300,8 @@ switch (_type) do {
 	case "CONVOY": {
 		if (bigAttackInProgress) exitWith {
 			if (!_silent) then {
-				[petros,"globalChat",localize "STR_chats_mission_request_big_battle"] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros,"hint", localize "STR_chats_mission_request_no_CONVOY_battack_hint_text", localize "STR_chats_mission_request_header"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros,"globalChat",localize "STR_chats_mission_request_big_battle"] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros,"hint", localize "STR_chats_mission_request_no_CONVOY_battack_hint_text", localize "STR_chats_mission_request_header"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		};
 		// only do the city convoys on flip?
@@ -323,12 +323,12 @@ switch (_type) do {
 		if (_possibleMarkers isEqualTo []) then
 		{
 			if (!_silent) then {
-				[petros, "globalChat", localize "STR_chats_mission_request_no_CONVOY"] remoteExec ["A3A_fnc_commsMP",_requester];
-				[petros, "hint", localize "STR_chats_mission_request_no_CONVOY_hint_text", localize "STR_chats_mission_request_header"] remoteExec ["A3A_fnc_commsMP",_requester];
+				[petros, "globalChat", localize "STR_chats_mission_request_no_CONVOY"] remoteExec [QFUNCMAIN(commsMP),_requester];
+				[petros, "hint", localize "STR_chats_mission_request_no_CONVOY_hint_text", localize "STR_chats_mission_request_header"] remoteExec [QFUNCMAIN(commsMP),_requester];
 			};
 		} else {
 			private _convoyPair = selectRandom _convoyPairs;
-			[_convoyPair,"A3A_fnc_convoy"] remoteExec ["A3A_fnc_scheduler",2];
+			[_convoyPair,QFUNCMAIN(convoy)] remoteExec [QFUNCMAIN(scheduler),2];
 		};
 	};
 
@@ -339,7 +339,7 @@ switch (_type) do {
 
 if (_possibleMarkers isNotEqualTo []) then {
 	if (!_silent) then {
-		[petros, "globalChat", localize "STR_chats_mission_request_success"] remoteExec ["A3A_fnc_commsMP",_requester]
+		[petros, "globalChat", localize "STR_chats_mission_request_success"] remoteExec [QFUNCMAIN(commsMP),_requester]
 	};
 	sleep 3;			// delay lockout until the mission is registered
 };

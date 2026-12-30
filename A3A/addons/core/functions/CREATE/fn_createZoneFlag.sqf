@@ -54,6 +54,6 @@ if (_spawnParameter isEqualType []) then {
 
 _flagX allowDamage false;
 if (flagTexture _flagX != (_faction get "flagTexture")) then { [_flagX, (_faction get "flagTexture")] remoteExec ["setFlagTexture", _flagX] };
-[_flagX,"take"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_flagX];
+[_flagX,"take"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_flagX];
 
 _return;

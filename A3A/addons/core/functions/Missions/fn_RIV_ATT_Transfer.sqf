@@ -21,7 +21,7 @@ private _isTooCloseToOutposts = _InvBases findIf { _hideoutPosition distance2D (
 private _CloseToOutposts = _InvBases findIf { _hideoutPosition distance2D (getMarkerPos _x) < 1000 || _hideoutPosition inArea _x } != -1;
 private _transferConvoyPossibleSpawnMarkers = _InvBases select {_hideoutPosition distance2D (getMarkerPos _x) < 4000}; //
 if (_transferConvoyPossibleSpawnMarkers isEqualTo []) exitWith {
-    [[_marker],"A3A_fnc_RIV_ATT_Hideout"] remoteExec ["A3A_fnc_scheduler",2];
+    [[_marker],QFUNCMAIN(RIV_ATT_Hideout)] remoteExec [QFUNCMAIN(scheduler),2];
 };
 private _transferConvoySpawnPosMarker = selectRandom _transferConvoyPossibleSpawnMarkers;
 private _transferConvoySpawnPos = getMarkerPos _transferConvoySpawnPosMarker;
@@ -120,7 +120,7 @@ private _taskId = "RIV_ATT" + str A3A_taskCount;
     "destroy",///maybe change the icon
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RIV_ATT", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RIV_ATT", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {
     sleep 1;
@@ -386,7 +386,7 @@ switch(true) do {
     case (!isNil "_vehObj" && {(!alive _vehObj || {_vehObj inArea [getMarkerPos respawnTeamPlayer, 50, 50, 0, false]})}): {
         Info("Transfer vehicle destroyed or stolen, success.");
         [_taskId, "RIV_ATT", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-        [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0, 1500] remoteExec [QFUNCMAIN(resourcesFIA),2];
         { 
             [50,_x] call FUNCMAIN(addScorePlayer);
             [800,_x] call FUNCMAIN(addMoneyPlayer);
@@ -398,7 +398,7 @@ switch(true) do {
     case (!isNil "_lootContainer" && {(!alive _lootContainer || {_lootContainer inArea [getMarkerPos respawnTeamPlayer, 50, 50, 0, false]})}): {
         Info("Transfer vehicle destroyed or stolen, success.");
         [_taskId, "RIV_ATT", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-        [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0, 1500] remoteExec [QFUNCMAIN(resourcesFIA),2];
         { 
             [50,_x] call FUNCMAIN(addScorePlayer);
             [800,_x] call FUNCMAIN(addMoneyPlayer);

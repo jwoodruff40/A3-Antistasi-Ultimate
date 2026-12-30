@@ -11,7 +11,7 @@ switch _typeX do
     case "take":
     {
         removeAllActions _flag;
-        _actionX = _flag addAction [format["<img image='\A3\ui_f\data\igui\cfg\actions\takeflag_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", (localize "STR_antistasi_actions_take_flag")], A3A_fnc_mrkWIN,nil,6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
+        _actionX = _flag addAction [format["<img image='\A3\ui_f\data\igui\cfg\actions\takeflag_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", (localize "STR_antistasi_actions_take_flag")], FUNCMAIN(mrkWIN),nil,6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
         _flag setUserActionText [_actionX,(localize "STR_antistasi_actions_take_flag"),"<t size='2'><img image='\A3\ui_f\data\igui\cfg\actions\takeflag_ca.paa'/></t>"];
     };
     case "unit":
@@ -55,8 +55,8 @@ switch _typeX do
             },
             nil,0,false,true,"","([_this] call FUNCMAIN(isMember) or _this == theBoss) and (petros == leader group petros)",4
         ];
-        petros addAction [localize "STR_antistasi_actions_move_this_asset", A3A_fnc_carryItem,nil,0,false,true,"","(_this == theBoss) and (petros == leader group petros) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))"];
-        petros addAction [format ["<img image='a3\ui_f\data\igui\cfg\actions\takeflag_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_build_hq"], A3A_fnc_buildHQ,nil,0,false,true,"","(_this == theBoss) and (petros != leader group petros)",4];
+        petros addAction [localize "STR_antistasi_actions_move_this_asset", FUNCMAIN(carryItem),nil,0,false,true,"","(_this == theBoss) and (petros == leader group petros) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))"];
+        petros addAction [format ["<img image='a3\ui_f\data\igui\cfg\actions\takeflag_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_build_hq"], FUNCMAIN(buildHQ),nil,0,false,true,"","(_this == theBoss) and (petros != leader group petros)",4];
     };
     case "truckX":
     {
@@ -64,7 +64,7 @@ switch _typeX do
             format [
                 "<img image='\A3\ui_f\data\igui\cfg\actions\unloadVehicle_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", 
                 localize "STR_antistasi_transfer_ammobox_to_truck"
-            ], A3A_fnc_transfer, nil, 6, true, true, "", "(isPlayer _this) and (_this == _this getVariable ['owner',objNull])"
+            ], FUNCMAIN(transfer), nil, 6, true, true, "", "(isPlayer _this) and (_this == _this getVariable ['owner',objNull])"
         ];
     };
     case "heal":
@@ -75,7 +75,7 @@ switch _typeX do
                 format [
                     (format ["<img size='1.8' <img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_revive_ca.paa' /> <t>%1</t>", localize "STR_antistasi_actions_revive"]), 
                     name _flag
-                ], A3A_fnc_actionRevive,nil,6,true,true,"","!(_this getVariable [""helping"",false]) and (isNull attachedTo _target)",4
+                ], FUNCMAIN(actionRevive),nil,6,true,true,"","!(_this getVariable [""helping"",false]) and (isNull attachedTo _target)",4
             ];
             _flag setUserActionText [_actionX,format [(localize "STR_antistasi_actions_revive"), name _flag],"<t size='2'><img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_revive_ca.paa'/></t>"];
 
@@ -104,7 +104,7 @@ switch _typeX do
         {
             _actionX = _flag addAction [
                 format [(format ["<img size='1.8' <img image='\a3\ui_f\data\igui\cfg\simpletasks\types\help_ca.paa' /> <t>%1</t>", localize "STR_antistasi_actions_revive"]), name _flag], 
-                A3A_fnc_actionRevive,
+                FUNCMAIN(actionRevive),
                 nil,
                 6,true,false,"","!(_this getVariable [""helping"",false]) and (isNull attachedTo _target)",4
             ];
@@ -112,7 +112,7 @@ switch _typeX do
 
             _actionX = _flag addAction [
                 format [(format ["<img size='1.8' <img image='\a3\ui_f\data\igui\cfg\actions\take_ca.paa' /> <t>%1</t>", localize "STR_antistasi_actions_carry"]),name _flag], 
-                A3A_fnc_carry,nil,5,true,false,"",
+                FUNCMAIN(carry),nil,5,true,false,"",
                 "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (isNull attachedTo _target) and !(_this getVariable [""helping"",false]) and !(call FUNCMAIN(isCarrying));",4
             ];
             _flag setUserActionText [_actionX,format [localize "STR_antistasi_actions_carry", name _flag],"<t size='2'><img image='\a3\ui_f\data\igui\cfg\actions\take_ca.paa'/></t>"];
@@ -143,7 +143,7 @@ switch _typeX do
             format [
                 (format ["<img size='1.8' <img image='\a3\ui_f\data\igui\cfg\simpletasks\types\help_ca.paa' /> <t>%1</t>", localize "STR_antistasi_actions_revive"]), 
                 name _flag
-            ], A3A_fnc_actionRevive,nil,6,true,false,"","!(_this getVariable [""helping"",false]) and (isNull attachedTo _target)",4];
+            ], FUNCMAIN(actionRevive),nil,6,true,false,"","!(_this getVariable [""helping"",false]) and (isNull attachedTo _target)",4];
         _flag setUserActionText [_actionX,format [(localize "STR_antistasi_actions_revive"),name _flag],"<t size='2'><img image='\a3\ui_f\data\igui\cfg\simpletasks\types\help_ca.paa'/></t>"];
     };
     case "remove":
@@ -170,35 +170,35 @@ switch _typeX do
         _flag addAction [format [
             "<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", 
             localize "STR_antistasi_actions_free_prisoner"
-        ], A3A_fnc_liberateRefugee,nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
+        ], FUNCMAIN(liberateRefugee),nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
     };
     case "deserter":
     {
         _flag addAction [format [
             "<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", 
             localize "STR_antistasi_actions_free_prisoner"
-        ], A3A_fnc_liberateDeserter,nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
+        ], FUNCMAIN(liberateDeserter),nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
     };
     case "prisonerX":
     {
         _flag addAction [format [
             "<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", 
             localize "STR_antistasi_actions_free_prisoner"
-        ], A3A_fnc_liberatePOW,nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
+        ], FUNCMAIN(liberatePOW),nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
     };
     case "prisonerFlee":
     {
         _flag addAction [format [
             "<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", 
             localize "STR_antistasi_actions_free_prisoner"
-        ], A3A_fnc_liberateFlee,nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
+        ], FUNCMAIN(liberateFlee),nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
     };
     case "townVIP":
     {
         _flag addAction [format [
             "<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", 
             localize "STR_antistasi_actions_protect_vip"
-        ], A3A_fnc_liberateVIP,nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
+        ], FUNCMAIN(liberateVIP),nil,6,true,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && alive _target",4];
     };
     case "captureX":
     {
@@ -208,13 +208,13 @@ switch _typeX do
         if (recruitToPlayerSquad) then {
             _flag addAction [format ["<img image='a3\missions_f_oldman\data\img\holdactions\holdaction_follow_start_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_recruit_to_squad_action"], { _this spawn FUNCMAIN(captureX); },[true,true],0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
         };
-        _flag addAction [format ["<img image='\a3\missions_f_oldman\data\img\holdactions\holdaction_talk_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_interrogate_action"], A3A_fnc_interrogate, nil, 0, false, true, "", "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (_target getVariable ['canBeInterrogated', false])",4];
+        _flag addAction [format ["<img image='\a3\missions_f_oldman\data\img\holdactions\holdaction_talk_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_interrogate_action"], FUNCMAIN(interrogate), nil, 0, false, true, "", "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (_target getVariable ['canBeInterrogated', false])",4];
         _flag addAction [format ["<img image='\a3\ui_f_oldman\data\igui\cfg\holdactions\map_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_reveal_action"],SCRT_fnc_common_reveal,false,6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
     };
     case "captureRivals":
     {
         _flag addAction [format ["<img image='a3\ui_f\data\igui\cfg\holdactions\holdaction_secure_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_imprison_action"], { _this spawn SCRT_fnc_rivals_imprison; },false,6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
-        _flag addAction [format ["<img image='a3\missions_f_oldman\data\img\holdactions\holdaction_talk_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_interrogate_action"], A3A_fnc_interrogate, nil, 0, false, true, "", "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (_target getVariable ['canBeInterrogated', false])",4];
+        _flag addAction [format ["<img image='a3\missions_f_oldman\data\img\holdactions\holdaction_talk_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_interrogate_action"], FUNCMAIN(interrogate), nil, 0, false, true, "", "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (_target getVariable ['canBeInterrogated', false])",4];
         _flag addAction [format ["<img image='a3\ui_f_oldman\data\igui\cfg\holdactions\map_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_reveal_action"],SCRT_fnc_common_reveal,false,6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
     };
     case "seaport":
@@ -259,7 +259,7 @@ switch _typeX do
     {
         _flag addAction [
             format ["<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_search_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_search_intel_text"],
-            A3A_fnc_searchIntelOnLeader,
+            FUNCMAIN(searchIntelOnLeader),
             nil,
             4,
             true,
@@ -271,15 +271,15 @@ switch _typeX do
     };
     case "Intel_Medium":
     {
-        _flag addAction [format ["<img image='a3\ui_f\data\igui\cfg\holdactions\holdaction_search_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_take_intel"], A3A_fnc_searchIntelOnDocument, nil, 4, true, false, "", "isPlayer _this", 4];
+        _flag addAction [format ["<img image='a3\ui_f\data\igui\cfg\holdactions\holdaction_search_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_take_intel"], FUNCMAIN(searchIntelOnDocument), nil, 4, true, false, "", "isPlayer _this", 4];
     };
     case "Intel_Large":
     {
-        _flag addAction [format ["<img image='a3\ui_f\data\igui\cfg\holdactions\holdaction_hack_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_download_intel"], A3A_fnc_searchIntelOnLaptop, nil, 4, true, false, "", "isPlayer _this", 4];
+        _flag addAction [format ["<img image='a3\ui_f\data\igui\cfg\holdactions\holdaction_hack_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_download_intel"], FUNCMAIN(searchIntelOnLaptop), nil, 4, true, false, "", "isPlayer _this", 4];
     };
     case "Intel_Encrypted":
     {
-        _flag addAction [format ["<img image='a3\ui_f\data\igui\cfg\holdactions\holdaction_hack_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_decipher_intel"], A3A_fnc_searchEncryptedIntel, nil, 4, true, false, "", "isPlayer _this", 4];
+        _flag addAction [format ["<img image='a3\ui_f\data\igui\cfg\holdactions\holdaction_hack_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_decipher_intel"], FUNCMAIN(searchEncryptedIntel), nil, 4, true, false, "", "isPlayer _this", 4];
     };
     case "Intel_Rivals_Laptop":
     {
@@ -308,14 +308,14 @@ switch _typeX do
         {crew _target isEqualTo []} && {!(call FUNCMAIN(isCarrying))})
     case "static":
     {
-        _flag addAction [localize "STR_antistasi_actions_move_static_allow_ai", A3A_fnc_unlockStatic, nil, 1, false, true, "", VEHICLE_STATIC_COND(true), 4];
-        _flag addAction [localize "STR_antistasi_actions_move_static_prevent_ai", A3A_fnc_lockStatic, nil, 1, false, true, "", VEHICLE_STATIC_COND(false), 4];
-        _flag addAction [localize "STR_antistasi_actions_move_this_asset", A3A_fnc_carryItem, nil, 1.5, false, true, "", MOVE_ASSET_COND, 4];
+        _flag addAction [localize "STR_antistasi_actions_move_static_allow_ai", FUNCMAIN(unlockStatic), nil, 1, false, true, "", VEHICLE_STATIC_COND(true), 4];
+        _flag addAction [localize "STR_antistasi_actions_move_static_prevent_ai", FUNCMAIN(lockStatic), nil, 1, false, true, "", VEHICLE_STATIC_COND(false), 4];
+        _flag addAction [localize "STR_antistasi_actions_move_this_asset", FUNCMAIN(carryItem), nil, 1.5, false, true, "", MOVE_ASSET_COND, 4];
     };
     case "vehiclestatic":
     {
-        _flag addAction [localize "STR_antistasi_actions_move_vehicle_allow_ai", A3A_fnc_unlockStatic, nil, 1, false, true, "", VEHICLE_STATIC_COND(true), 4];
-        _flag addAction [localize "STR_antistasi_actions_move_vehicle_prevent_ai", A3A_fnc_lockStatic, nil, 1, false, true, "", VEHICLE_STATIC_COND(false), 4];
+        _flag addAction [localize "STR_antistasi_actions_move_vehicle_allow_ai", FUNCMAIN(unlockStatic), nil, 1, false, true, "", VEHICLE_STATIC_COND(true), 4];
+        _flag addAction [localize "STR_antistasi_actions_move_vehicle_prevent_ai", FUNCMAIN(lockStatic), nil, 1, false, true, "", VEHICLE_STATIC_COND(false), 4];
     };
     #undef VEHICLE_STATIC_COND
 

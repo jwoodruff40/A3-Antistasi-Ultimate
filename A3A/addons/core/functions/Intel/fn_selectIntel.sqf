@@ -111,7 +111,7 @@ if (_text isEqualTo "") then {
                 {
                     private _money = ((round (random 50)) + (10 * tierWar)) * 100;
                     _text = format ["A civilian gave you some confidential data, you sold it for %1 on the black market!", _money];
-                    [0, _money] remoteExec ["A3A_fnc_resourcesFIA",2];
+                    [0, _money] remoteExec [QFUNCMAIN(resourcesFIA),2];
                 };
                 case (DECRYPTION_KEY):
                 {
@@ -283,13 +283,13 @@ if (_text isEqualTo "") then {
                         private _toName = [_site] call FUNCMAIN(localizar);
                         _text = format [localize "STR_intel_convoy_route", _fromName, _toName];
                         if (_base != "" && {_site != ""}) then {
-                            [[_site, _base, "", "legacy", -1, true],"A3A_fnc_convoy"] call FUNCMAIN(scheduler);
+                            [[_site, _base, "", "legacy", -1, true],QFUNCMAIN(convoy)] call FUNCMAIN(scheduler);
                         };
                     } else {
                         private _worldName = [] call SCRT_fnc_misc_getWorldName;
                         _text = format [localize "STR_intel_convoy_route_outdated", _worldName];
                         private _money = (round (random 10)) * 100;
-                        [0, _money] remoteExec ["A3A_fnc_resourcesFIA",2];    
+                        [0, _money] remoteExec [QFUNCMAIN(resourcesFIA),2];    
                     };
                 };
             };
@@ -324,7 +324,7 @@ if (_text isEqualTo "") then {
                 {
                     private _money = ((round (random 50)) + (10 * tierWar)) * 100;
                     _text = format ["You found some confidential data, you sold it for %1 on the black market!", _money];
-                    [0, _money] remoteExec ["A3A_fnc_resourcesFIA",2];
+                    [0, _money] remoteExec [QFUNCMAIN(resourcesFIA),2];
                 };
                 case (RIVALS):
                 {
@@ -337,7 +337,7 @@ if (_text isEqualTo "") then {
 };
 
 if (_text isNotEqualTo "") then {
-    [_text, true] remoteExec ["A3A_fnc_showIntel", [civilian, teamPlayer]];
+    [_text, true] remoteExec [QFUNCMAIN(showIntel), [civilian, teamPlayer]];
 };
 
 _intelContent;

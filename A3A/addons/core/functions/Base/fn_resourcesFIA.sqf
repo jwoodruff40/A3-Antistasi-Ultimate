@@ -50,4 +50,4 @@ switch (true) do {
 
 if (_textX isEqualTo "" || {isNull theBoss}) exitWith {};
  
-[petros,"income",_textX] remoteExec ["A3A_fnc_commsMP",theBoss];
+[petros,"income",_textX] remoteExec [QFUNCMAIN(commsMP),theBoss];

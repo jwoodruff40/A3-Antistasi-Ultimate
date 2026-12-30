@@ -92,7 +92,7 @@ private _taskId = "TRADER" + str A3A_taskCount;
     "meet",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "TRADER", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "TRADER", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _trigger = createTrigger ["EmptyDetector", _traderPosition];
 _trigger setTriggerArea [30, 30, 0, false];

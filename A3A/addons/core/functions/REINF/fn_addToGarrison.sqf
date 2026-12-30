@@ -100,7 +100,7 @@ if (_limit != -1) then {
                 deleteVehicle _x;
             } forEach _unitsToRefund;
 
-            [count _unitsToRefund,_refundMoney] remoteExec ["A3A_fnc_resourcesFIA",2];
+            [count _unitsToRefund,_refundMoney] remoteExec [QFUNCMAIN(resourcesFIA),2];
             [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_exceed_limit"] call FUNCMAIN(customHint);
         };
         default {
@@ -121,7 +121,7 @@ if (isNull _groupX) then {
 
 // Send types, because the units may be deleted before the remoteExec hits
 private _unitTypes = _unitsX apply { _x getVariable "unitType" };
-[_unitTypes,teamPlayer,_nearX,0] remoteExec ["A3A_fnc_garrisonUpdate",2];
+[_unitTypes,teamPlayer,_nearX,0] remoteExec [QFUNCMAIN(garrisonUpdate),2];
 private _noDeletion = false;
 
 if (spawner getVariable _nearX != 2) then {
@@ -137,7 +137,7 @@ if (spawner getVariable _nearX != 2) then {
             private _markerX = _victim getVariable "markerX";
             if (!isNil "_markerX") then {
                 if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
-                    [_victim getVariable "unitType",teamPlayer,_markerX,-1] remoteExec ["A3A_fnc_garrisonUpdate",2];
+                    [_victim getVariable "unitType",teamPlayer,_markerX,-1] remoteExec [QFUNCMAIN(garrisonUpdate),2];
                     _victim setVariable [_markerX,nil,true];
                 };
             };
@@ -152,7 +152,7 @@ if (spawner getVariable _nearX != 2) then {
             isNull leader _group or { leader _group distance getMarkerPos _marker < 20 }
         };
         sleep 10;			// give units some time to get onto marker
-        if !(isNull leader _group) then { [_marker] remoteExec ["A3A_fnc_updateRebelStatics", 2] };
+        if !(isNull leader _group) then { [_marker] remoteExec [QFUNCMAIN(updateRebelStatics), 2] };
     };
 
     waitUntil {sleep 1; spawner getVariable _nearX == 2 or {(sidesX getVariable [_nearX,sideUnknown] != teamPlayer)}};
@@ -172,15 +172,15 @@ if (!_noDeletion) then {
             call FUNCMAIN(postmortem);
             if ((isPlayer _killer) and (side _killer == teamPlayer)) then {
                 if (!isMultiplayer) then {
-                    [0,20] remoteExec ["A3A_fnc_resourcesFIA",2];
+                    [0,20] remoteExec [QFUNCMAIN(resourcesFIA),2];
                     _killer addRating 1000;
                 };
             } else {
                 if (side _killer == Occupants) then {
-                    [0.25,0,getPos _victim] remoteExec ["A3A_fnc_citySupportChange",2];
-                    [Occupants, -1, 30] remoteExec ["A3A_fnc_addAggression",2];
+                    [0.25,0,getPos _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
+                    [Occupants, -1, 30] remoteExec [QFUNCMAIN(addAggression),2];
                 } else {
-                    if (side _killer == Invaders) then {[Invaders, -1, 30] remoteExec ["A3A_fnc_addAggression",2]};
+                    if (side _killer == Invaders) then {[Invaders, -1, 30] remoteExec [QFUNCMAIN(addAggression),2]};
                 };
             };
             _victim setVariable ["spawner",nil,true];

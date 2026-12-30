@@ -24,7 +24,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
             _finalCost = 100;
         };
         
-        [0, round (_finalCost/1.3)] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0, round (_finalCost/1.3)] remoteExec [QFUNCMAIN(resourcesFIA),2];
     };
 
     isRallyPointPlaced = false;
@@ -43,7 +43,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
     deleteMarker "RallyPointMarker";
     publicVariable "rallyPointMarker";
 
-    [petros, "support", localize "STR_dialogs_RP_abolish_success"] remoteExec ["A3A_fnc_commsMP", 0];
+    [petros, "support", localize "STR_dialogs_RP_abolish_success"] remoteExec [QFUNCMAIN(commsMP), 0];
 } else {
     private _cost = [_rallyPointClass] call FUNCMAIN(vehiclePrice);
     private _finalCost = _cost * rallyPointSpawnCount;
@@ -75,7 +75,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
         
         private _factionMoney = server getVariable "resourcesFIA";
         if (player == theBoss && {_cost <= _factionMoney}) then {
-            [0,(-1 * _cost)] remoteExec ["A3A_fnc_resourcesFIA",2];
+            [0,(-1 * _cost)] remoteExec [QFUNCMAIN(resourcesFIA),2];
         }
         else {
             [-1 * _cost] call FUNCMAIN(resourcesPlayer);
@@ -89,7 +89,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
         isRallyPointPlaced = true;
         publicVariable "isRallyPointPlaced";
         petros sideRadio "SentGenBaseUnlockRespawn";
-        [petros, "support", localize "STR_dialogs_RP_success"] remoteExec ["A3A_fnc_commsMP", 0];
+        [petros, "support", localize "STR_dialogs_RP_success"] remoteExec [QFUNCMAIN(commsMP), 0];
     };
 
     private _fnc_check = {

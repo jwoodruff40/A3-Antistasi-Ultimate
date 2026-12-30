@@ -106,7 +106,7 @@ if (!isServer) then {
 // Headless clients register with server and bail out at this point
 if (!isServer and !hasInterface) exitWith {
     player setPosATL (markerPos respawnTeamPlayer vectorAdd [-100, -100, 0]);
-    [clientOwner] remoteExecCall ["A3A_fnc_addHC",2];
+    [clientOwner] remoteExecCall [QFUNCMAIN(addHC),2];
 };
 
 waitUntil {local player};
@@ -120,7 +120,7 @@ if (enableSpectrumDevice) then {
 
 if (RRTurretMagazines) then {
     [] execVM QPATHTOFOLDER(Scripts\RRTurretMagazines\scripts\fn_monitorMagazines.sqf);
-    addUserActionEventHandler ["ReloadMagazine", "Activate", A3A_fnc_reloadTurret];
+    addUserActionEventHandler ["ReloadMagazine", "Activate", FUNCMAIN(reloadTurret)];
     [] execVM QPATHTOFOLDER(Scripts\RRTurretMagazines\scripts\fn_reloadTurret.sqf);
 };
 
@@ -463,7 +463,7 @@ waitUntil { scriptDone _introshot };
 
 if (_enableIntroAnimation) then { cutText ["","BLACK IN", 3] };
 
-[] remoteExecCall ["A3A_fnc_assignBossIfNone", 2];
+[] remoteExecCall [QFUNCMAIN(assignBossIfNone), 2];
 
 if (isServer || (!isNil "theBoss" && {player isEqualTo theBoss}) || (call BIS_fnc_admin) > 0) then {  // Local Host || Commander || Dedicated Admin
     private _modsAndLoadText = [
@@ -525,7 +525,7 @@ _flagLight lightAttachObject [flagX, [0, 0, 4]];
 _flagLight setLightAttenuation [7, 0, 0.5, 0.5];
 
 vehicleBox allowDamage false;
-vehicleBox addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\use_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_A3A_actions_restore_units"], A3A_fnc_vehicleBoxRestore,nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (side (group _this) == teamPlayer) and !A3A_removeRestore", 4];
+vehicleBox addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\use_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_A3A_actions_restore_units"], FUNCMAIN(vehicleBoxRestore),nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (side (group _this) == teamPlayer) and !A3A_removeRestore", 4];
 [vehicleBox] call HR_GRG_fnc_initGarage;
 if (A3A_hasACE) then { [vehicleBox, VehicleBox] call ace_common_fnc_claim;};	//Disables ALL Ace Interactions
 vehicleBox addAction [format ["<img image='a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_buy_vehicle"], {
@@ -537,7 +537,7 @@ vehicleBox addAction [format ["<img image='a3\ui_f\data\igui\cfg\simpletasks\typ
 },nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (side (group _this) == teamPlayer)", 4];
 
 mapX allowDamage false;
-mapX addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\map_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_map_info"], A3A_fnc_cityinfo,nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) && (side (group _this) == teamPlayer)", 4];
+mapX addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\map_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_map_info"], FUNCMAIN(cityinfo),nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) && (side (group _this) == teamPlayer)", 4];
 
 mapX addAction [
 	(localize "STR_antistasi_actions_game_options"),
@@ -575,10 +575,10 @@ mapX addAction [
 	"(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (side (group _this) == teamPlayer) and player != theBoss",
 	4
 ];
-mapX addAction [localize "STR_antistasi_actions_ai_load_info", { [] remoteExec ["A3A_fnc_AILoadInfo",2];},nil,0,false,true,"","((_this == theBoss) || (serverCommandAvailable ""#logout""))"];
+mapX addAction [localize "STR_antistasi_actions_ai_load_info", { [] remoteExec [QFUNCMAIN(AILoadInfo),2];},nil,0,false,true,"","((_this == theBoss) || (serverCommandAvailable ""#logout""))"];
 
 {
-    _x addAction [localize "STR_antistasi_actions_move_this_asset", A3A_fnc_carryItem, 
+    _x addAction [localize "STR_antistasi_actions_move_this_asset", FUNCMAIN(carryItem), 
         nil,0,false,true,"", "(_this == theBoss) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))", 4];
 } forEach [boxX, flagX, vehicleBox, mapX];
 
@@ -604,7 +604,7 @@ private _layer = ["statisticsX"] call bis_fnc_rscLayer;
 //Load the player's personal save.
 [] spawn FUNCMAIN(createDialog_shouldLoadPersonalSave);
 
-[allCurators] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+[allCurators] remoteExecCall [QFUNCMAIN(initZeusLogging),0];
 
 if (magRepack) then {
 	Info("Initializing Mag Repack...");
@@ -629,7 +629,7 @@ if (magRepack) then {
 
 [allCurators] call SCRT_fnc_build_initZeusPersistence;
 
-[allCurators] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+[allCurators] remoteExecCall [QFUNCMAIN(initZeusLogging),0];
 
 initClientDone = true;
 Info("initClient completed");

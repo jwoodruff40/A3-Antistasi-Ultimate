@@ -40,7 +40,7 @@ _plankObject addAction [
                 params ["_args"];
                 _args params ["_target", "_caller"];
 
-                [_target, true] remoteExecCall ["A3A_fnc_buildingComplete", 2];
+                [_target, true] remoteExecCall [QFUNCMAIN(buildingComplete), 2];
             },
             {},
             [_target, _caller]
@@ -60,7 +60,7 @@ _plankObject addAction [
     localize "str_disp_cancel",
     {
         params ["_target"];
-        [_target, false] remoteExecCall ["A3A_fnc_buildingComplete", 2];
+        [_target, false] remoteExecCall [QFUNCMAIN(buildingComplete), 2];
     },
     nil,
     1.5,

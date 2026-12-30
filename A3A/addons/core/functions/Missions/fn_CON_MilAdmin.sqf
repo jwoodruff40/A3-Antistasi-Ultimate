@@ -23,7 +23,7 @@ private _taskName = localize "STR_CON_MilAdmin_task";
 
 private _taskId = "CON" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[_textX,_taskName,_marker],_milAdministrationPos,false,0,true,"attack",true] call BIS_fnc_taskCreate;
-[_taskId, "CON", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "CON", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 
 private _milAdministrationIndex = A3A_milAdministrations findIf { _milAdministrationPos distance2D _x < 30 };
@@ -40,21 +40,21 @@ waitUntil {sleep 1; dateToNumber date > _dateLimitNum or {sidesX getVariable [_m
 if (dateToNumber date > _dateLimitNum) then {
 	[_taskId, "CON", "FAILED"] call FUNCMAIN(taskSetState);
 	if (_difficultX) then {
-		[20,0,_milAdministrationPos] remoteExec ["A3A_fnc_citySupportChange",2];
-		[-1800, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[20,0,_milAdministrationPos] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[-1800, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		[-20,theBoss] call FUNCMAIN(addScorePlayer);
 	} else {
-		[10,0,_milAdministrationPos] remoteExec ["A3A_fnc_citySupportChange",2];
-		[-600, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[10,0,_milAdministrationPos] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[-600, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		[-10,theBoss] call FUNCMAIN(addScorePlayer);
 	};
 } else {
 	sleep 10;
 	[_taskId, "CON", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 	if (_difficultX) then {
-		[0,800] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0,20,_milAdministrationPos] remoteExec ["A3A_fnc_citySupportChange",2];
-		[1800, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[0,800] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0,20,_milAdministrationPos] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[1800, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		{ 
 			[600, _x] call FUNCMAIN(addMoneyPlayer);
 			[20, _x] call FUNCMAIN(addScorePlayer);
@@ -62,9 +62,9 @@ if (dateToNumber date > _dateLimitNum) then {
 		[20, theBoss] call FUNCMAIN(addScorePlayer);
         [200,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	} else {
-		[0,600] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0,10,_milAdministrationPos] remoteExec ["A3A_fnc_citySupportChange",2];
-		[1200, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[0,600] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0,10,_milAdministrationPos] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[1200, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		{ 
 			[400, _x] call FUNCMAIN(addMoneyPlayer);
 			[10, _x] call FUNCMAIN(addScorePlayer);

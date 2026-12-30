@@ -8,7 +8,7 @@ private _laptop = [
 	_laptopPosition,
 	(random 360)
 ] call SCRT_fnc_misc_createBelonging;
-[_laptop, "Intel_Rivals_Laptop"] remoteExec ["A3A_fnc_flagaction", [teamPlayer,civilian], _laptop];
+[_laptop, "Intel_Rivals_Laptop"] remoteExec [QFUNCMAIN(flagaction), [teamPlayer,civilian], _laptop];
 
 _laptop spawn {
 	while {alive _this} do {

@@ -162,7 +162,7 @@ private _posDest = navGrid select ([_mrkDest] call FUNCMAIN(getMarkerNavPoint)) 
 
 private _taskId = "CONVOY" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[_textX,_taskTitle,_mrkDest],_posDest,false,0,true,_taskIcon,true] call BIS_fnc_taskCreate;
-[_taskId, "CONVOY", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "CONVOY", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 ServerInfo_3("%1 convoy mission created from %2 to %3",_convoyType,_mrkOrigin,_mrkDest);
 
@@ -264,7 +264,7 @@ if (_convoyType isEqualTo "Prisoners") then
         _unit moveInCargo [_vehObj, _i + 3];
         removeAllWeapons _unit;
         removeAllAssignedItems _unit;
-        [_unit,"refugee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+        [_unit,"refugee"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
         _POWS pushBack _unit;
         [_unit] call FUNCMAIN(reDress);
     };
@@ -356,7 +356,7 @@ private _vehLead = [_typeVehX, _LeadText] call _fnc_spawnConvoyVehicle;
 if (_resPool != "legacy") then {
     private _resources = 10 * count _soldiers;
     { _resources = _resources + (A3A_vehicleResourceCosts getOrDefault [typeOf _x, 0]) } forEach _vehiclesX;
-    [-_resources, _sideX, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+    [-_resources, _sideX, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 };
 
 // Remove spawn-suicide protection
@@ -398,11 +398,11 @@ private _fnc_applyResults =
     _taskState = ["FAILED", "SUCCEEDED"] select (_success);
     _taskState1 = ["FAILED", "SUCCEEDED"] select (_success1);
 
-    [_adjustCA, _sideX] remoteExec ["A3A_fnc_timingCA", 2];
+    [_adjustCA, _sideX] remoteExec [QFUNCMAIN(timingCA), 2];
     [_adjustBoss,theBoss] call FUNCMAIN(addScorePlayer);
     [(_adjustBoss * 10),theBoss] call FUNCMAIN(addMoneyPlayer);
 
-    [_sideX, _aggroMod, _aggroTime] remoteExec ["A3A_fnc_addAggression", 2];
+    [_sideX, _aggroMod, _aggroTime] remoteExec [QFUNCMAIN(addAggression), 2];
 
     if !(_success1) then {
         private _killZones = killZones getVariable [_mrkOrigin,[]];
@@ -428,7 +428,7 @@ if (_convoyType isEqualTo "Ammunition") then
     else
     {
         [true, false, 400*_bonus, 10*_bonus, 10, 120, "ammo"] call _fnc_applyResults;
-        [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
         {
             [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
             [(25*_bonus * 10),_x] call FUNCMAIN(addMoneyPlayer);
@@ -446,7 +446,7 @@ if (_convoyType isEqualTo "Fuel") then
     else
     {
         [true, false, 1800*_bonus, 5*_bonus, 25, 120, "fuel"] call _fnc_applyResults;
-        [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
         {
             [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
             [(25*_bonus * 10),_x] call FUNCMAIN(addMoneyPlayer);
@@ -464,7 +464,7 @@ if (_convoyType isEqualTo "Repair") then
     else
     {
         [true, false, 1800*_bonus, 5*_bonus, 25, 120, "repair"] call _fnc_applyResults;
-        [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
         {
             [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
             [(25*_bonus * 10),_x] call FUNCMAIN(addMoneyPlayer);
@@ -483,7 +483,7 @@ if (_convoyType isEqualTo "Armor") then
     else
     {
         [true, false, 400*_bonus, 10*_bonus, 10, 120, "armor"] call _fnc_applyResults;
-        [0,5*_bonus,_posDest] remoteExec ["A3A_fnc_citySupportChange",2];
+        [0,5*_bonus,_posDest] remoteExec [QFUNCMAIN(citySupportChange),2];
         {
             if (isPlayer _x) then
             {
@@ -515,8 +515,8 @@ if (_convoyType isEqualTo "Prisoners") then
             _countX = {(alive _x) and (_x distance _posHQ < 150)} count _POWs;
             [true, false, 400*_bonus, _bonus*_countX/2, 10, 120, "prisoner"] call _fnc_applyResults;
 
-            [_countX,_countX*300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
-            [0,10*_bonus,_posSpawn] remoteExec ["A3A_fnc_citySupportChange",2];
+            [_countX,_countX*300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
+            [0,10*_bonus,_posSpawn] remoteExec [QFUNCMAIN(citySupportChange),2];
             {
                 [_countX,_x] call FUNCMAIN(addScorePlayer);
                 [_countX * 10,_x] call FUNCMAIN(addMoneyPlayer);
@@ -531,7 +531,7 @@ if (_convoyType isEqualTo "Reinforcements") then
     if ({_x call FUNCMAIN(canFight)} count _reinforcementsX == 0) then
     {
         [true, false, 400*_bonus, 10*_bonus, 10, 120, "reinforcement"] call _fnc_applyResults;
-        [0,10*_bonus,_posSpawn] remoteExec ["A3A_fnc_citySupportChange",2];
+        [0,10*_bonus,_posSpawn] remoteExec [QFUNCMAIN(citySupportChange),2];
         {if (_x distance _vehObj < 500) then {
             [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
             [25*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
@@ -546,7 +546,7 @@ if (_convoyType isEqualTo "Reinforcements") then
         {
             private _typesX = [];
             {_typesX pushBack (_x getVariable "unitType")} forEach (_reinforcementsX select {alive _x});
-            [_typesX,_sideX,_mrkDest,0] remoteExec ["A3A_fnc_garrisonUpdate",2];
+            [_typesX,_sideX,_mrkDest,0] remoteExec [QFUNCMAIN(garrisonUpdate),2];
         };
     };
 };
@@ -593,7 +593,7 @@ if (_objectiveIsCargo) then {
         if (_objectiveObj distance _posHQ < 50) then
         {
             [true, false, 400*_bonus, 10*_bonus, 10, 120, "money"] call _fnc_applyResults;
-            [0,5000*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+            [0,5000*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
             {if (_x distance _objectiveObj < 500) then {
                 [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
                 [25*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
@@ -635,7 +635,7 @@ if (_objectiveIsCargo) then {
             if (_objectiveObj distance _posDest < _arrivalDist) then
             {
 		        [true, false, 200*_bonus, 10*_bonus, 5, 120, "supply"] call _fnc_applyResults;
-                [0,15*_bonus,_mrkDest] remoteExec ["A3A_fnc_citySupportChange",2];
+                [0,15*_bonus,_mrkDest] remoteExec [QFUNCMAIN(citySupportChange),2];
                 {if (_x distance _objectiveObj < 500) then {
                     [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
                     [25*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
@@ -644,13 +644,13 @@ if (_objectiveIsCargo) then {
             else
             {
                 [false, false, 0, -5, 0, 0, "supply"] call _fnc_applyResults;
-                [5*_bonus,0,_mrkDest] remoteExec ["A3A_fnc_citySupportChange",2];
+                [5*_bonus,0,_mrkDest] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
         }
         else
         {
             [false, true, 0, -10, 0, 0, "supply"] call _fnc_applyResults;
-            [15*_bonus,0,_mrkDest] remoteExec ["A3A_fnc_citySupportChange",2];
+            [15*_bonus,0,_mrkDest] remoteExec [QFUNCMAIN(citySupportChange),2];
         };
     };
     if (alive _supObj) then {deleteVehicle _supObj};

@@ -97,7 +97,7 @@ if(_caller getVariable ["intelFound", false]) then {
     if(_hasIntel) then
     {
         [(localize "STR_intel_search_intel_header"), (localize "STR_intel_search_success_description")] call FUNCMAIN(customHint);
-        ["Small", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+        ["Small", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
         [5, _caller] call FUNCMAIN(addScorePlayer);
         [50,_caller] call FUNCMAIN(addMoneyPlayer);
     }

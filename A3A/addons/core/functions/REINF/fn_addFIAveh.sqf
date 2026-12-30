@@ -35,7 +35,7 @@ private _fnc_placed = {
 	private _factionMoney = server getVariable "resourcesFIA";
 
 	if (player == theBoss && {_cost <= _factionMoney}) then {
-		[0,(-1 * _cost)] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[0,(-1 * _cost)] remoteExec [QFUNCMAIN(resourcesFIA),2];
 	}
 	else {
 		[-1 * _cost] call FUNCMAIN(resourcesPlayer);

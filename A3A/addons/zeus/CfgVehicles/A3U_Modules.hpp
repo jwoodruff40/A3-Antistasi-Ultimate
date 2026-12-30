@@ -12,7 +12,7 @@
 			reveal = 1;
 			delay = 0;
 		};
-		function = QUOTE(A3A_fnc_createSupport);
+		function = QFUNCMAIN(createSupport);
 	};
 	class GVAR(Module_Support_Occupants_Airstrike) : GVAR(Module_Support_Base) {
 		scopeCurator = 2;

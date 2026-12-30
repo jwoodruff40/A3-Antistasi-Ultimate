@@ -27,10 +27,10 @@ if (_markerX != "Synd_HQ" && {!(_markerX in milAdministrationsX)}) then {  ///ma
 		_veh setFlagTexture FactionGet(reb,"flagTexture");
 		_veh allowDamage false;
 		_vehiclesX pushBack _veh;
-		[_veh,"SDKFlag"] remoteExec ["A3A_fnc_flagaction",0,_veh];
+		[_veh,"SDKFlag"] remoteExec [QFUNCMAIN(flagaction),0,_veh];
 
 		if (_markerX in seaports) then {
-			[_veh,"seaport"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_veh];
+			[_veh,"seaport"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_veh];
 		};
 	};
 

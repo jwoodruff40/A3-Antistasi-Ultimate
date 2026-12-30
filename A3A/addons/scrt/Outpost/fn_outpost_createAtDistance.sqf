@@ -45,7 +45,7 @@ _veh lock 3;
 
 sleep 1;
 
-[_veh,"Move_Outpost_Static"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _veh];
+[_veh,"Move_Outpost_Static"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian], _veh];
 
 private _groupX = [_positionX, teamPlayer, _garrison, true, false] call FUNCMAIN(spawnGroup);
 private _groupXUnits = units _groupX;
@@ -75,7 +75,7 @@ if (units _groupX findIf {alive _x} == -1) then {
 	atpostsFIA = atpostsFIA - [_markerX]; publicVariable "atpostsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_emplacement_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };

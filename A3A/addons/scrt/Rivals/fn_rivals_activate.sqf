@@ -82,6 +82,6 @@ Info_1("Total used locations after adding frontline cities to location pool (fin
 [ 
     format [(localize "STR_antistasi_rivals_hint_header"), A3A_faction_riv get "name"], 
     format [(localize "STR_antistasi_rivals_hint_text"), A3A_faction_riv get "name", ([] call SCRT_fnc_misc_getWorldName)]
-] remoteExecCall ["A3A_fnc_customHint", [teamPlayer, civilian]];
+] remoteExecCall [QFUNCMAIN(customHint), [teamPlayer, civilian]];
 
 Info_1("Total used locations after adding frontline cities to location pool (final): %1.",A3A_faction_riv get "name");

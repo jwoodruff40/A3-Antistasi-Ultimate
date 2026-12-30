@@ -21,7 +21,7 @@ Returns:
     <BOOLEAN> true if it hasn't crashed; false if invalid params; nil if it has crashed.
 
 Examples:
-    [_UID,_timeTotal] remoteExecCall ["A3A_fnc_punishment_sentence_server",2,false];
+    [_UID,_timeTotal] remoteExecCall [QFUNCMAIN(punishment_sentence_server),2,false];
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -54,16 +54,16 @@ private _detainee = _varspace getVariable ["player",objNull];
         _admin = [] call FUNCMAIN(getAdmin);  // Refreshes in case the admin logged in.
         if (_admin isNotEqualTo _lastAdmin) then {  // Admin Change
             if (!isNull _lastAdmin) then {
-                [_name] remoteExecCall ["A3A_fnc_punishment_removeActionForgive",_lastAdmin,false];
+                [_name] remoteExecCall [QFUNCMAIN(punishment_removeActionForgive),_lastAdmin,false];
             };
             if (!isNull _admin) then {
                 if (_admin isEqualTo _detainee) exitWith { [_UID,"forgive"] call FUNCMAIN(punishment_release); };  // The admin cannot use the self forgive scroll-action when attached to the surf-board.
-                [localize "STR_A3A_punishment_FF_header", [_name,localize "STR_A3A_punishment_guilty"] joinString ""] remoteExecCall ["A3A_fnc_customHint",_admin,false];
-                [_UID,[missionNamespace,"A3A_FFPun",_UID,"offenceTotal",0] call FUNCMAIN(getNestedObject),_name] remoteExecCall ["A3A_fnc_punishment_addActionForgive",_admin,false];
+                [localize "STR_A3A_punishment_FF_header", [_name,localize "STR_A3A_punishment_guilty"] joinString ""] remoteExecCall [QFUNCMAIN(customHint),_admin,false];
+                [_UID,[missionNamespace,"A3A_FFPun",_UID,"offenceTotal",0] call FUNCMAIN(getNestedObject),_name] remoteExecCall [QFUNCMAIN(punishment_addActionForgive),_admin,false];
             };
             _lastAdmin = _admin;
         };
-        [_detainee,_sentenceEndTime - (floor serverTime)] remoteExec ["A3A_fnc_punishment_sentence_client",_detainee,false];
+        [_detainee,_sentenceEndTime - (floor serverTime)] remoteExec [QFUNCMAIN(punishment_sentence_client),_detainee,false];
         [_UID,"add"] call FUNCMAIN(punishment_oceanGulag);
         uiSleep 5;
         _sentenceEndTime = [missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",floor serverTime] call FUNCMAIN(getNestedObject); // Polls for updates from admin forgive

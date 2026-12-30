@@ -36,15 +36,15 @@ if ((_side == Occupants || _side == Invaders) && {_vehCost > 0 && {!(_type in (A
 {
 	if (_veh getVariable ["A3A_resPool", "legacy"] == "legacy") then {
 		// Vehicle not pre-resourced, deplete both pools
-		[-_vehCost, _side, "legacy"] remoteExecCall ["A3A_fnc_addEnemyResources", 2];
+		[-_vehCost, _side, "legacy"] remoteExecCall [QFUNCMAIN(addEnemyResources), 2];
 	};
-	[_side, getPos _veh, 2*_vehCost/3, _killer] remoteExec ["A3A_fnc_addRecentDamage", 2];		// other third applied in HandleDamage
+	[_side, getPos _veh, 2*_vehCost/3, _killer] remoteExec [QFUNCMAIN(addRecentDamage), 2];		// other third applied in HandleDamage
 
 	if (_sideEnemy != teamPlayer) exitWith {};
 
-    [_side, round (_vehCost / 50), 45] remoteExec ["A3A_fnc_addAggression", 2];
+    [_side, round (_vehCost / 50), 45] remoteExec [QFUNCMAIN(addAggression), 2];
 	if (_side == Occupants) then {
-		[0, _vehCost / 100, position _veh] remoteExec ["A3A_fnc_citySupportChange", 2];
+		[0, _vehCost / 100, position _veh] remoteExec [QFUNCMAIN(citySupportChange), 2];
 	};
 };
 
@@ -54,7 +54,7 @@ if (_side == civilian) then
 
 	// Punish players slightly for stealing cars. Code used to be in vehDespawner.
 	private _pos = position _veh;
-	[0, -1, _pos] remoteExec ["A3A_fnc_citySupportChange", 2];
+	[0, -1, _pos] remoteExec [QFUNCMAIN(citySupportChange), 2];
 
 	private _city = [citiesX, _pos] call BIS_fnc_nearestPosition;
 	private _dataX = A3A_townData get _city;

@@ -238,7 +238,7 @@ switch (_mode) do
         _saveData set["params", _savedParams];
 
         // Set data & function for confirmation, then open confirmation box
-        _display setVariable ["confirmData", [_confirmText, A3A_fnc_setupLoadgameTab, "startGameConfirm"]];
+        _display setVariable ["confirmData", [_confirmText, FUNCMAIN(setupLoadgameTab), "startGameConfirm"]];
         _display setVariable ["newSaveData", _saveData];
         Debug_1("Prepared save data: %1",_saveData);
         createDialog "A3A_SetupConfirmDialog";
@@ -248,7 +248,7 @@ switch (_mode) do
     {
         // Send the start request to the server and close dialog
 
-        (_display getVariable "newSaveData") remoteExec ["A3A_fnc_startGame", 2];
+        (_display getVariable "newSaveData") remoteExec [QFUNCMAIN(startGame), 2];
         ["serverClose"] call FUNCMAIN(setupDialog);          // make sure the confirm dialog is closed first
     };
 
@@ -307,7 +307,7 @@ switch (_mode) do
 
         private _saveData = A3A_setup_saveData select _index;
         private _str = format [localize "STR_antistasi_dialogs_setup_confirm_delete", _saveData get "gameID", _saveData get "mapStr"];
-        _display setVariable ["confirmData", [_str, A3A_fnc_setupLoadgameTab, "deleteGameConfirmed"]];
+        _display setVariable ["confirmData", [_str, FUNCMAIN(setupLoadgameTab), "deleteGameConfirmed"]];
         createDialog "A3A_SetupConfirmDialog";
     };
 
@@ -315,7 +315,7 @@ switch (_mode) do
     {
         private _index = _listboxCtrl getVariable "rowIndex";
         private _saveData = A3A_setup_saveData select _index;
-        [_saveData get "serverID", _saveData get "gameID", _saveData get "map"] remoteExecCall ["A3A_fnc_deleteSave", 2];
+        [_saveData get "serverID", _saveData get "gameID", _saveData get "map"] remoteExecCall [QFUNCMAIN(deleteSave), 2];
         A3A_setup_saveData deleteAt _index;
         ["setSaveData"] call FUNCMAIN(setupLoadgameTab);
     };
@@ -333,7 +333,7 @@ switch (_mode) do
 
         // Set immediately on server too
         private _saveTarget = [_saveData get "serverID", _saveData get "gameID", _saveData get "map"];
-        ["name", _newName, _saveTarget] remoteExecCall ["A3A_fnc_writebackSaveVar", 2];
+        ["name", _newName, _saveTarget] remoteExecCall [QFUNCMAIN(writebackSaveVar), 2];
 
         // Set name in the displayed table
         private _nameCtrl = _listboxCtrl getVariable "nameCtrls" select _index;

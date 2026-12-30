@@ -21,9 +21,9 @@ if (isNull _newBoss) exitWith {
 		params ["_silent"];
 		sleep 5;
 		if (!_silent) then {
-			[petros,"hint", localize "STR_hints_commander_transfer_no_comm", localize "STR_hints_commander_transfer_header"] remoteExec ["A3A_fnc_commsMP", 0]
+			[petros,"hint", localize "STR_hints_commander_transfer_no_comm", localize "STR_hints_commander_transfer_header"] remoteExec [QFUNCMAIN(commsMP), 0]
 		};
-		[] remoteExec ["A3A_fnc_statistics",[teamPlayer,civilian]];
+		[] remoteExec [QFUNCMAIN(statistics),[teamPlayer,civilian]];
 	};
 };
 
@@ -59,7 +59,7 @@ Debug_1("New boss %1 set.",name theBoss);
 	params ["_silent"];
 	sleep 5;
 	if (!_silent) then {
-		[petros,"hint", format [localize "STR_hints_commander_transfer_new_comm", name theBoss], localize "STR_hints_commander_transfer_header"] remoteExec ["A3A_fnc_commsMP", 0]
+		[petros,"hint", format [localize "STR_hints_commander_transfer_new_comm", name theBoss], localize "STR_hints_commander_transfer_header"] remoteExec [QFUNCMAIN(commsMP), 0]
 	};
-	[] remoteExec ["A3A_fnc_statistics",[teamPlayer,civilian]];
+	[] remoteExec [QFUNCMAIN(statistics),[teamPlayer,civilian]];
 };

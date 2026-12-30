@@ -88,7 +88,7 @@ if(_radioMan getVariable ["callSuccess",true]) then {
     private _revealed = [getPosATL _radioMan, side _group] call FUNCMAIN(calculateSupportCallReveal);
     //Starting the support
     ServerDebug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
-    [_side, _target, getPosATL _radioMan, _group knowsAbout _target, _revealed] remoteExec ["A3A_fnc_requestSupport", 2];
+    [_side, _target, getPosATL _radioMan, _group knowsAbout _target, _revealed] remoteExec [QFUNCMAIN(requestSupport), 2];
 } else {
     //Support call failed, reset cooldown
     ServerDebug_1("%1 failed to request support as the leader is dead or down",_group);

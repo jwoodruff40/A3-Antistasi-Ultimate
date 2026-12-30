@@ -24,7 +24,7 @@ _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 Info_1("Spawn performed: Vehicles %1",_vehicles apply { typeOf _x });
 
 // Update the resource usage for the final value
-[_estResources - _resources, _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+[_estResources - _resources, _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
 
 #define STATE_TRAVEL 1

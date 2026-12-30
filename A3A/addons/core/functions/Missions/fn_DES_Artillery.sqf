@@ -68,7 +68,7 @@ _mgClass = selectRandom (_faction get "staticMGs");
 _mgCrewClass = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
 
 if (isNil "_artilleryClass" || {isNil "_artilleryShellClass" || {isNil "_mgClass" || {isNil "_mgCrewClass"}}}) exitWith {
-	["DES"] remoteExec ["A3A_fnc_missionRequest",2];
+	["DES"] remoteExec [QFUNCMAIN(missionRequest),2];
     Error_4("Problems with faction template classes(%1, %2, %3, %4), rerequesting new destroy mission.",_artilleryClass,_artilleryShellClass,_mgClass,_mgCrewClass);
 };
 
@@ -142,7 +142,7 @@ private _taskId = "DES" + str A3A_taskCount;
     "destroy",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "DES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "DES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 _artilleryVeh allowDamage true;
 
@@ -257,7 +257,7 @@ switch (true) do {
     case (alive _artilleryVeh && {_artilleryCrew findIf {alive _x} != -1}): {
         Info("Artillery will fire at rebel position for some time, fail.");
         [_taskId, "DES", "FAILED"] call FUNCMAIN(taskSetState);
-        [-900, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [-900, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
         [-15,theBoss] call FUNCMAIN(addScorePlayer);
 
         if (!isNil "_firedEh") then {
@@ -273,8 +273,8 @@ switch (true) do {
         Info("Artillery is destroyed, success.");
         [_taskId, "DES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
-        [0, 400] remoteExec ["A3A_fnc_resourcesFIA",2];
-        [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [0, 400] remoteExec [QFUNCMAIN(resourcesFIA),2];
+        [1800, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
         { 
             [25,_x] call FUNCMAIN(addScorePlayer);
             [400,_x] call FUNCMAIN(addMoneyPlayer); 

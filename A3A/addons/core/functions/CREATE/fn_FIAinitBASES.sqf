@@ -38,15 +38,15 @@ _unit selectWeapon (primaryWeapon _unit);
 _unit addEventHandler ["Killed", {
 	params["_victim", "_killer"];
 	call FUNCMAIN(postmortem);
-    [side _killer, -1, 30] remoteExec ["A3A_fnc_addAggression", 2];
+    [side _killer, -1, 30] remoteExec [QFUNCMAIN(addAggression), 2];
 	if (side _killer == Occupants) then
 	{
-		[0,-0.25,getPos _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,-0.25,getPos _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
 	};
 	private _markerX = _victim getVariable "markerX";
 	if (!isNil "_markerX") then {
 		if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
-			[_victim getVariable "unitType",teamPlayer,_markerX,-1] remoteExec ["A3A_fnc_garrisonUpdate",2];
+			[_victim getVariable "unitType",teamPlayer,_markerX,-1] remoteExec [QFUNCMAIN(garrisonUpdate),2];
 			_victim setVariable [_markerX,nil,true];
 		};
 	};

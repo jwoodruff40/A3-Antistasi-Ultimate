@@ -77,4 +77,4 @@ private _assignedVehicles =	[];
 	};
 } forEach _assignedVehicles;
 
-[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
+[_hr,_resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];

@@ -18,12 +18,12 @@ Returns:
 	<BOOLEAN> true if it hasn't crashed; false if something is wrong disabled; nil if it has crashed.
 
 Examples:
-	[_UID] remoteExec ["A3A_fnc_punishment_checkStatus",2,false];
+	[_UID] remoteExec [QFUNCMAIN(punishment_checkStatus),2,false];
 
 	// Unit Test
 	private _UID = getPlayerUID player;
 	([missionNamespace,"A3A_FFPun",_UID,"timeTotal",10] call FUNCMAIN(setNestedObject)) setVariable ["offenceTotal",1];
-	[_UID] remoteExec ["A3A_fnc_punishment_checkStatus",2,false];
+	[_UID] remoteExec [QFUNCMAIN(punishment_checkStatus),2,false];
 	allVariables [missionNamespace,"A3A_FFPun",_UID,locationNull] call FUNCMAIN(getNestedObject);
 
 Author: Caleb Serafin

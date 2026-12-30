@@ -74,7 +74,7 @@ if (petros == leader group petros) then {
 };
 
 // Install both moving and static actions
-[petros,"petros"] remoteExec ["A3A_fnc_flagaction", 0, petros];
+[petros,"petros"] remoteExec [QFUNCMAIN(flagaction), 0, petros];
 
 [petros,true] call FUNCMAIN(punishment_FF_addEH);
 

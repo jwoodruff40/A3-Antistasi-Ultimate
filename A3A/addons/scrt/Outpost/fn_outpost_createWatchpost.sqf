@@ -4,7 +4,7 @@ if (!isServer) exitWith {};
 
 params ["_position", "_moneyCost", "_hrCost", "_commanderNetworkId"];
 
-[-_hrCost,-_moneyCost] remoteExec ["A3A_fnc_resourcesFIA",2];
+[-_hrCost,-_moneyCost] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 estabNetworkId = clientOwner;
 _commanderNetworkId publicVariableClient "estabNetworkId";
@@ -18,7 +18,7 @@ _marker setMarkerShape "ICON";
 
 private _taskId = "outpostTask" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[format [localize "STR_watchpost_deploy_desc", _displayTime],localize "STR_watchpost_deploy_header",_marker],_position,false,0,true,"Move",true] call BIS_fnc_taskCreate;
-[_taskId, "outpostTask", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "outpostTask", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _typeGroup = A3A_faction_reb get "groupSniper";
 private _typeVehX = (A3A_faction_reb get "vehiclesBasic") select 0;
@@ -52,7 +52,7 @@ waitUntil {
 
 switch (true) do {
 	case (!isNil "cancelEstabTask" && {cancelEstabTask}): {
-		[_hrCost,_moneyCost] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[_hrCost,_moneyCost] remoteExec [QFUNCMAIN(resourcesFIA),2];
 		[_taskId, "outpostTask", "CANCELED"] call FUNCMAIN(taskSetState);
 		sleep 3;
 		deleteMarker _marker;
@@ -75,13 +75,13 @@ switch (true) do {
 		markersX pushBack _marker;
 		publicVariable "markersX";
 		spawner setVariable [_marker,2,true];
-		[0,5,_position] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,5,_position] remoteExec [QFUNCMAIN(citySupportChange),2];
 		_marker setMarkerTypeLocal "A3AU_watchpost_mrk";
 		_marker setMarkerColorLocal colorTeamPlayer;
 		_marker setMarkerText "";
 		[_taskId, "outpostTask", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		[CBA_EVENT_SERVER_CREATE_REBEL_CONTROL, [_marker, "watchpost"]] call FUNCMAIN(triggerLocalEvent);
-		[_marker] remoteExec ["A3A_fnc_mrkUpdate", 0, true];
+		[_marker] remoteExec [QFUNCMAIN(mrkUpdate), 0, true];
 	};
 	default {
 		[_taskId, "outpostTask", "FAILED"] call FUNCMAIN(taskSetState);

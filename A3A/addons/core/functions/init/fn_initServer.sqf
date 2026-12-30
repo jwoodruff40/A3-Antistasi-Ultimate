@@ -340,7 +340,7 @@ savingServer = false;           // enable saving
         waitUntil { sleep 60; time > autoSaveTime; };
         private _playerCount = count (call FUNCMAIN(playableUnits));
         if (autoSave && (_playerCount > 0 || _lastPlayerCount > 0)) then {
-            [] remoteExecCall ["A3A_fnc_saveLoop", 2];
+            [] remoteExecCall [QFUNCMAIN(saveLoop), 2];
         };
         _lastPlayerCount = _playerCount;
     };
@@ -386,7 +386,7 @@ if(A3A_hasZen) then
             waitUntil {sleep 1; !isNull getAssignedCuratorLogic _unit};
 
             //now add the logging to the module
-            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall [QFUNCMAIN(initZeusLogging),0];
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;
@@ -402,7 +402,7 @@ if(A3A_hasACE) then
             waitUntil {sleep 1; !isNull getAssignedCuratorLogic _unit};
 
             //now add the logging to the module
-            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall [QFUNCMAIN(initZeusLogging),0];
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;

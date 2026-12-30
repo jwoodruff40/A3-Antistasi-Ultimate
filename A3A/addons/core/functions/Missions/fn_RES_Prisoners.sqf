@@ -21,7 +21,7 @@ private _nameDest = [_markerX] call FUNCMAIN(localizar);
 
 private _taskId = "RES" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_RES_Prisoners_task_desc",_nameDest,_displayTime],localize "STR_A3A_Missions_RES_Prisoners_task_header",_markerX],_positionX,false,0,true,"run",true] call BIS_fnc_taskCreate;
-[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _posHouse = [];
 private _countX = 0;
@@ -67,7 +67,7 @@ for "_i" from 0 to _countX do {
 	sleep 1;
 	//if (alive _unit) then {_unit playMove "UnaErcPoslechVelitele1";};
 	_POWS pushBack _unit;
-	[_unit,"prisonerX"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+	[_unit,"prisonerX"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 	[_unit] call FUNCMAIN(reDress);
 };
 
@@ -114,9 +114,9 @@ if (_POWs findIf {alive _x} == -1) then {
 	_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
 	private _hr = ceil((2 * _countX) * _invertedMultiplier);
 	private _resourcesFIA = 100 * _countX*_bonus;
-	[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-	[Occupants, -(_countX * 1.5), 90] remoteExec ["A3A_fnc_addAggression",2];
+	[_hr,_resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[0,5*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+	[Occupants, -(_countX * 1.5), 90] remoteExec [QFUNCMAIN(addAggression),2];
 
 	{
 		[_countX, _x] call FUNCMAIN(addScorePlayer);

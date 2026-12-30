@@ -36,7 +36,7 @@ publicVariable "beamImpactDone";
 
 private _players = allPlayers select {(_x distance2D _impactPosition) < 3000};
 
-[_strikeObject] remoteExec ["A3A_fnc_SUP_orbitalStrikeBeamEffects", _players];
+[_strikeObject] remoteExec [QFUNCMAIN(SUP_orbitalStrikeBeamEffects), _players];
 
 private _beamLight = "#lightpoint" createVehicle (getPos _strikeObject);
 _beamLight setLightBrightness 150;
@@ -47,7 +47,7 @@ _beamLight lightAttachObject [_strikeObject, [0,0,0]];
 waitUntil {sleep 0.1; (getPosATL _strikeObject) select 2 < 10};
 _strikeObject enableSimulation false;
 
-[_strikeObject, _impactPosition] remoteExec ["A3A_fnc_SUP_orbitalStrikeImpactEffects", _players];
+[_strikeObject, _impactPosition] remoteExec [QFUNCMAIN(SUP_orbitalStrikeImpactEffects), _players];
 
 //Impact effects
 private _nearObjects = (ASLToAGL _impactPosition) nearObjects ["Static", 200];

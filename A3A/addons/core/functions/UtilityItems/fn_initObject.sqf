@@ -65,4 +65,4 @@ if ([typeOf _object] call A3A_Logistics_fnc_isLoadable) then {[_object] call A3A
 
 // All other object actions, hopefully
 private _jipKey = "A3A_initObject_" + ((str _object splitString ":") joinString "");
-[_object, _jipKey] remoteExec ["A3A_fnc_initObjectRemote", 0, _jipKey]; 
+[_object, _jipKey] remoteExec [QFUNCMAIN(initObjectRemote), 0, _jipKey]; 

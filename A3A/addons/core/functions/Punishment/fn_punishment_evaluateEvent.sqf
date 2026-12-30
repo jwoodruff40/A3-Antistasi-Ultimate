@@ -24,14 +24,14 @@ Returns:
     <STRING> Either a exemption type or "PROSECUTED".
 
 Examples <OBJECT>:
-    [_instigator, 60, 0.4, _unit] remoteExec ["A3A_fnc_punishment_evaluateEvent",2,false];   // How it should be called from another object.
+    [_instigator, 60, 0.4, _unit] remoteExec [QFUNCMAIN(punishment_evaluateEvent),2,false];   // How it should be called from another object.
     // Unit Tests:
-    [player, 0, 0, objNull] remoteExec ["A3A_fnc_punishment_evaluateEvent",2];          // Test self with no victim
-    [player, 0, 0, cursorObject] remoteExec ["A3A_fnc_punishment_evaluateEvent",2];     // Test self with victim
-    [getPlayerUID player,"forgive"] remoteExec ["A3A_fnc_punishment_release",2];  // Self forgive all sins
+    [player, 0, 0, objNull] remoteExec [QFUNCMAIN(punishment_evaluateEvent),2];          // Test self with no victim
+    [player, 0, 0, cursorObject] remoteExec [QFUNCMAIN(punishment_evaluateEvent),2];     // Test self with victim
+    [getPlayerUID player,"forgive"] remoteExec [QFUNCMAIN(punishment_release),2];  // Self forgive all sins
 
 Examples <ARRAY<OBJECT,OBJECT>>:
-    [[_instigator,_source], 60, 0.4, _unit] remoteExec ["A3A_fnc_punishment_evaluateEvent",2,false]; // How it should be called from an EH.
+    [[_instigator,_source], 60, 0.4, _unit] remoteExec [QFUNCMAIN(punishment_evaluateEvent),2,false]; // How it should be called from an EH.
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -74,12 +74,12 @@ _instigator setVariable ["A3A_FFPun_CD", serverTime + 1, false]; // Local Exec f
 private _victimStats = ["damaged ",["systemPunished",name _victim] select (_victim isKindOf "Man")," "] joinString "";
 _victimStats = [_victimStats,"[",["AI",getPlayerUID _victim] select (isPlayer _victim),"]"] joinString "";
 private _notifyVictim = {
-    if (isPlayer _victim) then {[localize "STR_A3A_punishment_ff_notification", format[localize "STR_A3A_punishment_ff_notification_desc",name _instigator]] remoteExec ["A3A_fnc_customHint", _victim, false];};
+    if (isPlayer _victim) then {[localize "STR_A3A_punishment_ff_notification", format[localize "STR_A3A_punishment_ff_notification_desc",name _instigator]] remoteExec [QFUNCMAIN(customHint), _victim, false];};
 };
 private _notifyInstigator = {
     params ["_exempMessage"];
     private _comradeStats = ["",[localize "STR_A3A_punishment_injured_comrade",name _victim,""] joinString ""] select (_victim isKindOf "Man");
-    [localize "STR_A3A_punishment_ff_notification", [_exempMessage,_comradeStats,_customMessage] joinString "<br/>"] remoteExec ["A3A_fnc_customHint", _instigator, false];
+    [localize "STR_A3A_punishment_ff_notification", [_exempMessage,_comradeStats,_customMessage] joinString "<br/>"] remoteExec [QFUNCMAIN(customHint), _instigator, false];
 };
 private _logPvPHurt = {
     if (!(_victim isKindOf "Man")) exitWith {};

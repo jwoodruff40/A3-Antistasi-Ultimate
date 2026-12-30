@@ -174,7 +174,7 @@ switch (_mode) do
             [localize "STR_antistasi_dialogs_setup_import_export", format [localize "STR_antistasi_dialogs_setup_ie_import_malformed", _errors joinString "<br/>"]] call FUNCMAIN(customHint);
         };
 
-        ["registerSaveData", [_saveDataHM]] remoteExec ["A3A_fnc_setupImportExportDialog", 2];
+        ["registerSaveData", [_saveDataHM]] remoteExec [QFUNCMAIN(setupImportExportDialog), 2];
     };
 
     case ("validateSaveData"):
@@ -285,7 +285,7 @@ switch (_mode) do
     {
         // must run on server so data gets saved in server profile (duh),
         // and in the appropriate namespace, depending on server os (which can be (re: probably is) different from the client)
-        if (!isServer) exitWith { _this remoteExecCall ["A3A_fnc_setupImportExportDialog", 2] };
+        if (!isServer) exitWith { _this remoteExecCall [QFUNCMAIN(setupImportExportDialog), 2] };
 
         _params params ["_saveDataHM"];
         
@@ -309,10 +309,10 @@ switch (_mode) do
 
         // Rebuild the save list and push it to the setup player so the loadgame tab updates immediately
         private _newSaveList = call FUNCMAIN(collectSaveData);
-        ["refreshSaves", [_newSaveList]] remoteExec ["A3A_fnc_setupDialog", A3A_setupPlayer];
+        ["refreshSaves", [_newSaveList]] remoteExec [QFUNCMAIN(setupDialog), A3A_setupPlayer];
 
         // Show success message
-        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_success"] remoteExec ["A3A_fnc_customHint", A3A_setupPlayer];
+        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_success"] remoteExec [QFUNCMAIN(customHint), A3A_setupPlayer];
     };
 
     case ("exportData"):
@@ -342,7 +342,7 @@ switch (_mode) do
         private _allPNSaves = (allVariables profileNamespace) select { (_x find "a3a_savedata_") isNotEqualTo -1 } apply { profileNamespace getVariable _x };
         private _allSaves = _allMPNSaves + _allPNSaves;
 
-        ["saveLBPopulate", [_allSaves]] remoteExec ["A3A_fnc_setupImportExportDialog", A3A_setupPlayer];
+        ["saveLBPopulate", [_allSaves]] remoteExec [QFUNCMAIN(setupImportExportDialog), A3A_setupPlayer];
     };
 
     case ("saveLBPopulate"):

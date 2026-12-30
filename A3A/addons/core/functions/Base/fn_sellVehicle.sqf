@@ -19,11 +19,11 @@ Dependencies:
 
 Example:
 // From a button control:
-action = "if (player == theBoss) then {closeDialog 0; nul = [player,cursorObject] remoteExecCall [""A3A_fnc_sellVehicle"",2]} else {["localize "STR_A3A_Base_sellVehicle_header"", ""Only the Commander can sell vehicles.""] call FUNCMAIN(customHint);};";
+action = "if (player == theBoss) then {closeDialog 0; nul = [player,cursorObject] remoteExecCall ["QFUNCMAIN(sellVehicle)",2]} else {["localize "STR_A3A_Base_sellVehicle_header"", ""Only the Commander can sell vehicles.""] call FUNCMAIN(customHint);};";
 
 // Testing spam:
 for "_i" from 1 to 1000 do {
-    [player,cursorObject] remoteExecCall ["A3A_fnc_sellVehicle",2];
+    [player,cursorObject] remoteExecCall [QFUNCMAIN(sellVehicle),2];
 };
 
 */
@@ -136,7 +136,7 @@ if (_costs == 0) exitWith {
 
 _costs = round (_costs * (1-damage _veh));
 
-[0,_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
+[0,_costs] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 if (_veh in staticsToSave) then {staticsToSave = staticsToSave - [_veh]; publicVariable "staticsToSave"};
 
@@ -144,5 +144,5 @@ if (_veh in staticsToSave) then {staticsToSave = staticsToSave - [_veh]; publicV
 
 if (_veh isKindOf "StaticWeapon") then {deleteVehicle _veh};
 
-[localize "STR_A3A_Base_sellVehicle_header", localize "STR_A3A_Base_sellVehicle_success"] remoteExecCall ["A3A_fnc_customHint",_player];
+[localize "STR_A3A_Base_sellVehicle_header", localize "STR_A3A_Base_sellVehicle_success"] remoteExecCall [QFUNCMAIN(customHint),_player];
 nil;

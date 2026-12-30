@@ -29,7 +29,7 @@ if (_action == "add") then {
 	membersX pushBackUnique _uid;
 	_target setVariable ["eligible", true, true];
 	[localize "STR_A3A_OrgPlayers_membership_header", format [localize "STR_A3A_OrgPlayers_membership_success_add",name _target]] call FUNCMAIN(customHint);
-	[localize "STR_A3A_OrgPlayers_membership_header", localize "STR_A3A_OrgPlayers_membership_success_add_target"] remoteExec ["A3A_fnc_customHint", _target];
+	[localize "STR_A3A_OrgPlayers_membership_header", localize "STR_A3A_OrgPlayers_membership_success_add_target"] remoteExec [QFUNCMAIN(customHint), _target];
 } else {
 	membersX = membersX - [_uid];
 	[localize "STR_A3A_OrgPlayers_membership_header", format [localize "STR_A3A_OrgPlayers_membership_success_remove",name _target]] call FUNCMAIN(customHint);

@@ -155,7 +155,7 @@ private _taskId = "RIV_ATT" + str A3A_taskCount;
     "kill",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RIV_ATT", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RIV_ATT", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {sleep 1; (call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_targetPos, distanceSPWN1, distanceSPWN1] isNotEqualTo [] || {dateToNumber date > _dateLimitNum}};
 
@@ -588,7 +588,7 @@ switch(true) do {
     case (!alive _target): {
         Info("Cell leader has died, success.");
         [_taskId, "RIV_ATT", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-        [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0, 1500] remoteExec [QFUNCMAIN(resourcesFIA),2];
         { 
             [50,_x] call FUNCMAIN(addScorePlayer);
             [800,_x] call FUNCMAIN(addMoneyPlayer);

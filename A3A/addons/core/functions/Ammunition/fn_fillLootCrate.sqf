@@ -15,7 +15,7 @@ params [
 
 if (!isServer && hasInterface) exitWith {
 	Error("fillLootCrate was not called on the server? Recalling on server");
-	_this remoteExec ["A3A_fnc_fillLootCrate", 2];
+	_this remoteExec [QFUNCMAIN(fillLootCrate), 2];
 };
 
 if (isNil "A3U_forbiddenItems") then {

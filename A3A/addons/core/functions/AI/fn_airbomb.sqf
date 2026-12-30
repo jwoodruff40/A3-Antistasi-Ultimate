@@ -103,7 +103,7 @@ if (_bombType isEqualTo "CHEMICAL") then {
                         _bombPos = getPosATL _bomb;
                         sleep 0.1;
                     };
-                    [_bombPos] remoteExec ["A3A_fnc_napalm",2];
+                    [_bombPos] remoteExec [QFUNCMAIN(napalm),2];
                 };
             };
         };

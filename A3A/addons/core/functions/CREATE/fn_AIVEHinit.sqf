@@ -119,13 +119,13 @@ if ((_veh isKindOf  "LandVehicle") || (_veh isKindOf  "Ship")) then {
 		waitUntil { sleep 0.1; !isNil "serverInitDone" };
 		params ["_veh", "_flagAction"];
 		
-		[_veh, _flagAction] remoteExec ["A3A_fnc_flagAction", [teamPlayer, civilian], _veh];
+		[_veh, _flagAction] remoteExec [QFUNCMAIN(flagAction), [teamPlayer, civilian], _veh];
 		
 		if (locked _veh >= 2) exitWith {};
 		private _isUAV = unitIsUAV _veh; // ! HR Garage force-crews all rebel UAVs, so call unlockStatic to update staticsToFlip and available vehicle actions appropriately
 		private _saved = _veh in staticsToSave;
 		private _flipped = _veh in staticsToFlip;
-		_veh call ([A3A_fnc_lockStatic, A3A_fnc_unlockStatic] select (_isUAV || {_saved && {XOR(A3U_enableVehiclesForAI,_flipped)}}));
+		_veh call ([FUNCMAIN(lockStatic), FUNCMAIN(unlockStatic)] select (_isUAV || {_saved && {XOR(A3U_enableVehiclesForAI,_flipped)}}));
 
 		// add *all* rebel vehicles to staticsToSave since we don't have an appropriate rebelVehicles var
 		// only vehicles in staticsToSave AND near a rebel marker will actually be saved during the save loop
@@ -172,7 +172,7 @@ if (_side == Invaders || _side == Occupants) then {
 
 		// Add 1/3 cost to recent casualties list on server
 		private _vehCost = A3A_vehicleResourceCosts getOrDefault [typeOf _veh, 0];
-		[_veh getVariable "ownerSide", getPos _veh, _vehCost/3, _source] remoteExec ["A3A_fnc_addRecentDamage", 2];
+		[_veh getVariable "ownerSide", getPos _veh, _vehCost/3, _source] remoteExec [QFUNCMAIN(addRecentDamage), 2];
 
 		// Attempt to call for support if there's a crew. Assume local, should be true
 		if !(isNull group _veh) then { [group _veh, _source] spawn FUNCMAIN(callForSupport) };
@@ -212,7 +212,7 @@ if(isNumber (configFile >> "CfgVehicles" >> _typeX >> "artilleryScanner") && {(g
 		[_veh] call FUNCMAIN(addArtilleryTrailEH);
 	};
 	// Redundant with support system?
-	//[_veh] remoteExec ["A3A_fnc_addArtilleryDetectionEH", 2];
+	//[_veh] remoteExec [QFUNCMAIN(addArtilleryDetectionEH), 2];
 };
 
 // EH behaviour:
@@ -275,7 +275,7 @@ if(([_veh] call A3A_Logistics_fnc_getVehCapacity) > 1) then {
 
 // Handler for refunding vehicles after cleanup
 if (A3A_vehicleResourceCosts getOrDefault [typeOf _veh, 0] > 0) then {
-	_veh addEventHandler ["Deleted", A3A_fnc_vehicleDeletedEH];
+	_veh addEventHandler ["Deleted", FUNCMAIN(vehicleDeletedEH)];
 };
 
 

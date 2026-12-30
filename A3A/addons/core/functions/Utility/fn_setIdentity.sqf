@@ -39,8 +39,8 @@ _identity set ["firstName", _firstName];
 _identity set ["lastName", _lastName];
 
 private _JIPID = "identity_" + netId _unit;
-[_JIPID, _unit, _identity] remoteExec ["A3A_fnc_setIdentityLocal", 0, _JIPID];
-// ([_JIPID] + _this) remoteExec ["A3A_fnc_setIdentityLocal", 0, _JIPID];
+[_JIPID, _unit, _identity] remoteExec [QFUNCMAIN(setIdentityLocal), 0, _JIPID];
+// ([_JIPID] + _this) remoteExec [QFUNCMAIN(setIdentityLocal), 0, _JIPID];
 
 // This won't be 100% reliable because it's only installed locally, but it'll avoid remoteExec spam on connection
 _unit addEventHandler ["Deleted", {

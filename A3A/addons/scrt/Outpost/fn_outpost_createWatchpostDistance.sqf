@@ -40,7 +40,7 @@ if (units _groupX findIf {alive _x} == -1) then {
 	watchpostsFIA = watchpostsFIA - [_markerX]; publicVariable "watchpostsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_watchpost_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };

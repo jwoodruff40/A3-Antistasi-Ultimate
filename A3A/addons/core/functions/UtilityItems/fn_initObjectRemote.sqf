@@ -36,7 +36,7 @@ private _flags = (A3A_utilityItemHM get typeOf _object) # 4;
 if ("move" in _flags) then {
     _object addAction [
         localize "STR_A3A_carryObject",
-        A3A_fnc_carryItem,
+        FUNCMAIN(carryItem),
         _object, 1.5, true, true, "",
         "!(call FUNCMAIN(isCarrying)) and (isNull objectParent _this)
             and (isNull attachedTo _originalTarget)", 8

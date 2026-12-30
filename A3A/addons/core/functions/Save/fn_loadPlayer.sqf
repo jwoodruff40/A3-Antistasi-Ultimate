@@ -43,7 +43,7 @@ if (isNil { _playerHM get "pluginsData" }) then {
 
 [CBA_EVENT_CLIENT_PLAYER_LOAD, [_playerHM get "pluginsData"], owner _unit] call FUNCMAIN(triggerOwnerEvent);
 
-[] remoteExec ["A3A_fnc_statistics", _unit];
+[] remoteExec [QFUNCMAIN(statistics), _unit];
 _unit setVariable ["canSave", true, true];
 
 Info_5("Player %1: Score %2, rank %3, money %4, garage count %5",_playerId,_score,_rank,_money,count _garage);

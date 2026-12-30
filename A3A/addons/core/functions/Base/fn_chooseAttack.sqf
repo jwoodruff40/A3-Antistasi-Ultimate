@@ -112,7 +112,7 @@ if (_targetMrk in citiesX) exitWith {
         // Supply convoy, unsimulated
         Info_2("Sending supply convoy from %1 to %2",_originMrk,_targetMrk);
         [-200, _side, "attack"] call FUNCMAIN(addEnemyResources);
-        [[_targetMrk, _originMrk, "Supplies", "attack"],"A3A_fnc_convoy"] call FUNCMAIN(scheduler);
+        [[_targetMrk, _originMrk, "Supplies", "attack"],QFUNCMAIN(convoy)] call FUNCMAIN(scheduler);
     };
     Info_3("Resources for: %1. | Attack: %2 | Defence: %3 |",_side,_resourcesAttackSide,_resourcesDefenceSide);
     true;

@@ -113,7 +113,7 @@ private _intelSize = switch (true) do {
 	case (!_isComputer): { "Intel_Encrypted" };
 	default { "Intel_Large" };	// isLarge and isComputer
 };
-[_intel, _intelSize] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_intel];
+[_intel, _intelSize] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_intel];
 
 if (_isLarge && {_isComputer}) then {
 	//Place light on laptop

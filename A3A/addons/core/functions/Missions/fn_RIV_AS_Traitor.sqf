@@ -91,7 +91,7 @@ private _taskId = "AS" + str A3A_taskCount;
 	"run",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 sleep 15;
 _traitor allowDamage true;
@@ -213,7 +213,7 @@ if (!alive _traitor) then {
 	[20*_factor, (100/baseRivalsDecay)] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
 	[10*_factor] remoteExecCall ["SCRT_fnc_rivals_addProgressToRivalsLocationReveal", 2];
 
-	[0,300 * _factor] remoteExec ["A3A_fnc_resourcesFIA",2];
+	[0,300 * _factor] remoteExec [QFUNCMAIN(resourcesFIA),2];
 	{
 		[300 * _factor,_x] call FUNCMAIN(addMoneyPlayer);
 		[15 * _factor,_x] call FUNCMAIN(addScorePlayer);
@@ -226,7 +226,7 @@ if (!alive _traitor) then {
 	if (dateToNumber date > _dateLimitNum) then {
 		private _hrT = server getVariable "hr";
 		private _resourcesFIAT = server getVariable "resourcesFIA";
-		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec [QFUNCMAIN(resourcesFIA),2];
 		[-10*_factor, 90] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
 		{ A3A_curHQInfoInv = A3A_curHQInfoInv + 0.25 + random 0.5 } remoteExecCall ["call", 2];
 	};

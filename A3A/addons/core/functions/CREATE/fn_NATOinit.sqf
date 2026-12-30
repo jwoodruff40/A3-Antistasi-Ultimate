@@ -85,9 +85,9 @@ else
 };
 
 // Install event handlers for the unit
-_unit addEventHandler ["HandleDamage", A3A_fnc_handleDamageAAF];
-_unit addEventHandler ["Killed", A3A_fnc_enemyUnitKilledEH];
-_unit addEventHandler ["Deleted", A3A_fnc_enemyUnitDeletedEH];
+_unit addEventHandler ["HandleDamage", FUNCMAIN(handleDamageAAF)];
+_unit addEventHandler ["Killed", FUNCMAIN(enemyUnitKilledEH)];
+_unit addEventHandler ["Deleted", FUNCMAIN(enemyUnitDeletedEH)];
 
 
 //Calculates the skill of the given unit

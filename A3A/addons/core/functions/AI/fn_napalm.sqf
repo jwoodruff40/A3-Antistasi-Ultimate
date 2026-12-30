@@ -14,12 +14,12 @@ Environment: Scheduled
 Public: Yes.
 
 Example:
-    [screenToWorld [0.5,0.5]] remoteExec  ["A3A_fnc_napalm",2];  // Spawn napalm fire and damage at the terrain position you are looking at.
+    [screenToWorld [0.5,0.5]] remoteExec  [QFUNCMAIN(napalm),2];  // Spawn napalm fire and damage at the terrain position you are looking at.
 
     [screenToWorld [0.5,0.5]] spawn {   // 5 second delay
         params ["_pos"];
         uiSleep 5;
-        [_pos] remoteExec ["A3A_fnc_napalm",2];
+        [_pos] remoteExec [QFUNCMAIN(napalm),2];
     };
 
     dev_napalmGo = 0;                   // Step 1: Init signal
@@ -30,7 +30,7 @@ Example:
             ((dev_napalmGo +5) > serverTime)
         };
         uiSleep random 3;
-        [_pos] remoteExec ["A3A_fnc_napalm",2];
+        [_pos] remoteExec [QFUNCMAIN(napalm),2];
     };
     dev_napalmGo = serverTime;          // Step 3: Detonate and trigger signal
 */
@@ -86,7 +86,7 @@ while {_endTime > serverTime && !([_cancellationTokenUUID] call _fnc_cancelReque
         };    // Per napalm as every effect needs to be rendered.
         { _storageNamespace setVariable [getPlayerUID _x, true]; } forEach _allRenderers;
     };
-    [_pos, _startTime,_cancellationTokenUUID] remoteExec["A3A_fnc_napalmParticles", _allRenderers];
+    [_pos, _startTime,_cancellationTokenUUID] remoteExec[QFUNCMAIN(napalmParticles), _allRenderers];
 
 
     // Damage
@@ -101,7 +101,7 @@ while {_endTime > serverTime && !([_cancellationTokenUUID] call _fnc_cancelReque
     {
         private _owner = owner _x;
         if (_owner isEqualTo 0) then { _owner = 2; };
-        [_x, true,_cancellationTokenUUID] remoteExecCall ["A3A_fnc_napalmDamage",_owner];
+        [_x, true,_cancellationTokenUUID] remoteExecCall [QFUNCMAIN(napalmDamage),_owner];
     } forEach _victims;
 
     uiSleep 5;

@@ -73,14 +73,14 @@ private _buildings = _positionX nearObjects ["house",_size];
 
 if (isNil "_buildings" || {count _buildings < 0}) exitWith {
     Error("Problems with city buildings, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _capableBuildings = _buildings select {([_x] call BIS_fnc_buildingPositions) isNotEqualTo [] && {!(isObjectHidden _x)}};
 
 if (isNil "_capableBuildings" || {count _capableBuildings < 0}) exitWith {
     Error("Problems with city buildings, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _informerBuilding = selectRandom _capableBuildings;
@@ -102,7 +102,7 @@ _informer allowFleeing 0;
 removeAllWeapons _informer;
 removeAllAssignedItems _informer;
 
-[_informer,"refugee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_informer];
+[_informer,"refugee"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_informer];
 _informer playMoveNow "ApanPknlMstpSnonWnonDnon_G01";
 
 private _searchHeliClass =  if (_difficulty) then {
@@ -170,7 +170,7 @@ private _taskId = "RES" + str A3A_taskCount;
     "danger",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 Info("Informer has spawned, waiting until players will be close to the city");
 
@@ -269,7 +269,7 @@ deleteMarkerLocal _marker2;
 
 if (_earlyEscape) exitWith {
     Error("Problems with road positions, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 Info("Roadblocks have spawned.");
@@ -385,37 +385,37 @@ switch(true) do {
     case (dateToNumber date > _dateLimitNum): {
         Info("Time is out, fail.");
 
-        [_side, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
+        [_side, -10, 60] remoteExec [QFUNCMAIN(addAggression),2];
         [_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
 
-        [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+        [5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
-        [-900, _side] remoteExec ["A3A_fnc_timingCA",2];
+        [-900, _side] remoteExec [QFUNCMAIN(timingCA),2];
         [-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     };
     case (!alive _informer): {
         Info("Informer died, fail.");
 
-        [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+        [5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
-        [_side, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
+        [_side, -10, 60] remoteExec [QFUNCMAIN(addAggression),2];
         [_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
         
-        [-900, _side] remoteExec ["A3A_fnc_timingCA",2];
+        [-900, _side] remoteExec [QFUNCMAIN(timingCA),2];
         [-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     };
     case (alive _informer && {(_informer distance2D (getMarkerPos "Synd_HQ") < 25)}): {
         Info("Informer survived and arrived to HQ, success.");
         [_taskId, "RES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
-        [0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-        [1, 0] remoteExec ["A3A_fnc_resourcesFIA",2];
-        [1800, _side] remoteExec ["A3A_fnc_timingCA",2];
+        [0,5*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+        [1, 0] remoteExec [QFUNCMAIN(resourcesFIA),2];
+        [1800, _side] remoteExec [QFUNCMAIN(timingCA),2];
 
         if (_difficulty) then {
-            ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+            ["Large", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
         } else {
-            ["Medium", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+            ["Medium", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
         };
 
         { 

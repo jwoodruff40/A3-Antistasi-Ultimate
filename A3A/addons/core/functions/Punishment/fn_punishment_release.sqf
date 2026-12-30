@@ -20,7 +20,7 @@ Returns:
 	<BOOLEAN> true if it hasn't crashed; false if invalid params; nil if it has crashed.
 
 Examples:
-	[_UID,"forgive"] remoteExecCall ["A3A_fnc_punishment_release",2]; // Forgive all sins and release from Ocean Gulag.
+	[_UID,"forgive"] remoteExecCall [QFUNCMAIN(punishment_release),2]; // Forgive all sins and release from Ocean Gulag.
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -40,7 +40,7 @@ private _detainee = _varspace getVariable ["player",objNull];
 private _playerStats = format["Player: %1 [%2]", _name, _UID];
 
 private _releaseFromSentence = {
-	[_name] remoteExecCall ["A3A_fnc_punishment_removeActionForgive",0,false];
+	[_name] remoteExecCall [QFUNCMAIN(punishment_removeActionForgive),0,false];
 	[_UID,"remove"] call FUNCMAIN(punishment_oceanGulag);
 };
 private _forgiveStats = {
@@ -56,7 +56,7 @@ switch (_source) do {
 		call _releaseFromSentence;
         Info_1("RELEASE | %1",_playerStats);
 		if (isPlayer _detainee) then {
-			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_enough"] remoteExecCall ["A3A_fnc_customHint", _detainee, false];
+			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_enough"] remoteExecCall [QFUNCMAIN(customHint), _detainee, false];
 		};
 		true;
 	};
@@ -65,7 +65,7 @@ switch (_source) do {
 		call _releaseFromSentence;
         Info_1("FORGIVE | %1",_playerStats);
 		if (isPlayer _detainee) then {
-			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_admin_forgive"] remoteExecCall ["A3A_fnc_customHint", _detainee, false];
+			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_admin_forgive"] remoteExecCall [QFUNCMAIN(customHint), _detainee, false];
 		};
 		true;
 	};

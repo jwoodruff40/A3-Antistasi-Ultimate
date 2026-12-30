@@ -47,7 +47,7 @@ while {true} do {
 private _heliPool = (_faction get "vehiclesHelisLight") + (_faction get "vehiclesHelisTransport") + (_faction get "vehiclesHelisAttack") + (_faction get "vehiclesHelisLightAttack");
 private _typeVehH = selectRandom (_heliPool select {_x isKindOf "Helicopter"});
 if (isNil "_typeVehH") exitWith {
-    ["DES"] remoteExecCall ["A3A_fnc_missionRequest",2];
+    ["DES"] remoteExecCall [QFUNCMAIN(missionRequest),2];
     Error("No aircrafts in arrays vehiclesHelisLight, vehiclesHelisTransport or vehiclesHelisAttack. Reselecting DES mission");
 };
 private _isAttackHeli = _typeVehH in ((_faction get "vehiclesHelisAttack") + (_faction get "vehiclesHelisLightAttack"));
@@ -108,7 +108,7 @@ private _taskId = "DES" + str A3A_taskCount;
     [teamPlayer,civilian],
     _taskId,
     [format [localize "STR_A3A_Missions_DES_Heli_task_desc",_faction get "name", _location, _displayTime],localize "STR_A3A_Missions_DES_Heli_task_header",_taskMrk],_posCrashMrk,false,0,true,"Destroy",true] call BIS_fnc_taskCreate;
-[_taskId, "DES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "DES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 ////////////////
 //convoy spawn//
@@ -360,21 +360,21 @@ if ((not alive _heli) || (_heli distance (getMarkerPos respawnTeamPlayer) < 100)
         Debug_1("%1 was captured",_heli);
     };
     [_taskId, "DES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-    [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[1800*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+    [0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[1800*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 	{ 
         [20*_bonus,_x] call FUNCMAIN(addScorePlayer);
         [300*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
     } forEach (call SCRT_fnc_misc_getRebelPlayers);
 	[20*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     [200*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
-    if (_isAttackHeli) then {[600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2]};
+    if (_isAttackHeli) then {[600*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2]};
 } else {
     Debug_2("%1 was successfully recovered by %2, mission failed",_heli,_sideX);
     [_taskId, "DES", "FAILED"] call FUNCMAIN(taskSetState);
-    [-600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+    [-600*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
     [-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
-    if (_isAttackHeli) then {[-600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2]};
+    if (_isAttackHeli) then {[-600*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2]};
 };
 Info("Downed Heli mission completed");
 ////////////

@@ -30,7 +30,7 @@ private _logLine = if (_level >= 1 && {_level <= 4}) then {
 if (isNil "blockServerLogging" && _toServer && !isServer) then {
 	// Tag remote log lines with player. HCs return hc, hc_1, hc_2 etc
 	_logLine = _logLine + " | Client: "+str player+" ["+str clientOwner+"]";
-	_logLine remoteExec ["A3A_fnc_localLog", 2];
+	_logLine remoteExec [QFUNCMAIN(localLog), 2];
 } else {
 	diag_log text _logLine;
 };

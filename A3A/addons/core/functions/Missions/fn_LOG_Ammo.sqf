@@ -26,7 +26,7 @@ if (_pos isEqualTo []) then {_pos = position _road};
 
 private _taskId = "LOG" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_LOG_Ammo_task_desc",_nameDest,_displayTime],localize "STR_A3A_Missions_LOG_Ammo_task_header",_markerX],_pos,false,0,true,"rearm",true] call BIS_fnc_taskCreate;
-[_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {sleep 1;(dateToNumber date > _dateLimitNum) or {(spawner getVariable _markerX != 2 and (sidesX getVariable [_markerX,sideUnknown] != teamPlayer))}};
 private _bonus = [1, 2] select (_difficultX);
@@ -79,14 +79,14 @@ if ((spawner getVariable _markerX != 2) and (sidesX getVariable [_markerX,sideUn
 
 	if (dateToNumber date > _dateLimitNum) then {
 		[_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
-		[-1200*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+		[-1200*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 		[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 	};
 	if (!alive _truckX or {(call _fnc_truckReturnedToBase)}) then {
 
 			[_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
-			[0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
-			[1200*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+			[0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
+			[1200*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 			{
 				[15 * _bonus,_x] call FUNCMAIN(addScorePlayer);
     			[300 * _bonus,_x] call FUNCMAIN(addMoneyPlayer);
@@ -96,7 +96,7 @@ if ((spawner getVariable _markerX != 2) and (sidesX getVariable [_markerX,sideUn
 		};
 } else {
 	[_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
-	[-1200*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+	[-1200*_bonus, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 	[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 };
 

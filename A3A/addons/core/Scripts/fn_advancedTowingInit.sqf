@@ -370,7 +370,7 @@ SA_Attach_Tow_Ropes = {
 				private _driver = driver _cargo;
 				moveOut _driver;
 				if (isPlayer _driver) then {
-					[localize "STR_antistasi_actions_towing_hint_header", localize "STR_antistasi_actions_driver_towing_notification_hint"] remoteExec ["A3A_fnc_customHint", _driver];
+					[localize "STR_antistasi_actions_towing_hint_header", localize "STR_antistasi_actions_driver_towing_notification_hint"] remoteExec [QFUNCMAIN(customHint), _driver];
 				};
 				[_cargo, true] remoteExec ["lockDriver", _cargo];
 				[_cargo, _cargoHitch, [0,0,-1]] ropeAttachTo (_towRopes select 0);
@@ -395,7 +395,7 @@ SA_Attach_Tow_Ropes = {
 
 			// capture empty vehicles when attached
 			if (crew _cargo isEqualTo []) then {
-				[_cargo, side group _player, true] remoteExec ["A3A_fnc_vehKilledOrCaptured", 2];
+				[_cargo, side group _player, true] remoteExec [QFUNCMAIN(vehKilledOrCaptured), 2];
 			};
 		};
 	} else {

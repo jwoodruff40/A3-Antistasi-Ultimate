@@ -92,7 +92,7 @@ if (_landCount > 0) then
         _crewGroups append _data#2;
         _cargoGroups append _data#3;
 
-        [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_2("Spawn performed: Ground vehicles %1 from %2",_data#1 apply {typeOf _x},_landBase);
 
@@ -105,7 +105,7 @@ if (_landCount > 0) then
 
 // Show setup call now that we know the delay time
 if (!isNil "_attackType") then {
-    [_reveal, _side, _attackType, _targPos, _delay] remoteExec ["A3A_fnc_showInterceptedSetupCall", 2];
+    [_reveal, _side, _attackType, _targPos, _delay] remoteExec [QFUNCMAIN(showInterceptedSetupCall), 2];
 };
 
 // Now we delay to synchronize with ground vehicle arrival
@@ -139,7 +139,7 @@ if (_airBase != "" && !(_isPolice)) then
         _vehicles append _data#1;
         _crewGroups append _data#2;
         _cargoGroups append _data#3;
-        [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_1("Spawn performed: Orbital vehicles %1",_data#1 apply {typeOf _x});
     } else {
@@ -148,7 +148,7 @@ if (_airBase != "" && !(_isPolice)) then
         _vehicles append _data#1;
         _crewGroups append _data#2;
         _cargoGroups append _data#3;
-        [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_1("Spawn performed: Air vehicles %1",_data#1 apply {typeOf _x});
     };

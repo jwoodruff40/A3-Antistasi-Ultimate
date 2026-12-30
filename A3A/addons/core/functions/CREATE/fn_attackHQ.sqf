@@ -38,7 +38,7 @@ private _taskId = "DEF_HQ" + str A3A_taskCount;
     true
 ] call BIS_fnc_taskCreate;
 
-[_taskId, "DEF_HQ", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "DEF_HQ", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 
 // Send in a UAV. Add half a vehicle if they're unavailable
@@ -104,7 +104,7 @@ if (!alive _origPetros) then {
 } else {
     [_taskId, "DEF_HQ", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     if (_targPos distance markerPos respawnTeamPlayer < 500) then {			// assume we fought it out?
-        [_side, 10, 60] remoteExec ["A3A_fnc_addAggression",2];
+        [_side, 10, 60] remoteExec [QFUNCMAIN(addAggression),2];
     };
     {
         [round (5*tierWar), _x] call FUNCMAIN(addScorePlayer);

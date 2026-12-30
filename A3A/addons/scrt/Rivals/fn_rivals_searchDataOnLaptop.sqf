@@ -79,7 +79,7 @@ _caller setVariable ["cancelLaptopSearch", nil];
 if(_wasCancelled) exitWith {
     [(localize "STR_millaptop_cancel_header"), (localize "STR_millaptop_cancel_description")] call FUNCMAIN(customHint);
     _caller setVariable ["laptopSearchDone", nil];
-    [_laptop, "Intel_Rivals_Laptop"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_laptop];
+    [_laptop, "Intel_Rivals_Laptop"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_laptop];
 };
 
 _laptop setObjectTextureGlobal [1, QPATHTOFOLDER(Pictures\Intel\laptop_data.paa)];

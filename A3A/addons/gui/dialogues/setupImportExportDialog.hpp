@@ -150,7 +150,7 @@ class A3A_SetupImportExportDialog
                     y = QUOTE(8 * GRID_H);
                     w = QUOTE(46 * GRID_W);
                     h = QUOTE(80 * GRID_H);
-                    onLoad = "['getSavesFromServer', []] remoteExec ['A3A_fnc_setupImportExportDialog', 2]";
+                    onLoad = "['getSavesFromServer', []] remoteExec [QFUNCMAIN(setupImportExportDialog), 2]";
                     onLBSelChanged = "['saveLBSelChanged', _this] spawn FUNCMAIN(setupImportExportDialog)";
                 };
             };
@@ -184,7 +184,7 @@ class A3A_SetupImportExportParamsDialog : A3A_SetupImportExportDialog {
             class Controls : Controls {
                 class ImportButton : ImportButton {
                     tooltip = "$STR_antistasi_dialogs_setup_ie_import_params_tooltip";
-                    onButtonClick = "['importParamData'] remoteExecCall ['A3A_fnc_setupImportExportDialog', 2]";
+                    onButtonClick = "['importParamData'] remoteExecCall [QFUNCMAIN(setupImportExportDialog), 2]";
                 };
                 class ExportButton : ExportButton {
                     tooltip = "$STR_antistasi_dialogs_setup_ie_export_params_tooltip";

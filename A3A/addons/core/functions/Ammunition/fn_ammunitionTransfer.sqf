@@ -150,11 +150,11 @@ if (_destinationX == boxX) then {
 	private _updated = [] call FUNCMAIN(arsenalManage);
 	if (_updated != "") then {
 		_updated = format [localize "STR_hints_arsenal_transfer_updated", _updated];
-		[petros,"income",_updated] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[petros,"income",_updated] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	};
 } else {
 	if (!isNull driver _destinationX) then {
-		[petros,"hint",localize "STR_hints_arsenal_transfer_success", localize "STR_hints_arsenal_transfer_header"] remoteExec ["A3A_fnc_commsMP",driver _destinationX];
+		[petros,"hint",localize "STR_hints_arsenal_transfer_success", localize "STR_hints_arsenal_transfer_header"] remoteExec [QFUNCMAIN(commsMP),driver _destinationX];
 	};
 };
 

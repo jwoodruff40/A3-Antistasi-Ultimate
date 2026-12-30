@@ -104,7 +104,7 @@ private _specOpsArray = if (_difficult) then {selectRandom (_faction get "groupS
 private _infantrySquadArray = selectRandom ([_faction, "groupsTierMedium"] call SCRT_fnc_unit_flattenTier);
 
 if (isNil "_reconVehicleClass" || {isNil "_cargoTruckClass"} || {isNil "_specOpsArray"}) exitWith {
-	["LOG"] remoteExec ["A3A_fnc_missionRequest",2];
+	["LOG"] remoteExec [QFUNCMAIN(missionRequest),2];
     Error("Problems with faction template, rerequesting new logistics mission.");
 };
 
@@ -155,7 +155,7 @@ private _rebelTaskText = format [
     "land",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 ///checking if players reached minimum distance to start vfx or if time limit has passed
 private _missionStart = serverTime;
@@ -451,7 +451,7 @@ if (!isNil "traderMarker") then { //checking if trader is spawned
         "whiteboard",
         true
     ] call BIS_fnc_taskCreate;
-    [_taskId2, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+    [_taskId2, "LOG", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 };
 
 if (!isNil "traderMarker") then { // check if trader is present
@@ -806,12 +806,12 @@ switch(true) do
         [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
         [_taskId2, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
 
-        [-900, _sideX] remoteExec ["A3A_fnc_timingCA",2]; // isn't this function running on the server? Might aswell just turn the remoteExecs to call/spawn
+        [-900, _sideX] remoteExec [QFUNCMAIN(timingCA),2]; // isn't this function running on the server? Might aswell just turn the remoteExecs to call/spawn
         [-10,theBoss] call FUNCMAIN(addScorePlayer);
         if (dateToNumber date > _dateLimitNum) then {
             private _hrT = server getVariable "hr";
             private _resourcesFIAT = server getVariable "resourcesFIA";
-            [-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec ["A3A_fnc_resourcesFIA",2];
+            [-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec [QFUNCMAIN(resourcesFIA),2];
             [-10, 90] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
             { A3A_curHQInfoInv = A3A_curHQInfoInv + 0.25 + random 0.5 } remoteExecCall ["call", 2];
 	    }; //If players fail, enemy will get location of the HQ
@@ -821,7 +821,7 @@ switch(true) do
         Info("Box has been destroyed, mission canceled.");
         [_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
         [_taskId2, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
-        [-300, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [-300, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
     };
     case(_box distance (getMarkerPos respawnTeamPlayer) < 50):
     {
@@ -829,8 +829,8 @@ switch(true) do
         [_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
         [_taskId2, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
 
-        [0, 600] remoteExec ["A3A_fnc_resourcesFIA",2];
-        [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [0, 600] remoteExec [QFUNCMAIN(resourcesFIA),2];
+        [1800, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 
         { 
             [20*_bonus,_x] call FUNCMAIN(addScorePlayer);
@@ -839,7 +839,7 @@ switch(true) do
 
         [10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
         [250*_bonus,theBoss,true] call FUNCMAIN(addMoneyPlayer);
-        ["Large", _sideX] remoteExec ["A3A_fnc_selectIntel", 2];
+        ["Large", _sideX] remoteExec [QFUNCMAIN(selectIntel), 2];
 
         for "_i" from 0 to 3 do {
             [(position _box), 6000, 1200, false] spawn SCRT_fnc_common_recon;
@@ -861,8 +861,8 @@ switch(true) do
         [_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
         [_taskId2, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
-        [0, 1200] remoteExec ["A3A_fnc_resourcesFIA",2];
-        [3600, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        [0, 1200] remoteExec [QFUNCMAIN(resourcesFIA),2];
+        [3600, _sideX] remoteExec [QFUNCMAIN(timingCA),2];
 
         { 
             [30*_bonus,_x] call FUNCMAIN(addScorePlayer);

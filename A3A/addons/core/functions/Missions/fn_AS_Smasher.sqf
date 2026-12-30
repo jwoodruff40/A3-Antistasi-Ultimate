@@ -14,13 +14,13 @@ private _faction = Faction(_sideX);
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
 
 if !(_civNonHuman) exitWith {
-	["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+	["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
     Info("Current civ faction is not non-human. Rerolling");
 };
 
 private _hasZAC = ["WBK_ZombieCreatures"] call A3U_fnc_hasAddon;
 if (_hasZAC isEqualTo false) exitWith {
-	["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+	["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
     Info("WBK Z&C is not present. Rerolling");
 };
 
@@ -50,7 +50,7 @@ private _taskId = "AS" + str A3A_taskCount;
 	"Kill",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 // Wait until players are close enough to the city, the idea being that they will see the SF groups fighting the smasher (+ helps perf)
 waitUntil {
@@ -133,16 +133,16 @@ if (dateToNumber date > _dateLimitNum) then {
 	[_taskId, "AS", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 
 	if (_difficultX) then {
-		[0, 3000] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0, 30, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0, 3000] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0, 30, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
 		{ 
 			[80, _x] call FUNCMAIN(addScorePlayer);
 			[2000, _x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 	} else {
-		[0, 1000] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0, 20, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0, 1000] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0, 20, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
 		{ 
 			[40, _x] call FUNCMAIN(addScorePlayer);

@@ -189,7 +189,7 @@ if ((not(_markerX in forcedSpawn)) and (_positionTel distance (getMarkerPos _mar
 	};
 
 _textX = format [localize "STR_chats_mortar_barrage", mapGridPosition _positionTel, round _rounds];
-[theBoss,"sideChat",_textX] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+[theBoss,"sideChat",_textX] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 
 if (_typeArty == "BARRAGE") then
 	{
@@ -203,15 +203,15 @@ if (_typeArty == "BARRAGE") then
 	_eta = (_artyArrayDef1 select 0) getArtilleryETA [_positionTel, ((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0)];
 	_timeX = time + _eta;
 	_textX = format [localize "STR_chats_mortar_barrage_confirm",round _eta];
-	[_fdc,"sideChat",_textX]remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",_textX]remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	[_timeX, _fdc] spawn
 		{
 		params ["_timeX", "_fdc"];
-		[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 		waitUntil {sleep 1; time > (_timeX - 5)}; // splash over (warning) 5s before ETA
-		[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 		waitUntil {sleep 1; time > (_timeX + 5)}; // getArtilleryETA usually seems to underestimate impact time
-		[player,"sideChat",localize "STR_chats_splash_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[player,"sideChat",localize "STR_chats_splash_out"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 		};
 	}
 else
@@ -224,7 +224,7 @@ else
         Error_4("Params: %1,%2,%3,%4",_artyArrayDef1 select 0,_positionTel,((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0),(_artyArrayDef1 select 0) getArtilleryETA ARTILLERY_ERROR_INFORMATION);
     };
 	_textX = format [localize "STR_chats_mortar_barrage_confirm",round _eta,_roundsMax - _rounds];
-	[_fdc,"sideChat",_textX] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",_textX] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	};
 
 _pos = _positionTel getPos [random 10, random 360];
@@ -236,8 +236,8 @@ for "_i" from 0 to (count _artyArrayDef1) - 1 do
 		_piece = _artyArrayDef1 select _i;
 		_countX = _artyRoundsArr1 select _i;
 		
-		[_fdc,"sideChat",localize "STR_chats_shot_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-		[] spawn { sleep 1; [player,"sideChat",localize "STR_chats_shot_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]] };
+		[_fdc,"sideChat",localize "STR_chats_shot_over"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
+		[] spawn { sleep 1; [player,"sideChat",localize "STR_chats_shot_out"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]] };
 
 		if (_countX >= _rounds) then
 			{
@@ -279,11 +279,11 @@ for "_i" from 0 to (count _artyArrayDef1) - 1 do
 
 if (_typeArty != "BARRAGE") then
 	{
-	[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	waitUntil {sleep 1; time > (_timeX - 5)}; // splash over (warning) 5s before ETA
-	[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	waitUntil {sleep 1; time > (_timeX + 5)}; // getArtilleryETA usually seems to underestimate impact time
-	[player,"sideChat",localize "STR_chats_splash_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[player,"sideChat",localize "STR_chats_splash_out"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	};
 sleep 10;
 deleteMarkerLocal _mrkFinal;

@@ -6,7 +6,7 @@ params [["_amount", 0, [0]]];
 if (_amount == 0) exitWith {};
 if (!hasInterface) exitWith {};
 
-if (!isNil "A3A_fnc_resourcesPlayer") then {
+if (!isNil QFUNCMAIN(resourcesPlayer)) then {
 	[_amount] call FUNCMAIN(resourcesPlayer);
 } else {
 	private _m = player getVariable ["moneyX", -1];

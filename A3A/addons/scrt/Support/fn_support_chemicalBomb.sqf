@@ -30,8 +30,8 @@ waitUntil {sleep 1; time > _timeOut};
 deleteVehicle _tempObject;
 
 if (_side == teamPlayer) then {
-    [Occupants, 200, 60] remoteExec ["A3A_fnc_addAggression",2];
-    [Invaders, 200, 60] remoteExec ["A3A_fnc_addAggression",2];
+    [Occupants, 200, 60] remoteExec [QFUNCMAIN(addAggression),2];
+    [Invaders, 200, 60] remoteExec [QFUNCMAIN(addAggression),2];
 };
 
 _timeOut = time + 300;

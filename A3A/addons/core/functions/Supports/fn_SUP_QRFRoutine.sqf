@@ -44,7 +44,7 @@ _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 ServerInfo_1("Spawn performed: Vehicles %1",_vehicles apply { typeOf _x });
 
 // Update the resource usage for the final value
-[_estResources - _resources, _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+[_estResources - _resources, _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
 // Find nearest garrison marker and use that as attempted capture/garrison target if close
 private _nearMrk = call {
@@ -85,7 +85,7 @@ while {true} do
     };
 
     // Attempt to flip marker in case it was left empty
-    if (!isNil "_nearMrk") then { [_nearMrk, sidesX getVariable _nearMrk] remoteExec ["A3A_fnc_zoneCheck", 2] };
+    if (!isNil "_nearMrk") then { [_nearMrk, sidesX getVariable _nearMrk] remoteExec [QFUNCMAIN(zoneCheck), 2] };
     sleep 30;
 };
 

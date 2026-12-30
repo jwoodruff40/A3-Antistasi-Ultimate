@@ -8,10 +8,10 @@ if (!isServer) exitWith {
 // Suspend ourselves so while-loops don't get suicidal.
 if !(canSuspend) exitWith { _this spawn FUNCMAIN(saveLoop) };
 
-if (savingServer) exitWith {[localize "STR_A3A_save_persisent_save", localize "STR_A3A_save_save_game_desc"] remoteExecCall ["A3A_fnc_customHint",theBoss]};
+if (savingServer) exitWith {[localize "STR_A3A_save_persisent_save", localize "STR_A3A_save_save_game_desc"] remoteExecCall [QFUNCMAIN(customHint),theBoss]};
 savingServer = true;
 Info("Starting persistent save");
-[localize "STR_A3A_save_persisent_save",localize "STR_A3A_save_save_game_starting"] remoteExecCall ["A3A_fnc_customHint",0,false];
+[localize "STR_A3A_save_persisent_save",localize "STR_A3A_save_save_game_starting"] remoteExecCall [QFUNCMAIN(customHint),0,false];
 
 // Tell third party mods we're saving the game. Do this very early in case
 // they attempt to overwrite stuff we're saving later below.
@@ -605,5 +605,5 @@ private _saveHintText = [
 	A3A_faction_civ get "currencySymbol",
 	"</t></t><br/><br/>"
 ] joinString "";
-[localize "STR_A3A_save_persisent_save",_saveHintText] remoteExecCall ["A3A_fnc_customHint",0,false];
+[localize "STR_A3A_save_persisent_save",_saveHintText] remoteExecCall [QFUNCMAIN(customHint),0,false];
 Info("Persistent Save Completed");

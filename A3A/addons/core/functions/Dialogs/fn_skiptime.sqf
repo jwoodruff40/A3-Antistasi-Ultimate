@@ -67,6 +67,6 @@ if (!_allPlayersInRadius) exitWith {
 	] spawn SCRT_fnc_ui_showMessage;
 };
 
-_hours remoteExec ["A3A_fnc_resourcecheckSkipTime", 0];
+_hours remoteExec [QFUNCMAIN(resourcecheckSkipTime), 0];
 closeDialog 0; 
 closeDialog 0;

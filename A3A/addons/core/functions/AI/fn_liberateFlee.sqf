@@ -1,10 +1,10 @@
 params ["_unit", "_playerX"];
 
 if (!alive _unit) exitWith {
-    [_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+    [_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 };
 
-[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 
 if (captive _playerX) then { _playerX setCaptive false };
 
@@ -34,10 +34,10 @@ if (captive _unit) then { _unit setCaptive false };
             (localize "STR_chats_prisoner_free_3")
         ];
 
-        [_prisoner, "sideChat", _text] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-        [_prisoner, teamPlayer, false] remoteExec ["A3A_fnc_fleeToSide", _prisoner];
+        [_prisoner, "sideChat", _text] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
+        [_prisoner, teamPlayer, false] remoteExec [QFUNCMAIN(fleeToSide), _prisoner];
         sleep 30;
-        [1,0] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [1,0] remoteExec [QFUNCMAIN(resourcesFIA),2];
         deleteVehicle _prisoner;
     };
 };
