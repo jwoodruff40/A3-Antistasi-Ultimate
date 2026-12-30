@@ -31,4 +31,4 @@ if !assert(params[
 
 (limitedFT != 3) &&
 { sidesX getVariable[_marker, sideUnknown] isEqualTo teamPlayer } &&
-{ !([_marker] call A3A_fnc_isSiteDestroyed) };
+{ !([_marker] call FUNCMAIN(isSiteDestroyed)) };

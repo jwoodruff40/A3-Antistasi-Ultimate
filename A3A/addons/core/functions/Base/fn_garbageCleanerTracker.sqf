@@ -26,7 +26,7 @@ while {true} do
     // notify players of last gc time
     if ((serverTime-A3A_lastGarbageCleanTimeNote) > (A3A_GCThreshold / 4)) then 
     {
-        private _timeSinceLastGC = [[serverTime-A3A_lastGarbageCleanTime] call A3A_fnc_secondsToTimeSpan,0,0,false,2] call A3A_fnc_timeSpan_format;
+        private _timeSinceLastGC = [[serverTime-A3A_lastGarbageCleanTime] call FUNCMAIN(secondsToTimeSpan),0,0,false,2] call FUNCMAIN(timeSpan_format);
         [localize "STR_A3A_GCTracker_tracker_title", format [localize "STR_A3A_GCTracker_tracker_notification", _timeSinceLastGC]] remoteExec ["A3A_fnc_customHint", 0];
         missionNamespace setVariable ["A3A_lastGarbageCleanTimeNote",serverTime,true];
         Info_1("Garbage Cleaner Tracker has notified players of last gc time %1",_timeSinceLastGC);
@@ -35,7 +35,7 @@ while {true} do
     // if the gc time goes above the threshold then it's time to gc.
     if ((serverTime-A3A_lastGarbageCleanTime) > A3A_GCThreshold) then 
     {
-        [] call A3A_fnc_garbageCleaner;
+        [] call FUNCMAIN(garbageCleaner);
         [localize "STR_A3A_GCTracker_tracker_title", localize "STR_A3A_GCTracker_tracker_ran_gc"] remoteExec ["A3A_fnc_customHint", 0];
         Info("Garbage Cleaner Tracker has ran a gc as players reached threshold");
     };

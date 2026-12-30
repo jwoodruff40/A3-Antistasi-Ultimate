@@ -153,7 +153,7 @@ while {_timeAlive > 0} do
             _textMarker setMarkerTextLocal (localize "STR_marker_roving_mortar_target");
 
             //Makes sure that all units escape before attacking
-            [Rivals, _targetMarker] spawn A3A_fnc_clearTargetArea;
+            [Rivals, _targetMarker] spawn FUNCMAIN(clearTargetArea);
 
 			_targetMarker setMarkerColorLocal colorRivals;
             _textMarker setMarkerColorLocal colorRivals;
@@ -202,13 +202,13 @@ _mortar setVariable ['isFireMissionEnded', true];
 if((units _crewGroup) findIf {alive _x} != -1) then
 {
     //Crew left, activating despawner
-    [_crewGroup] spawn A3A_fnc_groupDespawner;
+    [_crewGroup] spawn FUNCMAIN(groupDespawner);
 };
 
 if(alive _mortar && {!(_mortar getVariable ["Stolen", false])}) then
 {
     //Mortar left, activating despawner
-    [_mortar] spawn A3A_fnc_VEHdespawner;
+    [_mortar] spawn FUNCMAIN(VEHdespawner);
 };
 
 server setVariable [format ["%1_targets", _supportName], nil, true];

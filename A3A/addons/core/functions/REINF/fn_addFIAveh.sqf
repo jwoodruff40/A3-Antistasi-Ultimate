@@ -3,12 +3,12 @@ params [
 	["_typeVehX", "", [""]]
 ];
 
-if (_typeVehX isEqualTo "") exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_empty_generic"] call A3A_fnc_customHint;};
-if (!(isNil "HR_GRG_placing") && {HR_GRG_placing}) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_already_placing_generic"] call A3A_fnc_customHint;};
-if (player != player getVariable ["owner",player]) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_aicontrol_generic"] call A3A_fnc_customHint;};
-if ([getPosATL player] call A3A_fnc_enemyNearCheck) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_enemynear_generic"] call A3A_fnc_customHint;};
+if (_typeVehX isEqualTo "") exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_empty_generic"] call FUNCMAIN(customHint);};
+if (!(isNil "HR_GRG_placing") && {HR_GRG_placing}) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_already_placing_generic"] call FUNCMAIN(customHint);};
+if (player != player getVariable ["owner",player]) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_aicontrol_generic"] call FUNCMAIN(customHint);};
+if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_enemynear_generic"] call FUNCMAIN(customHint);};
 
-private _cost = [_typeVehX] call A3A_fnc_vehiclePrice;
+private _cost = [_typeVehX] call FUNCMAIN(vehiclePrice);
 private _resourcesFIA = 0;
 
 if (player != theBoss) then {
@@ -23,7 +23,7 @@ if (player != theBoss) then {
 };
 
 if (_resourcesFIA < _cost) exitWith {
-	[localize "STR_A3A_addFiaVeh_header", format [localize "STR_A3AP_error_veh_not_enough_money_generic", _cost, A3A_faction_civ get "currencySymbol"]] call A3A_fnc_customHint;
+	[localize "STR_A3A_addFiaVeh_header", format [localize "STR_A3AP_error_veh_not_enough_money_generic", _cost, A3A_faction_civ get "currencySymbol"]] call FUNCMAIN(customHint);
 };
 
 private _nearestMarker = [markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer},player] call BIS_fnc_nearestPosition;
@@ -38,7 +38,7 @@ private _fnc_placed = {
 		[0,(-1 * _cost)] remoteExec ["A3A_fnc_resourcesFIA",2];
 	}
 	else {
-		[-1 * _cost] call A3A_fnc_resourcesPlayer;
+		[-1 * _cost] call FUNCMAIN(resourcesPlayer);
 		_vehicle setVariable ["ownerX",getPlayerUID player,true];
 		playSound "A3AP_UiSuccess";
 	};
@@ -50,10 +50,10 @@ private _fnc_placed = {
 		_vehicle setFuel random [0.10, 0.25, 0.35];
 	}; 
 
-	[_vehicle, teamPlayer] call A3A_fnc_AIVehInit;
+	[_vehicle, teamPlayer] call FUNCMAIN(AIVehInit);
 
 	if (_vehicle isKindOf "StaticWeapon") then {
-		[_vehicle] call A3A_fnc_addToStaticsToSave;
+		[_vehicle] call FUNCMAIN(addToStaticsToSave);
 	};
 };
 

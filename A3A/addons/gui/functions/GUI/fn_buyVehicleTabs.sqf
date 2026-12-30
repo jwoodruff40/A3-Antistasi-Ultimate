@@ -17,7 +17,7 @@ Dependencies:
     None
 
 Example:
-    ["logistics"] call A3A_fnc_buyVehicleTab;
+    ["logistics"] call FUNCMAIN(buyVehicleTab);
 */
 
 #include "..\..\dialogues\ids.inc"
@@ -54,7 +54,7 @@ if (_tab isEqualTo "vehicles") then
         private _configClass = configFile >> "CfgVehicles" >> _className;
         if (!isClass _configClass) then { continue };
 
-        private _crewCount = [_className] call A3A_fnc_getVehicleCrewCount;
+        private _crewCount = [_className] call FUNCMAIN(getVehicleCrewCount);
         _crewCount params ["_driver", "_coPilot", "_commander", "_gunners", "_passengers", "_passengersFFV"];
 
         private _displayName = getText (_configClass >> "displayName");
@@ -114,7 +114,7 @@ if (_tab isEqualTo "vehicles") then
         _button setVariable ["className", _className];
         _button setVariable ["model", _model];
         _button ctrlAddEventHandler ["ButtonClick", {
-            closeDialog 2; [(_this # 0) getVariable "className"] spawn A3A_fnc_addFIAveh;
+            closeDialog 2; [(_this # 0) getVariable "className"] spawn FUNCMAIN(addFIAveh);
         }];
         _button ctrlCommit 0;
 
@@ -384,12 +384,12 @@ if  (_tab in ["other"]) then
             default {
                 _button ctrlAddEventHandler ["ButtonClick", { 
                     closeDialog 2; 
-                    [player, _this#0 getVariable "className"] call A3A_fnc_buyItem 
+                    [player, _this#0 getVariable "className"] call FUNCMAIN(buyItem) 
                 }];
             };
         };
 
-        _button ctrlAddEventHandler ["ButtonClick", { closeDialog 2; [player, _this#0 getVariable "className"] call A3A_fnc_buyItem }];
+        _button ctrlAddEventHandler ["ButtonClick", { closeDialog 2; [player, _this#0 getVariable "className"] call FUNCMAIN(buyItem) }];
         _button ctrlCommit 0;
 
         // Object Render

@@ -21,11 +21,11 @@ _suppData params ["_supportName", "_side", "_suppType", "_suppCenter", "_suppRad
 sleep _sleepTime;
 private _spawnPos = markerPos _airport vectorAdd [0,0,300];
 private _uav = createVehicle [_planeType, _spawnPos, [], 0, "FLY"];
-[_side, _uav] call A3A_fnc_createVehicleCrew;
+[_side, _uav] call FUNCMAIN(createVehicleCrew);
 private _groupVeh = group driver _uav;
-{ [_x, nil, false, _resPool] call A3A_fnc_NATOinit } forEach (crew _uav);           // arguable
-[-10 * count units _groupVeh, _side, _resPool] call A3A_fnc_addEnemyResources;
-[_uav, _side, _resPool] call A3A_fnc_AIVEHinit;
+{ [_x, nil, false, _resPool] call FUNCMAIN(NATOinit) } forEach (crew _uav);           // arguable
+[-10 * count units _groupVeh, _side, _resPool] call FUNCMAIN(addEnemyResources);
+[_uav, _side, _resPool] call FUNCMAIN(AIVEHinit);
 
 #if __A3_DEBUG__
 		_uav spawn {
@@ -66,7 +66,7 @@ while {time < _timeout && canMove _uav} do
 {
     waitUntil { sleep 5; _uav distance2D _suppCenter < 1200 || !alive _uav};
     // check if launcher/crew are intact
-    if !(canFire _uav and gunner _uav call A3A_fnc_canFight || alive _uav) exitWith {
+    if !(canFire _uav and gunner _uav call FUNCMAIN(canFight) || alive _uav) exitWith {
         Info_1("%1 has been destroyed or disabled, aborting routine",_supportName);
     };
 
@@ -98,8 +98,8 @@ while {time < _timeout && canMove _uav} do
 
 _suppData set [4, 0];           // Set activesupport radius to zero, prevents adding further targets
 
-[_groupVeh] spawn A3A_fnc_groupDespawner;
-[_uav] spawn A3A_fnc_vehDespawner;
+[_groupVeh] spawn FUNCMAIN(groupDespawner);
+[_uav] spawn FUNCMAIN(vehDespawner);
 
 //Have the plane fly back home
 if (canMove _uav) then

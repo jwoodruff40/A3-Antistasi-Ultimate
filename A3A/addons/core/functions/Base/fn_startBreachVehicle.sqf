@@ -6,7 +6,7 @@ if(!isPlayer _caller) exitWith {
 };
 
 //Only engineers should be able to breach a vehicle
-if !(_caller call A3A_fnc_isEngineer) exitWith
+if !(_caller call FUNCMAIN(isEngineer)) exitWith
 {
     [localize "STR_A3A_Base_breachVeh_header", localize "STR_A3A_Base_breachVeh_only_engie"] call SCRT_fnc_misc_deniedHint;
 };
@@ -133,7 +133,7 @@ _caller addEventHandler ["AnimDone",
     (alive _vehicle) &&
     {(isNull objectParent _caller) &&
     {(_caller distance _vehicle < 8) &&
-    {([_caller] call A3A_fnc_canFight) &&
+    {([_caller] call FUNCMAIN(canFight)) &&
     {(time <= (_caller getVariable ["timeToBreach",time])) &&
     {!(_caller getVariable ["cancelBreach",false])}}}}}
   ) then
@@ -158,14 +158,14 @@ if
   !alive _vehicle ||
   {!isNull objectParent _caller ||
   {_caller distance _vehicle >= 8 ||
-  {!([_caller] call A3A_fnc_canFight) ||
+  {!([_caller] call FUNCMAIN(canFight)) ||
   {_caller getVariable ["cancelBreach",false]}}}}
 ) exitWith
 {
   [localize "STR_A3A_Base_breachVeh_header", localize "STR_A3A_Base_breachVeh_canceled"] call SCRT_fnc_misc_deniedHint;
   _caller setVariable ["cancelBreach",nil];
   if(alive _vehicle) then {
-	_vehicle call A3A_fnc_addActionBreachVehicle;
+	_vehicle call FUNCMAIN(addActionBreachVehicle);
   };
 };
 
@@ -177,7 +177,7 @@ for "_count" from 1 to _explosiveCount do
 
 //Added as the vehicle might blow up. Best not to blow up in the player's face.
 //Pause AFTER removing the explosive in case they decide to drop it or something.
-[localize "STR_A3A_Base_breachVeh_header", localize "STR_A3A_Base_breachVeh_timer"] call A3A_fnc_customHint;
+[localize "STR_A3A_Base_breachVeh_header", localize "STR_A3A_Base_breachVeh_timer"] call FUNCMAIN(customHint);
 sleep 10;
 
 private _hitPointsConfigPath = (configOf _vehicle) >> "HitPoints";
@@ -236,4 +236,4 @@ private _crew = crew _vehicle;
     };
 } forEach _crew;
 
-[_vehicle, teamPlayer, true] call A3A_fnc_vehKilledOrCaptured;
+[_vehicle, teamPlayer, true] call FUNCMAIN(vehKilledOrCaptured);

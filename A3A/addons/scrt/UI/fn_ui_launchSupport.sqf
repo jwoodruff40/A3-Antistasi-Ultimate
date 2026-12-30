@@ -63,7 +63,7 @@ if (supportType isEqualTo "VEH_AIRDROP" && {_resourcesFIA < 200}) exitWith {
 	] spawn SCRT_fnc_ui_showMessage;
 };
 
-if (!([player] call A3A_fnc_hasRadio)) exitWith {
+if (!([player] call FUNCMAIN(hasRadio))) exitWith {
     [
 		localize "STR_notifiers_fail_type",
 		localize "STR_notifiers_support_header",  
@@ -99,7 +99,7 @@ if (supportType isEqualTo "PARADROP") then {
         _exitMessage = localize "STR_notifiers_paradrop_commander_on_hq";
     };
 
-    if ([(getMarkerPos "Synd_HQ")] call A3A_fnc_enemyNearCheck) exitWith {
+    if ([(getMarkerPos "Synd_HQ")] call FUNCMAIN(enemyNearCheck)) exitWith {
         _exit = true;
         _exitMessage = localize "STR_notifiers_paradrop_enemies_on_hq";
     };
@@ -114,7 +114,7 @@ if (supportType isEqualTo "PARADROP") then {
 
     private _readyPlayers = _attendants select {
         _x distance2D (getMarkerPos "Synd_HQ") < 50 
-        && isNull objectParent _x && {[_x] call A3A_fnc_canFight} 
+        && isNull objectParent _x && {[_x] call FUNCMAIN(canFight)} 
         && !(!(isNil "HR_GRG_placing") && {HR_GRG_placing})
     };
     if (isNil "_readyPlayers" || {_readyPlayers isEqualTo []}) exitWith {
@@ -164,7 +164,7 @@ switch (supportType) do {
     };
 };
 
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 [] call SCRT_fnc_ui_updateSupportMenu;
 
 switch (true) do {

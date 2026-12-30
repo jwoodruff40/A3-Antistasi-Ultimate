@@ -20,7 +20,7 @@ Returns:
 
 params ["_supportName", "_side", "_resPool", "_maxSpend", "_target", "_targPos", "_reveal", "_delay"];
 
-private _airport = [_side, _targPos] call A3A_fnc_availableBasesAir;
+private _airport = [_side, _targPos] call FUNCMAIN(availableBasesAir);
 if(isNil "_airport") exitWith { Debug_1("No airport found for %1 support",_supportName); -1; };
 
 private _aggroValue = [aggressionInvaders, aggressionOccupants] select (_side == Occupants);
@@ -40,9 +40,9 @@ Debug_3("Airstrike will be carried out with aircraft type %1, bombType %2 and se
 // ["_side", "_basetype", "_target", "_endtime", "_duration", "_power"]
 A3A_supportStrikes pushBack [_side, "AREA", _targPos, time + 1200, 1200, 200];
 
-[_supportName, _side, _delay, _targPos, _airport, _resPool, _planeType, _bombType, _reveal] spawn A3A_fnc_SUP_airstrikeRoutine;
+[_supportName, _side, _delay, _targPos, _airport, _resPool, _planeType, _bombType, _reveal] spawn FUNCMAIN(SUP_airstrikeRoutine);
 
-[_reveal, _side, "AIRSTRIKE", _targPos, _delay] spawn A3A_fnc_showInterceptedSetupCall;
+[_reveal, _side, "AIRSTRIKE", _targPos, _delay] spawn FUNCMAIN(showInterceptedSetupCall);
 
 // Return resource cost of support (planecost + 0)
 A3A_vehicleResourceCosts get _planeType;

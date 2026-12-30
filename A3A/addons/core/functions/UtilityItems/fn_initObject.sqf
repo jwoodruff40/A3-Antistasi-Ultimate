@@ -14,7 +14,7 @@ Public: No
 Dependencies:
 
 Example:
-    [_object] call A3A_fnc_initObject;
+    [_object] call FUNCMAIN(initObject);
 */
 #include "..\..\script_component.hpp"
 
@@ -53,7 +53,7 @@ if ("loot" in _flags) then {
 };
 
 if ("save" in _flags) then {
-    [_object] call A3A_fnc_addToStaticsToSave;
+    [_object] call FUNCMAIN(addToStaticsToSave);
 };
 
 _object setVariable ["A3A_canGarage", true, true];

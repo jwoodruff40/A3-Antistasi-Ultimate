@@ -15,7 +15,7 @@ private _limit = if (_difficultX) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-private _radiusX = [_markerX] call A3A_fnc_sizeMarker;
+private _radiusX = [_markerX] call FUNCMAIN(sizeMarker);
 private _houses = (nearestObjects [_positionX, ["house"], _radiusX]) select {!((typeOf _x) in A3A_buildingBlacklist)};
 private _posHouse = [];
 private _houseX = _houses select 0;
@@ -31,7 +31,7 @@ private _posTraitor = _posHouse select _rnd;
 private _posSol1 = _posHouse select (_rnd + 1);
 private _posSol2 = (_houseX buildingExit 0);
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 
 private _groupTraitor = createGroup Occupants;
 
@@ -47,17 +47,17 @@ private _posBase = getMarkerPos _base;
 
 private _bodyguardClass = [FactionGet(occ,"unitRifle")] call SCRT_fnc_unit_getTiered;
 
-private _traitorIdentity = [A3A_faction_reb, FactionGet(occ,"unitTraitor")] call A3A_fnc_createRandomIdentity;
+private _traitorIdentity = [A3A_faction_reb, FactionGet(occ,"unitTraitor")] call FUNCMAIN(createRandomIdentity);
 _traitorIdentity set ["speaker", "NoVoice"];
-private _traitor = [_groupTraitor, FactionGet(occ,"unitTraitor"), _posTraitor, [], 0, "NONE", _traitorIdentity] call A3A_fnc_createUnit;
+private _traitor = [_groupTraitor, FactionGet(occ,"unitTraitor"), _posTraitor, [], 0, "NONE", _traitorIdentity] call FUNCMAIN(createUnit);
 _traitor allowDamage false;
 _traitor setPos _posTraitor;
 
 //corrupt traitor always carries some dirty money
 [_traitor, 100, (random 3)] call SCRT_fnc_common_addRandomMoneyMagazine;
 
-private _sol1 = [_groupTraitor, _bodyguardClass, _posSol1, [], 0, "NONE"] call A3A_fnc_createUnit;
-private _sol2 = [_groupTraitor, _bodyguardClass, _posSol2, [], 0, "NONE"] call A3A_fnc_createUnit;
+private _sol1 = [_groupTraitor, _bodyguardClass, _posSol1, [], 0, "NONE"] call FUNCMAIN(createUnit);
+private _sol2 = [_groupTraitor, _bodyguardClass, _posSol2, [], 0, "NONE"] call FUNCMAIN(createUnit);
 _groupTraitor selectLeader _traitor;
 
 private _posTsk = (position _houseX) getPos [random 100, random 360];
@@ -82,7 +82,7 @@ private _taskId = "AS" + str A3A_taskCount;
 
 traitorIntel = false; publicVariable "traitorIntel";
 
-{[_x,""] call A3A_fnc_NATOinit; _x allowFleeing 0} forEach units _groupTraitor;
+{[_x,""] call FUNCMAIN(NATOinit); _x allowFleeing 0} forEach units _groupTraitor;
 private _posVeh = [];
 private _dirVeh = 0;
 private _roads = [];
@@ -113,7 +113,7 @@ _veh setDir _dirVeh;
 sleep 15;
 _veh allowDamage true;
 _traitor allowDamage true;
-[_veh, Occupants] call A3A_fnc_AIVEHinit;
+[_veh, Occupants] call FUNCMAIN(AIVEHinit);
 {_x disableAI "MOVE"; _x setUnitPos "UP"} forEach units _groupTraitor;
 
 private _typeGroup = if (random 10 < tierWar) then {
@@ -121,24 +121,24 @@ private _typeGroup = if (random 10 < tierWar) then {
 } else {
 	FactionGet(occ,"groupPoliceSquad")
 };
-private _groupX = [_positionX,Occupants, _typeGroup] call A3A_fnc_spawnGroup;
+private _groupX = [_positionX,Occupants, _typeGroup] call FUNCMAIN(spawnGroup);
 sleep 1;
 if (random 10 < 2.5) then {
-	private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
-	[_dog] spawn A3A_fnc_guardDog;
+	private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call FUNCMAIN(createUnit);
+	[_dog] spawn FUNCMAIN(guardDog);
 	};
-[_groupX, "Patrol_Area", 25, 50, 100, false, [], false] call A3A_fnc_patrolLoop;
-{[_x,""] call A3A_fnc_NATOinit} forEach units _groupX;
+[_groupX, "Patrol_Area", 25, 50, 100, false, [], false] call FUNCMAIN(patrolLoop);
+{[_x,""] call FUNCMAIN(NATOinit)} forEach units _groupX;
 
 waitUntil {
 	sleep 1;
 	traitorIntel ||
 	{dateToNumber date > _dateLimitNum or
 	{not alive _traitor or
-	{([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) findIf {_traitor knowsAbout _x > 1.4} != -1
+	{([500,0,_traitor,teamPlayer] call FUNCMAIN(distanceUnits)) findIf {_traitor knowsAbout _x > 1.4} != -1
 }}}};
 
-if (([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) findIf {_traitor knowsAbout _x > 1.4} != -1) then {
+if (([500,0,_traitor,teamPlayer] call FUNCMAIN(distanceUnits)) findIf {_traitor knowsAbout _x > 1.4} != -1) then {
 	{_x enableAI "MOVE"} forEach units _groupTraitor;
 	_traitor assignAsDriver _veh;
 	[_traitor] orderGetIn true;
@@ -159,9 +159,9 @@ waitUntil  {
 }}}};
 
 if (!alive _traitor || {traitorIntel}) then {
-	[_taskId, "AS", "SUCCEEDED", true] call A3A_fnc_taskSetState;
+	[_taskId, "AS", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 	if(traitorIntel && (alive _traitor)) then {
-		private _targets = [500, 0, _traitor, teamPlayer] call A3A_fnc_distanceUnits;
+		private _targets = [500, 0, _traitor, teamPlayer] call FUNCMAIN(distanceUnits);
 		[petros, "hint", localize "STR_hints_AS_traitor_intel"] remoteExec["A3A_fnc_commsMP", _targets];
 
 		moveOut _traitor;
@@ -183,16 +183,16 @@ if (!alive _traitor || {traitorIntel}) then {
 	[Occupants, 15 * _factor, 120] remoteExec ["A3A_fnc_addAggression",2];
 	[0,300 * _factor] remoteExec ["A3A_fnc_resourcesFIA",2];
 	{
-		[300 * _factor,_x] call A3A_fnc_addMoneyPlayer;
-		[15 * _factor,_x] call A3A_fnc_addScorePlayer;
+		[300 * _factor,_x] call FUNCMAIN(addMoneyPlayer);
+		[15 * _factor,_x] call FUNCMAIN(addScorePlayer);
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
-	[5 * _factor,theBoss] call A3A_fnc_addScorePlayer;
-	[200 * _factor,theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[5 * _factor,theBoss] call FUNCMAIN(addScorePlayer);
+	[200 * _factor,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 }
 else
 {
-	[_taskId, "AS", "FAILED", true] call A3A_fnc_taskSetState;
-	if (_difficultX) then {[-20,theBoss] call A3A_fnc_addScorePlayer} else {[-10,theBoss] call A3A_fnc_addScorePlayer};
+	[_taskId, "AS", "FAILED", true] call FUNCMAIN(taskSetState);
+	if (_difficultX) then {[-20,theBoss] call FUNCMAIN(addScorePlayer)} else {[-10,theBoss] call FUNCMAIN(addScorePlayer)};
 	if (dateToNumber date > _dateLimitNum) then {
 		private _hrT = server getVariable "hr";
 		private _resourcesFIAT = server getVariable "resourcesFIA";
@@ -208,8 +208,8 @@ sleep 30;
 
 traitorIntel = false;
 publicVariable "traitorIntel";
-[_taskId, "AS", 1200, true] spawn A3A_fnc_taskDelete;
+[_taskId, "AS", 1200, true] spawn FUNCMAIN(taskDelete);
 
-[_groupX] spawn A3A_fnc_groupDespawner;
-[_groupTraitor] spawn A3A_fnc_groupDespawner;
-[_veh] spawn A3A_fnc_vehDespawner;
+[_groupX] spawn FUNCMAIN(groupDespawner);
+[_groupTraitor] spawn FUNCMAIN(groupDespawner);
+[_veh] spawn FUNCMAIN(vehDespawner);

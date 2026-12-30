@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        _musicSource = [_building] call A3A_fnc_createMusicSource;
+        _musicSource = [_building] call FUNCMAIN(createMusicSource);
 
     License: MIT License
 */
@@ -57,7 +57,7 @@ private _musicSource = createVehicle ["Land_FMradio_F", _radioItem];
 
     private _totalTracks = count _tracks;
 
-    [_musicSource, 2] call A3A_fnc_destroyObjectAction;
+    [_musicSource, 2] call FUNCMAIN(destroyObjectAction);
 
     while { (alive _musicSource) } do {
         while { _tracksPlayed < _totalTracks } do {

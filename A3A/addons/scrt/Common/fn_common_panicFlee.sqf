@@ -84,4 +84,4 @@ if (!isNil "_markerX") then { [_markerX, _unitSide] remoteExec ["A3A_fnc_zoneChe
 
 // // timed cleanup functions
 [_unit] call FUNCMAIN(preparePostMortem);
-[_unit, _unitSide, false, true, true] spawn A3A_fnc_fleeToSide;
+[_unit, _unitSide, false, true, true] spawn FUNCMAIN(fleeToSide);

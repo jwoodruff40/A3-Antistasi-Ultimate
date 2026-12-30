@@ -42,7 +42,7 @@ if (_transportPlanes isNotEqualTo [] && {(_faction get "vehiclesAirborne") isNot
     _transportPool append ["VEHAIRDROP", 0.45 / count _transportPlanes];
 };
 
-private _supportPool = [_side, tierWar+_tierMod] call A3A_fnc_getVehiclesAirSupport;
+private _supportPool = [_side, tierWar+_tierMod] call FUNCMAIN(getVehiclesAirSupport);
 
 private _numTransports = 0;
 private _isTransport = _vehAttackCount < _vehCount;            // normal case, first vehicle should be a transport
@@ -56,7 +56,7 @@ for "_i" from 1 to _vehCount do {
         case (_isGuaranteedAirdrop || {_vehType == "VEHAIRDROP"}): {
             //TODO: remove this delicious copypasta
             private _transportPlaneType = selectRandom _transportPlanes;
-            private _vehData = [_transportPlaneType, _troopType, _resPool, [], _side, _base, _targPos, true] call A3A_fnc_createAttackVehicleOrbital;
+            private _vehData = [_transportPlaneType, _troopType, _resPool, [], _side, _base, _targPos, true] call FUNCMAIN(createAttackVehicleOrbital);
             if !(_vehData isEqualType []) exitWith {};          // couldn't create for some reason. Not sure why for air vehicles.
 
             _vehicles pushBack (_vehData#0);
@@ -75,7 +75,7 @@ for "_i" from 1 to _vehCount do {
         };
 
         default {
-            private _vehData = [_vehType, _troopType, _resPool, [], _side, _base, _targPos] call A3A_fnc_createAttackVehicleOrbital;
+            private _vehData = [_vehType, _troopType, _resPool, [], _side, _base, _targPos] call FUNCMAIN(createAttackVehicleOrbital);
             if !(_vehData isEqualType []) exitWith {};          // couldn't create for some reason. Not sure why for air vehicles.
 
             _vehicles pushBack (_vehData#0);

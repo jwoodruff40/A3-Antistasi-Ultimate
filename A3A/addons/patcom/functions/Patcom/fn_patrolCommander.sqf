@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [_group] call A3A_fnc_patrolCommander;
+        [_group] call FUNCMAIN(patrolCommander);
 
     License: MIT License
 
@@ -36,12 +36,12 @@ if (units _group isEqualTo []) exitWith {
     };
 };
 
-private _knownEnemies = [_group] call A3A_fnc_patrolGetEnemies;
+private _knownEnemies = [_group] call FUNCMAIN(patrolGetEnemies);
 private _patrolParams = _group getVariable "PATCOM_Patrol_Params";
 private _currentOrders = _patrolParams # 0;
 
 // Handle Patrol Formations, Exits if already set and time not expired.
-[leader _group] call A3A_fnc_patrolHandleFormation;
+[leader _group] call FUNCMAIN(patrolHandleFormation);
 
 // Check if enemy combat is near.
 if (_knownEnemies isNotEqualTo []) then {
@@ -60,17 +60,17 @@ if (PATCOM_DEBUG) then {
 
 if (_currentOrders == "Patrol_Attack") exitWith {
     // Give group waypoint to nearest Known Enemy.
-    [_group, _knownEnemies] call A3A_fnc_patrolAttack;
+    [_group, _knownEnemies] call FUNCMAIN(patrolAttack);
 };
 
 if (_currentOrders == "Patrol_Defend") exitWith {
-    [_group, _patrolParams#1, _patrolParams#2, _patrolParams#4, _patrolParams#5] call A3A_fnc_patrolDefend;
+    [_group, _patrolParams#1, _patrolParams#2, _patrolParams#4, _patrolParams#5] call FUNCMAIN(patrolDefend);
 };
 
 if (_currentOrders == "Patrol_Area") exitWith {
-    [_group, _patrolParams#1, _patrolParams#2, _patrolParams#3, _patrolParams#4, _patrolParams#5, _patrolParams#6] call A3A_fnc_patrolArea;
+    [_group, _patrolParams#1, _patrolParams#2, _patrolParams#3, _patrolParams#4, _patrolParams#5, _patrolParams#6] call FUNCMAIN(patrolArea);
 };
 
 if (_currentOrders == "Patrol_Water") exitWith {
-    [_group, _patrolParams#1, _patrolParams#2, _patrolParams#3, _patrolParams#4, _patrolParams#5] call A3A_fnc_patrolWater;
+    [_group, _patrolParams#1, _patrolParams#2, _patrolParams#3, _patrolParams#4, _patrolParams#5] call FUNCMAIN(patrolWater);
 };

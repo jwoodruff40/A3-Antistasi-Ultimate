@@ -8,7 +8,7 @@
 		0: _id - Registered provider ID <String>
 	
 	Example:
-		["MyAddon_supply"] call A3A_fnc_mapmodesUnregister;
+		["MyAddon_supply"] call FUNCMAIN(mapmodesUnregister);
 	
 	Returns:
 		<Boolean> true on removal; false for malformed or unknown IDs, no interface, 

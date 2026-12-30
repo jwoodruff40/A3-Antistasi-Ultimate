@@ -1,1 +1,1 @@
-_this call A3A_fnc_initClient;
+_this call FUNCMAIN(initClient);

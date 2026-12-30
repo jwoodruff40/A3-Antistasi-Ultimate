@@ -13,7 +13,7 @@ Returns:
     <STRING> Two digit Hex intensity.
 
 Examples:
-    [0.64] call A3A_fnc_shader_ratioToHex; // returns "A3"
+    [0.64] call FUNCMAIN(shader_ratioToHex); // returns "A3"
 
 Authors: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community

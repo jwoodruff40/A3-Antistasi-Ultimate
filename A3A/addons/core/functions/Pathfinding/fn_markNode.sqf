@@ -15,7 +15,7 @@ Dependencies:
     <ARRAY> navGrid
 
 Example:
-    [0] call A3A_fnc_markNode;
+    [0] call FUNCMAIN(markNode);
 */
 
 

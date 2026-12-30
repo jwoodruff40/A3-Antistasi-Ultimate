@@ -18,7 +18,7 @@ if !assert(params[
 ]) exitWith {};
 
 // Just in case this function is invoked via `remoteExecCall`
-if (!canSuspend) exitWith { _this spawn A3A_fnc_zoneCheck };
+if (!canSuspend) exitWith { _this spawn FUNCMAIN(zoneCheck) };
 
 // If marker is a different side than the unit which died on it, we don't care
 if(_side != sidesX getVariable [_marker, sideUnknown]) exitWith {};
@@ -40,7 +40,7 @@ zoneChecksMutex deleteAt _key;
 
 Debug_2("ZoneCheck at %1 for side %2 executing",_marker,_side);
 
-private _counts = [_marker, A3A_diameterExtendedCaptureArea] call A3A_fnc_zoneCountUnits;
+private _counts = [_marker, A3A_diameterExtendedCaptureArea] call FUNCMAIN(zoneCountUnits);
 private _defenderUnitCount = _counts deleteAt _side;
 _counts deleteAt civilian; // Remove civilian count, we don't care about them
 

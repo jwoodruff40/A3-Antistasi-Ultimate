@@ -81,13 +81,13 @@ Info_5("Artillery: %1, Artillery Shell: %2, Static: %3, Squad: %4, MG Crew: %5",
 	[_x, true] remoteExec ["hideObject", 0];
 } forEach nearestTerrainObjects [_missionOriginPos, [], 10, false, true];
 
-private _artilleryData = [_missionOriginPos, 0, _artilleryClass, _sideX] call A3A_fnc_spawnVehicle;
+private _artilleryData = [_missionOriginPos, 0, _artilleryClass, _sideX] call FUNCMAIN(spawnVehicle);
 private _artilleryVeh = _artilleryData select 0;
 _artilleryVeh setDir (random 360);
 _artilleryVeh allowDamage false;
-[_artilleryVeh, _sideX, true] call A3A_fnc_AIVEHinit;
+[_artilleryVeh, _sideX, true] call FUNCMAIN(AIVEHinit);
 private _artilleryCrew = _artilleryData select 1;
-{[_x] call A3A_fnc_NATOinit} forEach _artilleryCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _artilleryCrew;
 private _artilleryGroup = _artilleryData select 2;
 
 _groups pushBack _artilleryGroup;
@@ -124,7 +124,7 @@ Info_1("Artillery Position: %1",str _artilleryPosition);
 //////////////////////
 //Task
 /////////////////////
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _taskId = "DES" + str A3A_taskCount;
 
 [
@@ -214,9 +214,9 @@ if ((spawner getVariable _markerX != 2) and {(sidesX getVariable [_markerX,sideU
 
     private _mgGroup = createGroup _sideX; 
     private _staticVeh = createVehicle [_mgClass, _mgPosition, [], 0, "CAN_COLLIDE"];
-    [_staticVeh, _sideX] call A3A_fnc_AIVEHinit;
-    private _mgCrew = [_mgGroup, _mgCrewClass, _mgPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-    [_mgCrew] call A3A_fnc_NATOinit;
+    [_staticVeh, _sideX] call FUNCMAIN(AIVEHinit);
+    private _mgCrew = [_mgGroup, _mgCrewClass, _mgPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
+    [_mgCrew] call FUNCMAIN(NATOinit);
     _mgCrew moveInGunner _staticVeh;
 
     _vehicles pushBack _staticVeh;
@@ -231,17 +231,17 @@ if ((spawner getVariable _markerX != 2) and {(sidesX getVariable [_markerX,sideU
     } forEach [0, 90, 180, 270];
 
 
-    private _patrolGroup1 = [_mgPosition, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+    private _patrolGroup1 = [_mgPosition, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
     { 
-        [_x] call A3A_fnc_NATOinit;
+        [_x] call FUNCMAIN(NATOinit);
     } forEach units _patrolGroup1;
     _groups pushBack _patrolGroup1;
 
     [_patrolGroup1, _artilleryPosition, 50] call bis_fnc_taskPatrol;
 
-    private _patrolGroup2 = [_mgPosition, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+    private _patrolGroup2 = [_mgPosition, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
     { 
-        [_x] call A3A_fnc_NATOinit;
+        [_x] call FUNCMAIN(NATOinit);
     } forEach units _patrolGroup2;
     _groups pushBack _patrolGroup2;
 
@@ -256,14 +256,14 @@ waitUntil {
 switch (true) do {
     case (alive _artilleryVeh && {_artilleryCrew findIf {alive _x} != -1}): {
         Info("Artillery will fire at rebel position for some time, fail.");
-        [_taskId, "DES", "FAILED"] call A3A_fnc_taskSetState;
+        [_taskId, "DES", "FAILED"] call FUNCMAIN(taskSetState);
         [-900, _sideX] remoteExec ["A3A_fnc_timingCA",2];
-        [-15,theBoss] call A3A_fnc_addScorePlayer;
+        [-15,theBoss] call FUNCMAIN(addScorePlayer);
 
         if (!isNil "_firedEh") then {
             _artilleryVeh removeEventHandler ["Fired", _firedEh];
         };
-        [_artilleryVeh] call A3A_fnc_addArtilleryTrailEH;
+        [_artilleryVeh] call FUNCMAIN(addArtilleryTrailEH);
         private _shellCount = round(random [2,4,7]);
         sleep 1;
         _artilleryVeh doArtilleryFire [_targetPosition, _artilleryShellClass, _shellCount];
@@ -271,33 +271,33 @@ switch (true) do {
     };
     case (!(alive _artilleryVeh) || {_artilleryCrew findIf {alive _x} == -1}): {
         Info("Artillery is destroyed, success.");
-        [_taskId, "DES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        [_taskId, "DES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
         [0, 400] remoteExec ["A3A_fnc_resourcesFIA",2];
         [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
         { 
-            [25,_x] call A3A_fnc_addScorePlayer;
-            [400,_x] call A3A_fnc_addMoneyPlayer; 
+            [25,_x] call FUNCMAIN(addScorePlayer);
+            [400,_x] call FUNCMAIN(addMoneyPlayer); 
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
-        [15,theBoss] call A3A_fnc_addScorePlayer;
-        [200,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [15,theBoss] call FUNCMAIN(addScorePlayer);
+        [200,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 
     };
     default {
         Warning("Unexpected behaviour, cancelling mission.");
-        [_taskId, "DES", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "DES", "CANCELED"] call FUNCMAIN(taskSetState);
     };
 };
 
 sleep 30;
 
-[_taskId, "DES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "DES", 1200] spawn FUNCMAIN(taskDelete);
 
 if (!isNil "_firedEh") then {
     _artilleryVeh removeEventHandler ["Fired", _firedEh];
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach (_vehicles + _props);
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach (_vehicles + _props);
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 Info("Destroy Artillery clean up complete.");

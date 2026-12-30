@@ -45,12 +45,12 @@ if (_airports isEqualTo []) exitWith {
 
 private _airport = _airports selectRandomWeighted _weights;
 private _launcherType = ["B_SAM_System_03_F", "O_SAM_System_04_F"] select (_side == Invaders);
-private _launcher = [_launcherType, markerPos _airport, 50, 5, true] call A3A_fnc_safeVehicleSpawn;
+private _launcher = [_launcherType, markerPos _airport, 50, 5, true] call FUNCMAIN(safeVehicleSpawn);
 
-private _group = [_side, _launcher] call A3A_fnc_createVehicleCrew;
-[_launcher, _side, _resPool] call A3A_fnc_AIVEHInit;
+private _group = [_side, _launcher] call FUNCMAIN(createVehicleCrew);
+[_launcher, _side, _resPool] call FUNCMAIN(AIVEHInit);
 _group deleteGroupWhenEmpty true;
-{ [_x, nil, false, _resPool] call A3A_fnc_NATOinit } forEach units _group;
+{ [_x, nil, false, _resPool] call FUNCMAIN(NATOinit) } forEach units _group;
 
 
 private _aggro = [aggressionInvaders, aggressionOccupants] select (_side == Occupants);
@@ -65,9 +65,9 @@ if (_target isEqualType objNull and {!isNull _target}) then {
 // name, side, suppType, center, radius, [target, targpos]
 private _suppData = [_supportName, _side, "SAM", _targPos, 8000, _targArray];
 A3A_activeSupports pushBack _suppData;
-[_suppData, _launcher, _group, _delay, _reveal] spawn A3A_fnc_SUP_SAMRoutine;
+[_suppData, _launcher, _group, _delay, _reveal] spawn FUNCMAIN(SUP_SAMRoutine);
 
-[_reveal, _side, "SAM", _targPos, _delay] spawn A3A_fnc_showInterceptedSetupCall;
+[_reveal, _side, "SAM", _targPos, _delay] spawn FUNCMAIN(showInterceptedSetupCall);
 
 // Vehicle cost + extra support cost for balance
 //(A3A_vehicleResourceCosts get _launcherType) + 100;

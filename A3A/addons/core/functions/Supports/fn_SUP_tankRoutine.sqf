@@ -19,7 +19,7 @@ _suppData params ["_supportName", "_side", "_suppType", "_suppCenter", "_suppRad
 sleep _sleepTime;
 
 // Only spawn tanks
-private _data = [_side, _base, _suppCenter, _resPool, _vehCount, _vehCount, 2, "Normal", true] call A3A_fnc_createAttackForceLand;
+private _data = [_side, _base, _suppCenter, _resPool, _vehCount, _vehCount, 2, "Normal", true] call FUNCMAIN(createAttackForceLand);
 _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 Info_1("Spawn performed: Vehicles %1",_vehicles apply { typeOf _x });
 
@@ -63,7 +63,7 @@ while {true} do
             if (_suppTarget isEqualTo []) exitWith { sleep 5 };
 
             _targetObj = _suppTarget select 0;
-            if !(_targetObj call A3A_fnc_canFight) exitWith {
+            if !(_targetObj call FUNCMAIN(canFight)) exitWith {
                 _suppTarget resize 0;
                 Debug_1("%1 skips target, as it is already dead",_supportName);
             };
@@ -121,5 +121,5 @@ while {true} do
 
 _suppData set [4, 0];           // Set activesupport radius to 0, enables cleanup
 
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _vehicles;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach (_crewGroups + _cargoGroups);
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehicles;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach (_crewGroups + _cargoGroups);

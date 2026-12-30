@@ -25,7 +25,7 @@ private _backpcks = [];
 
 if (backpackCargo _originX isNotEqualTo []) then {
 	{
-		_backpcks pushBack (_x call A3A_fnc_basicBackpack);
+		_backpcks pushBack (_x call FUNCMAIN(basicBackpack));
 	} forEach backpackCargo _originX;
 };
 private _containers = everyContainer _originX;
@@ -147,7 +147,7 @@ else {
 
 if (_destinationX == boxX) then {
 	if ((_originX isKindOf "ReammoBox_F") && {_originX != vehicleBox}) then {deleteVehicle _originX};
-	private _updated = [] call A3A_fnc_arsenalManage;
+	private _updated = [] call FUNCMAIN(arsenalManage);
 	if (_updated != "") then {
 		_updated = format [localize "STR_hints_arsenal_transfer_updated", _updated];
 		[petros,"income",_updated] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];

@@ -38,7 +38,7 @@ if (_escape) exitWith {
     [localize "STR_unflip_fail_header", localize "STR_unflip_fail_too_heavy"] call SCRT_fnc_misc_deniedHint;
 };
 
-private _nearFriendlies = (_vehicle nearEntities ["Man", 35]) select {side _x in [teamPlayer, civilian] && {[_x] call A3A_fnc_canFight}};
+private _nearFriendlies = (_vehicle nearEntities ["Man", 35]) select {side _x in [teamPlayer, civilian] && {[_x] call FUNCMAIN(canFight)}};
 private _friendlyCount = count _nearFriendlies;
 if (_friendlyCount < unflipPersonCount && {!_hasRepairConditions}) exitWith {
     [localize "STR_unflip_fail_header", format [localize "STR_unflip_fail_not_enough_people", str unflipPersonCount]] call SCRT_fnc_misc_deniedHint;

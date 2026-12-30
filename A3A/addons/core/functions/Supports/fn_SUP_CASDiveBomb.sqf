@@ -58,7 +58,7 @@ while {true} do
     };
 
     // Target no longer valid (canFight isn't ideal for vehicles but it works)
-    if (_state != STATE_PICK_TARGET && !(_targetObj call A3A_fnc_canFight)) then {
+    if (_state != STATE_PICK_TARGET && !(_targetObj call FUNCMAIN(canFight))) then {
         Debug_1("%1 target lost or destroyed, returning to loiter",_supportName);
         _suppTarget resize 0;
         _group setCurrentWaypoint _loiterWP;
@@ -78,13 +78,13 @@ while {true} do
             
             _targetObj = _suppTarget select 0;
             _lastKnownPos = ATLToASL (_suppTarget select 1);
-            if !(_targetObj call A3A_fnc_canFight) exitWith {
+            if !(_targetObj call FUNCMAIN(canFight)) exitWith {
                 _suppTarget resize 0;
                 Debug_1("%1 skips target, as it is already dead",_supportName);
             };
             Debug_2("Next target for %2 is %1",_suppTarget,_supportName);
 
-            [_reveal, getPosATL _targetObj, _side, "CAS", _targetObj, 60] spawn A3A_fnc_showInterceptedSupportCall;
+            [_reveal, getPosATL _targetObj, _side, "CAS", _targetObj, 60] spawn FUNCMAIN(showInterceptedSupportCall);
             
             _timeout = _timeout + 300;
             _loiterWP setWaypointPosition [_suppTarget select 1, 0];
@@ -120,7 +120,7 @@ while {true} do
                 Debug_1("%1 starting dive bomb run",_supportName);
                 _lastKnownPos = eyePos _targetObj;
                 // Attempt to start the dive bomb run
-                private _rval = [_plane, _targetObj, _supportName, _setupWP] call A3A_fnc_SUP_CASDiveBombRun;
+                private _rval = [_plane, _targetObj, _supportName, _setupWP] call FUNCMAIN(SUP_CASDiveBombRun);
                 _group setCurrentWaypoint _loiterWP;
                 if (_rval) then {
                     Info_1("%1 dive bomb run completed",_supportName);

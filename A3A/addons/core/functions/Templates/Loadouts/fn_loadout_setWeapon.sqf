@@ -10,8 +10,8 @@
  * Returns:
  *    Modified loadout array
  * Example Usage:
- *    [_loadout, "PRIMARY", "arifle_MXC_F"] call A3A_fnc_addWeapon
- *    [_loadout, "PRIMARY", ["arifle_MXC_F", "", "", ""], "30Rnd_65x39_caseless_mag"] call A3A_fnc_addWeapon
+ *    [_loadout, "PRIMARY", "arifle_MXC_F"] call FUNCMAIN(addWeapon)
+ *    [_loadout, "PRIMARY", ["arifle_MXC_F", "", "", ""], "30Rnd_65x39_caseless_mag"] call FUNCMAIN(addWeapon)
  */
 
 params ["_loadout", "_slot", "_weapon"];
@@ -27,7 +27,7 @@ if (_weapon isEqualType []) then {
 
 //Find out which magazine we should add to the gun.
 if (_weaponArray select 4 isEqualTo []) then {
-	private _mag = [_weaponArray select 0] call A3A_fnc_loadout_defaultWeaponMag;
+	private _mag = [_weaponArray select 0] call FUNCMAIN(loadout_defaultWeaponMag);
 	_weaponArray set [ 4, _mag ];
 };
 

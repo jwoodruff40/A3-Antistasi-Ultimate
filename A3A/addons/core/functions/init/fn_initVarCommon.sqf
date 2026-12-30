@@ -76,7 +76,7 @@ allCategoriesExceptSpecial = weaponCategories + itemCategories + magazineCategor
 allCategories = allCategoriesExceptSpecial + specialCategories;
 
 // Initialize categoryOverrides. Clients need this for equipmentClassToCategories to work.
-[] call A3A_fnc_categoryOverrides;
+[] call FUNCMAIN(categoryOverrides);
 
 ////////////////////////////////////
 //     BEGIN MOD DETECTION       ///
@@ -123,7 +123,7 @@ A3A_hasZen = (isClass (configFile >> "CfgPatches" >> "zen_common"));
 
 //Content Mods (Units, Vehicles, Weapons, Clothes etc.)
 //These are handled by a script in the Templates folder to keep integrators away from critical code.
-//call A3A_fnc_detector;
+//call FUNCMAIN(detector);
 
 ////////////////////////////////////
 //        BUILDINGS LISTS        ///
@@ -292,7 +292,7 @@ A3A_sounds_moan = injuredSounds;
 A3A_sounds_soundInjured_low = [];
 A3A_sounds_soundInjured_mid = [];
 A3A_sounds_soundInjured_max = [];
-[] call A3A_fnc_createCivilianTracks;
+[] call FUNCMAIN(createCivilianTracks);
 
 private _soundPersonParent = "a3\sounds_f\characters\human-sfx\";
 for "_person" from 1 to 18 do {

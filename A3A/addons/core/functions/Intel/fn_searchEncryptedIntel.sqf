@@ -15,7 +15,7 @@ Environment: Any
 Public: No
 Dependencies:
 
-Example: [_intel, objNull, _actionID] call A3A_fnc_searchEncryptedIntel;
+Example: [_intel, objNull, _actionID] call FUNCMAIN(searchEncryptedIntel);
 
 License: MIT License
 */
@@ -28,7 +28,7 @@ if (isNull _intel || _id isEqualTo -1) exitWith {Error_2("Invalid arguments | In
 
 {
     [_x, false] remoteExec ["setCaptive", owner _x];
-} forEach ([200, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits);
+} forEach ([200, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits));
 
 private _marker = _intel getVariable "marker";
 private _side = _intel getVariable "side";
@@ -72,11 +72,11 @@ while {_pointSum <= _neededPoints} do {
     _lastTime = time;
 
     //Checking for players in range
-    private _playerList = [20, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
-    if({[_x] call A3A_fnc_canFight} count _playerList == 0) exitWith
+    private _playerList = [20, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
+    if({[_x] call FUNCMAIN(canFight)} count _playerList == 0) exitWith
     {
         _pointSum = 0;
-        private _targets = [50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits;
+        private _targets = [50,0,_intel,teamPlayer] call FUNCMAIN(distanceUnits);
         [petros, "hint", localize "STR_hints_intel_no_one_in_range", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
     };
 
@@ -129,10 +129,10 @@ while {_pointSum <= _neededPoints} do {
     if(_enemyCounter > 10) then {
         {
             _x doMove (getPos _intel);
-        } forEach ([300, 0, _intel, Invaders] call A3A_fnc_distanceUnits);
+        } forEach ([300, 0, _intel, Invaders] call FUNCMAIN(distanceUnits));
         {
             _x doMove (getPos _intel);
-        } forEach ([300, 0, _intel, Occupants] call A3A_fnc_distanceUnits);
+        } forEach ([300, 0, _intel, Occupants] call FUNCMAIN(distanceUnits));
         _enemyCounter = 0;
     } else { _enemyCounter = _enemyCounter + 1 };
 
@@ -155,12 +155,12 @@ while {_pointSum <= _neededPoints} do {
 if (_pointSum >= _neededPoints) then {
     ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
     {
-        [localize "STR_intel_search_intel_header", localize "STR_intel_decrypt_success"] call A3A_fnc_customHint;
-        [10,_x] call A3A_fnc_addScorePlayer;
-        [200,_x] call A3A_fnc_addMoneyPlayer;
-    } forEach ([50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits);
-    [5, theBoss] call A3A_fnc_addScorePlayer;
-    [100, theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [localize "STR_intel_search_intel_header", localize "STR_intel_decrypt_success"] call FUNCMAIN(customHint);
+        [10,_x] call FUNCMAIN(addScorePlayer);
+        [200,_x] call FUNCMAIN(addMoneyPlayer);
+    } forEach ([50,0,_intel,teamPlayer] call FUNCMAIN(distanceUnits));
+    [5, theBoss] call FUNCMAIN(addScorePlayer);
+    [100, theBoss, true] call FUNCMAIN(addMoneyPlayer);
 } else {
     _intel remoteExecCall ["removeAllActions", 0, _intel];
     [_intel, "Intel_Large"] remoteExec ["A3A_fnc_flagaction",0, _intel];

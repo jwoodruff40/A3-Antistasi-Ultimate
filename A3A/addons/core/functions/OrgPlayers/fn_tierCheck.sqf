@@ -33,5 +33,5 @@ if (_tierWar != tierWar) then {
     publicVariable "tierWar";
 
     //Updates the vehicles and groups for the sites
-    [] call A3A_fnc_updatePreference;
+    [] call FUNCMAIN(updatePreference);
 };

@@ -16,8 +16,8 @@ if (count _this == 0) exitWith {
 	[0,_amount] remoteExec ["A3A_fnc_resourcesFIA",2];
 	_pointsXJ = (player getVariable "score") + 1;
 	player setVariable ["score",_pointsXJ,true];
-	[-_amount] call A3A_fnc_resourcesPlayer;
-	[localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_success", A3A_faction_civ get "currencySymbol"]] call A3A_fnc_customHint;
+	[-_amount] call FUNCMAIN(resourcesPlayer);
+	[localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_success", A3A_faction_civ get "currencySymbol"]] call FUNCMAIN(customHint);
 };
 
 _target = cursorTarget;
@@ -25,7 +25,7 @@ if (!isPlayer _target) exitWith {
 	[localize "STR_A3A_OrgPlayers_donateMoney_header",localize "STR_A3A_OrgPlayers_donateMoney_no_player"] call SCRT_fnc_misc_deniedHint;
 };
 
-[-_amount] call A3A_fnc_resourcesPlayer;
+[-_amount] call FUNCMAIN(resourcesPlayer);
 [_amount] remoteExec ["A3A_fnc_resourcesPlayer", _target];
 
-[localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_player", name _target, A3A_faction_civ get "currencySymbol",_amount]] call A3A_fnc_customHint;
+[localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_player", name _target, A3A_faction_civ get "currencySymbol",_amount]] call FUNCMAIN(customHint);

@@ -1,8 +1,8 @@
 class A3A_SetupImportExportDialog
 {
     idd = A3A_IDD_SETUP_IMPORTEXPORTDIALOG;
-    onLoad = "['onLoad'] spawn A3A_fnc_setupImportExportDialog";
-    onUnload = "['onUnload'] call A3A_fnc_setupImportExportDialog";
+    onLoad = "['onLoad'] spawn FUNCMAIN(setupImportExportDialog)";
+    onUnload = "['onUnload'] call FUNCMAIN(setupImportExportDialog)";
 
     #undef DIALOG_X
     #undef DIALOG_Y
@@ -61,7 +61,7 @@ class A3A_SetupImportExportDialog
                 class EditButton : A3A_Button {
                     idc = A3A_IDC_SETUP_IMPORTEXPORT_EDITBUTTON;
                     text = "$STR_antistasi_dialogs_setup_ie_edit";
-                    onButtonClick = "['toggleEdit'] call A3A_fnc_setupImportExportDialog";
+                    onButtonClick = "['toggleEdit'] call FUNCMAIN(setupImportExportDialog)";
                     x = QUOTE(60 * GRID_W);
                     y = 0;
                     w = QUOTE(10 * GRID_W);
@@ -70,7 +70,7 @@ class A3A_SetupImportExportDialog
                 class ClearButton : EditButton {
                     idc = A3A_IDC_SETUP_IMPORTEXPORT_CLEARBUTTON;
                     text = "$STR_antistasi_dialogs_setup_ie_clear";
-                    onButtonClick = "['clearData'] call A3A_fnc_setupImportExportDialog";
+                    onButtonClick = "['clearData'] call FUNCMAIN(setupImportExportDialog)";
                     x = QUOTE(70 * GRID_W);
                 };
 
@@ -109,7 +109,7 @@ class A3A_SetupImportExportDialog
                     idc = A3A_IDC_SETUP_IMPORTEXPORT_IMPORTBUTTON;
                     text = "$STR_antistasi_dialogs_setup_ie_import";
                     tooltip = "$STR_antistasi_dialogs_setup_ie_import_tooltip";
-                    onButtonClick = "['importData'] call A3A_fnc_setupImportExportDialog";
+                    onButtonClick = "['importData'] call FUNCMAIN(setupImportExportDialog)";
                     x = 0;
                     y = 0;
                     w = QUOTE(28 * GRID_W);
@@ -119,7 +119,7 @@ class A3A_SetupImportExportDialog
                     idc = A3A_IDC_SETUP_IMPORTEXPORT_EXPORTBUTTON;
                     text = "$STR_antistasi_dialogs_setup_ie_export";
                     tooltip = "$STR_antistasi_dialogs_setup_ie_export_tooltip";
-                    onButtonClick = "['exportData'] call A3A_fnc_setupImportExportDialog";
+                    onButtonClick = "['exportData'] call FUNCMAIN(setupImportExportDialog)";
                     y = QUOTE(7 * GRID_H);
                 };
             };
@@ -151,7 +151,7 @@ class A3A_SetupImportExportDialog
                     w = QUOTE(46 * GRID_W);
                     h = QUOTE(80 * GRID_H);
                     onLoad = "['getSavesFromServer', []] remoteExec ['A3A_fnc_setupImportExportDialog', 2]";
-                    onLBSelChanged = "['saveLBSelChanged', _this] spawn A3A_fnc_setupImportExportDialog";
+                    onLBSelChanged = "['saveLBSelChanged', _this] spawn FUNCMAIN(setupImportExportDialog)";
                 };
             };
         };
@@ -188,7 +188,7 @@ class A3A_SetupImportExportParamsDialog : A3A_SetupImportExportDialog {
                 };
                 class ExportButton : ExportButton {
                     tooltip = "$STR_antistasi_dialogs_setup_ie_export_params_tooltip";
-                    onButtonClick = "['exportParamData'] call A3A_fnc_setupImportExportDialog";
+                    onButtonClick = "['exportParamData'] call FUNCMAIN(setupImportExportDialog)";
                 };
             };
         };
@@ -200,8 +200,8 @@ class A3A_SetupImportExportParamsDialog : A3A_SetupImportExportDialog {
                     text = "$STR_antistasi_dialogs_setup_ie_paramlist_text";
                 };
                 class ParamListBox : SaveListBox {
-                    onLoad = "['paramLBPopulate', _this] call A3A_fnc_setupImportExportDialog";
-                    onLBSelChanged = "['paramLBSelChanged', _this] spawn A3A_fnc_setupImportExportDialog";
+                    onLoad = "['paramLBPopulate', _this] call FUNCMAIN(setupImportExportDialog)";
+                    onLBSelChanged = "['paramLBSelChanged', _this] spawn FUNCMAIN(setupImportExportDialog)";
                 };
             };
         };

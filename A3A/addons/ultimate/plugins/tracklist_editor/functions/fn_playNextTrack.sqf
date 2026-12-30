@@ -59,7 +59,7 @@ if GVAR(showNowPlaying) then {
             [getNumber(_config >> "duration"), "MM:SS"] call BIS_fnc_secondsToString
         ],
         true
-    ] call A3A_fnc_customHint;
+    ] call FUNCMAIN(customHint);
 };
 
 nil;

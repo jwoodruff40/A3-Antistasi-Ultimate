@@ -408,7 +408,7 @@ class commanderMenu
 					h = "3 * pixelGridNoUIScale * pixelH";	
 					sizeEx = "((pixelH * (pixelGridNoUIScale) * 2) * 1.25) * 0.5";	
 					shadow = 2;	
-					action = "closeDialog 0; closeDialog 0; ['delete'] spawn A3A_fnc_mineDialog;";
+					action = "closeDialog 0; closeDialog 0; ['delete'] spawn FUNCMAIN(mineDialog);";
 				};
 			};
 		};
@@ -433,7 +433,7 @@ class commanderMenu
 					h = "3 * pixelGridNoUIScale * pixelH";	
 					sizeEx = "((pixelH * (pixelGridNoUIScale) * 2) * 1.25) * 0.5";	
 					shadow = 2;	
-					action = "if (player isEqualTo theBoss) then {[] call A3A_fnc_theBossSteal} else {[localize 'STR_antistasi_actions_common_notifications_money_found_title', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";		
+					action = "if (player isEqualTo theBoss) then {[] call FUNCMAIN(theBossSteal)} else {[localize 'STR_antistasi_actions_common_notifications_money_found_title', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";		
 				};
 
 				class rebuildAssetsButton: ButtonBase
@@ -491,7 +491,7 @@ class commanderMenu
 					h = "3 * pixelGridNoUIScale * pixelH";	
 					sizeEx = "((pixelH * (pixelGridNoUIScale) * 2) * 1.25) * 0.5";	
 					shadow = 2;	
-					action = "[] spawn A3A_fnc_FIAskillAdd";		
+					action = "[] spawn FUNCMAIN(FIAskillAdd)";		
 				};
 
 				class rebelLoadoutButton: ButtonBase
@@ -559,7 +559,7 @@ class commanderMenu
 					shadow = 2;			
 					colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.376])","(profilenamespace getvariable ['GUI_BCG_RGB_G',0.125])","(profilenamespace getvariable ['GUI_BCG_RGB_B',0.043])",1};
 					tooltip = "$STR_antistasi_dialogs_hq_button_move_headquarters_tooltip";
-					action = "closeDialog 0; closeDialog 0; [] spawn A3A_fnc_moveHQ;";				
+					action = "closeDialog 0; closeDialog 0; [] spawn FUNCMAIN(moveHQ);";				
 				};
 			};
 		};
@@ -808,7 +808,7 @@ class commanderMenu
 					h = "1.5 * pixelGridNoUIScale * pixelH";
 					sizeEx = "((pixelH * (pixelGridNoUIScale) * 2) * 1.25) * 0.5";	
 					shadow = 2;	
-					action = QUOTE(((findDisplay A3A_IDD_COMMANDER_MENU) displayCtrl A3A_IDC_COMMANDER_MENU_ENVIRONMENT_WAIT_SLIDER) getVariable [ARR_2('timeToSkip',6)] call A3A_fnc_skiptime;);
+					action = QUOTE(((findDisplay A3A_IDD_COMMANDER_MENU) displayCtrl A3A_IDC_COMMANDER_MENU_ENVIRONMENT_WAIT_SLIDER) getVariable [ARR_2('timeToSkip',6)] call FUNCMAIN(skiptime););
 				};
 
 				class spacer4: brSpacer 
@@ -828,7 +828,7 @@ class commanderMenu
 					h = "3 * pixelGridNoUIScale * pixelH";
 					sizeEx = "((pixelH * (pixelGridNoUIScale) * 2) * 1.25) * 0.5";	
 					shadow = 2;			
-					action = "[] call A3A_fnc_clearForest; closeDialog 0; closeDialog 0;";		
+					action = "[] call FUNCMAIN(clearForest); closeDialog 0; closeDialog 0;";		
 				};
 
 				class clearGarbageButton: ButtonBase
@@ -968,7 +968,7 @@ class commanderMenu
 					h = "3 * pixelGridNoUIScale * pixelH";	
 					sizeEx = "((pixelH * (pixelGridNoUIScale) * 2) * 1.25) * 0.5";	
 					shadow = 2;	
-					action = "closeDialog 0; closeDialog 0; [] spawn A3A_fnc_checkWinCondition;";		
+					action = "closeDialog 0; closeDialog 0; [] spawn FUNCMAIN(checkWinCondition);";		
 				};
 
 				class TeardownModeButton: ButtonBase
@@ -1012,7 +1012,7 @@ class commanderMenu
 					shadow = 2;			
 					colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.376])","(profilenamespace getvariable ['GUI_BCG_RGB_G',0.125])","(profilenamespace getvariable ['GUI_BCG_RGB_B',0.043])",1};
 					tooltip = "$STR_commander_menu_persistent_save_button_tooltip";
-					action = "closeDialog 0; closeDialog 0; [] spawn A3A_fnc_persistentSave;";				
+					action = "closeDialog 0; closeDialog 0; [] spawn FUNCMAIN(persistentSave);";				
 				};
 			};
 		};

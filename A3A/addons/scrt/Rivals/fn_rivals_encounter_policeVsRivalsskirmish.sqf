@@ -64,13 +64,13 @@ private _fnc_spawnPoliceForces = {
         
         // Proper spawnVehicle call
         private _vehicleType = selectRandom _vehicleTypes;
-        private _vehData = [_spawnPos, random 360, _vehicleType, _side] call A3A_fnc_spawnVehicle;
+        private _vehData = [_spawnPos, random 360, _vehicleType, _side] call FUNCMAIN(spawnVehicle);
         private _vehicle = _vehData select 0;
         private _crewGroup = _vehData select 2;
-        [_vehicle, _side] call A3A_fnc_AIVEHinit;
+        [_vehicle, _side] call FUNCMAIN(AIVEHinit);
         [_vehicle, ["BeaconsStart", 1]] remoteExecCall ["animate", 0, _vehicle];
-        private _typeCargoGroup = [_vehicleType, Occupants] call A3A_fnc_cargoSeats;
-        private _cargoGroup = [_spawnPos, Occupants, _typeCargoGroup, true,false] call A3A_fnc_spawnGroup;
+        private _typeCargoGroup = [_vehicleType, Occupants] call FUNCMAIN(cargoSeats);
+        private _cargoGroup = [_spawnPos, Occupants, _typeCargoGroup, true,false] call FUNCMAIN(spawnGroup);
 
         (units _crewGroup) join _cargoGroup;
         _groups pushBack _cargoGroup;
@@ -120,11 +120,11 @@ private _fnc_spawnForces = {
         
         // Proper spawnVehicle call
         private _vehicleType = selectRandom _vehicleTypes;
-        private _vehData = [_spawnPos, random 360, _vehicleType, Rivals] call A3A_fnc_RivalsSpawnVehicle;
+        private _vehData = [_spawnPos, random 360, _vehicleType, Rivals] call FUNCMAIN(RivalsSpawnVehicle);
         private _vehicle = _vehData select 0;
         private _crewGroup = _vehData select 2;
-        [_vehicle, Rivals] call A3A_fnc_AIVEHinit;
-        private _group = [_spawnPos, Rivals, _unitGroupType, true] call A3A_fnc_RivalsSpawnGroup;
+        [_vehicle, Rivals] call FUNCMAIN(AIVEHinit);
+        private _group = [_spawnPos, Rivals, _unitGroupType, true] call FUNCMAIN(RivalsSpawnGroup);
 
         (units _crewGroup) join _group;
         _groups pushBack _group;
@@ -157,8 +157,8 @@ waitUntil {
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D _cityPos < 1400} == -1}
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

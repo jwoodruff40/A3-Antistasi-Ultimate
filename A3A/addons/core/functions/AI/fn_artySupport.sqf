@@ -1,5 +1,5 @@
 #include "..\..\script_component.hpp"
-if (hcSelected player isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select"] call A3A_fnc_customHint;};
+if (hcSelected player isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select"] call FUNCMAIN(customHint);};
 
 private ["_groups","_artyArray","_artyRoundsArr","_hasAmmunition","_areReady","_hasArtillery","_areAlive","_soldierX","_veh","_typeAmmunition","_typeArty","_positionTel","_artyArrayDef1","_artyRoundsArr1","_piece","_isInRange","_positionTel2","_rounds","_roundsMax","_markerX","_size","_forcedX","_textX","_mrkFinal","_mrkFinal2","_timeX","_eta","_countX","_pos","_ang"];
 
@@ -59,11 +59,11 @@ _areAlive = false;
 	};
 } forEach _unitsX;
 
-if (!_hasArtillery) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select_2"] call A3A_fnc_customHint;};
-if (!_areAlive) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_capability"] call A3A_fnc_customHint;};
-if ((_hasAmmunition < 2) and (!_areReady)) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_ammo"] call A3A_fnc_customHint;};
-if (!_areReady) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_busy"] call A3A_fnc_customHint;};
-if (_typeAmmunition == "") exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_modset"] call A3A_fnc_customHint;};
+if (!_hasArtillery) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select_2"] call FUNCMAIN(customHint);};
+if (!_areAlive) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_capability"] call FUNCMAIN(customHint);};
+if ((_hasAmmunition < 2) and (!_areReady)) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_ammo"] call FUNCMAIN(customHint);};
+if (!_areReady) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_busy"] call FUNCMAIN(customHint);};
+if (_typeAmmunition == "") exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_modset"] call FUNCMAIN(customHint);};
 if (isNil "_typeAmmunition") exitWith {};
 
 hcShowBar false;
@@ -93,7 +93,7 @@ typeArty = nil;
 
 positionTel = [];
 
-[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_select_pos"] call A3A_fnc_customHint;
+[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_select_pos"] call FUNCMAIN(customHint);
 
 if (!visibleMap) then {openMap true};
 onMapSingleClick "positionTel = _pos;";
@@ -119,7 +119,7 @@ for "_i" from 0 to (count _artyArray) - 1 do
 		};
 	};
 
-if (_artyArrayDef1 isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_out_of_bounds"] call A3A_fnc_customHint;};
+if (_artyArrayDef1 isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_out_of_bounds"] call FUNCMAIN(customHint);};
 
 _mrkFinal = createMarkerLocal [format ["Arty%1", random 100], _positionTel];
 _mrkFinal setMarkerShapeLocal "ICON";
@@ -131,7 +131,7 @@ if (_typeArty == "BARRAGE") then
 	_mrkFinal setMarkerTextLocal (localize "STR_markers_arty_barrage_starting_pos");
 	positionTel = [];
 
-	[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_second_pos"] call A3A_fnc_customHint;
+	[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_second_pos"] call FUNCMAIN(customHint);
 
 	if (!visibleMap) then {openMap true};
 	onMapSingleClick "positionTel = _pos;";
@@ -178,7 +178,7 @@ else
 	};
 
 _markerX = [markersX,_positionTel] call BIS_fnc_nearestPosition;
-_size = [_markerX] call A3A_fnc_sizeMarker;
+_size = [_markerX] call FUNCMAIN(sizeMarker);
 _forcedX = false;
 
 if ((not(_markerX in forcedSpawn)) and (_positionTel distance (getMarkerPos _markerX) < _size) and ((spawner getVariable _markerX != 0))) then

@@ -13,7 +13,7 @@ Arguments:
     <NUMBER> How much information to reveal about support, 0 low 1 high.
 
 Examples:
-    [Occupants, _enemyUnit, getposATL _injured, 4, 0.75] call A3A_fnc_requestSupport;
+    [Occupants, _enemyUnit, getposATL _injured, 4, 0.75] call FUNCMAIN(requestSupport);
 */
 #include "..\..\script_component.hpp"
 
@@ -59,7 +59,7 @@ Debug_2("Final target %1 at position %2",_target,_targPos);
 
 
 // Determine maximum resource spend with this target & caller
-private _maxSpend = [_side, _target, _caller] call A3A_fnc_maxDefenceSpend;
+private _maxSpend = [_side, _target, _caller] call FUNCMAIN(maxDefenceSpend);
 Debug_1("Resource max spend %1",_maxSpend);
 
 
@@ -172,7 +172,7 @@ while {_supportCreated == "" and _weightedSupports isNotEqualTo []} do
     _weightedSupports deleteAt _index;
     _weightedSupports deleteAt _index;            // delete both type and weight
 
-    _supportCreated = [_supportChoice, _side, _caller, _maxSpend, _target, _targPos, _reveal, nil] call A3A_fnc_createSupport;
+    _supportCreated = [_supportChoice, _side, _caller, _maxSpend, _target, _targPos, _reveal, nil] call FUNCMAIN(createSupport);
 };
 
 if (_supportCreated == "") then {

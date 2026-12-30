@@ -24,7 +24,7 @@ Returns:
     <BOOLEAN> true if it hasn't crashed; false if it does not have an interface; nil if it has crashed.
 
 Examples:
-    ["FooBar", "Hello World"] call A3A_fnc_customHint;
+    ["FooBar", "Hello World"] call FUNCMAIN(customHint);
     ["FooBar", "Hello World"] remoteExec ["A3A_fnc_customHint", 0, false];
     //Save Notify
         ["Restart Notification", "Please make your way to HQ as a restart will occure soon™<br/><br/>Please make sure you save your stats at the Map.", true] remoteExec ["A3A_fnc_customHint", 0, false];
@@ -36,7 +36,7 @@ Examples:
         private _header = parseText "<br/><br/><t size='1.2' color='#e5b348' shadow='1' shadowColor='#000000'>FooBar</t>";
         private _body = parseText "<br/><br/><t size='1' color='#ffffff' shadow='1' shadowColor='#000000'>Hello World</t><br/>";
         FooBarParse = composeText [_iconXML, _header, _separator, _body, _separator];
-        ["FooBar", FooBarParse] call A3A_fnc_customHint;
+        ["FooBar", FooBarParse] call FUNCMAIN(customHint);
 
 Authors: Michael Phillips(original customHint), Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -51,7 +51,7 @@ params [
 private _filename = "fn_customHint.sqf";
 
 if (!hasInterface) exitWith {false;}; // Disabled for server & HC.
-if (isNil {A3A_customHint_InitComplete}) then { [] call A3A_fnc_customHintInit; };
+if (isNil {A3A_customHint_InitComplete}) then { [] call FUNCMAIN(customHintInit); };
 
 private _structuredText = parseText "";
 if (_bodyText isEqualType parseText "") then {

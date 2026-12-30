@@ -18,7 +18,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [_indexOne, _indexTwo] call A3A_fnc_findPathPrecheck;
+    [_indexOne, _indexTwo] call FUNCMAIN(findPathPrecheck);
 */
 
 params
@@ -45,7 +45,7 @@ if(_startNav == _endNav) exitWith
     false;
 };
 
-private _nodesConnected = [_startNav, _endNav] call A3A_fnc_areNodesConnected;
+private _nodesConnected = [_startNav, _endNav] call FUNCMAIN(areNodesConnected);
 if(!_nodesConnected) exitWith
 {
     Info("The given nodes were not connected, cannot create path");

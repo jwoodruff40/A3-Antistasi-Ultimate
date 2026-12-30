@@ -14,7 +14,7 @@ Environment: Unscheduled
 Public:
 no
 Example:
-[player, 100] call A3A_fnc_initPlacerDB
+[player, 100] call FUNCMAIN(initPlacerDB)
 */
 params [
 	["_buildCenter", player, [objNull]],

@@ -17,7 +17,7 @@ _limit params ["_dateLimitNum", "_displayTime"];
 
 private _city = [citiesX, _positionX] call BIS_fnc_nearestPosition;
 private _mrkFinal = createMarker [format ["LOG%1", random 100], _positionX];
-private _nameDest = [_city] call A3A_fnc_localizar;
+private _nameDest = [_city] call FUNCMAIN(localizar);
 _mrkFinal setMarkerShape "ICON";
 
 // Creating the vehicle
@@ -28,7 +28,7 @@ private _pos = _posbase findEmptyPosition [1, 50, _bankVehicleClass];
 private _truckX = _bankVehicleClass createVehicle _pos;
 
 {_x reveal _truckX} forEach (allPlayers - entities "HeadlessClient_F");
-[_truckX, teamPlayer] call A3A_fnc_AIVEHinit;
+[_truckX, teamPlayer] call FUNCMAIN(AIVEHinit);
 _truckX setVariable ["destinationX", _nameDest, true];
 _truckX addEventHandler ["GetIn", {
 	if (_this select 1 == "driver") then {
@@ -37,7 +37,7 @@ _truckX addEventHandler ["GetIn", {
 	};
 }];
 
-[_truckX, localize "STR_marker_mission_vehicle"] spawn A3A_fnc_inmuneConvoy;
+[_truckX, localize "STR_marker_mission_vehicle"] spawn FUNCMAIN(inmuneConvoy);
 
 // Creating the task
 private _taskId = "LOG" + str A3A_taskCount;
@@ -58,10 +58,10 @@ for "_i" from 1 to 4 do {
     } else { 
         _faction get "groupPolice" 
     };
-    private _groupX = [_positionX, Occupants, _groupType] call A3A_fnc_spawnGroup;
+    private _groupX = [_positionX, Occupants, _groupType] call FUNCMAIN(spawnGroup);
     sleep 0.5;
-    [_groupX, "Patrol_Area", 25, 50, 100, true, _positionX, true] call A3A_fnc_patrolLoop;
-    { [_x, ""] call A3A_fnc_NATOinit; _soldiers pushBack _x } forEach units _groupX;
+    [_groupX, "Patrol_Area", 25, 50, 100, true, _positionX, true] call FUNCMAIN(patrolLoop);
+    { [_x, ""] call FUNCMAIN(NATOinit); _soldiers pushBack _x } forEach units _groupX;
     _groups pushBack _groupX;
 };
 
@@ -78,12 +78,12 @@ waitUntil {
 
 private _bonus = [1, 2] select _difficultX;
 if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
-    [_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
     [-(1800 * _bonus), Occupants] remoteExec ["A3A_fnc_timingCA", 2];
-    [-10 * _bonus, theBoss] call A3A_fnc_addScorePlayer;
+    [-10 * _bonus, theBoss] call FUNCMAIN(addScorePlayer);
 } else {
     private _countX = 120 * _bonus;
-    private _reveal = [_positionX, Occupants] call A3A_fnc_calculateSupportCallReveal;
+    private _reveal = [_positionX, Occupants] call FUNCMAIN(calculateSupportCallReveal);
     [Occupants, _truckX, _positionX, 4, _reveal] remoteExec ["A3A_fnc_requestSupport", 2];
     [10 * _bonus, 0, _markerX] remoteExec ["A3A_fnc_citySupportChange", 2];
     ["TaskFailed", ["", format [localize "STR_A3A_fn_mission_log_bank_alert", _nameDest]]] remoteExec ["BIS_fnc_showNotification", Occupants];
@@ -93,7 +93,7 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
         if (_x distance _truckX < 300 && {captive _x} && {isPlayer _x}) then {
             [_x, false] remoteExec ["setCaptive", _x];
         };
-    } forEach ([distanceSPWN, 0, _positionX, teamPlayer] call A3A_fnc_distanceUnits);
+    } forEach ([distanceSPWN, 0, _positionX, teamPlayer] call FUNCMAIN(distanceUnits));
 
     private _exit = false;
     while {_countX > 0 || {_truckX distance _positionX < _bankDistMax && alive _truckX && dateToNumber date < _dateLimitNum}} do {
@@ -103,7 +103,7 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
                 if (isPlayer _x) then {
                     [petros, "countdown", _formatX] remoteExec ["A3A_fnc_commsMP", _x]
                 };
-            } forEach ([80, 0, _truckX, teamPlayer] call A3A_fnc_distanceUnits);
+            } forEach ([80, 0, _truckX, teamPlayer] call FUNCMAIN(distanceUnits));
             sleep 1;
             _countX = _countX - 1;
         };
@@ -113,7 +113,7 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
                     if (isPlayer _x) then {
                         [petros, "hint", localize "STR_A3A_Missions_LOG_Bank_task_tip_1", localize "STR_A3A_Missions_LOG_Bank_task_header"] remoteExec ["A3A_fnc_commsMP", _x]
                     };
-                } forEach ([200, 0, _truckX, teamPlayer] call A3A_fnc_distanceUnits);
+                } forEach ([200, 0, _truckX, teamPlayer] call FUNCMAIN(distanceUnits));
             };
             waitUntil {sleep 1; !alive _truckX || _truckX distance _positionX < _bankDistMax || dateToNumber date >= _dateLimitNum};
         } else {
@@ -122,7 +122,7 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
                     if (isPlayer _x) then {
                         [petros, "hint", localize "STR_A3A_Missions_LOG_Bank_task_tip_2", localize "STR_A3A_Missions_LOG_Bank_task_header"] remoteExec ["A3A_fnc_commsMP", _x]
                     };
-                } forEach ([80, 0, _truckX, teamPlayer] call A3A_fnc_distanceUnits);
+                } forEach ([80, 0, _truckX, teamPlayer] call FUNCMAIN(distanceUnits));
                 _exit = true;
             };
         };
@@ -138,31 +138,31 @@ waitUntil {
 };
 
 if (_truckX distance _posbase < 50 && dateToNumber date < _dateLimitNum) then {
-    [_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     [0, 5000 * _bonus] remoteExec ["A3A_fnc_resourcesFIA", 2];
     [Occupants, 20 * _bonus, 120] remoteExec ["A3A_fnc_addAggression", 2];
     [1800 * _bonus, Occupants] remoteExec ["A3A_fnc_timingCA", 2];
     
     {
-        [20 * _bonus, _x] call A3A_fnc_addScorePlayer;
-        [1000 * _bonus, _x] call A3A_fnc_addMoneyPlayer;
+        [20 * _bonus, _x] call FUNCMAIN(addScorePlayer);
+        [1000 * _bonus, _x] call FUNCMAIN(addMoneyPlayer);
     } forEach (call SCRT_fnc_misc_getRebelPlayers);
     
-    [5 * _bonus, theBoss] call A3A_fnc_addScorePlayer;
-    [225 * _bonus, theBoss, true] call A3A_fnc_addMoneyPlayer;
+    [5 * _bonus, theBoss] call FUNCMAIN(addScorePlayer);
+    [225 * _bonus, theBoss, true] call FUNCMAIN(addMoneyPlayer);
     waitUntil {sleep 0.5; speed _truckX < 1};
-    [_truckX] call A3A_fnc_empty;
+    [_truckX] call FUNCMAIN(empty);
 } else {
-    [_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
     [1800 * _bonus, Occupants] remoteExec ["A3A_fnc_timingCA", 2];
-    [-25 * _bonus, theBoss] call A3A_fnc_addScorePlayer;
+    [-25 * _bonus, theBoss] call FUNCMAIN(addScorePlayer);
 };
 
 
 deleteVehicle _truckX;
 
-[_taskId, "LOG", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "LOG", 1200] spawn FUNCMAIN(taskDelete);
 
-{ [_x] spawn A3A_fnc_groupDespawner } forEach _groups;
+{ [_x] spawn FUNCMAIN(groupDespawner) } forEach _groups;
 
 deleteMarker _mrkFinal;

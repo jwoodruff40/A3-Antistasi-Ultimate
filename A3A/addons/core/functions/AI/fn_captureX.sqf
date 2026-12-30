@@ -67,7 +67,7 @@ else {
     _modAggro = [-3, 30];
 
 	[player, _sideX] call SCRT_fnc_common_givePrisonerReleasePaycheck;
-	[5,player] call A3A_fnc_addScorePlayer;
+	[5,player] call FUNCMAIN(addScorePlayer);
 };
 
 
@@ -86,8 +86,8 @@ if (_joinPlyGroup) then {
 	private _posUnit = position _unit;
 	deleteVehicle _unit;
 
-	private _recruit = [group player, "loadouts_reb_militia_Unarmed", _posUnit, [], 0, "NONE", _identityUnit] call A3A_fnc_createUnit;
-	[_recruit, true] spawn A3A_fnc_FIAinit;
+	private _recruit = [group player, "loadouts_reb_militia_Unarmed", _posUnit, [], 0, "NONE", _identityUnit] call FUNCMAIN(createUnit);
+	[_recruit, true] spawn FUNCMAIN(FIAinit);
 	_recruit setUnitLoadout [ [], [], [], [_uniformUnit, []], [], [], "", "", [], ["","","","","",""] ];
 	_recruit disableAI "AUTOCOMBAT"; // ? not sure what this does. But it's used after creating a unit in fn_reinfPlayer.
 	sleep 1;

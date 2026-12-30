@@ -104,7 +104,7 @@ if (hasInterface) then {
 				private _old = A3A_customHint_MSGs findIf { (_x param [0, ""]) isEqualTo "Bazaar rumours" };
 				if (_old > -1) then { A3A_customHint_MSGs deleteAt _old };
 			};
-			["Bazaar rumours", _text, true] call A3A_fnc_customHint;
+			["Bazaar rumours", _text, true] call FUNCMAIN(customHint);
 		} else {
 			hint parseText _text;
 		};

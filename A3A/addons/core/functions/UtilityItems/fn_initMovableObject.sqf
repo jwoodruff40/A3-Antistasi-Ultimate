@@ -14,7 +14,7 @@ Public: No
 Dependencies: 
 
 Example:
-    [_object, ] call A3A_fnc_initMovableObject; 
+    [_object, ] call FUNCMAIN(initMovableObject); 
 */
 
 params [["_object", objNull, [objNull]]];
@@ -22,7 +22,7 @@ params [["_object", objNull, [objNull]]];
 _object addAction [
     localize "STR_A3A_carryObject",
     {
-        [_this#3, true] call A3A_fnc_carryItem;
+        [_this#3, true] call FUNCMAIN(carryItem);
     },
     _object,
     1.5,
@@ -30,7 +30,7 @@ _object addAction [
     true,
     "",
     "(
-        (([_this] call A3A_fnc_countAttachedObjects) isEqualTo 0)
+        (([_this] call FUNCMAIN(countAttachedObjects)) isEqualTo 0)
         and (attachedTo _target isEqualTo objNull)
     )", 
     8
@@ -39,7 +39,7 @@ _object addAction [
 _object addAction [
     localize "STR_A3A_rotateObject",
     {
-        [_this#3] call A3A_fnc_rotateItem;
+        [_this#3] call FUNCMAIN(rotateItem);
     },
     _object,
     1.5,

@@ -31,14 +31,14 @@ if (A3A_hasACE) then
 };
 
 if (_victimSide in [Occupants, Invaders]) then {
-    [_victim, _victimGroup, _killer] spawn A3A_fnc_AIreactOnKill;
+    [_victim, _victimGroup, _killer] spawn FUNCMAIN(AIreactOnKill);
 };
 
 if (side (group _killer) == teamPlayer) then
 {
     if (isPlayer _killer) then
     {
-        [2,_killer] call A3A_fnc_addScorePlayer;
+        [2,_killer] call FUNCMAIN(addScorePlayer);
         if (captive _killer) then
         {
             if (_killer distance _victim < distanceSPWN) then
@@ -55,7 +55,7 @@ if (side (group _killer) == teamPlayer) then
             {
                 [_x,false] remoteExec ["setCaptive",_x];
             };
-        } forEach (call A3A_fnc_playableUnits);
+        } forEach (call FUNCMAIN(playableUnits));
     };
 	if (count weapons _victim < 1 && {!(_victim getVariable ["isAnimal", false])}) then
     {

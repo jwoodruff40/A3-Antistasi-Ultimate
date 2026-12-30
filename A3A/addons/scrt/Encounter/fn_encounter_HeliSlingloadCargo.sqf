@@ -23,7 +23,7 @@ private _potentialOutposts = (outposts + milbases + airportsX + resourcesX + fac
     sidesX getVariable [_x, sideUnknown] != teamPlayer && {(getMarkerPos _x) distance2D _player < distanceSPWN*5}
 };
 
-private _potentialControl = ([controlsX, _player, true] call A3A_fnc_findIfNearAndHostile) select {!isOnRoad (getMarkerPos _x)};
+private _potentialControl = ([controlsX, _player, true] call FUNCMAIN(findIfNearAndHostile)) select {!isOnRoad (getMarkerPos _x)};
 
 if ((_potentialOutposts isEqualTo []) && (_potentialControl isEqualTo [])) exitWith {
     Info("No outposts or control in proximity, aborting Heli slingload cargo Event.");
@@ -68,10 +68,10 @@ if (_HeliClass isKindOf "Heli_Transport_04_base_F") then {
 	_HeliClass = "O_Heli_Transport_04_F";
 };
 
-private _heliVehicleData = [_actualspawnPosition, 90, _HeliClass, _side] call A3A_fnc_spawnVehicle;
+private _heliVehicleData = [_actualspawnPosition, 90, _HeliClass, _side] call FUNCMAIN(spawnVehicle);
 
 private _heliVehicle = _heliVehicleData select 0;
-private _lootCrateTest = [_ammoBoxType, _actualspawnPosition, 20, 5, true] call A3A_fnc_safeVehicleSpawn;
+private _lootCrateTest = [_ammoBoxType, _actualspawnPosition, 20, 5, true] call FUNCMAIN(safeVehicleSpawn);
 if !(_heliVehicle canSlingLoad _lootCrateTest) exitWith {
     Info("Your heli can't do shit, rerolling.");
     [VEH_SLINGLOADTRANSPORT] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
@@ -108,23 +108,23 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 	deleteVehicle _heliVehicle;
 	if (_HeliClass canSlingLoad _lootcrateType) then {
 		if (_lootcrateType == "Land_Pod_Heli_Transport_04_box_F" || _lootcrateType == "Land_Pod_Heli_Transport_04_ammo_F") then{
-			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
-			[_lootCrate] spawn A3A_fnc_fillLootCrate;
+			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
+			[_lootCrate] spawn FUNCMAIN(fillLootCrate);
 			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
-			[_lootCrate, _side] call A3A_fnc_AIVEHinit;
+			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
 		} else {
-			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
-			[_lootCrate, _side] call A3A_fnc_AIVEHinit;
+			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
+			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
 			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
 		};
 		if (_lootcrateType == "Land_Pod_Heli_Transport_04_covered_F" || _lootcrateType == "Land_Pod_Heli_Transport_04_bench_F") then {
-			private _heliInfGroup = [_actualspawnPosition, _side, _specOpsArray] call A3A_fnc_spawnGroup;
+			private _heliInfGroup = [_actualspawnPosition, _side, _specOpsArray] call FUNCMAIN(spawnGroup);
 			_groups pushBack _heliInfGroup;
 			{
     			_x assignAsCargo _lootCrate; 
     			_x moveInCargo _lootCrate; 
     			[_x] join _heliInfGroup;
-    			[_x] call A3A_fnc_NATOinit;
+    			[_x] call FUNCMAIN(NATOinit);
 			} forEach units _heliInfGroup;
 			{
 			private _index = _lootCrate getCargoIndex _x;
@@ -134,13 +134,13 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 			}forEach units _heliInfGroup;
 		};
 		if !(_lootcrateType in _csatPods) then {
-			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
-			private _unitType = [_side, _lootCrate] call A3A_fnc_crewTypeForVehicle;
-			private _group = [_side, _lootCrate, _unitType] call A3A_fnc_createVehicleCrew;
+			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
+			private _unitType = [_side, _lootCrate] call FUNCMAIN(crewTypeForVehicle);
+			private _group = [_side, _lootCrate, _unitType] call FUNCMAIN(createVehicleCrew);
 		};
 	} else {
-		_lootCrate = [_ammoBoxType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
-		[_lootCrate] spawn A3A_fnc_fillLootCrate;
+		_lootCrate = [_ammoBoxType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
+		[_lootCrate] spawn FUNCMAIN(fillLootCrate);
 		[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
 		// Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 		_lootCrate addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
@@ -164,29 +164,29 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 	deleteVehicle _heliVehicle;
 	if (_HeliClass canSlingLoad _lootcrateType) then {
 		if (_lootcrateType == "B_Slingload_01_Cargo_F" || _lootcrateType == "B_Slingload_01_Ammo_F") then {
-			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
-			[_lootCrate, _side] call A3A_fnc_AIVEHinit;
-			[_lootCrate] spawn A3A_fnc_fillLootCrate;
+			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
+			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
+			[_lootCrate] spawn FUNCMAIN(fillLootCrate);
 			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
 		} else {
-			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
-			[_lootCrate, _side] call A3A_fnc_AIVEHinit;
+			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
+			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
 			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
 		};
 		if !(_lootcrateType in _regPods) then {
-			private _unitType = [_side, _lootCrate] call A3A_fnc_crewTypeForVehicle;
-			private _group = [_side, _lootCrate, _unitType] call A3A_fnc_createVehicleCrew;
+			private _unitType = [_side, _lootCrate] call FUNCMAIN(crewTypeForVehicle);
+			private _group = [_side, _lootCrate, _unitType] call FUNCMAIN(createVehicleCrew);
 		};
 	} else {
-		_lootCrate = [_ammoBoxType, _actualspawnPosition, 15, 5, true] call A3A_fnc_safeVehicleSpawn;
-		[_lootCrate] spawn A3A_fnc_fillLootCrate;
+		_lootCrate = [_ammoBoxType, _actualspawnPosition, 15, 5, true] call FUNCMAIN(safeVehicleSpawn);
+		[_lootCrate] spawn FUNCMAIN(fillLootCrate);
 		[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
 		// Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 		_lootCrate addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
 	};
 };
 sleep 1;
-private _heliVehicleData = [_actualspawnPosition, 90, _HeliClass, _side] call A3A_fnc_spawnVehicle;
+private _heliVehicleData = [_actualspawnPosition, 90, _HeliClass, _side] call FUNCMAIN(spawnVehicle);
 
 _heliVehicleData params ["_heliVehicle", "_heliVehicleCrew", "_heliGroup"];
 _heliVehicle setSlingLoad _lootCrate;
@@ -205,11 +205,11 @@ private _midHeight = [100, 150] select (A3A_climate isEqualTo "tropical");
 _heliVehicle flyInHeight _midHeight;
 
 _heliVehicle limitSpeed 150;
-[_heliVehicle, _side] call A3A_fnc_AIVEHinit;
+[_heliVehicle, _side] call FUNCMAIN(AIVEHinit);
 
-{[_x] call A3A_fnc_NATOinit} forEach _heliVehicleCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _heliVehicleCrew;
 
-[_heliVehicle, localize "STR_marker_logistics_heli", false] spawn A3A_fnc_inmuneConvoy;	
+[_heliVehicle, localize "STR_marker_logistics_heli", false] spawn FUNCMAIN(inmuneConvoy);	
 _groups pushBack _heliGroup;
 _vehicles pushBack _heliVehicle;
 
@@ -239,20 +239,20 @@ private _InfGroup = grpNull;
 
 if (_outpost in _potentialControl) then {
 	private _SlingloadPositionActuall = [_outpostPosition, 40, 100, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
-	_InfGroup = [_SlingloadPositionActuall, _side, _specOpsArray] call A3A_fnc_spawnGroup;
-	{[_x] call A3A_fnc_NATOinit} forEach units _InfGroup;
+	_InfGroup = [_SlingloadPositionActuall, _side, _specOpsArray] call FUNCMAIN(spawnGroup);
+	{[_x] call FUNCMAIN(NATOinit)} forEach units _InfGroup;
 	_InfGroup setBehaviourStrong "SAFE";
 	private _wp = _InfGroup addWaypoint [_outpostPosition, 50];
 	_wp setWaypointType "SAD";
 	/* if (_difficult) then {
 		_UAVtype = selectRandom (_faction get "uavsPortable");
 		_uav = createVehicle [_UAVtype, _SlingloadPositionActuall, [], 0, "FLY"];
-		[_side, _uav] call A3A_fnc_createVehicleCrew;
+		[_side, _uav] call FUNCMAIN(createVehicleCrew);
 		_vehicles pushBack _uav;
 		_groupUAV = group (crew _uav select 1);
 		{[_x] joinSilent _InfGroup} forEach units _groupUAV;
 	}; */ //something is 100% wrong with portable uavs on redfor side
-	[_InfGroup, "Patrol_Attack", 0, 50, 100, true, _outpostPosition, true] call A3A_fnc_patrolLoop;
+	[_InfGroup, "Patrol_Attack", 0, 50, 100, true, _outpostPosition, true] call FUNCMAIN(patrolLoop);
 };
 
 //private _timeOut = time + 1800;
@@ -269,21 +269,21 @@ detach _smoke;
 detach _light;
 
 _lootCrate allowDamage true;
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
 sleep 360;
 if (_outpost in _potentialControl) then {
 	_groups pushBack _InfGroup;
 };
 if (_lootCrate distance2D _wpDropPos < 50) then {
 	_vehicles pushBack _lootCrate;
-	{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-	{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+	{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+	{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 	isEventInProgress = false;
 	publicVariableServer "isEventInProgress";
 	Info("Helicopter sligload clean up complete.");
 } else {
-	{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-	{[_x] spawn A3A_fnc_groupDespawner} forEach _groups; 
+	{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+	{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups; 
 	//assuming heli and it's payload didn't make it to destination
 	isEventInProgress = false;
 	publicVariableServer "isEventInProgress";

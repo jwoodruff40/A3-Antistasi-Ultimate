@@ -24,12 +24,12 @@ if (_unitType == FactionGet(reb,"unitCrew") && _markerX in (watchpostsFIA + road
 
 private _positionX = getMarkerPos _markerX;
 
-if ([_positionX] call A3A_fnc_enemyNearCheck) exitWith {
+if ([_positionX] call FUNCMAIN(enemyNearCheck)) exitWith {
 	[localize "STR_garrison_garrison_header", localize "STR_garrison_error_enemies_near", localize "STR_notifiers_fail_type"] call SCRT_fnc_ui_showDynamicTextMessage;
 };
 
 private _garrison = garrison getVariable [_markerX,[]];
-private _limit = [_markerX] call A3A_fnc_getGarrisonLimit;
+private _limit = [_markerX] call FUNCMAIN(getGarrisonLimit);
 
 if (_limit != -1 && {count _garrison >= _limit}) exitWith {
 	[localize "STR_A3A_garrisons_header", localize "STR_A3A_garrison_reached_limit"] call SCRT_fnc_ui_showDynamicTextMessage;
@@ -48,7 +48,7 @@ if(((server getVariable ["hr",0]) <= 10) && (loseHROnDeath isEqualTo 2)) then {
 };
 
 if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
-	private _garrisonInfo = format [localize "STR_garrison_recruit_success", [_markerX] call A3A_fnc_garrisonInfo];
+	private _garrisonInfo = format [localize "STR_garrison_recruit_success", [_markerX] call FUNCMAIN(garrisonInfo)];
 	[localize "STR_garrison_garrison_header", _garrisonInfo] call SCRT_fnc_ui_showDynamicTextMessage;
 
 	if (spawner getVariable _markerX != 2) then {

@@ -14,13 +14,13 @@ private _originPosition = [_positionOrigin, 1500, _angleOrigin] call BIS_fnc_rel
 private _finPosition = [_positionDestination, 1500, _angle] call BIS_fnc_relPos;
 
 private _heliType = selectRandom (A3A_faction_reb getOrDefault ["vehiclesCivHeli", []]);
-private _heliData = [_originPosition, _angle, _heliType, teamPlayer] call A3A_fnc_spawnVehicle;
+private _heliData = [_originPosition, _angle, _heliType, teamPlayer] call FUNCMAIN(spawnVehicle);
 private _heli = _heliData select 0;
 private _heliCrew = _heliData select 1;
 private _groupHeli = _heliData select 2;
 
 if (_heliType isEqualTo []) exitWith {
-	["Support", "A helicopter is not available due to template issues. Apologies! You have been refunded."] call A3A_fnc_customHint;
+	["Support", "A helicopter is not available due to template issues. Apologies! You have been refunded."] call FUNCMAIN(customHint);
 	[0,2000] remoteExec ["A3A_fnc_resourcesFIA",2];
 };
 
@@ -58,9 +58,9 @@ _wp2 setWaypointSpeed "LIMITED";
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointStatements ["true", "(vehicle this) flyInHeight 40;"];
 
-waitUntil {_heli distance2D _positionDestination < 250 || {!alive _heli || !(canMove _heli) || {!([(driver _heli)] call A3A_fnc_canFight)}}};
+waitUntil {_heli distance2D _positionDestination < 250 || {!alive _heli || !(canMove _heli) || {!([(driver _heli)] call FUNCMAIN(canFight))}}};
 
-if (!alive _heli || !(canMove _heli) || {!([(driver _heli)] call A3A_fnc_canFight)}) exitWith {
+if (!alive _heli || !(canMove _heli) || {!([(driver _heli)] call FUNCMAIN(canFight))}) exitWith {
     deleteMarker _areaMarker;
     deleteMarker "LootHeliAreaGlobalMarker";
 	Info_2("Helicopter is unable to loot area. Positions: %1, %2",str _positionOrigin,str _positionDestination);
@@ -79,7 +79,7 @@ _wp3 setWaypointStatements ["true", "isSupportMarkerPlacingLocked=false;publicVa
 private _timeOut = time + 45;
 waitUntil {time > _timeOut};
 
-if (!alive _heli || !(canMove _heli) || {!([(driver _heli)] call A3A_fnc_canFight)}) exitWith {
+if (!alive _heli || !(canMove _heli) || {!([(driver _heli)] call FUNCMAIN(canFight))}) exitWith {
     deleteMarker _areaMarker;
     deleteMarker "LootHeliAreaGlobalMarker";
 	Info_2("Helicopter is unable to loot area. Positions: %1, %2",str _positionOrigin,str _positionDestination);

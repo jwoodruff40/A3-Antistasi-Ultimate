@@ -16,7 +16,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [getPos player, getPos _target] call A3A_fnc_calculateH;
+    [getPos player, getPos _target] call FUNCMAIN(calculateH);
 */
 
 #define OVERHEAD 1.2

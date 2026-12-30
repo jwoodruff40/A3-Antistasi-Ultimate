@@ -21,7 +21,7 @@ sleep 10;
 while {true} do
 {
     // check if launcher/crew are intact
-    if !(canFire _launcher and gunner _launcher call A3A_fnc_canFight) exitWith {
+    if !(canFire _launcher and gunner _launcher call FUNCMAIN(canFight)) exitWith {
         Info_1("%1 has been destroyed or disabled, aborting routine",_supportName);
     };
 
@@ -83,7 +83,7 @@ while {true} do
     _side reportRemoteTarget [_laser, 300];
     _laser confirmSensorTarget [_side, true];
     _launcher fireAtTarget [_laser, "weapon_vls_01"];
-    [_reveal, getPosATL _targetObj, _side, "CRUISEMISSILE", _targetObj, 60] spawn A3A_fnc_showInterceptedSupportCall;
+    [_reveal, getPosATL _targetObj, _side, "CRUISEMISSILE", _targetObj, 60] spawn FUNCMAIN(showInterceptedSupportCall);
 
     _launcher setWeaponReloadingTime [gunner _launcher, currentMuzzle gunner _launcher, 0.001];
     _launcher removeMagazinesTurret ["magazine_Missiles_Cruise_01_x18",[0]]; 
@@ -107,7 +107,7 @@ while {true} do
 _suppData set [4, 0];       // zero radius to signal termination
 
 sleep 180; ///missile just won't fly for longer, though some better way would be nice
-[_launcher] spawn A3A_fnc_vehDespawner;
-[_group] spawn A3A_fnc_groupDespawner;
+[_launcher] spawn FUNCMAIN(vehDespawner);
+[_group] spawn FUNCMAIN(groupDespawner);
 deleteVehicle _laser;
 deleteVehicle _attachObj;

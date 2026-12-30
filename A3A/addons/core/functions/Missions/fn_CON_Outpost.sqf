@@ -4,7 +4,7 @@ params ["_markerX"];
 if (!isServer and hasInterface) exitWith{};
 
 private _zones = (outposts + seaports + resourcesX + factories);
-private _zonesFrontline = [_zones select {[_x] call A3A_fnc_isFrontlineNoFIA}];
+private _zonesFrontline = [_zones select {[_x] call FUNCMAIN(isFrontlineNoFIA)}];
 if (_markerX in _zonesFrontline && !(_markerX in controlsX)) exitWith {
 	[[_markerX],"A3A_fnc_CON_Outpost_Compet"] remoteExec ["A3A_fnc_scheduler",2];
 };
@@ -21,7 +21,7 @@ _limit params ["_dateLimitNum", "_displayTime"];
 
 private _markerSide = sidesX getVariable [_markerX, sideUnknown];
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _textX = "";
 private _taskName = "";
 
@@ -47,40 +47,40 @@ private _taskId = "CON" + str A3A_taskCount;
 waitUntil {sleep 1; dateToNumber date > _dateLimitNum or {sidesX getVariable [_markerX,sideUnknown] == teamPlayer}};
 
 if (dateToNumber date > _dateLimitNum) then {
-	[_taskId, "CON", "FAILED"] call A3A_fnc_taskSetState;
+	[_taskId, "CON", "FAILED"] call FUNCMAIN(taskSetState);
 	if (_difficultX) then {
 		[20,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 		[-1200, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
-		[-20,theBoss] call A3A_fnc_addScorePlayer;
+		[-20,theBoss] call FUNCMAIN(addScorePlayer);
 	} else {
 		[10,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 		[-600, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
-		[-10,theBoss] call A3A_fnc_addScorePlayer;
+		[-10,theBoss] call FUNCMAIN(addScorePlayer);
 	};
 } else {
 	sleep 10;
-	[_taskId, "CON", "SUCCEEDED"] call A3A_fnc_taskSetState;
+	[_taskId, "CON", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 	if (_difficultX) then {
 		[0,800] remoteExec ["A3A_fnc_resourcesFIA",2];
 		[0,20,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 		[1800, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
 		{ 
-			[450, _x] call A3A_fnc_addMoneyPlayer;
-			[20, _x] call A3A_fnc_addScorePlayer;
+			[450, _x] call FUNCMAIN(addMoneyPlayer);
+			[20, _x] call FUNCMAIN(addScorePlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
-		[20, theBoss] call A3A_fnc_addScorePlayer;
-        [200,theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[20, theBoss] call FUNCMAIN(addScorePlayer);
+        [200,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	} else {
 		[0,600] remoteExec ["A3A_fnc_resourcesFIA",2];
 		[0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 		[1200, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
 		{ 
-			[250, _x] call A3A_fnc_addMoneyPlayer;
-			[10, _x] call A3A_fnc_addScorePlayer;
+			[250, _x] call FUNCMAIN(addMoneyPlayer);
+			[10, _x] call FUNCMAIN(addScorePlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
-		[10, theBoss] call A3A_fnc_addScorePlayer;
-        [100, theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[10, theBoss] call FUNCMAIN(addScorePlayer);
+        [100, theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	};
 };
 
-[_taskId, "CON", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "CON", 1200] spawn FUNCMAIN(taskDelete);

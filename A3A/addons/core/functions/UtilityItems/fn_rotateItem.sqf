@@ -12,7 +12,7 @@ Public: No
 Dependencies: 
 
 Example:
-    [cursorObject] call A3A_fnc_rotateItem; 
+    [cursorObject] call FUNCMAIN(rotateItem); 
 
 Note: 
 */
@@ -99,7 +99,7 @@ private _eachFrameEH  = addMissionEventHandler ["EachFrame", {
     private _control_Hint = [A3A_objectRotate_EHDB # INFO_TEXT , 0, 0.9, 0.2, 0, 0, 17001] spawn BIS_fnc_dynamicText;
     A3A_objectRotate_EHDB set [HINT_DISPLAY, _control_Hint];
 
-    if (!([player] call A3A_fnc_canFight)||((player distance (A3A_objectRotate_EHDB # OBJ)) > 6)) then{
+    if (!([player] call FUNCMAIN(canFight))||((player distance (A3A_objectRotate_EHDB # OBJ)) > 6)) then{
         call (A3A_objectRotate_EHDB # END_ROTATING);
     };
 

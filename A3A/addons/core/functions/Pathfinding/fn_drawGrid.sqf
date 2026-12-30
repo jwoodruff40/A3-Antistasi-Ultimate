@@ -15,7 +15,7 @@ Dependencies:
     <ARRAY> navGrid
 
 Example:
-    [100] call A3A_fnc_drawGrid;
+    [100] call FUNCMAIN(drawGrid);
 */
 
 params
@@ -74,17 +74,17 @@ params
                 case (0):
                 {
                     //TRAIL
-                    [_thisPos, _conPos, "ColorYellow", _time] call A3A_fnc_drawLine;
+                    [_thisPos, _conPos, "ColorYellow", _time] call FUNCMAIN(drawLine);
                 };
                 case (1):
                 {
                     //ROAD
-                    [_thisPos, _conPos, "ColorOrange", _time] call A3A_fnc_drawLine;
+                    [_thisPos, _conPos, "ColorOrange", _time] call FUNCMAIN(drawLine);
                 };
                 case (2):
                 {
                     //AUTOBAHN
-                    [_thisPos, _conPos, "ColorRed", _time] call A3A_fnc_drawLine;
+                    [_thisPos, _conPos, "ColorRed", _time] call FUNCMAIN(drawLine);
                 };
             };
         };

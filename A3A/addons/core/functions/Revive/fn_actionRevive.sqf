@@ -4,29 +4,29 @@ params ["_cured", "_medic"];
 
 private _player = isPlayer _medic;
 private _inPlayerGroup = if !(_player) then {(units group _medic) findIf {isPlayer _x} != -1} else {false};
-private _isMedic = [_medic] call A3A_fnc_isMedic;
+private _isMedic = [_medic] call FUNCMAIN(isMedic);
 
 if (captive _medic) then { _medic setCaptive false };         // medic is will be local
 if !(alive _cured) exitWith
 {
-    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_already_dead",name _cured]] call A3A_fnc_customHint};
+    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_already_dead",name _cured]] call FUNCMAIN(customHint)};
     if (_inPlayerGroup) then {_medic groupChat format [localize "STR_chats_action_revive_already_dead",name _cured]};
     false
 };
-if !([_medic] call A3A_fnc_canFight) exitWith
+if !([_medic] call FUNCMAIN(canFight)) exitWith
 {
-    if (_player) then { [localize "STR_antistasi_revive_header", localize "STR_antistasi_revive_error_not_able"] call A3A_fnc_customHint };
+    if (_player) then { [localize "STR_antistasi_revive_header", localize "STR_antistasi_revive_error_not_able"] call FUNCMAIN(customHint) };
     false
 };
 if !(isNull attachedTo _cured) exitWith
 {
-    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_carried_fail",name _cured]] call A3A_fnc_customHint;};
+    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_carried_fail",name _cured]] call FUNCMAIN(customHint);};
     if (_inPlayerGroup) then {_medic groupChat format [localize "STR_chats_action_revive_carried_fail",name _cured]};
     false
 };
 if !(_cured getVariable ["incapacitated",false]) exitWith
 {
-    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_already_healed_you",name _cured]] call A3A_fnc_customHint;};
+    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_already_healed_you",name _cured]] call FUNCMAIN(customHint);};
     if (_inPlayerGroup) then {_medic groupChat format [localize "STR_chats_action_revive_already_healed_me",name _cured]};
     false
 };
@@ -39,7 +39,7 @@ private _curedFAKs = if (!_hasMedkit) then { _firstAidKits arrayIntersect items 
 
 if (!_hasMedkit && {_medicFAKs isEqualTo [] && {_curedFAKs isEqualTo []}}) exitWith
 {
-    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_no_fak_you",name _cured]] call A3A_fnc_customHint;};
+    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_chats_action_revive_no_fak_you",name _cured]] call FUNCMAIN(customHint);};
     if (_inPlayerGroup) then {_medic groupChat localize "STR_chats_action_revive_no_fak_me"};
     false
 };
@@ -98,7 +98,7 @@ private _animHandler = _medic addEventHandler ["AnimDone",
 
 waitUntil {
     sleep 1;
-    !([_medic] call A3A_fnc_canFight)
+    !([_medic] call FUNCMAIN(canFight))
     or (time > _timer)
     or (_medic getVariable ["cancelRevive", false])		// medic might get deleted
     or !(alive _cured)
@@ -135,20 +135,20 @@ if (_medic getVariable ["cancelRevive",false]) exitWith
     // AI medics can be cancelled from A3A_fnc_help
     if (_player) then
     {
-        [localize "STR_antistasi_revive_header", "Revive cancelled."] call A3A_fnc_customHint;
+        [localize "STR_antistasi_revive_header", "Revive cancelled."] call FUNCMAIN(customHint);
         _medic setVariable ["cancelRevive",nil];
     };
     false;
 };
 if !(alive _cured) exitWith
 {
-    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_antistasi_revive_lost", name _cured]] call A3A_fnc_customHint;};
+    if (_player) then {[localize "STR_antistasi_revive_header", format [localize "STR_antistasi_revive_lost", name _cured]] call FUNCMAIN(customHint);};
     if (_inPlayerGroup) then {_medic groupChat format [localize "STR_antistasi_revive_lost", name _cured]};
     false;
 };
-if (!([_medic] call A3A_fnc_canFight)) exitWith
+if (!([_medic] call FUNCMAIN(canFight))) exitWith
 {
-    if (_player) then {[localize "STR_antistasi_revive_header", localize "STR_antistasi_revive_cancelled"] call A3A_fnc_customHint;};
+    if (_player) then {[localize "STR_antistasi_revive_header", localize "STR_antistasi_revive_cancelled"] call FUNCMAIN(customHint);};
     false;
 };
 

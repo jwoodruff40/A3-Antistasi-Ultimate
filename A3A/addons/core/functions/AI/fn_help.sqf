@@ -21,7 +21,7 @@ private _isPlayerGroup = units _unit findIf {isPlayer _x} != -1;
 private _fnc_canHelp = {
     params ["_medic", "_target"];
     (alive _target)
-    and (_medic call A3A_fnc_canFight)
+    and (_medic call FUNCMAIN(canFight))
     and (isNull objectParent _medic)
     and (_medic == _target getVariable ["helped",objNull])			// is assigned helper
     and (isNull attachedTo _target)									// target not dragged or loaded into vehicle
@@ -34,7 +34,7 @@ private _fnc_doHeal = {
     _medic stop true;
     _target stop true;
     private _cured = if (_target getVariable ["incapacitated",false]) then { 
-        [_target,_medic] call A3A_fnc_actionRevive;
+        [_target,_medic] call FUNCMAIN(actionRevive);
     } else {
         _medic action ["HealSoldier",_unit];
         sleep 10; true;
@@ -65,7 +65,7 @@ if (_medicX != _unit) then
 
     // Actual helping hint for player
     if (player == _unit) then {
-        ["Medical", format ["%1 is on the way to help you.", name _medicX]] call A3A_fnc_customHint;
+        ["Medical", format ["%1 is on the way to help you.", name _medicX]] call FUNCMAIN(customHint);
     };
 
     Debug_2("Medic %1 helping %2",_medicX,_unit);
@@ -75,17 +75,17 @@ if (_medicX != _unit) then
     if ((_unit getVariable ["incapacitated", false]) and (!isNull _enemy)) then
     {
         if (random 100 < 35) then {
-            [_medicX,_unit,_enemy] call A3A_fnc_chargeWithSmoke;
+            [_medicX,_unit,_enemy] call FUNCMAIN(chargeWithSmoke);
         };
 
         // Get some smoke/suppression help from nearby AI squadmates.
-        private _nearFriends = units _medicX select { (_x != _medicX) and (_x call A3A_fnc_canFight) and (_x distance _unit < 50) and !(_x getVariable ["helping",false]) and (!isPlayer _x) };
+        private _nearFriends = units _medicX select { (_x != _medicX) and (_x call FUNCMAIN(canFight)) and (_x distance _unit < 50) and !(_x getVariable ["helping",false]) and (!isPlayer _x) };
         {
             if (random 100 > 40) then { continue };
             if (random 100 > 65) then {
-                [selectRandom _nearFriends, _unit, _enemy] spawn A3A_fnc_chargeWithSmoke;
+                [selectRandom _nearFriends, _unit, _enemy] spawn FUNCMAIN(chargeWithSmoke);
             } else {
-                [selectRandom _nearFriends, _enemy] spawn A3A_fnc_suppressingFire;
+                [selectRandom _nearFriends, _enemy] spawn FUNCMAIN(suppressingFire);
             };
         } forEach _nearFriends;
     };
@@ -115,10 +115,10 @@ if (_medicX != _unit) then
     if ((_unit getVariable ["incapacitated",false]) and (!isNull _enemy)) then
     {
         // Drag if there's better cover nearby
-        private _coverX = [_unit,_enemy] call A3A_fnc_coverage;
+        private _coverX = [_unit,_enemy] call FUNCMAIN(coverage);
         if (count _coverX == 3) then {
             Debug_1("Medic %1 dragging target",_medicX);
-            [_medicX, _unit, _coverX] call A3A_fnc_AIdrag;
+            [_medicX, _unit, _coverX] call FUNCMAIN(AIdrag);
         };
     };
 
@@ -132,9 +132,9 @@ else
 {
     // Self-heal + smoke stuff
     if (random 100 < 35) then {
-        [_medicX,_medicX] call A3A_fnc_chargeWithSmoke;
+        [_medicX,_medicX] call FUNCMAIN(chargeWithSmoke);
     };
-    if ([_medicX] call A3A_fnc_canFight) then
+    if ([_medicX] call FUNCMAIN(canFight)) then
     {
         _medicX action ["HealSoldierSelf",_medicX];
         sleep 10;

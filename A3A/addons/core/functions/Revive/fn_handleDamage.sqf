@@ -26,7 +26,7 @@ if (_part == "" && _damage > 0.1) then
 	// this will not work the same with ACE, as damage isn't accumulated
 	if (!isPlayer (leader group _unit) && dam < 1.0) then
 	{
-		if (_damage > 0.6) then {[_unit,_injurer] spawn A3A_fnc_unitGetToCover};
+		if (_damage > 0.6) then {[_unit,_injurer] spawn FUNCMAIN(unitGetToCover)};
 	};
 
 	// Contact report generation for rebels
@@ -77,7 +77,7 @@ private _makeUnconscious =
 	};
 	if (isPlayer _unit) then {_unit allowDamage false};
 	private _fromside = if (!isNull _injurer) then {side group _injurer} else {sideUnknown};
-	[_unit,_fromside] spawn A3A_fnc_unconscious;
+	[_unit,_fromside] spawn FUNCMAIN(unconscious);
 };
 
 if (_part == "") then
@@ -105,7 +105,7 @@ if (_part == "") then
 					if (isPlayer _unit) then
 					{
 						_damage = 0;
-						[_unit] spawn A3A_fnc_respawn;
+						[_unit] spawn FUNCMAIN(respawn);
 					}
 					else
 					{
@@ -131,7 +131,7 @@ if (_part == "") then
 			if (isPlayer (leader group _unit)) then
 			{
 				if (!isNull (_unit getVariable ["helped",objNull])) exitWith {};
-				[_unit] call A3A_fnc_askHelp;
+				[_unit] call FUNCMAIN(askHelp);
 			};
 		};
 	};

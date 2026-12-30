@@ -18,7 +18,7 @@
 		Server, unscheduled
 	
 	Usage:
-		[_markerX] call A3A_fnc_createZoneAmmoBox;
+		[_markerX] call FUNCMAIN(createZoneAmmoBox);
 	
 	Return:
 		_return <ARRAY>
@@ -44,20 +44,20 @@ private _faction = Faction(_sideX);
 private _typeVehX = _faction get "ammobox";
 private ["_ammoBoxX", "_return"];
 
-private _spawnParameter = [_markerX, "ammo"] call A3A_fnc_findSpawnPosition;
+private _spawnParameter = [_markerX, "ammo"] call FUNCMAIN(findSpawnPosition);
 if (_spawnParameter isEqualType []) then {
 	_ammoBoxX = createVehicle [_typeVehX, (_spawnParameter select 0), [], 0, "NONE"];
 	_ammoBoxX setDir (_spawnParameter select 1); // this probably doesn't matter, but eh why not?
 	_return = [_ammoBoxX, _spawnParameter select 2];
 } else {
 	Debug_1("Could not find ammo box placement marker for marker %1; falling back to marker center.",_markerX);
-	_ammoBoxX = [_typeVehX, _positionX, 15, 5, true] call A3A_fnc_safeVehicleSpawn;
+	_ammoBoxX = [_typeVehX, _positionX, 15, 5, true] call FUNCMAIN(safeVehicleSpawn);
 	_return = [_ammoBoxX, nil];
 };
 
 // Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 _ammoBoxX addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
-[_ammoBoxX] spawn A3A_fnc_fillLootCrate;
+[_ammoBoxX] spawn FUNCMAIN(fillLootCrate);
 if (_markerX in seaports) then {
 	[_ammoBoxX] spawn {
 		sleep 1;    //make sure fillLootCrate finished clearing the crate

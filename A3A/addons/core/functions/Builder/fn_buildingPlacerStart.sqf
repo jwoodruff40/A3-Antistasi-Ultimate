@@ -20,18 +20,18 @@ private _hintTitle = localize "STR_A3A_builder_title";
 if(!isNil "A3A_building_EHDB") exitWith {};
 
 // Check enemy proximity
-if ([getPosATL _centerObject] call A3A_fnc_enemyNearCheck) exitWith {
+if ([getPosATL _centerObject] call FUNCMAIN(enemyNearCheck)) exitWith {
 	// TODO: stringtable
-	[_hintTitle, "You can not use the placer while there are enemies nearby."] call A3A_fnc_customHint;
+	[_hintTitle, "You can not use the placer while there are enemies nearby."] call FUNCMAIN(customHint);
 };
 
 // Check player eligibility
 // options: teamLeader (1), engineer (2), either (3). Boss always eligible
 private _eligibleTL = (A3A_builderPermissions % 2 >= 0) and (typeOf player == "I_G_Soldier_TL_F");
-private _eligibleEng = (A3A_builderPermissions % 4 >= 2) and (player call A3A_fnc_isEngineer);
+private _eligibleEng = (A3A_builderPermissions % 4 >= 2) and (player call FUNCMAIN(isEngineer));
 if (!_eligibleTL and !_eligibleEng and player != theBoss) exitWith {
 	// TODO: stringtable
-	[_hintTitle, "You are not eligible to use the building placer."] call A3A_fnc_customHint;
+	[_hintTitle, "You are not eligible to use the building placer."] call FUNCMAIN(customHint);
 };
 
 // Now attempt to take ownership of the builder box and wait for that
@@ -48,12 +48,12 @@ waitUntil {
 // Need unscheduled for both customHint and buildingPlacer, may as well wrap
 isNil {
     if (time > _timeout) exitWith {
-        [_hintTitle, "Server failed to respond to building placer request."] call A3A_fnc_customHint;
+        [_hintTitle, "Server failed to respond to building placer request."] call FUNCMAIN(customHint);
     };
     if (alive _owner and _owner != player) exitWith {
-        [_hintTitle, format ["Builder box is already being used by %1", name _owner]] call A3A_fnc_customHint;
+        [_hintTitle, format ["Builder box is already being used by %1", name _owner]] call FUNCMAIN(customHint);
     };
 
     // Have box ownership so start the placer
-    _this call A3A_fnc_buildingPlacer;
+    _this call FUNCMAIN(buildingPlacer);
 };

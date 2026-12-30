@@ -1,7 +1,7 @@
 #include "..\UILayouts\ids.inc"
 #include "..\script_component.hpp"
 
-if (!(player call A3A_fnc_isEngineer)) exitWith {
+if (!(player call FUNCMAIN(isEngineer))) exitWith {
     [localize "STR_antistasi_dialogs_construction_removal_title", localize "STR_antistasi_dialogs_construction_removal_no_trait"] call SCRT_fnc_misc_deniedHint;
     closeDialog 0;
 };
@@ -52,7 +52,7 @@ removeConstruction = nil;
 
 sleep 0.5;
 
-[localize "STR_antistasi_dialogs_construction_removal_title", localize "STR_antistasi_dialogs_construction_removal_success"] call A3A_fnc_customHint;
+[localize "STR_antistasi_dialogs_construction_removal_title", localize "STR_antistasi_dialogs_construction_removal_success"] call FUNCMAIN(customHint);
 playSound "A3AP_UiSuccess";
 closeDialog 0;
 closeDialog 0;

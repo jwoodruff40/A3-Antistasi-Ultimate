@@ -23,7 +23,7 @@
 
 params ["_template", "_loadoutDataForTemplate"];
 
-private _finalLoadout = [] call A3A_fnc_loadout_createBase;
+private _finalLoadout = [] call FUNCMAIN(loadout_createBase);
 
 ////////////////////////////////////////////////////////////////////
 //  Private functions - not to be called from the loadout builder //
@@ -101,7 +101,7 @@ private _fnc_parseWeaponFormat = {
 
 		// Only for primary slot
 		if (_muzzle == "pri") then {
-			private _defaultMagData = [_class] call A3A_fnc_loadout_defaultWeaponMag;
+			private _defaultMagData = [_class] call FUNCMAIN(loadout_defaultWeaponMag);
 
             //if it dosnt have any valid mags return nothing
             if (_defaultMagData isEqualTo []) then {
@@ -144,7 +144,7 @@ private _fnc_setHelmet = {
     private _data = _loadoutDataForTemplate getOrDefault [_key, []];
     if (_data isEqualTo []) exitWith {};
 	private _helmet = ([_data, "helmet"] call _fnc_parseItemArray);
-	[_finalLoadout, _helmet] call A3A_fnc_loadout_setHelmet;
+	[_finalLoadout, _helmet] call FUNCMAIN(loadout_setHelmet);
 };
 
 private _fnc_setFacewear = {
@@ -152,7 +152,7 @@ private _fnc_setFacewear = {
 	private _data = _loadoutDataForTemplate getOrDefault [_key, []];
 	if (_data isEqualTo []) exitWith {};
 	private _facewear = ([_data, "facewear"] call _fnc_parseItemArray);
-	[_finalLoadout, _facewear] call A3A_fnc_loadout_setFacewear;
+	[_finalLoadout, _facewear] call FUNCMAIN(loadout_setFacewear);
 };
 
 //Adds a vest to the loadout, selected at random from the category in loadout data.
@@ -161,7 +161,7 @@ private _fnc_setVest = {
 	private _data = _loadoutDataForTemplate getOrDefault [_key, []];
 	if (_data isEqualTo []) exitWith {};
 	private _vest = ([_data, "vest"] call _fnc_parseItemArray);
-	[_finalLoadout, _vest] call A3A_fnc_loadout_setVest
+	[_finalLoadout, _vest] call FUNCMAIN(loadout_setVest)
 };
 
 //Adds a uniform to the loadout, selected at random from the category in loadout data.
@@ -170,7 +170,7 @@ private _fnc_setUniform = {
 	private _data = _loadoutDataForTemplate getOrDefault [_key, []];
 	if (_data isEqualTo []) exitWith {};
 	private _uniform = ([_data, "uniform"] call _fnc_parseItemArray);
-	[_finalLoadout, _uniform] call A3A_fnc_loadout_setUniform
+	[_finalLoadout, _uniform] call FUNCMAIN(loadout_setUniform)
 };
 
 //Adds a backpack to the loadout, selected at random from the category in loadout data.
@@ -179,7 +179,7 @@ private _fnc_setBackpack = {
 	private _data = _loadoutDataForTemplate getOrDefault [_key, []];
 	if (_data isEqualTo []) exitWith {};
 	private _backpack = ([_data, "backpack"] call _fnc_parseItemArray);
-	[_finalLoadout, _backpack] call A3A_fnc_loadout_setBackpack
+	[_finalLoadout, _backpack] call FUNCMAIN(loadout_setBackpack)
 };
 
 // Magazines that can be added to the loadout for the primary weapon.
@@ -193,7 +193,7 @@ private _fnc_setPrimary = {
 	private _weaponData = ([_data, "primary_weapon"] call _fnc_parseItemArray) call _fnc_parseWeaponFormat;
 	_primaryPrimaryMags = _weaponData # 1;
 	_primarySecondaryMags = _weaponData # 2;
-	[_finalLoadout, "PRIMARY", _weaponData # 0] call A3A_fnc_loadout_setWeapon;
+	[_finalLoadout, "PRIMARY", _weaponData # 0] call FUNCMAIN(loadout_setWeapon);
 };
 
 // Magazines that can be added to the loadout for the launcher.
@@ -207,7 +207,7 @@ private _fnc_setLauncher = {
 	private _weaponData = (([_data, "launcher_weapon"] call _fnc_parseItemArray)) call _fnc_parseWeaponFormat;
 	_launcherPrimaryMags = _weaponData # 1;
 	_launcherSecondaryMags = _weaponData # 2;
-	[_finalLoadout, "LAUNCHER", _weaponData # 0] call A3A_fnc_loadout_setWeapon;
+	[_finalLoadout, "LAUNCHER", _weaponData # 0] call FUNCMAIN(loadout_setWeapon);
 };
 
 // Magazines that can be added to the loadout for the handgun weapon.
@@ -221,7 +221,7 @@ private _fnc_setHandgun = {
 	private _weaponData = (([_data, "handgun_weapon"] call _fnc_parseItemArray)) call _fnc_parseWeaponFormat;
 	_handgunPrimaryMags = _weaponData # 1;
 	_handgunSecondaryMags = _weaponData # 2;
-	[_finalLoadout, "HANDGUN", _weaponData # 0] call A3A_fnc_loadout_setWeapon;
+	[_finalLoadout, "HANDGUN", _weaponData # 0] call FUNCMAIN(loadout_setWeapon);
 };
 
 //We resolve the magazine requests later, in case the loadout templates have weapons added after magazines.
@@ -361,7 +361,7 @@ call _template;
 //Now the loadout has been populated with most gear except items.
 //To finish up, we need to add all the items at once (for efficiency reasons), and also equipment.
 
-[_finalLoadout, _equipment] call A3A_fnc_loadout_addEquipment;
+[_finalLoadout, _equipment] call FUNCMAIN(loadout_addEquipment);
 
 //Now we need to add all the items.
 //Firstly - we need to resolve all the magazines we need, and add them to an item batch.
@@ -403,6 +403,6 @@ private _slotMagInfo = createHashMapFromArray [
 //Afterwards, we add things in the order defined in the loadout - ie, the order they were added to itemSets
 private _itemBatches = [_magazineItems] + _itemSets;
 
-[_finalLoadout, _itemBatches] call A3A_fnc_loadout_addItems;
+[_finalLoadout, _itemBatches] call FUNCMAIN(loadout_addItems);
 
 _finalLoadout

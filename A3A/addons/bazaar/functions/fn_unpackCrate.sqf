@@ -55,7 +55,7 @@ if (_min >= 0) then {
 		// the server wants crates to be the one unlock path - honor Antistasi's
 		// own "never unlock" rules first
 		private _forbidden = missionNamespace getVariable ["A3U_forbiddenItems", []];
-		private _cats = if (!isNil "A3A_fnc_equipmentClassToCategories") then { _class call A3A_fnc_equipmentClassToCategories } else { [] };
+		private _cats = if (!isNil "A3A_fnc_equipmentClassToCategories") then { _class call FUNCMAIN(equipmentClassToCategories) } else { [] };
 		private _blocked = (_forbidden isEqualType [] && {_class in _forbidden})
 			|| {("MissileLaunchers" in _cats) && {(missionNamespace getVariable ["allowGuidedLaunchers", 1]) == 0}}
 			|| {("Explosives" in _cats) && {(missionNamespace getVariable ["allowUnlockedExplosives", 1]) == 0}}
@@ -63,7 +63,7 @@ if (_min >= 0) then {
 		if (_blocked) then {
 			_msg = _msg + localize "STR_A3U_Bazaar_Notify_CantBeUnlocked";
 		} else {
-			[_class] call A3A_fnc_unlockEquipment;
+			[_class] call FUNCMAIN(unlockEquipment);
 			_msg = _msg + localize "STR_A3U_Bazaar_Notify_UnlockedArsenal";
 			Info_1("%1 unlocked via bulk crate on an unlocks-disabled server",_class);
 		};

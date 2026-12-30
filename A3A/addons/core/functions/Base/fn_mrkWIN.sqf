@@ -39,7 +39,7 @@ private _outpostGridSquare = mapGridPosition _markerPos;
 
 if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) exitWith {};
 
-if !(player call A3A_fnc_canFight) exitWith { ServerError("Action somehow used by dead or unconscious player?") };
+if !(player call FUNCMAIN(canFight)) exitWith { ServerError("Action somehow used by dead or unconscious player?") };
 if (captive player) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noundercover"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in airportsX) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noairpwl3"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in milbases) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_nomilwl3"] call SCRT_fnc_misc_deniedHint;};
@@ -49,8 +49,8 @@ if ((_markerX in milbases) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_
 private _flagCaptureETA = _flagX getVariable ["A3A_flagCaptureETA", -1];
 if(_flagCaptureETA > serverTime) exitWith
 {
-    private _timeSpan = [_flagCaptureETA - serverTime] call A3A_fnc_secondsToTimeSpan;
-    private _secondsLeftString = [_timeSpan,0,0,false,1] call A3A_fnc_timeSpan_format;  // Only print most significant quantity.
+    private _timeSpan = [_flagCaptureETA - serverTime] call FUNCMAIN(secondsToTimeSpan);
+    private _secondsLeftString = [_timeSpan,0,0,false,1] call FUNCMAIN(timeSpan_format);  // Only print most significant quantity.
     [localize "STR_A3A_Base_mrkWin_header", format [localize "STR_A3A_Base_mrkWin_flagpole_used", _secondsLeftString]] call SCRT_fnc_misc_deniedHint;
 };
 //Lock the flag
@@ -62,7 +62,7 @@ ServerInfo_3("Outpost at %1 (%2): Flag capture initiated by %3",_outpostGridSqua
 private _friendliesInArea = [];
 private _counts = [_markerX, A3A_diameterExtendedCaptureArea, {
     player reveal (_this select 0);
-}, _friendliesInArea] call A3A_fnc_zoneCountUnits;
+}, _friendliesInArea] call FUNCMAIN(zoneCountUnits);
 
 private _rebelValue = _counts get teamPlayer;
 private _enemyValue = (_counts get Occupants) + (_counts get Invaders);
@@ -85,7 +85,7 @@ private _cancelActionID = player addAction [localize "STR_A3A_Base_mrkWin_abort"
     A3A_isPlayerCapturingFlag = nil;
     player switchMove "";
     player removeAction _actionID;
-    [localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_abort_2"] call A3A_fnc_customHint;
+    [localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_abort_2"] call FUNCMAIN(customHint);
 
 }, _cancellationToken];
 // returnflag Icon should be 1.5 tiems bigger than takeflag icon. 2 * 1.5 = 3
@@ -104,7 +104,7 @@ player playMove "";
 if (_friendliesInArea isEqualTo []) then {
     private _capRadius = ((markerSize _markerX select 0) + (markerSize _markerX select 1)) / 2;
     _capRadius = 50 max _capRadius;
-    _friendliesInArea = ([_capRadius,0,_markerPos,teamPlayer] call A3A_fnc_distanceUnits) select { isPlayer _x };
+    _friendliesInArea = ([_capRadius,0,_markerPos,teamPlayer] call FUNCMAIN(distanceUnits)) select { isPlayer _x };
 };
 
 _friendliesInArea apply {

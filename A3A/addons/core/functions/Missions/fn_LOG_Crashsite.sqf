@@ -24,7 +24,7 @@ private _limit = if (_difficult) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-private _destinationName = [_markerX] call A3A_fnc_localizar;
+private _destinationName = [_markerX] call FUNCMAIN(localizar);
 // if this chooses a control (which it can) it has no name. 
 // As such the task description will show as "Go to the supposed crash site in ."
 
@@ -239,7 +239,7 @@ private _pilotPosition = "";
 private _bloodSplatter = "";
 
 if (typeOf _reconVehicle in (_faction get "vehiclesPlanesTransport")) then { 
-    _pilot = [_groupPilot, _pilotClass, _crashsiteActual, [], 0, "NONE"] call A3A_fnc_createUnit;
+    _pilot = [_groupPilot, _pilotClass, _crashsiteActual, [], 0, "NONE"] call FUNCMAIN(createUnit);
     _pilotPosition = position _pilot;
     _bloodSplatter = createVehicle ["BloodSplatter_01_Large_New_F", [_pilotPosition select 0, _pilotPosition select 1,0/*  + 0.05 */], [], 0,  "CAN_COLLIDE"];
     _pilot setDamage 1;
@@ -311,14 +311,14 @@ private _roadR = _roads select 0;
 sleep 1;
 
 //creating cargo vehicle
-private _cargoVehicleData = [position _roadR, 0, _cargoTruckClass, _sideX] call A3A_fnc_spawnVehicle;
+private _cargoVehicleData = [position _roadR, 0, _cargoTruckClass, _sideX] call FUNCMAIN(spawnVehicle);
 private _cargoVehicle = _cargoVehicleData select 0;
 _cargoVehicle limitSpeed 85;
-[_cargoVehicle, _sideX] call A3A_fnc_AIVEHinit;
-[_cargoVehicle,"Cargo Truck"] spawn A3A_fnc_inmuneConvoy;
+[_cargoVehicle, _sideX] call FUNCMAIN(AIVEHinit);
+[_cargoVehicle,"Cargo Truck"] spawn FUNCMAIN(inmuneConvoy);
 private _cargoVehicleGroup = _cargoVehicleData select 2;
 private _cargoVehicleCrew = units _cargoVehicleGroup;
-{[_x] call A3A_fnc_NATOinit} forEach _cargoVehicleCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _cargoVehicleCrew;
 _groups pushBack _cargoVehicleGroup;
 _vehicles pushBack _cargoVehicle;
 
@@ -328,13 +328,13 @@ private _cargoVehicle2 = objNull;
 private _cargoVehicle2driver = "";
 //
 
-private _cargoGroupX = [_missionOriginPos, _sideX, _specOpsArray] call A3A_fnc_spawnGroup;
+private _cargoGroupX = [_missionOriginPos, _sideX, _specOpsArray] call FUNCMAIN(spawnGroup);
 
 {
     _x assignAsCargo _cargoVehicle; 
     _x moveInCargo _cargoVehicle; 
     [_x] join _cargoVehicleGroup; 
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _cargoGroupX;
 deleteGroup _cargoGroupX;
 
@@ -351,11 +351,11 @@ private _heliVehicleGroup = [];
 private _pilot = "";
 if (_searchHeliClass isNotEqualTo []) then {
     //loiter helicopter
-    _searchHeliData = [[(_cargoGroupSpawnpositon select 0) + random 100, (_cargoGroupSpawnpositon select 1) + random 100, 50 + random 75], 0, _searchHeliClass, _sideX] call A3A_fnc_spawnVehicle;
+    _searchHeliData = [[(_cargoGroupSpawnpositon select 0) + random 100, (_cargoGroupSpawnpositon select 1) + random 100, 50 + random 75], 0, _searchHeliClass, _sideX] call FUNCMAIN(spawnVehicle);
     _searchHeliVeh = _searchHeliData select 0;
-    [_searchHeliVeh, _sideX] call A3A_fnc_AIVEHinit;
+    [_searchHeliVeh, _sideX] call FUNCMAIN(AIVEHinit);
     _searchHeliCrew = _searchHeliData select 1;
-    {[_x] call A3A_fnc_NATOinit} forEach _searchHeliCrew;
+    {[_x] call FUNCMAIN(NATOinit)} forEach _searchHeliCrew;
     _heliVehicleGroup = _searchHeliData select 2;
 
     private _pilot = driver _searchHeliVeh;
@@ -374,13 +374,13 @@ private _heliInfGroup = [];
 private _totalSeats = [];
 private _heliInfGroupSize = [];
 if (_searchHeliClass isNotEqualTo []) then {
-   _heliInfGroup = [_missionOriginPos, _sideX, _specOpsArray] call A3A_fnc_spawnGroup;
+   _heliInfGroup = [_missionOriginPos, _sideX, _specOpsArray] call FUNCMAIN(spawnGroup);
    _groups pushBack _heliInfGroup;
    {
         _x assignAsCargo _searchHeliVeh; 
         _x moveInCargo _searchHeliVeh; 
         [_x] join _heliInfGroup; // _heliVehicleGroup
-        [_x] call A3A_fnc_NATOinit;
+        [_x] call FUNCMAIN(NATOinit);
     } forEach units _heliInfGroup;
 
     {
@@ -396,17 +396,17 @@ if (_searchHeliClass isNotEqualTo []) then {
     if(_searchHeliClass in (_faction get "vehiclesHelisLight")) then {
         private _roll = random 100;
 		if(_roll >= 50) then {
-            [_searchHeliVeh, _heliInfGroup, _crashsiteActual, _cargoGroupSpawnpositon, _heliVehicleGroup] spawn A3A_fnc_fastrope;
+            [_searchHeliVeh, _heliInfGroup, _crashsiteActual, _cargoGroupSpawnpositon, _heliVehicleGroup] spawn FUNCMAIN(fastrope);
         } else {
-            [_searchHeliVeh, _heliVehicleGroup,_heliInfGroup, _crashsiteActual, _cargoGroupSpawnpositon, _landPos] spawn A3A_fnc_combatLanding;    
+            [_searchHeliVeh, _heliVehicleGroup,_heliInfGroup, _crashsiteActual, _cargoGroupSpawnpositon, _landPos] spawn FUNCMAIN(combatLanding);    
         };
         if (_totalSeats - 2 < _heliInfGroupSize) then { // -2 because cargo will take at most 2 seats
             sleep 8; // just to make sure cargovehicles won't collide
-            private _cargoVehicleData2 = [_cargoGroupSpawnpositon , 0, _cargoTruckClass, _sideX] call A3A_fnc_spawnVehicle; //Just to make sure that everyone can RTB
+            private _cargoVehicleData2 = [_cargoGroupSpawnpositon , 0, _cargoTruckClass, _sideX] call FUNCMAIN(spawnVehicle); //Just to make sure that everyone can RTB
             _cargoVehicle2 = _cargoVehicleData2 select 0;
             _cargoVehicle2 limitSpeed 85;
-            [_cargoVehicle2, _sideX] call A3A_fnc_AIVEHinit;
-            //[_cargoVehicle2,"Cargo Truck"] spawn A3A_fnc_inmuneConvoy;
+            [_cargoVehicle2, _sideX] call FUNCMAIN(AIVEHinit);
+            //[_cargoVehicle2,"Cargo Truck"] spawn FUNCMAIN(inmuneConvoy);
             _vehicles pushBack _cargoVehicle2;
             private _cargoVehicle2Wp = group driver _cargoVehicle2 addWaypoint [position _box, 1];
             //_cargoVehicleWp setWaypointType "GETOUT";
@@ -532,7 +532,7 @@ if (_cargoVehicle distance _box < 50 || _cargoVehicle2 distance _box < 50 && (al
             if(_x knowsAbout _rebel > 1.4) exitWith { _isEnemyKnowsAboutTeamplayer = true; };
         } forEach _allParticipatingUnits;
         if(_isEnemyKnowsAboutTeamplayer) exitWith {};
-    } forEach ([500, 0, _cargoVehicle, teamPlayer] call A3A_fnc_distanceUnits);
+    } forEach ([500, 0, _cargoVehicle, teamPlayer] call FUNCMAIN(distanceUnits));
 
     if(_isEnemyKnowsAboutTeamplayer) then {
         Info("One of Cargo trucks has reached recon vehicle, they know about enemies, so starting doing some actions aware...");
@@ -632,7 +632,7 @@ if (_cargoVehicle distance _box < 50 || _cargoVehicle2 distance _box < 50 && (al
 
         {
             _x assignAsCargo _cargoVehicle2;  
-            [_x] call A3A_fnc_NATOinit;
+            [_x] call FUNCMAIN(NATOinit);
         } forEach units _heliInfGroup;
 
         [_cargoVehicle2driver] join _heliInfGroup;
@@ -650,7 +650,7 @@ if (_cargoVehicle distance _box < 50 || _cargoVehicle2 distance _box < 50 && (al
                 {
                     _x assignAsCargo _cargoVehicle2;
                     [_x] join _heliInfGroup;  
-                    [_x] call A3A_fnc_NATOinit;
+                    [_x] call FUNCMAIN(NATOinit);
                 } forEach units _cargoVehicleGroup;
 
                 private _cargoWp1 = _cargoVehicleGroup addWaypoint [_box, 0]; //_cargoVehicle2
@@ -681,7 +681,7 @@ if (_cargoVehicle distance _box < 50 || _cargoVehicle2 distance _box < 50 && (al
                 {
                    _x assignAsCargo _cargoVehicle2;
                    [_x] join _heliInfGroup;  
-                   [_x] call A3A_fnc_NATOinit;
+                   [_x] call FUNCMAIN(NATOinit);
                 } forEach units _cargoVehicleGroup;
 
                 private _cargoWp1 = _cargoVehicleGroup addWaypoint [_box, 0]; //_cargoVehicle2 //I don't know why _box is used
@@ -714,7 +714,7 @@ if (_cargoVehicle distance _box < 50 || _cargoVehicle2 distance _box < 50 && (al
             {
                 _x assignAsCargo _cargoVehicle;  
                 [_x] join _cargoVehicleGroup; 
-                [_x] call A3A_fnc_NATOinit;
+                [_x] call FUNCMAIN(NATOinit);
             } forEach units _heliInfGroup;
 
             private _heliInfWp1 = _heliInfGroup addWaypoint [_box, 0]; //_cargoVehicle
@@ -803,11 +803,11 @@ switch(true) do
     {
         Info("Box has been recovered by enemy, mission failed.");
 
-        [_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;
-        [_taskId2, "LOG", "FAILED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
+        [_taskId2, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
 
         [-900, _sideX] remoteExec ["A3A_fnc_timingCA",2]; // isn't this function running on the server? Might aswell just turn the remoteExecs to call/spawn
-        [-10,theBoss] call A3A_fnc_addScorePlayer;
+        [-10,theBoss] call FUNCMAIN(addScorePlayer);
         if (dateToNumber date > _dateLimitNum) then {
             private _hrT = server getVariable "hr";
             private _resourcesFIAT = server getVariable "resourcesFIA";
@@ -819,26 +819,26 @@ switch(true) do
     case(!alive _box):
     {
         Info("Box has been destroyed, mission canceled.");
-        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
-        [_taskId2, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
+        [_taskId2, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
         [-300, _sideX] remoteExec ["A3A_fnc_timingCA",2];
     };
     case(_box distance (getMarkerPos respawnTeamPlayer) < 50):
     {
         Info("Box has been delivered to HQ, mission completed.");
-        [_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
-        [_taskId2, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
+        [_taskId2, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
 
         [0, 600] remoteExec ["A3A_fnc_resourcesFIA",2];
         [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 
         { 
-            [20*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [350*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+            [20*_bonus,_x] call FUNCMAIN(addScorePlayer);
+            [350*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
 
-        [10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-        [250*_bonus,theBoss,true] call A3A_fnc_addMoneyPlayer;
+        [10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
+        [250*_bonus,theBoss,true] call FUNCMAIN(addMoneyPlayer);
         ["Large", _sideX] remoteExec ["A3A_fnc_selectIntel", 2];
 
         for "_i" from 0 to 3 do {
@@ -858,25 +858,25 @@ switch(true) do
     {
         Info("Box has been delivered to arms trader, mission completed.");
 
-        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
-        [_taskId2, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
+        [_taskId2, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
         [0, 1200] remoteExec ["A3A_fnc_resourcesFIA",2];
         [3600, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 
         { 
-            [30*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [700*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+            [30*_bonus,_x] call FUNCMAIN(addScorePlayer);
+            [700*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
         
-        [20*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-        [500*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [20*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
+        [500*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
     };
     default
     {
         Error("Undefined mission outcome.");
-        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
-        [_taskId2, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
+        [_taskId2, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
     };
 };
 
@@ -888,11 +888,11 @@ sleep 20;
 
 deleteVehicle _effectsAndProps;
 
-[_taskId, "LOG", 1200] spawn A3A_fnc_taskDelete;
-[_taskId2, "LOG", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "LOG", 1200] spawn FUNCMAIN(taskDelete);
+[_taskId2, "LOG", 1200] spawn FUNCMAIN(taskDelete);
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 deleteVehicle _box;
 

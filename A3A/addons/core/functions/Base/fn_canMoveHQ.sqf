@@ -17,13 +17,13 @@ Dependencies:
     <OBJECT> petros
 
 Example:
-[] call A3A_fnc_canMoveHQ;
+[] call FUNCMAIN(canMoveHQ);
 */
 
 private _result = [false];
 if (player != theBoss) then
 {
-    [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_generic_commander_only"] call A3A_fnc_customHint;
+    [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_generic_commander_only"] call FUNCMAIN(customHint);
     _result pushBack (localize "STR_A3A_Base_canMoveHq_only_comm");
 };
 
@@ -31,7 +31,7 @@ if ((weaponCargo boxX isNotEqualTo []) or (magazineCargo boxX isNotEqualTo []) o
 {
     if(count _result == 1) then
     {
-        [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_A3A_Base_canMoveHq_arsenal_empty"] call A3A_fnc_customHint;
+        [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_A3A_Base_canMoveHq_arsenal_empty"] call FUNCMAIN(customHint);
     };
     _result pushBack (localize "STR_A3A_Base_canMoveHq_arsenal_empty_2");
 };
@@ -40,7 +40,7 @@ if !(isNull attachedTo petros) then
 {
     if(count _result == 1) then
     {
-        [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_A3A_Base_canMoveHq_arsenal_petros_picked"] call A3A_fnc_customHint;
+        [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_A3A_Base_canMoveHq_arsenal_petros_picked"] call FUNCMAIN(customHint);
     };
     _result pushBack (localize "STR_A3A_Base_canMoveHq_arsenal_petros_picked_2");
 };

@@ -25,10 +25,10 @@ Dependencies:
     <CODE<LOCATION,BOOLEAN>> A3A_fnc_createNamespace
 
 Example:
-    [player, "lootBoxesOpened", 5] call A3A_fnc_setNestedObject;
+    [player, "lootBoxesOpened", 5] call FUNCMAIN(setNestedObject);
         // is equal to player setVariable ["lootBoxesOpened", 5, false];
 
-    [missionNamespace, "A3A_UIDPlayers", "1234567890123456", "equipment", "weapon", "SMG_02_F"] call A3A_fnc_setNestedObject;
+    [missionNamespace, "A3A_UIDPlayers", "1234567890123456", "equipment", "weapon", "SMG_02_F"] call FUNCMAIN(setNestedObject);
         // Is almost Equal to:    (* creates namespaces if not already defined)
         // _1 = missionNamespace getVariable ["A3A_UIDPlayers", *];
         // _2 = _1 getVariable ["1234567890123456", *];
@@ -45,7 +45,7 @@ for "_i" from 1 to _count - 3 do {
         throw ["nameAlreadyInUse",["Variable '",_this#_i,"' in (",(_this select [0,_i]) joinString " > ",") already has <",typeName _varSpace,"> '",str _varSpace,"'."] joinString ""];
     };
     if (isNull _varSpace) then {
-        _varSpace = [false] call A3A_fnc_createNamespace;
+        _varSpace = [false] call FUNCMAIN(createNamespace);
         _lastVarSpace setVariable [_this#_i,_varSpace];
     };
 };

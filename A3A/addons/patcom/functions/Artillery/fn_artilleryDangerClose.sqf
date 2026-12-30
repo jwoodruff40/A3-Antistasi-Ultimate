@@ -16,7 +16,7 @@
     Public: No
 
     Example: 
-        [_targetPos, 150, _side] call A3A_fnc_artilleryDangerClose;
+        [_targetPos, 150, _side] call FUNCMAIN(artilleryDangerClose);
 
     License: MIT License
 */

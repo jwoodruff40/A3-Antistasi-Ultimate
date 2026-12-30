@@ -17,7 +17,7 @@ private _limit = if (_difficultX) then {
 	120 call SCRT_fnc_misc_getTimeLimit
 };
 _limit params ["_dateLimitNum", "_displayTime"];
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _posHouse = [];
 private _countX = 0;
 //_houses = nearestObjects [_positionX, ["house"], 50];
@@ -69,30 +69,30 @@ private _stolenVehicleType = if (_difficultX) then {
     selectRandom ((_faction get "vehiclesLightArmed") + (_faction get "vehiclesTrucks") + (_faction get "vehiclesMilitiaLightArmed") + (_faction get "vehiclesMilitiaCars") + (_faction get "vehiclesMilitiaAPCs") + (_faction get "vehiclesMilitiaTrucks"));
 }; 
 private _nearbyPos = [_spawnPos, 200, 300, 3, 0, 5, 0] call BIS_fnc_findSafePos;
-private _patrolGroup1 = [_nearbyPos, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+private _patrolGroup1 = [_nearbyPos, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
 { 
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _patrolGroup1;
-private _PatrolvehData  = [_nearbyPos, 0,_vehiclePatrolType, _sideX] call A3A_fnc_spawnVehicle;
+private _PatrolvehData  = [_nearbyPos, 0,_vehiclePatrolType, _sideX] call FUNCMAIN(spawnVehicle);
 private _Patrolveh = _PatrolvehData select 0;
 private _vehCrew = _PatrolvehData select 1;
 private _patrolVehgroup = _PatrolvehData select 2;
 { 
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach _vehCrew;
-[_Patrolveh, _sideX] call A3A_fnc_AIVEHinit;
+[_Patrolveh, _sideX] call FUNCMAIN(AIVEHinit);
 private _stolenVehicleSpawnPos = [_spawnPos, 5, 50, 3, 0, 5, 0] call BIS_fnc_findSafePos;
 private _stolenVehicle = createVehicle [_stolenVehicleType, _stolenVehicleSpawnPos, [], 0, "NONE"];
-[_stolenVehicle, teamPlayer] call A3A_fnc_AIVEHinit;
+[_stolenVehicle, teamPlayer] call FUNCMAIN(AIVEHinit);
 //private _stolenVehgroup = group driver _StolenVehGroup;///not sure how to transfer command of units inside vehicle to player, so for now vehicle will stay empty
 private _patrolGroup2 = [];
 private _soldersPatrol = [];
 if (_difficultX) then {
 	_nearbyPos = [_spawnPos, 100, 150, 3, 0, 20, 0] call BIS_fnc_findSafePos;
-	_patrolGroup2 = [_nearbyPos, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+	_patrolGroup2 = [_nearbyPos, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
 	_soldersPatrol append units _patrolGroup2;
 	{ 
-    	[_x] call A3A_fnc_NATOinit;
+    	[_x] call FUNCMAIN(NATOinit);
 	} forEach units _patrolGroup2;
 };
 _soldersPatrol append units _patrolGroup1;
@@ -121,19 +121,19 @@ for "_i" from 0 to _countX do {
 	if (_sideX == Occupants) then {
 		if (_potentials isNotEqualTo []) then {
 			
-			_unit = [_grpDeserters, _unitRandom,_spawnPos, [], 3, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_occ get "faces")], ["speaker", selectRandom (A3A_faction_occ get "voices")]]] call A3A_fnc_setIdentity;
+			_unit = [_grpDeserters, _unitRandom,_spawnPos, [], 3, "NONE"] call FUNCMAIN(createUnit);
+			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_occ get "faces")], ["speaker", selectRandom (A3A_faction_occ get "voices")]]] call FUNCMAIN(setIdentity);
 		} else {
-			_unit = [_grpDeserters, _unitRandom, (_posHouse select _i), [], 0, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_occ get "faces")], ["speaker", selectRandom (A3A_faction_occ get "voices")]]] call A3A_fnc_setIdentity;
+			_unit = [_grpDeserters, _unitRandom, (_posHouse select _i), [], 0, "NONE"] call FUNCMAIN(createUnit);
+			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_occ get "faces")], ["speaker", selectRandom (A3A_faction_occ get "voices")]]] call FUNCMAIN(setIdentity);
 		};
 	} else {
 		if (_potentials isNotEqualTo []) then {
-			_unit = [_grpDeserters, _unitRandom, (_posHouse select _i), [], 0, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_inv get "faces")], ["speaker", selectRandom (A3A_faction_inv get "voices")]]] call A3A_fnc_setIdentity;
+			_unit = [_grpDeserters, _unitRandom, (_posHouse select _i), [], 0, "NONE"] call FUNCMAIN(createUnit);
+			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_inv get "faces")], ["speaker", selectRandom (A3A_faction_inv get "voices")]]] call FUNCMAIN(setIdentity);
 		} else {
-			_unit = [_grpDeserters, _unitRandom,_spawnPos, [], 3, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_inv get "faces")], ["speaker", selectRandom (A3A_faction_inv get "voices")]]] call A3A_fnc_setIdentity;
+			_unit = [_grpDeserters, _unitRandom,_spawnPos, [], 3, "NONE"] call FUNCMAIN(createUnit);
+			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_inv get "faces")], ["speaker", selectRandom (A3A_faction_inv get "voices")]]] call FUNCMAIN(setIdentity);
 		};
 	};
 	_unit allowDamage false;
@@ -165,7 +165,7 @@ sleep 30;
 {_x allowDamage true;} forEach _Deserters;
 
 if (count _soldersPatrol <= (count (_soldersPatrol))/2) then { ///doesn't work , maybe just send it anyway?
-	private _reveal = [_spawnPos , _sideX] call A3A_fnc_calculateSupportCallReveal;
+	private _reveal = [_spawnPos , _sideX] call FUNCMAIN(calculateSupportCallReveal);
     [_spawnPos, 4, ["QRF"], _sideX, _reveal] remoteExec ["A3A_fnc_createSupport", 2];
 };//sending QRF if things didn't go well for patrol group	
 	
@@ -173,12 +173,12 @@ if (count _soldersPatrol <= (count (_soldersPatrol))/2) then { ///doesn't work ,
 waitUntil {sleep 1; _Deserters findIf {alive _x} == -1 or {{(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _Deserters > 0}};
 private _bonus = [1, 2] select (_difficultX);
 if (_Deserters findIf {alive _x} == -1) then {
-	[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
+	[_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
 	{[_x,false] remoteExec ["setCaptive",0,_x]; _x setCaptive false} forEach _Deserters;
-	[-5*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+	[-5*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 } else {
 	sleep 5;
-	[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+	[_taskId, "RES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
 	private _hrMultiplier = overallHRGain / 100;
 	private _invertedMultiplier = 2 - _hrMultiplier; 
@@ -190,8 +190,8 @@ if (_Deserters findIf {alive _x} == -1) then {
 	[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	[Occupants, -(_countX * 1.5), 90] remoteExec ["A3A_fnc_addAggression",2];
 	{
-		[_countX, _x] call A3A_fnc_addScorePlayer;
-		[_countX*10,_x] call A3A_fnc_addMoneyPlayer;
+		[_countX, _x] call FUNCMAIN(addScorePlayer);
+		[_countX*10,_x] call FUNCMAIN(addMoneyPlayer);
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
 	for "_i" from 0 to 2 do {
         [(getMarkerPos respawnTeamPlayer), 6000, 1200, false] spawn SCRT_fnc_common_recon;
@@ -201,8 +201,8 @@ if (_Deserters findIf {alive _x} == -1) then {
         uiSleep 60;
     };
 	private _bonusAmount = round (_countX*_bonus/2);
-	[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-    [(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[_bonusAmount,theBoss] call FUNCMAIN(addScorePlayer);
+    [(_bonusAmount*10),theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	{[_x] join _grpDeserters; [_x] orderGetIn false} forEach _Deserters;
 };
 sleep 60;
@@ -225,4 +225,4 @@ deleteGroup _grpDeserters;
 
 missionNamespace setVariable ["A3U_dialogCivMissionInProgress", false, true];
 
-[_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "RES", 1200] spawn FUNCMAIN(taskDelete);

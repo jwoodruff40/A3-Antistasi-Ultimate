@@ -17,11 +17,11 @@ Public: Yes
 Dependencies:
 Performance: varies depending on condition run, from instant, to around 0.02ms
 
-Example: [_unit] call A3A_fnc_hasRadio;
+Example: [_unit] call FUNCMAIN(hasRadio);
 
 License: MIT License
 */
 #include "..\..\script_component.hpp"
 params ["_unit"];
 
-haveRadio || {_unit call A3A_fnc_hasARadio}
+haveRadio || {_unit call FUNCMAIN(hasARadio)}

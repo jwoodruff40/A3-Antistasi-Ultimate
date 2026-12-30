@@ -43,7 +43,7 @@ if(_newOccupantsValue < (_levelBoundsOccupants select 0)) then
 {
     aggressionLevelOccupants = ((ceil (_newOccupantsValue / 20)) min 5) max 1;
     publicVariable "aggressionLevelOccupants";
-    _notificationText = format [localize "STR_comms_calc_aggr_reduced_occ", FactionGet(occ,"name"), [aggressionLevelOccupants] call A3A_fnc_getAggroLevelString];
+    _notificationText = format [localize "STR_comms_calc_aggr_reduced_occ", FactionGet(occ,"name"), [aggressionLevelOccupants] call FUNCMAIN(getAggroLevelString)];
     _levelsChanged = true;
 }
 else
@@ -52,7 +52,7 @@ else
     {
         aggressionLevelOccupants = ((ceil (_newOccupantsValue / 20)) min 5) max 1;
         publicVariable "aggressionLevelOccupants";
-        _notificationText = format [localize "STR_comms_calc_aggr_increased_occ", FactionGet(occ,"name"), [aggressionLevelOccupants] call A3A_fnc_getAggroLevelString];
+        _notificationText = format [localize "STR_comms_calc_aggr_increased_occ", FactionGet(occ,"name"), [aggressionLevelOccupants] call FUNCMAIN(getAggroLevelString)];
         _levelsChanged = true;
     };
 };
@@ -61,7 +61,7 @@ if(_newInvadersValue < (_levelBoundsInvaders select 0)) then
 {
     aggressionLevelInvaders = ((ceil (_newInvadersValue / 20)) min 5) max 1;
     publicVariable "aggressionLevelInvaders";
-    _notificationText = format [localize "STR_comms_calc_aggr_reduced_inv", _notificationText, FactionGet(inv,"name"), [aggressionLevelInvaders] call A3A_fnc_getAggroLevelString];
+    _notificationText = format [localize "STR_comms_calc_aggr_reduced_inv", _notificationText, FactionGet(inv,"name"), [aggressionLevelInvaders] call FUNCMAIN(getAggroLevelString)];
     _levelsChanged = true;
 }
 else
@@ -70,7 +70,7 @@ else
     {
         aggressionLevelInvaders = ((ceil (_newInvadersValue / 20)) min 5) max 1;
         publicVariable "aggressionLevelInvaders";
-        _notificationText = format [localize "STR_comms_calc_aggr_increased_inv", _notificationText, FactionGet(inv,"name"), [aggressionLevelInvaders] call A3A_fnc_getAggroLevelString];
+        _notificationText = format [localize "STR_comms_calc_aggr_increased_inv", _notificationText, FactionGet(inv,"name"), [aggressionLevelInvaders] call FUNCMAIN(getAggroLevelString)];
         _levelsChanged = true;
     };
 };

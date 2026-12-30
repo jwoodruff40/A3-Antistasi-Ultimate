@@ -12,7 +12,7 @@ private _bases = _possibleBases select {
         (spawner getVariable _x == 2)
         and (dateToNumber date > server getVariable _x) 					// garrison not busy
         and (count (garrison getVariable [_x,[]]) >= 16)					// sufficient garrison
-        and ([_x,_mrkDest] call A3A_fnc_arePositionsConnected)
+        and ([_x,_mrkDest] call FUNCMAIN(arePositionsConnected))
         and !(_x in forcedSpawn) and !(_x in blackListDest)
         and ({_x == _mrkDest} count (killZones getVariable [_x,[]]) < 3)
     };

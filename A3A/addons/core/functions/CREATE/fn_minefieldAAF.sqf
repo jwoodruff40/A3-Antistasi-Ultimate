@@ -29,7 +29,7 @@ while {_attempts < 37} do
         private _nearX = [markersX,_pos] call BIS_fnc_nearestPosition;
         if (spawner getVariable _nearX == 2) then
             {
-            private _size = [_nearX] call A3A_fnc_sizeMarker;
+            private _size = [_nearX] call FUNCMAIN(sizeMarker);
             if ((_pos distance (getMarkerPos _nearX)) > (_size + 100)) then
                 {
                 private _road = [_pos,101] call BIS_fnc_nearestRoad;

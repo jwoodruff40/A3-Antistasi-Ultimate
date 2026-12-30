@@ -131,7 +131,7 @@ DECLARE_SERVER_VAR(isRivalsDiscoveryQuestAssigned,false);
 
 // Town Data
 
-private _townData = createHashMapFromArray (([false] call A3A_fnc_getCityData) select 1);
+private _townData = createHashMapFromArray (([false] call FUNCMAIN(getCityData)) select 1);
 DECLARE_SERVER_VAR(A3A_townData,_townData);
 
 DECLARE_SERVER_VAR(townSkirmishes,[]);
@@ -264,7 +264,7 @@ everyEquipmentRelatedArrayName = allEquipmentArrayNames + unlockedEquipmentArray
 } forEach everyEquipmentRelatedArrayName;
 
 //Create a global namespace for custom unit types.
-DECLARE_SERVER_VAR(A3A_customUnitTypes,[true] call A3A_fnc_createNamespace);
+DECLARE_SERVER_VAR(A3A_customUnitTypes,[true] call FUNCMAIN(createNamespace));
 
 //money magazines
 private _arrayMoney = ["Money_bunch","Money_roll","Money_stack","Money"];
@@ -343,7 +343,7 @@ if (gameMode isEqualTo 3) then {
 // Might not work for everything because of configSourceMod inconsistency (eg. "rhs_weap_fnfal50_61_base")
 A3A_extraEquipMods = [];
 {
-    private _modpath = (configFile/"CfgPatches"/_x) call A3A_fnc_getModOfConfigClass;
+    private _modpath = (configFile/"CfgPatches"/_x) call FUNCMAIN(getModOfConfigClass);
     if (_modpath != "") then { A3A_extraEquipMods pushBackUnique _modpath };
 } forEach ["task_force_radio", "acre_main", "tfar_static_radios", "ace_main"];
 
@@ -365,9 +365,9 @@ Info("Reading templates");
 	private _file = getText (_cfg/"file") + ".sqf";
 
 	if (_forEachIndex isNotEqualTo 4) then {
-		[_basepath + _file, _side] call A3A_fnc_compatibilityLoadFaction;
+		[_basepath + _file, _side] call FUNCMAIN(compatibilityLoadFaction);
 	} else {
-		[_basepath + _file] call A3A_fnc_loadRivals;
+		[_basepath + _file] call FUNCMAIN(loadRivals);
 	};
 
     private _type = ["Occ", "Inv", "Reb", "Civ", "Riv"] # _forEachIndex;
@@ -379,14 +379,14 @@ Info("Reading templates");
 	private _basepath = getText (_cfg/"path") + "\";
 	{
 		Info_2("Loading addon file %1 for side %2",_x#1,_x#0);
-		[_x#0, _basepath + _x#1] call A3A_fnc_loadAddon;
+		[_x#0, _basepath + _x#1] call FUNCMAIN(loadAddon);
 	} forEach getArray (_cfg/"files");
 
 } forEach (_saveData get "addonVics");
 
 Info("Generating black market vehicles list");
 [] call A3U_fnc_grabBlackMarketVehicles;
-call A3A_fnc_compileMissionAssets;
+call FUNCMAIN(compileMissionAssets);
 
 { //broadcast the templates to the clients
     publicVariable ("A3A_faction_"+_x);
@@ -409,7 +409,7 @@ private _fnc_vehicleIsValid = {
 	params ["_type"];
 	private _cfg = configFile >> "CfgVehicles" >> _type;
 	if !(isClass _cfg) exitWith { Error_1("Vehicle class %1 not found",_type); false };
-	!(_cfg call A3A_fnc_getModOfConfigClass in A3A_disabledDLC);
+	!(_cfg call FUNCMAIN(getModOfConfigClass) in A3A_disabledDLC);
 };
 
 private _fnc_filterAndWeightArray = {
@@ -486,15 +486,15 @@ DECLARE_SERVER_VAR(undercoverVehicles,_undercoverVehicles);
 Info("Generating forbidden items list");
 [] call A3U_fnc_grabForbiddenItems;
 Info("Scanning config entries for items");
-[A3A_fnc_equipmentIsValidForCurrentModset] call A3A_fnc_configSort;
+[A3A_fnc_equipmentIsValidForCurrentModset] call FUNCMAIN(configSort);
 Info("Categorizing vehicle classes");
-[] call A3A_fnc_vehicleSort;
+[] call FUNCMAIN(vehicleSort);
 Info("Categorizing equipment classes");
-[] call A3A_fnc_equipmentSort;
+[] call FUNCMAIN(equipmentSort);
 Info("Sorting grouped class categories");
-[] call A3A_fnc_itemSort;
+[] call FUNCMAIN(itemSort);
 Info("Building loot lists");
-[] call A3A_fnc_loot;
+[] call FUNCMAIN(loot);
 
 // Used in headless clients (NATOinit).
 // Defined in equipmentSort
@@ -520,7 +520,7 @@ DECLARE_SERVER_VAR(A3A_smokeMuzzleHM,_smokeMuzzleHM);
 ////////////////////////////////////
 
 // Utility items data init
-call A3A_fnc_initUtilityItems;
+call FUNCMAIN(initUtilityItems);
 ONLY_DECLARE_SERVER_VAR(A3A_utilityItemList);
 ONLY_DECLARE_SERVER_VAR(A3A_utilityItemHM);
 
@@ -531,9 +531,9 @@ private _vehFastRope = (FactionGet(all,"vehiclesHelisTransport") + FactionGet(al
 
 //private _vehFastRope = ["O_Heli_Light_02_unarmed_F","B_Heli_Transport_01_camo_F","RHS_UH60M_d","UK3CB_BAF_Merlin_HC3_18_GPMG_DDPM_RM","UK3CB_BAF_Merlin_HC3_18_GPMG_Tropical_RM","RHS_Mi8mt_vdv","RHS_Mi8mt_vv","RHS_Mi8mt_Cargo_vv"];
 DECLARE_SERVER_VAR(vehFastRope,_vehFastRope);
-DECLARE_SERVER_VAR(A3A_vehClassToCrew,call A3A_fnc_initVehClassToCrew);
+DECLARE_SERVER_VAR(A3A_vehClassToCrew,call FUNCMAIN(initVehClassToCrew));
 
-DECLARE_SERVER_VAR(A3A_RivalsVehClassToCrew,call A3A_fnc_initRivalsVehClassToCrew);
+DECLARE_SERVER_VAR(A3A_RivalsVehClassToCrew,call FUNCMAIN(initRivalsVehClassToCrew));
 
 // Default vehicle resource costs
 private _vehicleResourceCosts = createHashMap;
@@ -625,7 +625,7 @@ DECLARE_SERVER_VAR(A3A_rebelVehicleCosts,_rebelVehicleCosts);
 //Please respect the order in which these are called,
 //and add new entries to the bottom of the list.
 if (A3A_hasACE) then {
-	[] call A3A_fnc_aceModCompat;
+	[] call FUNCMAIN(aceModCompat);
 };
 
 ////////////////////////////////////
@@ -670,7 +670,7 @@ milbaseUpdateTiers = [3, 6, 8];
 milbaseStaticsTiers = [0.45, 0.725, 1];
 otherUpdateTiers = [3, 7];
 otherStaticsTiers = [0.3, 1];
-[] call A3A_fnc_initPreference;
+[] call FUNCMAIN(initPreference);
 
 ////////////////////////////
 //     REINFORCEMENTS    ///

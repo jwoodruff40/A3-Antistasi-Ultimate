@@ -15,7 +15,7 @@ if (isNil "_player") exitWith {
     publicVariableServer "isEventInProgress";
 };
 
-private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call A3A_fnc_isFrontlineNoFIA && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
+private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call FUNCMAIN(isFrontlineNoFIA) && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
 private _frontlineSitesNearPlayer = ((outposts + milbases + airportsX + resourcesX + factories + citiesX) select {(_x in _frontLine) && {((getMarkerPos _x) distance2D _player <= distanceSPWN*2.5) && {sidesX getVariable [_x,sideUnknown] != teamPlayer}}}) call BIS_fnc_arrayShuffle;
 
 if (_frontlineSitesNearPlayer isNotEqualTo []) exitWith {
@@ -112,7 +112,7 @@ if (random 1 < 0.4) then {
     _crashedVehicle setHit ["HitFuel", 0.3 + random 0.7];
 };
 _crashedVehicle setFuel 0;
-[_crashedVehicle, _side] call A3A_fnc_AIVEHinit;
+[_crashedVehicle, _side] call FUNCMAIN(AIVEHinit);
 _vehicles pushBack _crashedVehicle;
 
 for "_i" from 0 to (random [3,5,6]) do {
@@ -138,8 +138,8 @@ for "_i" from 0 to (random [3,5,6]) do {
 
 private _groupCrew = createGroup _side;
 for "_i" from 1 to 3 do {
-    private _crew = [_groupCrew, _crewClass, _roadPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-    [_crew] call A3A_fnc_NATOinit;
+    private _crew = [_groupCrew, _crewClass, _roadPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
+    [_crew] call FUNCMAIN(NATOinit);
 
     if ((random 100) > 20) then {
         sleep 0.5;
@@ -162,8 +162,8 @@ waitUntil {
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D (position _crashedVehicle) < 1400} == -1
 }}};
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 deleteVehicle _others;
 
 isEventInProgress = false;

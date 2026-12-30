@@ -39,6 +39,6 @@ if !assert(params[
     ["_oldCampaignID", nil, [""]]
 ]) exitWith {};
 
-if (!isNil "_oldCampaignID") exitWith { [_serverID, _oldCampaignID, _worldName] call A3A_fnc_deleteSave };
+if (!isNil "_oldCampaignID") exitWith { [_serverID, _oldCampaignID, _worldName] call FUNCMAIN(deleteSave) };
 
 nil;

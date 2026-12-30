@@ -12,5 +12,5 @@ if (_closestZone isNotEqualTo teamPlayer) then {
 
     _caller setCaptive false;
 
-    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_aborted"] call A3A_fnc_customHint;
+    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_aborted"] call FUNCMAIN(customHint);
 };

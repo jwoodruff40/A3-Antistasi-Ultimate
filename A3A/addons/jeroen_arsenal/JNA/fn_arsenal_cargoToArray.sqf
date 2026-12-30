@@ -57,7 +57,7 @@ _unloadContainer = {
 	//backpacks
 	private _backpacks = [backpackCargo _container_sub, [backpack _container_sub]] select (_isPlayer);
 	{
-		private _item = _x call A3A_fnc_basicBackpack;
+		private _item = _x call FUNCMAIN(basicBackpack);
 		private _index = IDC_RSCDISPLAYARSENAL_TAB_BACKPACK;
 		[_array,_index,_item,1]call _addToArray;
 	} forEach _backpacks;

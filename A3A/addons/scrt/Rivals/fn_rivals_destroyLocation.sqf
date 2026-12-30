@@ -39,7 +39,7 @@ if (rivalsLocationsMap isEqualTo createHashMap) exitWith {
 
 [(round (random [50, 60, 75])), (100/baseRivalsDecay)] call SCRT_fnc_rivals_reduceActivity;
 
-private _name = [_location] call A3A_fnc_localizar;
+private _name = [_location] call FUNCMAIN(localizar);
 
 private _text = "";
 

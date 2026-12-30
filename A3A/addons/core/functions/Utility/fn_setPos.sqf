@@ -22,8 +22,8 @@ Public: Yes.
 
 Example:
     private _myPos = getPos player;
-    private _vehicle = [getPosAGL player, 0, "B_T_LSV_01_armed_F", resistance, false] call A3A_fnc_spawnVehicle #0;
-    [_vehicle,[_myPos#0,_myPos#1,0],"AGLS"] call A3A_fnc_setPos  // Move to 0m above highest roof above the player.
+    private _vehicle = [getPosAGL player, 0, "B_T_LSV_01_armed_F", resistance, false] call FUNCMAIN(spawnVehicle) #0;
+    [_vehicle,[_myPos#0,_myPos#1,0],"AGLS"] call FUNCMAIN(setPos)  // Move to 0m above highest roof above the player.
 */
 params [
     ["_object",objNull,[objNull]],

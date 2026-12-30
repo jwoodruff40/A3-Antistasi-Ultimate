@@ -33,7 +33,7 @@ private _registered = [
 	LINKFUNC(disablePlaceholder),
 	100,
 	"\a3\ui_f\data\igui\cfg\simpleTasks\types\map_ca.paa"
-] call A3A_fnc_mapmodesRegister;
+] call FUNCMAIN(mapmodesRegister);
 if (!_registered) then {
 	Error("Could not register the development provider");
 };

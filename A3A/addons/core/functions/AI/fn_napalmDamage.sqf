@@ -20,7 +20,7 @@ Dependencies:
     <BOOL> A3A_hasACEMedical
 
 Example:
-    [cursorObject, true] call A3A_fnc_napalmDamage;  // Burn whatever you are looking at.
+    [cursorObject, true] call FUNCMAIN(napalmDamage);  // Burn whatever you are looking at.
 */
 params [
     ["_victim",objNull,[objNull]],

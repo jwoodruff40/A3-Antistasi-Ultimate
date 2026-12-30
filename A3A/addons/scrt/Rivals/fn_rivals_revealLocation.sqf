@@ -29,7 +29,7 @@ if (_location isEqualTo [0,0,0]) exitWith {};
 rivalsLocationsMap set [_location, true];
 publicVariable "rivalsLocationsMap";
 
-private _name = [_location] call A3A_fnc_localizar;
+private _name = [_location] call FUNCMAIN(localizar);
 
 private _revealText = [
 	format [(localize "STR_antistasi_rivals_reveal_location_hideout_hint_text"), A3A_faction_riv get "name", _name],

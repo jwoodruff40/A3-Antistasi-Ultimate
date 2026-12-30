@@ -30,7 +30,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_garrison_spawn_rifleman_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitRifle'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitRifle'] spawn FUNCMAIN(garrisonAdd)";
 		};
 
 		class autoriflemanButton: SimpleButton
@@ -39,7 +39,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_garrison_spawn_autorifleman_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitMG'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitMG'] spawn FUNCMAIN(garrisonAdd)";
 		};
 
 		class medicButton: SimpleButton
@@ -48,7 +48,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_garrison_spawn_medic_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitMedic'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitMedic'] spawn FUNCMAIN(garrisonAdd)";
 		};
 
 		class squadleaderButton: SimpleButton
@@ -57,7 +57,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_garrison_spawn_squad_lead_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitSL'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitSL'] spawn FUNCMAIN(garrisonAdd)";
 		};
 
 		class aaButton: SimpleButton
@@ -66,7 +66,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_aamissile_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.680 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitAA'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitAA'] spawn FUNCMAIN(garrisonAdd)";
 		};
 
 		class latButton: SimpleButton
@@ -75,7 +75,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_garrison_spawn_at_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitLAT'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitLAT'] spawn FUNCMAIN(garrisonAdd)";
 		};
 
 		class grenadierButton: SimpleButton
@@ -84,7 +84,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_garrison_spawn_grenadier_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitGL'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitGL'] spawn FUNCMAIN(garrisonAdd)";
 		};
 
 		class sniperButton: SimpleButton
@@ -93,7 +93,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_garrison_spawn_marksman_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitSniper'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitSniper'] spawn FUNCMAIN(garrisonAdd)";
 		};
 		
 		class atButton: SimpleButton
@@ -102,7 +102,7 @@ class garrisonRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_atmissile_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitAT'] spawn A3A_fnc_garrisonAdd";
+			action = "[A3A_faction_reb get 'unitAT'] spawn FUNCMAIN(garrisonAdd)";
 		};
 	};
 };
@@ -135,7 +135,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_rifleman_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitRifle'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitRifle'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class autoriflemanButton: SimpleButton
@@ -144,7 +144,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_mg_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitMG'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitMG'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class medicButton: SimpleButton
@@ -153,7 +153,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_medic_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitMedic'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitMedic'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class engineerButton: SimpleButton
@@ -162,7 +162,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_engineer_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitEng'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitEng'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class atButton: SimpleButton
@@ -171,7 +171,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_atmissile_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.680 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitAT'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitAT'] spawn FUNCMAIN(reinfPlayer)";
 		};
 		
 		class explButton: SimpleButton
@@ -180,7 +180,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_explosive_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitExp'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitExp'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class grenadierButton: SimpleButton
@@ -189,7 +189,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_grenadier_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitGL'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitGL'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class sniperButton: SimpleButton
@@ -198,7 +198,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_marksman_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitSniper'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitSniper'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class latButton: SimpleButton
@@ -207,7 +207,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_antitank_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitLAT'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitLAT'] spawn FUNCMAIN(reinfPlayer)";
 		};
 
 		class aaButton: SimpleButton
@@ -216,7 +216,7 @@ class unitRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_unit_recruit_aamissile_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.680 * safezoneH + safezoneY);
-			action = "[A3A_faction_reb get 'unitAA'] spawn A3A_fnc_reinfPlayer";
+			action = "[A3A_faction_reb get 'unitAA'] spawn FUNCMAIN(reinfPlayer)";
 		};
 	};
 };
@@ -249,7 +249,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_assassination_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""AS"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""AS"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
 		};
 
 		class convoyButton: SimpleButton
@@ -258,7 +258,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_convoy_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""CONVOY"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""CONVOY"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
 		};
 
 		class destroyButton: SimpleButton
@@ -267,7 +267,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_destroy_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""DES"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""DES"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call SCRT_fnc_misc_deniedHint;};";
 		};
 
 		class logButton: SimpleButton
@@ -276,7 +276,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_logistics_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""LOG"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""LOG"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class resButton: SimpleButton
@@ -285,7 +285,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_rescue_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""RES"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""RES"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class conButton: SimpleButton
@@ -294,7 +294,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_conquest_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""CON"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""CON"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class suppButton: SimpleButton
@@ -303,7 +303,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_supply_text";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""SUPP"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""SUPP"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class randomButton: SimpleButton
@@ -312,7 +312,7 @@ class missionMenu: SimpleMenuBig
 			text = "$STR_antistasi_dialogs_random_text";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "closeDialog 0;if ((player call A3A_fnc_isMember) or (!(isPlayer theBoss))) then {[""RAN"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "closeDialog 0;if ((player call FUNCMAIN(isMember)) or (!(isPlayer theBoss))) then {[""RAN"", clientOwner] remoteExec [""A3A_fnc_missionRequest"", 2]} else {[localize 'STR_mission_request_header', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 	};
 };
@@ -346,7 +346,7 @@ class radioComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_fast_travel_tooltip";
-			action = "closeDialog 0; [] spawn A3A_fnc_fastTravelRadio;";
+			action = "closeDialog 0; [] spawn FUNCMAIN(fastTravelRadio);";
 		};
 
 		class l2Button: SimpleButton
@@ -356,7 +356,7 @@ class radioComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_undercover_tooltip";
-			action = "closeDialog 0; [] spawn A3A_fnc_goUndercover";
+			action = "closeDialog 0; [] spawn FUNCMAIN(goUndercover)";
 		};
 
 		class l3Button: SimpleButton
@@ -376,7 +376,7 @@ class radioComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_ai_management_tooltip";
-			action = "if (player == leader group player) then {closeDialog 0;createDialog ""aiManagement""} else {[localize 'STR_antistasi_dialogs_ai_management_title', localize 'STR_generic_group_leader_only'] call A3A_fnc_customHint;};";
+			action = "if (player == leader group player) then {closeDialog 0;createDialog ""aiManagement""} else {[localize 'STR_antistasi_dialogs_ai_management_title', localize 'STR_generic_group_leader_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class l5Button: SimpleButton
@@ -416,7 +416,7 @@ class radioComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_unlock_vehicle_tooltip";
-			action = "closeDialog 0;[] call A3A_fnc_unlockVehicle";
+			action = "closeDialog 0;[] call FUNCMAIN(unlockVehicle)";
 		};
 
 		class r4Button: SimpleButton
@@ -538,7 +538,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_ai_control_tooltip";
-			action = "closeDialog 0; if ((count groupselectedUnits player > 0) and (count hcSelected player > 0)) exitWith {[localize 'STR_antistasi_dialogs_ai_control_title', localize 'STR_generic_ai_control_one_only'] call A3A_fnc_customHint;}; if (count groupselectedUnits player == 1) then {[groupselectedUnits player] spawn A3A_fnc_controlunit}; if (count hcSelected player == 1) then {[hcSelected player] spawn A3A_fnc_controlHCsquad;};";
+			action = "closeDialog 0; if ((count groupselectedUnits player > 0) and (count hcSelected player > 0)) exitWith {[localize 'STR_antistasi_dialogs_ai_control_title', localize 'STR_generic_ai_control_one_only'] call FUNCMAIN(customHint);}; if (count groupselectedUnits player == 1) then {[groupselectedUnits player] spawn FUNCMAIN(controlunit)}; if (count hcSelected player == 1) then {[hcSelected player] spawn FUNCMAIN(controlHCsquad);};";
 		};
 
 		class l2Button: SimpleButton
@@ -558,7 +558,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_garrison_units_tooltip";
-			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {[groupselectedUnits player] spawn A3A_fnc_addToGarrison} else {if (count (hcSelected player) > 0) then {[hcSelected player] spawn A3A_fnc_addToGarrison}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_garrison_garrison_header', localize 'STR_generic_no_units_squads_selected'] call A3A_fnc_customHint;}";
+			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {[groupselectedUnits player] spawn FUNCMAIN(addToGarrison)} else {if (count (hcSelected player) > 0) then {[hcSelected player] spawn FUNCMAIN(addToGarrison)}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_garrison_garrison_header', localize 'STR_generic_no_units_squads_selected'] call FUNCMAIN(customHint);}";
 		};
 
 		class l4Button: SimpleButton
@@ -568,7 +568,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_dismiss_tooltip";
-			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {[groupselectedUnits player] spawn A3A_fnc_dismissPlayerGroup} else {if (count (hcSelected player) > 0) then {[hcSelected player] spawn A3A_fnc_dismissSquad}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_generic_dismiss_squads', localize 'STR_generic_no_units_squads_selected'] call A3A_fnc_customHint;}";
+			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {[groupselectedUnits player] spawn FUNCMAIN(dismissPlayerGroup)} else {if (count (hcSelected player) > 0) then {[hcSelected player] spawn FUNCMAIN(dismissSquad)}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_generic_dismiss_squads', localize 'STR_generic_no_units_squads_selected'] call FUNCMAIN(customHint);}";
 		};
 
 		class l5Button: SimpleButton
@@ -578,7 +578,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.682 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_arty_support_tooltip";
-			action = "closeDialog 0; [] spawn A3A_fnc_artySupport;";
+			action = "closeDialog 0; [] spawn FUNCMAIN(artySupport);";
 		};
 		
 		class r1Button: SimpleButton
@@ -588,7 +588,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_auto_rearm_tooltip";
-			action = "closeDialog 0; if (count groupselectedUnits player == 0) then {nul = (units group player) spawn A3A_fnc_rearmCall} else {nul = (groupselectedUnits player) spawn A3A_fnc_rearmCall};";
+			action = "closeDialog 0; if (count groupselectedUnits player == 0) then {nul = (units group player) spawn FUNCMAIN(rearmCall)} else {nul = (groupselectedUnits player) spawn FUNCMAIN(rearmCall)};";
 		};
 
 		class r2Button: SimpleButton
@@ -598,7 +598,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_sitrep_tooltip";
-			action = "[""stats""] call A3A_fnc_vehStats;";
+			action = "[""stats""] call FUNCMAIN(vehStats);";
 		};
 
 		class r3Button: SimpleButton
@@ -608,7 +608,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_assign_vehicle_tooltip";
-			action = "closeDialog 0;[] call A3A_fnc_addSquadVeh;";
+			action = "closeDialog 0;[] call FUNCMAIN(addSquadVeh);";
 		};
 
 		class r4Button: SimpleButton
@@ -618,7 +618,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_mount_veh_tooltip";
-			action = "[""mount""] call A3A_fnc_vehStats";
+			action = "[""mount""] call FUNCMAIN(vehStats)";
 		};
 	};
 };
@@ -652,7 +652,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_add_recruit_squad_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] spawn A3A_fnc_squadRecruit; } else {[localize 'STR_antistasi_dialogs_recruit_squad_title', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] spawn FUNCMAIN(squadRecruit); } else {[localize 'STR_antistasi_dialogs_recruit_squad_title', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class l2Button: SimpleButton
@@ -662,7 +662,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_add_rally_point_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] call SCRT_fnc_rally_toggleRallyPoint;} else {[localize 'STR_antistasi_dialogs_rally_point_title', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] call SCRT_fnc_rally_toggleRallyPoint;} else {[localize 'STR_antistasi_dialogs_rally_point_title', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class l3Button: SimpleButton
@@ -672,8 +672,8 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_share_faction_money_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] call SCRT_fnc_common_shareFactionMoneyWithMembers;} else {[localize 'STR_antistasi_dialogs_share_faction_money_title', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
-		}; //and theBoss call A3A_fnc_isMember?
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] call SCRT_fnc_common_shareFactionMoneyWithMembers;} else {[localize 'STR_antistasi_dialogs_share_faction_money_title', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
+		}; //and theBoss call FUNCMAIN(isMember)?
 
 		class l4Button: SimpleButton
 		{
@@ -692,7 +692,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.682 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_arsenal_limits_tooltip";
-			action = "if (player == theBoss) then {closeDialog 0; createDialog ""A3A_ArsenalLimitsDialog""} else {[localize 'STR_antistasi_dialogs_sell_vehicle_title', localize 'STR_antistasi_dialogs_not_commander_generic'] call A3A_fnc_customHint}";
+			action = "if (player == theBoss) then {closeDialog 0; createDialog ""A3A_ArsenalLimitsDialog""} else {[localize 'STR_antistasi_dialogs_sell_vehicle_title', localize 'STR_antistasi_dialogs_not_commander_generic'] call FUNCMAIN(customHint)}";
 		};
 
 		class r1Button: SimpleButton
@@ -702,7 +702,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_open_add_to_air_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] call A3A_fnc_addBombRun;} else {[localize 'STR_antistasi_dialogs_open_add_to_air_title', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [] call FUNCMAIN(addBombRun);} else {[localize 'STR_antistasi_dialogs_open_add_to_air_title', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class r2Button: SimpleButton
@@ -712,7 +712,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_open_clean_garbage_tooltip";
-			action = "if (player isEqualTo theBoss) then {closedialog 0;[] remoteExecCall [""A3A_fnc_garbageCleaner"",2]} else {[localize 'STR_antistasi_journal_entry_header_Options_7', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "if (player isEqualTo theBoss) then {closedialog 0;[] remoteExecCall [""A3A_fnc_garbageCleaner"",2]} else {[localize 'STR_antistasi_journal_entry_header_Options_7', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class r3Button: SimpleButton
@@ -732,7 +732,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_sell_vehicle_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall [""A3A_fnc_sellVehicle"",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall [""A3A_fnc_sellVehicle"",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 
 		class r5Button: SimpleButton
@@ -742,7 +742,7 @@ class commanderComm: SimpleMenuBigger
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.682 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_moveout_crew_tooltip";
-			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall [""A3A_fnc_moveOutCrew"",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call A3A_fnc_customHint;};";
+			action = "if (player isEqualTo theBoss) then {closeDialog 0; [player,cursorObject] remoteExecCall [""A3A_fnc_moveOutCrew"",2]} else {[localize 'STR_antistasi_journal_entry_header_commander_11', localize 'STR_generic_commander_only'] call FUNCMAIN(customHint);};";
 		};
 	};
 };
@@ -850,7 +850,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_infantry_squad_title";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "closeDialog 0; [] spawn A3A_fnc_squadOptions;";
+			action = "closeDialog 0; [] spawn FUNCMAIN(squadOptions);";
 		};
 
 		class l2Button: SimpleButton
@@ -859,7 +859,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_at_team_title";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "closeDialog 0;[A3A_faction_reb get 'groupAT'] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[A3A_faction_reb get 'groupAT'] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 
 		class l3Button: SimpleButton
@@ -868,7 +868,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_sniper_team_title";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "closeDialog 0;[A3A_faction_reb get 'groupSniper'] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[A3A_faction_reb get 'groupSniper'] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 
 		class l4Button: SimpleButton
@@ -877,7 +877,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_mg_team_title";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'staticMGs')] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'staticMGs')] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 
 		class l5Button: SimpleButton
@@ -886,7 +886,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_veh_crew_title";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.682 * safezoneH + safezoneY);
-			action = "closeDialog 0; [A3A_faction_reb get 'groupCrew'] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0; [A3A_faction_reb get 'groupCrew'] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 		
 		class r1Button: SimpleButton
@@ -895,7 +895,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_inf_team_title";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
-			action = "closeDialog 0;[A3A_faction_reb get 'groupMedium'] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[A3A_faction_reb get 'groupMedium'] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 
 		class r2Button: SimpleButton
@@ -904,7 +904,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_at_car_title";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.388 * safezoneH + safezoneY);
-			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'vehiclesAT')] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'vehiclesAT')] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 
 		class r3Button: SimpleButton
@@ -913,7 +913,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_aa_car_title";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
-			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'staticAA')] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'staticAA')] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 
 		class r4Button: SimpleButton
@@ -922,7 +922,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_mortar_team_title";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
-			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'staticMortars')] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'staticMortars')] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 		class r5Button: SimpleButton
 		{
@@ -930,7 +930,7 @@ class squadRecruit: SimpleMenuBigger
 			text = "$STR_antistasi_dialogs_mg_car_title";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.682 * safezoneH + safezoneY);
-			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'vehiclesLightArmed')] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[selectRandom (A3A_faction_reb get 'vehiclesLightArmed')] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 	};
 };
@@ -963,7 +963,7 @@ class squadOptions: SimpleMenuSmall
 			text = "$STR_antistasi_dialogs_normal_squad_title";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.262 * safezoneH + safezoneY);
-			action = "closeDialog 0; [A3A_faction_reb get 'groupSquad'] spawn A3A_fnc_addFIAsquadHC;";
+			action = "closeDialog 0; [A3A_faction_reb get 'groupSquad'] spawn FUNCMAIN(addFIAsquadHC);";
 		};
 
 		class l2Button: SimpleButton
@@ -972,7 +972,7 @@ class squadOptions: SimpleMenuSmall
 			text = "$STR_antistasi_dialogs_engineer_squad_title";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.346 * safezoneH + safezoneY);
-			action = "closeDialog 0; [A3A_faction_reb get 'groupSquadEng'] spawn A3A_fnc_addFIAsquadHC;";
+			action = "closeDialog 0; [A3A_faction_reb get 'groupSquadEng'] spawn FUNCMAIN(addFIAsquadHC);";
 		};
 		
 		class r1Button: SimpleButton
@@ -981,7 +981,7 @@ class squadOptions: SimpleMenuSmall
 			text = "$STR_antistasi_dialogs_mg_squad_title";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.262 * safezoneH + safezoneY);
-			action = "closeDialog 0;[A3A_faction_reb get 'groupSquadSupp','MG'] spawn A3A_fnc_addFIAsquadHC";
+			action = "closeDialog 0;[A3A_faction_reb get 'groupSquadSupp','MG'] spawn FUNCMAIN(addFIAsquadHC)";
 		};
 
 		class r2Button: SimpleButton
@@ -990,7 +990,7 @@ class squadOptions: SimpleMenuSmall
 			text = "$STR_antistasi_dialogs_mortar_squad_title";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.346 * safezoneH + safezoneY);
-			action = "closeDialog 0; [A3A_faction_reb get 'groupSquadSupp','Mortar'] spawn A3A_fnc_addFIAsquadHC;";
+			action = "closeDialog 0; [A3A_faction_reb get 'groupSquadSupp','Mortar'] spawn FUNCMAIN(addFIAsquadHC);";
 		};
 	};
 };
@@ -1024,7 +1024,7 @@ class playerMoney: SimpleMenuSmall
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.262 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_add_server_member_tooltip";
-			action = "closeDialog 0; ['add'] call A3A_fnc_memberAdd;";
+			action = "closeDialog 0; ['add'] call FUNCMAIN(memberAdd);";
 		};
 
 		class l2Button: SimpleButton
@@ -1034,7 +1034,7 @@ class playerMoney: SimpleMenuSmall
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.346 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_remove_server_member_tooltip";
-			action = "closeDialog 0; ['remove'] call A3A_fnc_memberAdd;";
+			action = "closeDialog 0; ['remove'] call FUNCMAIN(memberAdd);";
 		};
 		
 		class r1Text : SimpleText
@@ -1055,7 +1055,7 @@ class playerMoney: SimpleMenuSmall
 			text = "25%";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.282 * safezoneH + safezoneY);
-			action = "[player, cursorObject, true, 0.25] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, cursorObject, true, 0.25] call FUNCMAIN(donateMoneyPercentage);";
 		};
 
 		class r2Button: QuarterSimpleButton
@@ -1064,7 +1064,7 @@ class playerMoney: SimpleMenuSmall
 			text = "50%";
 			x = QUOTE(0.527 * safezoneW + safezoneX);
 			y = QUOTE(0.282 * safezoneH + safezoneY);
-			action = "[player, cursorObject, true, 0.5] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, cursorObject, true, 0.5] call FUNCMAIN(donateMoneyPercentage);";
 		};
 
 		class r3Button: QuarterSimpleButton
@@ -1073,7 +1073,7 @@ class playerMoney: SimpleMenuSmall
 			text = "75%";
 			x = QUOTE(0.577 * safezoneW + safezoneX);
 			y = QUOTE(0.282 * safezoneH + safezoneY);
-			action = "[player, cursorObject, true, 0.75] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, cursorObject, true, 0.75] call FUNCMAIN(donateMoneyPercentage);";
 		};
 
 		class r4Button: QuarterSimpleButton
@@ -1082,7 +1082,7 @@ class playerMoney: SimpleMenuSmall
 			text = "100%";
 			x = QUOTE(0.627 * safezoneW + safezoneX);
 			y = QUOTE(0.282 * safezoneH + safezoneY);
-			action = "[player, cursorObject, true, 1] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, cursorObject, true, 1] call FUNCMAIN(donateMoneyPercentage);";
 		};
 		
 		class r2Text : SimpleText
@@ -1103,7 +1103,7 @@ class playerMoney: SimpleMenuSmall
 			text = "25%";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.366 * safezoneH + safezoneY);
-			action = "[player, ObjNull, false, 0.25] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, ObjNull, false, 0.25] call FUNCMAIN(donateMoneyPercentage);";
 		};
 
 		class r6Button: QuarterSimpleButton
@@ -1112,7 +1112,7 @@ class playerMoney: SimpleMenuSmall
 			text = "50%";
 			x = QUOTE(0.527 * safezoneW + safezoneX);
 			y = QUOTE(0.366 * safezoneH + safezoneY);
-			action = "[player, ObjNull, false, 0.5] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, ObjNull, false, 0.5] call FUNCMAIN(donateMoneyPercentage);";
 		};
 
 		class r7Button: QuarterSimpleButton
@@ -1121,7 +1121,7 @@ class playerMoney: SimpleMenuSmall
 			text = "75%";
 			x = QUOTE(0.577 * safezoneW + safezoneX);
 			y = QUOTE(0.366 * safezoneH + safezoneY);
-			action = "[player, ObjNull, false, 0.75] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, ObjNull, false, 0.75] call FUNCMAIN(donateMoneyPercentage);";
 		};
 
 		class r8Button: QuarterSimpleButton
@@ -1130,7 +1130,7 @@ class playerMoney: SimpleMenuSmall
 			text = "100%";
 			x = QUOTE(0.627 * safezoneW + safezoneX);
 			y = QUOTE(0.366 * safezoneH + safezoneY);
-			action = "[player, ObjNull, false, 1] call A3A_fnc_donateMoneyPercentage;";
+			action = "[player, ObjNull, false, 1] call FUNCMAIN(donateMoneyPercentage);";
 		};
 	};
 };
@@ -1323,7 +1323,7 @@ class NATOPlayer: SimpleMenuSmall
 			text = "$STR_antistasi_dialogs_quadbike";
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.304 * safezoneH + safezoneY);
-			action = "closeDialog 0;[] call A3A_fnc_NATOQuadbike";
+			action = "closeDialog 0;[] call FUNCMAIN(NATOQuadbike)";
 		};
 		
 		class r1Button: SimpleButton
@@ -1332,7 +1332,7 @@ class NATOPlayer: SimpleMenuSmall
 			text = "$STR_antistasi_journal_entry_header_Features_11";
 			x = QUOTE(0.477 * safezoneW + safezoneX);
 			y = QUOTE(0.304 * safezoneH + safezoneY);
-			action = "closeDialog 0;[] spawn A3A_fnc_NATOFT";
+			action = "closeDialog 0;[] spawn FUNCMAIN(NATOFT)";
 		};
 	};
 };

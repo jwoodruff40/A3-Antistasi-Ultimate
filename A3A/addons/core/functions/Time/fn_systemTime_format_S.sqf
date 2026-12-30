@@ -21,8 +21,8 @@ Environment:Any
 Public: Yes
 
 Example:
-    [2009,15,6,13,45,30,420] call A3A_fnc_systemTime_format_S;  // "2009-15-06 13:45:30:420"
-    systemTimeUTC call A3A_fnc_systemTime_format_S;
+    [2009,15,6,13,45,30,420] call FUNCMAIN(systemTime_format_S);  // "2009-15-06 13:45:30:420"
+    systemTimeUTC call FUNCMAIN(systemTime_format_S);
 */
 params [
     "_year",
@@ -34,4 +34,4 @@ params [
     "_millisecond"
 ];
 
-(str _year) + "-" + ((str _month) call A3A_fnc_pad_2Digits) + "-" + ((str _day) call A3A_fnc_pad_2Digits) + " " + ((str _hour) call A3A_fnc_pad_2Digits) + ":" + ((str _minute) call A3A_fnc_pad_2Digits) + ":" + ((str _second) call A3A_fnc_pad_2Digits) + ":" + ((str _millisecond) call A3A_fnc_pad_3Digits );
+(str _year) + "-" + ((str _month) call FUNCMAIN(pad_2Digits)) + "-" + ((str _day) call FUNCMAIN(pad_2Digits)) + " " + ((str _hour) call FUNCMAIN(pad_2Digits)) + ":" + ((str _minute) call FUNCMAIN(pad_2Digits)) + ":" + ((str _second) call FUNCMAIN(pad_2Digits)) + ":" + ((str _millisecond) call FUNCMAIN(pad_3Digits) );

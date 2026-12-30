@@ -10,7 +10,7 @@ if (_objectsX isEqualTo []) exitWith {};
 private _boxX = _objectsX select 0;
 
 if (_boxX == boxX and {player!=theBoss}) exitWith {
-	[localize "STR_A3A_ammunition_transfer_header", localize "STR_A3A_ammunition_transfer_reject_only_commander"] call A3A_fnc_customHint; 
+	[localize "STR_A3A_ammunition_transfer_header", localize "STR_A3A_ammunition_transfer_reject_only_commander"] call FUNCMAIN(customHint); 
 	[driver _truckX,"truckX"] remoteExec ["A3A_fnc_flagaction",driver _truckX]
 };
 
@@ -25,7 +25,7 @@ _todo = _weaponsX + _ammunition + _items + _backpcks;
 private _countX = count _todo;
 
 if (_countX < 1) then {
-	[localize "STR_A3A_ammunition_transfer_header", localize "STR_A3A_ammunition_transfer_reject_closest_ammobox_empty"] call A3A_fnc_customHint;
+	[localize "STR_A3A_ammunition_transfer_header", localize "STR_A3A_ammunition_transfer_reject_closest_ammobox_empty"] call FUNCMAIN(customHint);
 	_proceed = true;
 };
 
@@ -38,7 +38,7 @@ if (_countX > 0) then {
 	if (_countX < 1) then {_countX = 1};
 
 	while {_truckX == vehicle player and {speed _truckX == 0 and {_countX > 0}}} do {
-		[localize "STR_A3A_ammunition_transfer_header", format [localize "STR_A3A_ammunition_transfer_truck_loading", _countX]] call A3A_fnc_customHint;
+		[localize "STR_A3A_ammunition_transfer_header", format [localize "STR_A3A_ammunition_transfer_truck_loading", _countX]] call FUNCMAIN(customHint);
 		_countX = _countX -1;
 		sleep 1;
 		if (_countX == 0) then {
@@ -46,7 +46,7 @@ if (_countX > 0) then {
 			_proceed = true;
 		};
 		if ((_truckX != vehicle player) or (speed _truckX != 0)) then {
-			[localize "STR_A3A_ammunition_transfer_header", localize "STR_A3A_ammunition_transfer_abort_truck_movement"] call A3A_fnc_customHint;
+			[localize "STR_A3A_ammunition_transfer_header", localize "STR_A3A_ammunition_transfer_abort_truck_movement"] call FUNCMAIN(customHint);
 			_proceed = true;
 		};
 	};

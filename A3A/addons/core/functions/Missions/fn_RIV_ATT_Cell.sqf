@@ -106,7 +106,7 @@ if (_damagedBuildings isNotEqualTo []) then {
 };
 
 if ((random 100) < 30) then {
-    [_marker, false, _size] spawn A3A_fnc_blackout;
+    [_marker, false, _size] spawn FUNCMAIN(blackout);
 };
 
 //////////////////////////////////////////////
@@ -144,7 +144,7 @@ private _taskId = "RIV_ATT" + str A3A_taskCount;
     [teamPlayer,civilian],
     _taskId,
     [
-        format [localize "STR_RIV_ATT_cell_text", A3A_faction_riv get "name", ([_marker] call A3A_fnc_localizar), _displayTime],
+        format [localize "STR_RIV_ATT_cell_text", A3A_faction_riv get "name", ([_marker] call FUNCMAIN(localizar)), _displayTime],
         format [localize "STR_RIV_ATT_cell_header", A3A_faction_riv get "name"],
         _marker
     ],
@@ -161,13 +161,13 @@ waitUntil {sleep 1; (call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_targetPos
 
 private ["_target"];
 if (isNil "_targetBuilding") then {
-    _target = [_targetGroup, A3A_faction_riv get "unitCommander", _targetPos, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
+    _target = [_targetGroup, A3A_faction_riv get "unitCommander", _targetPos, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
 } else {
     private _buildingPositions = _targetBuilding buildingPos -1;
     private _targetBuildingPosition = selectRandom _buildingPositions;
 
     private _occupiedIndexes = [_targetBuildingPosition];
-    _target = [_targetGroup, A3A_faction_riv get "unitCommander", _targetBuildingPosition, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
+    _target = [_targetGroup, A3A_faction_riv get "unitCommander", _targetBuildingPosition, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
 
     if (_isDifficult) then {
         for "_i" from 1 to (round (random [1,2,4])) do {
@@ -186,7 +186,7 @@ if (isNil "_targetBuilding") then {
                     "loadouts_riv_militia_Enforcer"
                 ];
                 private _guardBuildingPos = _buildingPositions select _nonOccupiedIndex;
-                private _guard = [_targetGroup, _guardClassName, _guardBuildingPos, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
+                private _guard = [_targetGroup, _guardClassName, _guardBuildingPos, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
             };
         };
     };
@@ -198,7 +198,7 @@ if (isNil "_targetBuilding") then {
     _unit setUnitPos "UP";
     _unit allowDamage false;
     _unit setCaptive true;
-    [_unit] call A3A_fnc_NATOinit;
+    [_unit] call FUNCMAIN(NATOinit);
 };
 
 _targetGroup selectLeader _target;
@@ -339,15 +339,15 @@ for "_i" from 0 to _patrolCount do {
         [], //blacklist positions
         [_positionX, _positionX] //default position
     ] call BIS_fnc_findSafePos;
-    private _patrolGroup = [_position, Rivals, (selectRandom _patrolPool)] call A3A_fnc_RivalsSpawnGroup;
+    private _patrolGroup = [_position, Rivals, (selectRandom _patrolPool)] call FUNCMAIN(RivalsSpawnGroup);
     (units _patrolGroup) apply {
         private _unit = _x;
         {_unit disableAI _x} forEach ["CHECKVISIBLE", "COVER", "SUPPRESSION", "FSM", "TARGET", "AUTOTARGET"];
         _unit allowDamage false;
         _unit setCaptive true;
-        [_unit] call A3A_fnc_NATOinit;
+        [_unit] call FUNCMAIN(NATOinit);
     };
-    [_patrolGroup, "Patrol_Area", 25, 100, 250, true, _positionX, false] call A3A_fnc_patrolLoop;
+    [_patrolGroup, "Patrol_Area", 25, 100, 250, true, _positionX, false] call FUNCMAIN(patrolLoop);
 
     _groups pushBack _patrolGroup;
 };
@@ -364,13 +364,13 @@ if (_isDifficult) then {
         [], //blacklist positions
         [_targetPos, _targetPos] //default position
     ] call BIS_fnc_findSafePos;
-    private _sentry = [_position, Rivals, (selectRandom (A3A_faction_riv get "groupsSentry"))] call A3A_fnc_RivalsSpawnGroup;
+    private _sentry = [_position, Rivals, (selectRandom (A3A_faction_riv get "groupsSentry"))] call FUNCMAIN(RivalsSpawnGroup);
     (units _sentry) apply {
         private _unit = _x;
         {_unit disableAI _x} forEach ["CHECKVISIBLE", "COVER", "SUPPRESSION", "FSM", "TARGET", "AUTOTARGET"];
         _unit allowDamage false;
         _unit setCaptive true;
-        [_unit] call A3A_fnc_NATOinit;
+        [_unit] call FUNCMAIN(NATOinit);
     };
     [_sentry, _targetPos, 100] call bis_fnc_taskPatrol;
     _groups pushBack _sentry;
@@ -386,7 +386,7 @@ private _vehicleClass = if (_isDifficult) then {
 };
 
 private _vehiclePosAndDir = [_positionX, _vehicleClass] call SCRT_fnc_common_findSafePositionForVehicle; 
-private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, Rivals] call A3A_fnc_RivalsSpawnVehicle;
+private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, Rivals] call FUNCMAIN(RivalsSpawnVehicle);
 private _patrolVeh = _patrolVehicleData select 0;
 _patrolVeh setDir (_vehiclePosAndDir select 1);
 private _patrolVehCrew = _patrolVehicleData select 1;
@@ -397,10 +397,10 @@ _patrolVehCrew apply {
     {_unit disableAI _x} forEach ["CHECKVISIBLE", "MOVE", "COVER", "SUPPRESSION", "FSM", "TARGET", "AUTOTARGET", "ANIM"];
     _unit allowDamage false;
     _unit setCaptive true;
-    [_unit] call A3A_fnc_NATOinit;
+    [_unit] call FUNCMAIN(NATOinit);
 };
 
-[_patrolVeh, Rivals] call A3A_fnc_AIVEHinit;
+[_patrolVeh, Rivals] call FUNCMAIN(AIVEHinit);
 
 _groups pushBack _patrolVehGroup;
 _vehicles pushBack _patrolVeh;
@@ -467,7 +467,7 @@ for "_i" from 0 to _propsCount do {
 deleteVehicle _lootContainer;
 
 _lootContainer = createVehicle [_cacheType, _lootContainerPosition, [], 0 , "CAN_COLLIDE"];
-[_lootContainer] spawn A3A_fnc_fillLootCrate;
+[_lootContainer] spawn FUNCMAIN(fillLootCrate);
 _lootContainer allowDamage false;
 _lootContainer setDir _direction;
 _lootContainerPosition = position _lootContainer;
@@ -483,7 +483,7 @@ private _truckClass = selectRandom (A3A_faction_riv get "vehiclesRivalsTrucks");
 private _vehiclePosAndDir = [_lootContainerPosition, _truckClass] call SCRT_fnc_common_findSafePositionForVehicle; 
 private _truck = createVehicle [_truckClass, (_vehiclePosAndDir select 0), [], 0 , "CAN_COLLIDE"];
 _truck setDir (_vehiclePosAndDir select 1);
-[_truck, Rivals] call A3A_fnc_AIVEHinit;
+[_truck, Rivals] call FUNCMAIN(AIVEHinit);
 
 _vehicles append [_camoNet, _truck, _lootContainer];
 
@@ -566,10 +566,10 @@ for "_i" from 0 to _carCount do {
 
     switch _event do {
         case 200: {
-            [[_positionX], "SCRT_fnc_rivals_encounter_uavFlyby"] call A3A_fnc_scheduler;
+            [[_positionX], "SCRT_fnc_rivals_encounter_uavFlyby"] call FUNCMAIN(scheduler);
         };
         case 300: {
-            [[_positionX], "SCRT_fnc_rivals_encounter_rovingMortar"] call A3A_fnc_scheduler;
+            [[_positionX], "SCRT_fnc_rivals_encounter_rovingMortar"] call FUNCMAIN(scheduler);
         };
     };
 };
@@ -583,34 +583,34 @@ waitUntil {
 switch(true) do {
     case (dateToNumber date > _dateLimitNum): {
         Info("Time is out, cancelling task.");
-        [_taskId, "RIV_ATT", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "RIV_ATT", "CANCELED"] call FUNCMAIN(taskSetState);
     };
     case (!alive _target): {
         Info("Cell leader has died, success.");
-        [_taskId, "RIV_ATT", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        [_taskId, "RIV_ATT", "SUCCEEDED"] call FUNCMAIN(taskSetState);
         [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
         { 
-            [50,_x] call A3A_fnc_addScorePlayer;
-            [800,_x] call A3A_fnc_addMoneyPlayer;
+            [50,_x] call FUNCMAIN(addScorePlayer);
+            [800,_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
-        [25,theBoss] call A3A_fnc_addScorePlayer;
-        [400,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [25,theBoss] call FUNCMAIN(addScorePlayer);
+        [400,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 
         [_marker, "CELL"] remoteExecCall ["SCRT_fnc_rivals_destroyLocation",2];
     };
     default {
         Error("Unexpected behaviour, cancelling mission.");
-        [_taskId, "RIV_ATT", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "RIV_ATT", "CANCELED"] call FUNCMAIN(taskSetState);
     };
 };
 
-[_taskId, "RIV_ATT", 5] spawn A3A_fnc_taskDelete;
+[_taskId, "RIV_ATT", 5] spawn FUNCMAIN(taskDelete);
 
 sleep 60;
 
 deleteVehicle _effects;
 deleteVehicle _props;
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 Info("Kill Cell Leader cleanup complete.");

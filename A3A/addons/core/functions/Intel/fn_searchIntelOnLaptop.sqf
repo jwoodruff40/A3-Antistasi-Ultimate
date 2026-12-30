@@ -22,7 +22,7 @@ if(_isTrap) exitWith
     _intel remoteExecCall ["removeAllActions", 0];
     _intel setObjectTextureGlobal [0, QPATHTOFOLDER(Pictures\Intel\laptop_die.paa)];
 
-    private _targets = [50, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
+    private _targets = [50, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
     [petros, "hint", localize "STR_intel_laptop_prepare_to_die_hint_description", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
 
     private _timeOut = time + 2 + (random 3);
@@ -71,7 +71,7 @@ private _neededPoints = 1000 + random 1000;
         [_friendly,false] remoteExec ["setCaptive",0,_friendly];
         _friendly setCaptive false;
     };
-} forEach ([200, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits);
+} forEach ([200, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits));
 
 private _noAttackChance = 0.2;
 if(_isHardOutpost) then
@@ -118,11 +118,11 @@ while {_pointSum <= _neededPoints} do
     _lastTime = time;
 
     //Checking for players in range
-    private _playerList = [20, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
-    if({[_x] call A3A_fnc_canFight} count _playerList == 0) exitWith
+    private _playerList = [20, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
+    if({[_x] call FUNCMAIN(canFight)} count _playerList == 0) exitWith
     {
         _pointSum = 0;
-        private _targets = [50, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
+        private _targets = [50, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
         [petros, "hint", localize "STR_intel_laptop_no_range_description", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
     };
 
@@ -209,10 +209,10 @@ while {_pointSum <= _neededPoints} do
     {
         {
             _x doMove (getPos _intel);
-        } forEach ([300, 0, _intel, Invaders] call A3A_fnc_distanceUnits);
+        } forEach ([300, 0, _intel, Invaders] call FUNCMAIN(distanceUnits));
         {
             _x doMove (getPos _intel);
-        } forEach ([300, 0, _intel, Occupants] call A3A_fnc_distanceUnits);
+        } forEach ([300, 0, _intel, Occupants] call FUNCMAIN(distanceUnits));
         _enemyCounter = 0;
     }
     else
@@ -247,17 +247,17 @@ if(_pointSum >= _neededPoints) then
     _intel setObjectTextureGlobal [0,  QPATHTOFOLDER(Pictures\Intel\laptop_complete.paa)];
     ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
 
-    private _targets = [50, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
+    private _targets = [50, 0, _intel, teamPlayer] call FUNCMAIN(distanceUnits);
 
     [petros, "hint", localize "STR_intel_laptop_success", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
 
     _targets apply {
-        [10,_x] call A3A_fnc_addScorePlayer;
-        [250,_x] call A3A_fnc_addMoneyPlayer;
+        [10,_x] call FUNCMAIN(addScorePlayer);
+        [250,_x] call FUNCMAIN(addMoneyPlayer);
     };
 
-    [5, theBoss] call A3A_fnc_addScorePlayer;
-    [100,theBoss, true] call A3A_fnc_addMoneyPlayer;
+    [5, theBoss] call FUNCMAIN(addScorePlayer);
+    [100,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 }
 else
 {

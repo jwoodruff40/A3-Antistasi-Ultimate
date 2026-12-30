@@ -38,7 +38,7 @@ if ("move" in _flags) then {
         localize "STR_A3A_carryObject",
         A3A_fnc_carryItem,
         _object, 1.5, true, true, "",
-        "!(call A3A_fnc_isCarrying) and (isNull objectParent _this)
+        "!(call FUNCMAIN(isCarrying)) and (isNull objectParent _this)
             and (isNull attachedTo _originalTarget)", 8
     ];
 };
@@ -46,7 +46,7 @@ if ("move" in _flags) then {
 if ("rotate" in _flags) then {
     _object addAction [
         localize "STR_A3A_rotateObject",
-        { [_this#3] call A3A_fnc_rotateItem },
+        { [_this#3] call FUNCMAIN(rotateItem) },
         _object, 1.5, true, true, "",
         "!(_originalTarget getVariable ['A3A_rotatingObject',false])
             and (isNull attachedTo _originalTarget)", 8
@@ -77,7 +77,7 @@ if ("build" in _flags) then {
     _object lockInventory true;
     _object addAction [
         localize "STR_A3A_buildingplacer",
-        { [_this#0, 75, _this#0] spawn A3A_fnc_buildingPlacerStart },
+        { [_this#0, 75, _this#0] spawn FUNCMAIN(buildingPlacerStart) },
         nil, 1.5, true, true, "",
         "(isNull attachedTo _originalTarget)", 4
     ];

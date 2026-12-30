@@ -5,13 +5,13 @@ private ["_costs","_groupX","_unit","_minesX","_radiusX","_roads","_truckX","_mi
 
 private _typeExp = FactionGet(reb,"unitExp");
 private _typeVeh = (FactionGet(reb,"vehiclesLightUnarmed")) # 0;
-_costs = (server getVariable _typeExp) + ([_typeVeh] call A3A_fnc_vehiclePrice);
+_costs = (server getVariable _typeExp) + ([_typeVeh] call FUNCMAIN(vehiclePrice));
 
 [-1,-1*_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
 
 _groupX = createGroup teamPlayer;
 
-_unit = [_groupX, _typeExp, getMarkerPos respawnTeamPlayer, [], 0, "NONE"] call A3A_fnc_createUnit;
+_unit = [_groupX, _typeExp, getMarkerPos respawnTeamPlayer, [], 0, "NONE"] call FUNCMAIN(createUnit);
 _groupX setGroupIdGlobal [format ["MineSw%1",{side (leader _x) == teamPlayer} count allGroups]];
 _minesX = [];
 sleep 1;
@@ -23,8 +23,8 @@ _helperData params["_spawnPos", "_spawnDir"];
 _truckX = _typeVeh createVehicle _spawnPos;
 _truckX setDir _spawnDir;
 
-[_truckX, teamPlayer] call A3A_fnc_AIVEHinit;
-[_unit] spawn A3A_fnc_FIAinit;
+[_truckX, teamPlayer] call FUNCMAIN(AIVEHinit);
+[_unit] spawn FUNCMAIN(FIAinit);
 
 _groupX addVehicle _truckX;
 [_unit] orderGetIn true;

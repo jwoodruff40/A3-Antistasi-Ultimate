@@ -4,8 +4,8 @@ params ["_medic", "_target", "_dragPos"];
 _medic setUnitPos "MIDDLE";
 _medic playAction "grabDrag";
 private _timeOut = time + 5;
-waitUntil {sleep 0.3; ((animationState _medic) == "AmovPercMstpSlowWrflDnon_AcinPknlMwlkSlowWrflDb_2") or ((animationState _medic) == "AmovPercMstpSnonWnonDnon_AcinPknlMwlkSnonWnonDb_2") or !([_medic] call A3A_fnc_canFight) or (_timeOut < time)};
-if !([_medic] call A3A_fnc_canFight) exitWith {};
+waitUntil {sleep 0.3; ((animationState _medic) == "AmovPercMstpSlowWrflDnon_AcinPknlMwlkSlowWrflDb_2") or ((animationState _medic) == "AmovPercMstpSnonWnonDnon_AcinPknlMwlkSnonWnonDb_2") or !([_medic] call FUNCMAIN(canFight)) or (_timeOut < time)};
+if !([_medic] call FUNCMAIN(canFight)) exitWith {};
 
 [_target,"AinjPpneMrunSnonWnonDb"] remoteExecCall ["switchMove", _target];           // injured dragged pose, no animation
 _medic disableAI "ANIM";
@@ -39,7 +39,7 @@ sleep 1;
 while {true} do
 {
     sleep 1;
-    if (!([_medic] call A3A_fnc_canFight) or (!alive _target) or (unitReady _dummy) or (_timeOut < time) or (!isNull objectParent _medic) or (_medic getVariable ["cancelRevive",false])) exitWith {};
+    if (!([_medic] call FUNCMAIN(canFight)) or (!alive _target) or (unitReady _dummy) or (_timeOut < time) or (!isNull objectParent _medic) or (_medic getVariable ["cancelRevive",false])) exitWith {};
     if (_lastPos distance _dummy < 0.1) exitWith {};        // stuck?
     _lastPos = getPosATL _dummy;
 /*

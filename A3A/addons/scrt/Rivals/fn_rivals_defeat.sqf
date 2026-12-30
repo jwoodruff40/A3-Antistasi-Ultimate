@@ -30,7 +30,7 @@ publicVariable "areRivalsDefeated";
 areRivalsDiscovered = false;
 publicVariable "areRivalsDiscovered";
 
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 
 private _text = format [
     localize "STR_rivals_destroyed_finale", 

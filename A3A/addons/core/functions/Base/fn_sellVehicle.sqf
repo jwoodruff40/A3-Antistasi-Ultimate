@@ -19,7 +19,7 @@ Dependencies:
 
 Example:
 // From a button control:
-action = "if (player == theBoss) then {closeDialog 0; nul = [player,cursorObject] remoteExecCall [""A3A_fnc_sellVehicle"",2]} else {["localize "STR_A3A_Base_sellVehicle_header"", ""Only the Commander can sell vehicles.""] call A3A_fnc_customHint;};";
+action = "if (player == theBoss) then {closeDialog 0; nul = [player,cursorObject] remoteExecCall [""A3A_fnc_sellVehicle"",2]} else {["localize "STR_A3A_Base_sellVehicle_header"", ""Only the Commander can sell vehicles.""] call FUNCMAIN(customHint);};";
 
 // Testing spam:
 for "_i" from 1 to 1000 do {
@@ -83,10 +83,10 @@ private _typeX = typeOf _veh;
 private _costs = call {
     if (_typeX in _blacklistedAssets) exitWith {0};
     if (_veh isKindOf "StaticWeapon") exitWith {100};			// in case rebel static is same as enemy statics
-    if (_typeX in (FactionGet(all,"vehiclesReb") + FactionGet(reb,"vehiclesCivCar") + FactionGet(reb,"vehiclesCivTruck"))) exitWith { ([_typeX] call A3A_fnc_vehiclePrice) / 2 };
+    if (_typeX in (FactionGet(all,"vehiclesReb") + FactionGet(reb,"vehiclesCivCar") + FactionGet(reb,"vehiclesCivTruck"))) exitWith { ([_typeX] call FUNCMAIN(vehiclePrice)) / 2 };
 
     private _rebAa = FactionGet(reb,"vehiclesAA");
-    if (_rebAa isNotEqualTo [] && {_typeX isEqualTo _rebAa}) exitWith {([_typeX] call A3A_fnc_vehiclePrice) / 2};
+    if (_rebAa isNotEqualTo [] && {_typeX isEqualTo _rebAa}) exitWith {([_typeX] call FUNCMAIN(vehiclePrice)) / 2};
 
     if (
         (_typeX in arrayCivVeh)
@@ -108,7 +108,7 @@ private _costs = call {
         or (_typeX in OccAndInv("vehiclesFuelTrucks"))
         or (_typeX in OccAndInv("vehiclesMedical"))
     ) exitWith {1500};
-    if (_typeX in [FactionGet(reb,"vehiclesCivHeli")]) exitWith {([_typeX] call A3A_fnc_vehiclePrice) / 2};
+    if (_typeX in [FactionGet(reb,"vehiclesCivHeli")]) exitWith {([_typeX] call FUNCMAIN(vehiclePrice)) / 2};
     if (_typeX in (FactionGet(all,"vehiclesHelisLight"))) exitWith {3000};
     if (
         (_typeX in FactionGet(all,"vehiclesAPCs"))
@@ -140,7 +140,7 @@ _costs = round (_costs * (1-damage _veh));
 
 if (_veh in staticsToSave) then {staticsToSave = staticsToSave - [_veh]; publicVariable "staticsToSave"};
 
-[_veh,true] call A3A_fnc_empty;
+[_veh,true] call FUNCMAIN(empty);
 
 if (_veh isKindOf "StaticWeapon") then {deleteVehicle _veh};
 

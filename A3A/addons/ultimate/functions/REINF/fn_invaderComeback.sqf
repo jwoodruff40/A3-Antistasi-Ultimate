@@ -4,7 +4,7 @@ private _attackCount = 0;
 private _attackAmount = 2;
 
 for "_i" from 0 to _attackAmount do {
-    [Invaders] spawn A3A_fnc_chooseAttack;
+    [Invaders] spawn FUNCMAIN(chooseAttack);
     _attackCount = _attackCount + 1;
 
     // Wait 5 minutes before choosing another attack

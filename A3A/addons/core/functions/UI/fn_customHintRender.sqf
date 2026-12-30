@@ -17,7 +17,7 @@ Returns:
     <BOOLEAN> true if it hasn't crashed; nil if it has crashed.
 
 Examples:
-    call A3A_fnc_customHintRender;
+    call FUNCMAIN(customHintRender);
 
 Authors: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -31,9 +31,9 @@ if (!hasInterface || !A3A_customHintEnable) exitWith {false;}; // Disabled for s
 if (A3A_customHint_MSGs isNotEqualTo []) then {
     private _autoDismiss = 15;  // Number of seconds for message lifetime  // Constant Value
     if (serverTime - A3A_customHint_UpdateTime > _autoDismiss) exitWith {
-        [true] call A3A_fnc_customHintDismiss;
+        [true] call FUNCMAIN(customHintDismiss);
     };
-    private _alphaHex = [(((_autoDismiss + A3A_customHint_UpdateTime - serverTime) min (_autoDismiss-5)) / (_autoDismiss-5)) ] call A3A_fnc_shader_ratioToHex;
+    private _alphaHex = [(((_autoDismiss + A3A_customHint_UpdateTime - serverTime) min (_autoDismiss-5)) / (_autoDismiss-5)) ] call FUNCMAIN(shader_ratioToHex);
     private _dismissKey = actionKeysNames QGVAR(customHintDismiss);
     _dismissKey = _dismissKey select [1, count _dismissKey - 2];
     private _topMSGIndex = count A3A_customHint_MSGs - 1;

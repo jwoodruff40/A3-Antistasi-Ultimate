@@ -12,13 +12,13 @@ params ["_data", "_side"];
 private ["_vehicleType", "_vehicle", "_crew", "_crewMember", "_cargoGroup", "_line"];
 //data format: vehicle preference, include veh crew, squad preference
 _vehicleType = _data select 0;
-_vehicle = [_vehicleType, _side] call A3A_fnc_selectVehicleType;
+_vehicle = [_vehicleType, _side] call FUNCMAIN(selectVehicleType);
 _crew = [];
 if((_data select 1) != 0) then
 {
   _crewMember = Faction(_side) get "unitCrew";
-  _crew = [_vehicle, _crewMember] call A3A_fnc_getVehicleCrew;
+  _crew = [_vehicle, _crewMember] call FUNCMAIN(getVehicleCrew);
 };
-_cargoGroup = [_vehicle, _data select 2, _side] call A3A_fnc_selectGroupType;
+_cargoGroup = [_vehicle, _data select 2, _side] call FUNCMAIN(selectGroupType);
 
 [_vehicle, _crew, _cargoGroup];

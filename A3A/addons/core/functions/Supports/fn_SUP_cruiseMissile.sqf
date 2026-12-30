@@ -41,12 +41,12 @@ if (_airports isEqualTo []) exitWith {
 
 private _airport = _airports selectRandomWeighted _weights;
 private _launcherType =["B_Ship_MRLS_01_F", "B_Ship_MRLS_01_F"] select (_side == Invaders);
-private _launcher = [_launcherType, markerPos _airport, 200, 10, true] call A3A_fnc_safeVehicleSpawn;
+private _launcher = [_launcherType, markerPos _airport, 200, 10, true] call FUNCMAIN(safeVehicleSpawn);
 
-private _group = [_side, _launcher] call A3A_fnc_createVehicleCrew;
-[_launcher, _side] call A3A_fnc_AIVEHInit;
+private _group = [_side, _launcher] call FUNCMAIN(createVehicleCrew);
+[_launcher, _side] call FUNCMAIN(AIVEHInit);
 _group deleteGroupWhenEmpty true;
-{ [_x, nil, false] call A3A_fnc_NATOinit } forEach units _group;
+{ [_x, nil, false] call FUNCMAIN(NATOinit) } forEach units _group;
 
 private _aggro = [aggressionInvaders, aggressionOccupants] select (_side == Occupants);
 if (_delay < 0) then { _delay = (0.5 + random 1) * (600 - 15*tierWar - 1*_aggro) };
@@ -60,9 +60,9 @@ if (_target isEqualType objNull and {!isNull _target}) then {
 // name, side, suppType, center, radius, [target, targpos]
 private _suppData = [_supportName, _side, "CRUISEMISSILE", _targPos, 8000, _targArray];
 A3A_activeSupports pushBack _suppData;
-[_suppData, _launcher, _group, _delay, _reveal] spawn A3A_fnc_SUP_cruiseMissileRoutine; 
+[_suppData, _launcher, _group, _delay, _reveal] spawn FUNCMAIN(SUP_cruiseMissileRoutine); 
 
-[_reveal, _side, "CRUISEMISSILE", _targPos, _delay] spawn A3A_fnc_showInterceptedSetupCall;
+[_reveal, _side, "CRUISEMISSILE", _targPos, _delay] spawn FUNCMAIN(showInterceptedSetupCall);
 // Vehicle cost + extra support cost for balance
 //(A3A_vehicleResourceCosts get _launcherType) + 100;
 200;

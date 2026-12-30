@@ -70,13 +70,13 @@ switch (_mode) do
     case ("onLoad"):
     {
         if (isNil "A3A_setup_saveData") exitWith { Error("onLoad somehow called without save data") };
-        ["fillFactions"] call A3A_fnc_setupFactionsTab;
-        ["fillContent"] call A3A_fnc_setupFactionsTab; 
+        ["fillFactions"] call FUNCMAIN(setupFactionsTab);
+        ["fillContent"] call FUNCMAIN(setupFactionsTab); 
 
-        ["setSaveData"] call A3A_fnc_setupLoadgameTab;
-        ["switchTab", ["loadgame"]] call A3A_fnc_setupDialog;
+        ["setSaveData"] call FUNCMAIN(setupLoadgameTab);
+        ["switchTab", ["loadgame"]] call FUNCMAIN(setupDialog);
 
-        ["enableParamsTab"] call A3A_fnc_setupDialog;
+        ["enableParamsTab"] call FUNCMAIN(setupDialog);
     };
 
     case ("onUnload"):
@@ -124,9 +124,9 @@ switch (_mode) do
 
         switch (_selectedTab) do
         {
-            case ("loadgame"): { ["update"] call A3A_fnc_setupLoadgameTab };
-            case ("factions"): { ["update"] call A3A_fnc_setupFactionsTab };
-            case ("params"): { ["update"] call A3A_fnc_setupParamsTab };
+            case ("loadgame"): { ["update"] call FUNCMAIN(setupLoadgameTab) };
+            case ("factions"): { ["update"] call FUNCMAIN(setupFactionsTab) };
+            case ("params"): { ["update"] call FUNCMAIN(setupParamsTab) };
         };
     };
 
@@ -139,9 +139,9 @@ switch (_mode) do
 
         // refresh ui after importing new save data
         if (isNull _display) exitWith {};
-        ["setSaveData"] call A3A_fnc_setupLoadgameTab;
-        ["update"] call A3A_fnc_setupLoadgameTab;
-        ["enableParamsTab"] call A3A_fnc_setupDialog;
+        ["setSaveData"] call FUNCMAIN(setupLoadgameTab);
+        ["update"] call FUNCMAIN(setupLoadgameTab);
+        ["enableParamsTab"] call FUNCMAIN(setupDialog);
     };
 
     case ("sendData"):
@@ -157,7 +157,7 @@ switch (_mode) do
 
         if (!isNull _display) exitWith {
             Error("Server sent data while dialog is open? Curious");
-            ["onLoad"] spawn A3A_fnc_setupDialog;                                // Should rebuild dialog with new data. Hopefully.
+            ["onLoad"] spawn FUNCMAIN(setupDialog);                                // Should rebuild dialog with new data. Hopefully.
         };
 
         if (isNull findDisplay 46 or !isNull findDisplay 49 or dialog) then {

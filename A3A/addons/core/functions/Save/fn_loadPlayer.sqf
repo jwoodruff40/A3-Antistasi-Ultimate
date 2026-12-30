@@ -7,7 +7,7 @@ params ["_playerId", "_unit"];
 
 if !(_playerId in A3A_playerSaveData) exitWith {
     Info_1("No save found for player ID %1",_playerId);
-	[_playerId, _unit] call A3A_fnc_resetPlayer;
+	[_playerId, _unit] call FUNCMAIN(resetPlayer);
 };
 
 Info_2("Loading player data for ID %1 into unit %2",_playerId,_unit);

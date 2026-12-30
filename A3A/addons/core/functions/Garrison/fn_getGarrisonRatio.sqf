@@ -14,16 +14,16 @@ _debug = debug;
 
 if(isNil "_marker") exitWith {Error("No marker given!")};
 
-_garrison = [_marker] call A3A_fnc_getGarrison;
-_neededReinf = [_marker] call A3A_fnc_getRequested;
+_garrison = [_marker] call FUNCMAIN(getGarrison);
+_neededReinf = [_marker] call FUNCMAIN(getRequested);
 
 if(_debug) then
 {
     Debug_1("Calculating garrison strength now for %1!",_marker);
 };
 
-_garrisonCount = [_garrison, true] call A3A_fnc_countGarrison;
-_reinfCount = [_neededReinf, true] call A3A_fnc_countGarrison;
+_garrisonCount = [_garrison, true] call FUNCMAIN(countGarrison);
+_reinfCount = [_neededReinf, true] call FUNCMAIN(countGarrison);
 _allUnitsCount = _garrisonCount + _reinfCount;
 _preferredUnitsCount = _garrisonCount;
 

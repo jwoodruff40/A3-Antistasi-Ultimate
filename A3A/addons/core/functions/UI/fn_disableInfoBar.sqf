@@ -16,7 +16,7 @@ Dependencies:
     <FUNCTION> A3A_fnc_updateInfoBarShown
 
 Example:
-    ["GARAGE", true] call A3A_fnc_disableInfoBar;
+    ["GARAGE", true] call FUNCMAIN(disableInfoBar);
 */
 
 params [["_systemName",""], ["_state",false,[false]]];
@@ -28,4 +28,4 @@ if (_state) then {
     A3A_InfoBarRegistre deleteAt _systemName;
 };
 
-call A3A_fnc_updateInfoBarShown;
+call FUNCMAIN(updateInfoBarShown);

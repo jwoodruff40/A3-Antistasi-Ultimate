@@ -1,13 +1,13 @@
-//["outpost_14"] spawn A3A_fnc_cycleSpawn;
-//["factory_4"] spawn A3A_fnc_cycleSpawn;
-//["airport_4"] spawn A3A_fnc_cycleSpawn;
+//["outpost_14"] spawn FUNCMAIN(cycleSpawn);
+//["factory_4"] spawn FUNCMAIN(cycleSpawn);
+//["airport_4"] spawn FUNCMAIN(cycleSpawn);
 
-//[[],"A3A_fnc_reinforcementsAI"] call A3A_fnc_scheduler;
+//[[],"A3A_fnc_reinforcementsAI"] call FUNCMAIN(scheduler);
 
 ==========================================================
 
 for "_i" from 1 to 10 do
 {
   tierWar = _i;
-  [] call A3A_fnc_updatePreference;
+  [] call FUNCMAIN(updatePreference);
 };

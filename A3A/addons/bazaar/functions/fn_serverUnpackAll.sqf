@@ -57,7 +57,7 @@ private _manage = false;
 	};
 } forEach _here;
 if (_labels isEqualTo []) exitWith {};
-if (_manage) then { [] spawn { sleep 1; call A3A_fnc_arsenalManage } };
+if (_manage) then { [] spawn { sleep 1; call FUNCMAIN(arsenalManage) } };
 
 ["ABZ_notify", [format [localize "STR_A3U_Bazaar_Notify_CrateUnpacked", count _labels, ["s", ""] select (count _labels == 1), _notes joinString "\n"]], _player] call CBA_fnc_targetEvent;
 if (missionNamespace getVariable ["ABZ_announce", true]) then {

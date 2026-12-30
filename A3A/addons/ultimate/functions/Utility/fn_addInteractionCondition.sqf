@@ -16,7 +16,7 @@ Example:
     ["isNotDeadPlayer", {
         params["_player"];
         (!isNull _player) && { alive _player }
-    }] call A3A_fnc_addInteractionCondition;
+    }] call FUNCMAIN(addInteractionCondition);
     (end example)
 
 Returns:

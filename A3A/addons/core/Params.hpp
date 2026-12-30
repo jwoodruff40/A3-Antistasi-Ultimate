@@ -1171,7 +1171,7 @@ class Params
         values[] = {0,1};
         texts[] = {"$STR_antistasi_dialogs_generic_button_no_text", "$STR_antistasi_dialogs_generic_button_yes_text"};
         default = 0;
-        //lockCondition = "!('enoch' in flatten (['getContent'] call A3A_fnc_setupFactionsTab));"; // TODO: this works, but checking the box in the content tab doesn't force a re-evaluation of the lock condition, so it's not much help.
+        //lockCondition = "!('enoch' in flatten (['getContent'] call FUNCMAIN(setupFactionsTab)));"; // TODO: this works, but checking the box in the content tab doesn't force a re-evaluation of the lock condition, so it's not much help.
     };
     class reviveKitsEnabled: RebelBalanceParams
     {

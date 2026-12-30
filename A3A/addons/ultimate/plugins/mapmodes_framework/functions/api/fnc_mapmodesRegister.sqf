@@ -23,7 +23,7 @@
 			}, {
 				[] call MyAddon_fnc_disable
 			}
-		] call A3A_fnc_mapmodesRegister;
+		] call FUNCMAIN(mapmodesRegister);
 	
 	Returns:
 		<Boolean> true on registration. false for malformed input, duplicate IDs, 

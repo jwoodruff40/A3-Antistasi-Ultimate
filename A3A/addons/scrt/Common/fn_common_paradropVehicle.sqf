@@ -89,17 +89,17 @@ private _wp1 = _groupPilot addWaypoint [_exitPos, -1];
 _wp1 setWaypointType "MOVE";
 _wp1 setWaypointSpeed "NORMAL";
 
-[_plane, _dropPos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call A3A_fnc_approachSpeedControl;
+[_plane, _dropPos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call FUNCMAIN(approachSpeedControl);
 
 [_plane, _dropPos] spawn {
     params ["_plane", "_dropPos"];
     waitUntil {sleep 1; (_plane distance2D _dropPos) < 800};
     while {_plane distance2D _dropPos > 675} do {
-        [_plane, 0.3] call A3A_fnc_fireCMFlare;
+        [_plane, 0.3] call FUNCMAIN(fireCMFlare);
     };
 };
 
-[_plane, "open"] spawn A3A_fnc_HeliDoors;
+[_plane, "open"] spawn FUNCMAIN(HeliDoors);
 sleep 0.25;
 
 waitUntil {sleep 1; (_plane getVariable ["dropPosReached", false]) || {!alive _plane || {!canMove _plane}}};
@@ -116,7 +116,7 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
     private _initialPos = (getPos _plane) vectorAdd [0, 0, -6.5];
     private _apcClass = selectRandom (_faction get "vehiclesAirborne");
 
-    private _apcData = [_initialPos, _dir, _apcClass, _side] call A3A_fnc_spawnVehicle;
+    private _apcData = [_initialPos, _dir, _apcClass, _side] call FUNCMAIN(spawnVehicle);
     private _apc = _apcData select 0;
     private _apcCrew = _apcData select 1;
     private _apcGroup = _apcData select 2;
@@ -132,7 +132,7 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
         _x disableAI "AUTOTARGET";
     } forEach _apcCrew;
 
-    [_apc, _side, _resPool] call A3A_fnc_AIVEHinit;
+    [_apc, _side, _resPool] call FUNCMAIN(AIVEHinit);
 
     [_apc, _plane, _groupJumper, _dropPos, _apcCrew, _apcGroup] spawn {
         params ["_apc", "_plane", "_groupJumper", "_targetPos", "_apcCrew", "_apcGroup"];
@@ -177,7 +177,7 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
             _x enableAI "AUTOTARGET";
         } forEach _apcCrew;
 
-        // [_apc] call A3A_fnc_smokeCoverAuto;
+        // [_apc] call FUNCMAIN(smokeCoverAuto);
         
         {
             unassignVehicle _x;
@@ -200,7 +200,7 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
         _wp2 setWaypointCombatMode "RED";
         _wp2 setWaypointSpeed "FULL";
         _wp2 setWaypointBehaviour "COMBAT";
-        _groupJumper spawn A3A_fnc_attackDrillAI;
+        _groupJumper spawn FUNCMAIN(attackDrillAI);
     };
 
     sleep 1;
@@ -247,17 +247,17 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
         params ["_plane", "_exitPos"];
         sleep 2;
         while {_plane distance2D _exitPos > 100 && alive _plane && canMove _plane && _plane distance2D _exitPos < 500} do {
-            [_plane, 0.3] call A3A_fnc_fireCMFlare;
+            [_plane, 0.3] call FUNCMAIN(fireCMFlare);
         };
         if(canMove _plane || alive (driver _plane)) then {
-            [_plane, "close"] spawn A3A_fnc_HeliDoors;
+            [_plane, "close"] spawn FUNCMAIN(HeliDoors);
         };
     };
 };
 
 _plane limitSpeed (2 * getNumber(configOf _plane >> "maxSpeed"));	// remove the limit
 
-if ([_plane, _groupPilot, _targetPosition] call A3A_fnc_checkAndSpawnAttack) exitWith {};
+if ([_plane, _groupPilot, _targetPosition] call FUNCMAIN(checkAndSpawnAttack)) exitWith {};
 
 private _wp2 = _groupPilot addWaypoint [_originPosition, -1];
 _wp2 setWaypointType "MOVE";

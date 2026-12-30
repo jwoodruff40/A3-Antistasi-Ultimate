@@ -36,7 +36,7 @@
         NONE
 
     Example: 
-        _loadout call A3A_fnc_TV_verifyLoadout;
+        _loadout call FUNCMAIN(TV_verifyLoadout);
 
     License: 
         MIT License

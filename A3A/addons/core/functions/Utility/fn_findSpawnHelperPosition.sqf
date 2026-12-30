@@ -18,10 +18,10 @@ Optional:
 Example:
     (begin example)
     // Find spawn position for HC group, with fallback to respawn marker.
-    ["hc", markerPos respawnTeamPlayer] call A3A_fnc_findSpawnHelperPosition;
+    ["hc", markerPos respawnTeamPlayer] call FUNCMAIN(findSpawnHelperPosition);
 
     // Find spawn position for mine sweep unit, with custom fallback callback to call.
-    ["mineSweep", {getMarkerPos respawnTeamPlayer getPos [20, random 360]}] call A3A_fnc_findSpawnHelperPosition;
+    ["mineSweep", {getMarkerPos respawnTeamPlayer getPos [20, random 360]}] call FUNCMAIN(findSpawnHelperPosition);
     (end example)
 
 Returns:
@@ -41,7 +41,7 @@ if !assert(params[
 
 // Look for spawn helpers of the given type that have no vehicles within 10m
 // or their size * 2, whichever is greater.
-private _size = ["Synd_HQ"] call A3A_fnc_sizeMarker;
+private _size = ["Synd_HQ"] call FUNCMAIN(sizeMarker);
 private _helpers = nearestObjects[markerPos "Synd_HQ", [QEGVAR(ultimate,BaseSpawnHelper)], 2 * _size] select {
     private _helper = _x;
     _spawnType in getArray(configOf _helper >> QEGVAR(ultimate,spawnTypes)) && {
@@ -67,7 +67,7 @@ private _fallback = param[1, nil, [[], {}]];
 // No fallback provided, return nearest road or fallback fallback to respawn marker.
 if (isNil "_fallback") exitWith {
     private _searchCenter = markerPos respawnTeamPlayer;
-    private _road = [_searchCenter] call A3A_fnc_findNearestGoodRoad;
+    private _road = [_searchCenter] call FUNCMAIN(findNearestGoodRoad);
     private _posAndDir = if !(isNull _road) then {
         [position _road, getDir _road];
     } else {

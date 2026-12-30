@@ -16,7 +16,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
         [localize "STR_dialogs_RP_header", localize "STR_dialogs_RP_abolish_fail"] call SCRT_fnc_misc_deniedHint;
     };
 
-    private _cost = [_rallyPointClass] call A3A_fnc_vehiclePrice;
+    private _cost = [_rallyPointClass] call FUNCMAIN(vehiclePrice);
     private _remainingTravels = rallyPointRoot getVariable ["remainingTravels", 0];
     if (_remainingTravels > 0) then {
         private _finalCost = _cost * _remainingTravels;
@@ -45,7 +45,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
 
     [petros, "support", localize "STR_dialogs_RP_abolish_success"] remoteExec ["A3A_fnc_commsMP", 0];
 } else {
-    private _cost = [_rallyPointClass] call A3A_fnc_vehiclePrice;
+    private _cost = [_rallyPointClass] call FUNCMAIN(vehiclePrice);
     private _finalCost = _cost * rallyPointSpawnCount;
     private _resourcesFIA = server getVariable "resourcesFIA";    
 
@@ -53,7 +53,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
         [localize "STR_dialogs_RP_header", format [localize "STR_dialogs_RP_no_money_fail", str _finalCost]] call SCRT_fnc_misc_deniedHint;
     };
 
-    if ([(position player), 50] call A3A_fnc_enemyNearCheck) exitWith {
+    if ([(position player), 50] call FUNCMAIN(enemyNearCheck)) exitWith {
         [localize "STR_dialogs_RP_header", localize "STR_dialogs_RP_enemies_near_fail"] call SCRT_fnc_misc_deniedHint;
     };
 
@@ -78,7 +78,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
             [0,(-1 * _cost)] remoteExec ["A3A_fnc_resourcesFIA",2];
         }
         else {
-            [-1 * _cost] call A3A_fnc_resourcesPlayer;
+            [-1 * _cost] call FUNCMAIN(resourcesPlayer);
             _vehicle setVariable ["ownerX",getPlayerUID player,true];
         };
 
@@ -93,7 +93,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
     };
 
     private _fnc_check = {
-        [[(position player), 50] call A3A_fnc_enemyNearCheck, localize "STR_dialogs_RP_enemies_near_placement_fail"];
+        [[(position player), 50] call FUNCMAIN(enemyNearCheck), localize "STR_dialogs_RP_enemies_near_placement_fail"];
     };
 
     ["Land_TentSolar_01_folded_olive_F", _fnc_placed, _fnc_check, [_cost], nil, nil, nil, _extraMessage] call HR_GRG_fnc_confirmPlacement;

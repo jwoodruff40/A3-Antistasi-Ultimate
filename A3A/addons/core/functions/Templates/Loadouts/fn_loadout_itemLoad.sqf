@@ -20,13 +20,13 @@ params ["_item"];
 // 7 - Weapon
 
 if (_item isEqualType "") exitWith {
-	(_item call A3A_fnc_itemConfig) call A3A_fnc_itemConfigMass
+	(_item call FUNCMAIN(itemConfig)) call FUNCMAIN(itemConfigMass)
 };
 
 if (count _item == 2 || count _item == 3) exitWith {
 	private _class = _item select 0;
 	if (_class isEqualTo "") exitWith { 0 };
-	((_class call A3A_fnc_itemConfig) call A3A_fnc_itemConfigMass) * (_item select 1)
+	((_class call FUNCMAIN(itemConfig)) call FUNCMAIN(itemConfigMass)) * (_item select 1)
 };
 
 if (count _item == 7) exitWith {
@@ -41,7 +41,7 @@ if (count _item == 7) exitWith {
 
 	private _totalLoad = 0;
 	{
-		_totalLoad = _totalLoad + ((_x call A3A_fnc_itemConfig) call A3A_fnc_itemConfigMass);
+		_totalLoad = _totalLoad + ((_x call FUNCMAIN(itemConfig)) call FUNCMAIN(itemConfigMass));
 	} forEach _items;
 
 	_totalLoad

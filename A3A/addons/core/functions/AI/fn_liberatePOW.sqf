@@ -26,5 +26,5 @@ _unit enableAI "MOVE";
 _unit enableAI "AUTOTARGET";
 _unit enableAI "TARGET";
 _unit enableAI "ANIM";
-[_unit, true] spawn A3A_fnc_FIAInit;
+[_unit, true] spawn FUNCMAIN(FIAInit);
 if (captive _unit) then { _unit setCaptive false };

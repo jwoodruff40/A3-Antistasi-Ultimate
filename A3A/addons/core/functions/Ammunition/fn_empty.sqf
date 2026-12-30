@@ -38,7 +38,7 @@ if(_moneyEarned > 0) then {
         private _incomePerPlayer = round(_moneyEarned / _playersCount);
         { 
         	if(side _x == teamPlayer) then {
-				[_incomePerPlayer,_x] call A3A_fnc_addMoneyPlayer;
+				[_incomePerPlayer,_x] call FUNCMAIN(addMoneyPlayer);
 			};
     	} forEach _allPlayers;
     };
@@ -52,12 +52,12 @@ private _vehName = getText (configOf _truckX >> "displayName");
 
 if (count _todo < 1) exitWith
 	{
-	if (count _this == 0) then {[localize "STR_A3A_ammunition_transfer_header", format [localize "STR_A3A_ammunition_transfer_veh_empty", _vehName]] call A3A_fnc_customHint;};
+	if (count _this == 0) then {[localize "STR_A3A_ammunition_transfer_header", format [localize "STR_A3A_ammunition_transfer_veh_empty", _vehName]] call FUNCMAIN(customHint);};
 	if (count _this == 2) then {deleteVehicle _truckX};
 	};
 
 if (count _this == 0) then {
-	[localize "STR_A3A_ammunition_transfer_header", format [localize "STR_A3A_ammunition_transfer_success", _vehName]] call A3A_fnc_customHint;
+	[localize "STR_A3A_ammunition_transfer_header", format [localize "STR_A3A_ammunition_transfer_success", _vehName]] call FUNCMAIN(customHint);
 };
 
 if (count _this == 2) then {

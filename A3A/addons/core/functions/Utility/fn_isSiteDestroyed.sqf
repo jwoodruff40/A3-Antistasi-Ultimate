@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    ["miladmin_1"] call A3A_fnc_isSiteDestroyed;
+    ["miladmin_1"] call FUNCMAIN(isSiteDestroyed);
     (end example)
 
 Returns:

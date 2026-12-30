@@ -12,16 +12,16 @@ switch (_mode) do {
 		private _params = ([missionNamespace, "A3A_saveData", createHashMap] call BIS_fnc_getServerVariable) getOrDefault["params", createHashMap];
 		_display setVariable ["savedParams", _params];
 
-		["switchTab", ["params"]] call A3A_fnc_setupDialog;
+		["switchTab", ["params"]] call FUNCMAIN(setupDialog);
 		private _paramsTable = _display displayCtrl A3A_IDC_SETUP_PARAMSTABLE;
 		waitUntil {sleep 0.1; !isNil {_paramsTable getVariable "allTextCtrls"}};
-		["fillParams"] call A3A_fnc_setupParamsTab;
+		["fillParams"] call FUNCMAIN(setupParamsTab);
 	};
 	case ("ResetParams"): {
-		["fillParams"] call A3A_fnc_setupParamsTab;
+		["fillParams"] call FUNCMAIN(setupParamsTab);
 	};
 	case ("SaveParams"): {
-		private _savedParams = ["getParams"] call A3A_fnc_setupParamsTab;
+		private _savedParams = ["getParams"] call FUNCMAIN(setupParamsTab);
 		[_savedParams] remoteExec[QFUNCMAIN(setGameParameters), 2];
 
 		closeDialog 0;

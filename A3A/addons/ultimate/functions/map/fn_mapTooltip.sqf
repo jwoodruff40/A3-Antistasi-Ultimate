@@ -130,7 +130,7 @@ if (_nearestMarker != "" && {_nearestDistanceSquared <= _thresholdSq}) then {
         _mapDisplay setVariable ["A3U_tipFadeOutStart", -1];
 
         missionNamespace setVariable ["A3U_suppressNetworkForUI", true];
-        [_origNearest] call A3A_fnc_mrkUpdate;
+        [_origNearest] call FUNCMAIN(mrkUpdate);
         missionNamespace setVariable ["A3U_suppressNetworkForUI", false];
 
         _hoverMetaMap = missionNamespace getVariable ["A3U_mrkHoverMetaMap", createHashMap];

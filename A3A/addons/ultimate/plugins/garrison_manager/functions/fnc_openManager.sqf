@@ -66,7 +66,7 @@ _this spawn {
         true;
     } catch {
         playSound "A3AP_UiFailure";
-        [LLSTRING(Dialog_MainTitle), _exception] call A3A_fnc_customHint;
+        [LLSTRING(Dialog_MainTitle), _exception] call FUNCMAIN(customHint);
 
         false;
     };

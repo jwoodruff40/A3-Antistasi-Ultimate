@@ -10,7 +10,7 @@ Info_1("Client version: %1",QUOTE(VERSION_FULL));
 
 // *************************** Client pre-setup init *******************************
 
-if (call A3A_fnc_modBlacklist) exitWith {};
+if (call FUNCMAIN(modBlacklist)) exitWith {};
 
 private _enableInitMessages = profileNamespace getVariable ["A3U_setting_enableInitMessages", true];
 private _enableIntroAnimation = profileNamespace getVariable ["A3U_setting_enableIntroAnimation", true];
@@ -40,7 +40,7 @@ enableEnvironment [false, true];
 // TODO: May need to disable damage, but tricky if we're not sure when the player exists?
 
 if !(isServer) then {
-    call A3A_fnc_initVarCommon;
+    call FUNCMAIN(initVarCommon);
 
     [] execVM QPATHTOFOLDER(Scripts\fn_advancedTowingInit.sqf);
 
@@ -50,11 +50,11 @@ if !(isServer) then {
     // Headless client navgrid init
     if (!hasInterface) then {
         Info("HC Initialising PATCOM Variables");
-        [] call A3A_fnc_patrolInit;
+        [] call FUNCMAIN(patrolInit);
 
-        call A3A_fnc_loadNavGrid;
+        call FUNCMAIN(loadNavGrid);
         waitUntil { sleep 0.1; !isNil "serverInitDone" };			// addNodesNearMarkers needs marker lists
-        call A3A_fnc_addNodesNearMarkers;
+        call FUNCMAIN(addNodesNearMarkers);
     };
 
     if ((isClass (configFile >> "CBA_Extended_EventHandlers")) && (
@@ -73,7 +73,7 @@ waitUntil { sleep 0.1; !isNil "initZonesDone" };
 if (isNil "A3A_serverVersion") then { A3A_serverVersion = "pre-2.2" };
 if (A3A_clientVersion != A3A_serverVersion) exitWith {
     private _errorStr = format [localize "STR_A3A_feedback_serverinfo_mismatch", A3A_serverVersion, A3A_clientVersion];
-    [localize "STR_A3A_feedback_serverinfo", _errorStr] call A3A_fnc_customHint;
+    [localize "STR_A3A_feedback_serverinfo", _errorStr] call FUNCMAIN(customHint);
 };
 
 // Show server startup state hints
@@ -81,7 +81,7 @@ if (isNil "A3A_startupState") then { A3A_startupState = "waitserver" };
 while {true} do {
     if (dialog) then { sleep 0.1; continue };           // don't spam hints while the setup dialog is open
     private _stateStr = localize ("STR_A3A_feedback_serverinfo_" + A3A_startupState);
-    isNil { [localize "STR_A3A_feedback_serverinfo", _stateStr, true] call A3A_fnc_customHint };         // not re-entrant, apparently
+    isNil { [localize "STR_A3A_feedback_serverinfo", _stateStr, true] call FUNCMAIN(customHint) };         // not re-entrant, apparently
     if (A3A_startupState == "completed") exitWith {};
     sleep 0.1;
 };
@@ -90,7 +90,7 @@ while {true} do {
 
 Info("Server started, continuing with client init");
 
-call A3A_fnc_installSchrodingersBuildingFix;
+call FUNCMAIN(installSchrodingersBuildingFix);
 
 if (!isServer) then {
     // get server to send us the current destroyedBuildings list, hide them locally
@@ -100,7 +100,7 @@ if (!isServer) then {
     [clientOwner, "destroyedBuildings"] remoteExecCall ["publicVariableClient", 2];
 
     boxX call jn_fnc_arsenal_init;
-    if (A3A_hasACEMedical) then { call A3A_fnc_initACEUnconsciousHandler };
+    if (A3A_hasACEMedical) then { call FUNCMAIN(initACEUnconsciousHandler) };
 };
 
 // Headless clients register with server and bail out at this point
@@ -111,7 +111,7 @@ if (!isServer and !hasInterface) exitWith {
 
 waitUntil {local player};
 
-[] spawn A3A_fnc_briefing;
+[] spawn FUNCMAIN(briefing);
 
 if (enableSpectrumDevice) then {
 	[] execVM QPATHTOFOLDER(Scripts\SpectumDevice\spectrum_device.sqf);
@@ -132,7 +132,7 @@ player setVariable ["rankX",rank player];
 player setVariable ["owner",player,true];
 player setVariable ["punish",0,true];
 
-player setVariable ["eligible",player call A3A_fnc_isMember,true];
+player setVariable ["eligible",player call FUNCMAIN(isMember),true];
 player setVariable ["A3A_playerUID",getPlayerUID player,true];			// Mark so that commander routines know for remote-controlling
 
 //Move the player to HQ now they're initialised.
@@ -153,7 +153,7 @@ player setDir ([player, boxX] call BIS_fnc_dirTo);
 player setVariable ["spawner",true,true];
 
 if (A3A_hasTFAR || A3A_hasTFARBeta || A3A_hasACRE) then {
-    [] spawn A3A_fnc_radioJam;
+    [] spawn FUNCMAIN(radioJam);
 };
 
 [] call SCRT_fnc_common_set3dIcons;
@@ -180,16 +180,16 @@ if (_enableIntroAnimation) then { _introShot = [
 ] spawn BIS_fnc_establishingShot };
 
 if (playerMarkersEnabled) then {
-    [] spawn A3A_fnc_playerMarkers;
+    [] spawn FUNCMAIN(playerMarkers);
 };
 
-[player] spawn A3A_fnc_initRevive;		// with ACE medical, only used for helmet popping & TK checks
-[] spawn A3A_fnc_outOfBounds;
-[] spawn A3A_fnc_darkMapFix;
-[] spawn A3A_fnc_clientIdleChecker;
+[player] spawn FUNCMAIN(initRevive);		// with ACE medical, only used for helmet popping & TK checks
+[] spawn FUNCMAIN(outOfBounds);
+[] spawn FUNCMAIN(darkMapFix);
+[] spawn FUNCMAIN(clientIdleChecker);
 
 if (!A3A_hasACE) then {
-    [] spawn A3A_fnc_tags;
+    [] spawn FUNCMAIN(tags);
 };
 
 
@@ -197,10 +197,10 @@ stragglers = createGroup teamPlayer;
 (group player) enableAttack false;
 
 if (isNil "ace_noradio_enabled" or {!ace_noradio_enabled}) then {
-    [player, createHashMapFromArray [["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+    [player, createHashMapFromArray [["speaker", selectRandom (A3A_faction_reb get "voices")]]] call FUNCMAIN(setIdentity);
 };
 //Give the player the base loadout.
-[player] call A3A_fnc_dress;
+[player] call FUNCMAIN(dress);
 
 player setVariable ["compromised",0];
 player addEventHandler ["FiredMan", {
@@ -213,7 +213,7 @@ player addEventHandler ["FiredMan", {
         }
         else {
             private _city = [citiesX,_player] call BIS_fnc_nearestPosition;
-            private _size = [_city] call A3A_fnc_sizeMarker;
+            private _size = [_city] call FUNCMAIN(sizeMarker);
             private _dataX = A3A_townData get _city;
             if (random 100 < _dataX select 2) then {
                 if (_player distance getMarkerPos _city < _size * 1.5) then {
@@ -242,7 +242,7 @@ player addEventHandler ["InventoryOpened", {
             }
             else {
                 private _city = [citiesX,_playerX] call BIS_fnc_nearestPosition;
-                private _size = [_city] call A3A_fnc_sizeMarker;
+                private _size = [_city] call FUNCMAIN(sizeMarker);
                 private _dataX = A3A_townData get _city;
                 if (random 100 < _dataX select 2) then {
                     if (_playerX distance getMarkerPos _city < _size * 1.5) then {
@@ -265,7 +265,7 @@ player addEventHandler ["HandleHeal", {
         }
         else {
             private _city = [citiesX,_player] call BIS_fnc_nearestPosition;
-            private _size = [_city] call A3A_fnc_sizeMarker;
+            private _size = [_city] call FUNCMAIN(sizeMarker);
             private _dataX = A3A_townData get _city;
             if (random 100 < _dataX select 2) then {
                 if (_player distance getMarkerPos _city < _size * 1.5) then {
@@ -285,13 +285,13 @@ player addEventHandler ["HandleHeal", {
 
 player addEventHandler ["WeaponAssembled", {
     params["","_veh"];
-    [_veh, teamPlayer] call A3A_fnc_AIVEHinit;		// will flip/capture if already initialized
+    [_veh, teamPlayer] call FUNCMAIN(AIVEHinit);		// will flip/capture if already initialized
     if (_veh isKindOf "StaticWeapon") then {
-        [_veh] call A3A_fnc_addToStaticsToSave;
+        [_veh] call FUNCMAIN(addToStaticsToSave);
         private _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
         private _pos = position _veh;
         [_veh] call A3A_Logistics_fnc_addLoadAction;
-        if (_markersX findIf {_pos inArea _x} != -1) then {[localize "STR_antistasi_actions_move_assets_static_deployed_header", localize "STR_antistasi_actions_move_assets_static_deployed_hint"] call A3A_fnc_customHint;};
+        if (_markersX findIf {_pos inArea _x} != -1) then {[localize "STR_antistasi_actions_move_assets_static_deployed_header", localize "STR_antistasi_actions_move_assets_static_deployed_hint"] call FUNCMAIN(customHint);};
     };
 }];
 
@@ -313,11 +313,11 @@ if (areRivalsDiscovered) then {
 player addEventHandler ["GetInMan", {
     params["_unit","","_veh"];
     private _exit = false;
-    if !([player] call A3A_fnc_isMember) then {
+    if !([player] call FUNCMAIN(isMember)) then {
         if (!isNil {_veh getVariable "A3A_locked"}) then {
             private _owner = _veh getVariable "ownerX";
             if ((units group player) findIf {getPlayerUID _x == _owner} == -1) then {
-                [localize "STR_A3A_initClient_GetInMan_header", localize "STR_A3A_initClient_GetInMan_desc"] call A3A_fnc_customHint;
+                [localize "STR_A3A_initClient_GetInMan_header", localize "STR_A3A_initClient_GetInMan_desc"] call FUNCMAIN(customHint);
                 moveOut _unit;
                 _exit = true;
             };
@@ -327,7 +327,7 @@ player addEventHandler ["GetInMan", {
         private _vehType = typeOf _veh;
         if (_vehType in undercoverVehicles) then {
             if !(_veh getVariable ["A3A_reported", false]) then {
-                [] spawn A3A_fnc_goUndercover;
+                [] spawn FUNCMAIN(goUndercover);
             };
         };
     };
@@ -429,11 +429,11 @@ if (A3A_hasACE) then {
 // Prevent players getting shot by their own AIs. EH is respawn-persistent
 player addEventHandler ["HandleRating", {0}];
 
-call A3A_fnc_initUndercover;
+call FUNCMAIN(initUndercover);
 
 ["InitializePlayer", [player]] call BIS_fnc_dynamicGroups;//Exec on client
 if (membershipEnabled) then {
-    if (player call A3A_fnc_isMember) exitWith {};
+    if (player call FUNCMAIN(isMember)) exitWith {};
 
     private _isMember = false;
     if (isServer) then {
@@ -441,14 +441,14 @@ if (membershipEnabled) then {
     };
     if (serverCommandAvailable "#logout") then {
         _isMember = true;
-        if (_enableInitMessages) then { [localize "STR_A3A_initClient_general_info", localize "STR_A3A_initClient_server_admin"] call A3A_fnc_customHint };
+        if (_enableInitMessages) then { [localize "STR_A3A_initClient_general_info", localize "STR_A3A_initClient_server_admin"] call FUNCMAIN(customHint) };
     };
 
     if (_isMember) then {
         membersX pushBack (getPlayerUID player);				// potential race condition, but there's only one admin so chance of hitting this is low
         publicVariable "membersX";
     } else {
-        if (_enableInitMessages) then { [localize "STR_A3A_initClient_general_info", localize "STR_A3A_initClient_server_guest"] call A3A_fnc_customHint };
+        if (_enableInitMessages) then { [localize "STR_A3A_initClient_general_info", localize "STR_A3A_initClient_server_guest"] call FUNCMAIN(customHint) };
     };
 };
 
@@ -479,7 +479,7 @@ if (isServer || (!isNil "theBoss" && {player isEqualTo theBoss}) || (call BIS_fn
 
     if (!_enableInitMessages || {count _modsAndLoadText isEqualTo 0}) exitWith {};
     private _textXML = "<t align='left'>" + ((_modsAndLoadText apply { "<t color='#f0d498'>" + _x#1 + ":</t>" + _x#2 }) joinString "<br/>") + "</t>";
-    [localize "STR_A3A_initClient_mods_header",_textXML] call A3A_fnc_customHint;
+    [localize "STR_A3A_initClient_mods_header",_textXML] call FUNCMAIN(customHint);
 };
 
 // uh, what's this for exactly? What are we doing that needs the main display?
@@ -505,12 +505,12 @@ if (A3A_hasACE) then
 };
 
 boxX allowDamage false;			// hmm...
-boxX addAction [format ["<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\container_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_transfer_to_arsenal"], {[] spawn A3A_fnc_empty;}, 3];
+boxX addAction [format ["<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\container_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_transfer_to_arsenal"], {[] spawn FUNCMAIN(empty);}, 3];
 if (A3A_hasACE) then { [boxX, boxX] call ace_common_fnc_claim;};	//Disables ALL Ace Interactions
 flagX allowDamage false;
 if(playerRecruitAI isEqualTo 1) then 
 {
-    flagX addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\meet_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_recruit_units"], {if ([getPosATL player] call A3A_fnc_enemyNearCheck) then {["Recruit Unit", "You cannot recruit units while there are enemies near you."] call A3A_fnc_customHint;} else { [] spawn A3A_fnc_unit_recruit; }},nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (side (group _this) == teamPlayer)"];
+    flagX addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\meet_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_recruit_units"], {if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) then {["Recruit Unit", "You cannot recruit units while there are enemies near you."] call FUNCMAIN(customHint);} else { [] spawn FUNCMAIN(unit_recruit); }},nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (side (group _this) == teamPlayer)"];
 };
 flagX addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\run_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_rally_point_travel"], {[] spawn SCRT_fnc_rally_travelToRallyPoint},nil,0,false,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && (side (group _this) == teamPlayer) && (!isNil 'isRallyPointPlaced' && {isRallyPointPlaced})",4];
 [flagX, QEGVAR(bazaar,unpackEveryCrate)] call FUNCMAIN(flagAction);
@@ -529,8 +529,8 @@ vehicleBox addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\ty
 [vehicleBox] call HR_GRG_fnc_initGarage;
 if (A3A_hasACE) then { [vehicleBox, VehicleBox] call ace_common_fnc_claim;};	//Disables ALL Ace Interactions
 vehicleBox addAction [format ["<img image='a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_buy_vehicle"], {
-    if ([getPosATL player] call A3A_fnc_enemyNearCheck) then {
-        [localize "STR_A3A_initClient_purchase_vehicle", localize "STR_antistasi_actions_buy_vehicle_distance_check_failure"] call A3A_fnc_customHint;
+    if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) then {
+        [localize "STR_A3A_initClient_purchase_vehicle", localize "STR_antistasi_actions_buy_vehicle_distance_check_failure"] call FUNCMAIN(customHint);
     } else {
         createDialog "A3A_BuyVehicleDialog";
     }
@@ -579,17 +579,17 @@ mapX addAction [localize "STR_antistasi_actions_ai_load_info", { [] remoteExec [
 
 {
     _x addAction [localize "STR_antistasi_actions_move_this_asset", A3A_fnc_carryItem, 
-        nil,0,false,true,"", "(_this == theBoss) and (isNull objectParent _this) and !(call A3A_fnc_isCarrying)", 4];
+        nil,0,false,true,"", "(_this == theBoss) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))", 4];
 } forEach [boxX, flagX, vehicleBox, mapX];
 
-[] call A3A_fnc_unitTraits;
+[] call FUNCMAIN(unitTraits);
 
 // Get list of buildable objects, has map (and template?) dependency
-call A3A_fnc_initBuildableObjects;
+call FUNCMAIN(initBuildableObjects);
 
 // Start cursorObject monitor loop for adding removeStructure actions
 // Note: unitTraits must run first to add engineer trait to default commander
-0 spawn A3A_fnc_initBuilderMonitors;
+0 spawn FUNCMAIN(initBuilderMonitors);
 
 disableSerialization;
 //1 cutRsc ["H8erHUD","PLAIN",0,false];
@@ -599,10 +599,10 @@ private _layer = ["statisticsX"] call bis_fnc_rscLayer;
 #else
     _layer cutRsc ["H8erHUD","PLAIN",0,false];
 #endif
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 
 //Load the player's personal save.
-[] spawn A3A_fnc_createDialog_shouldLoadPersonalSave;
+[] spawn FUNCMAIN(createDialog_shouldLoadPersonalSave);
 
 [allCurators] remoteExecCall ["A3A_fnc_initZeusLogging",0];
 
@@ -640,7 +640,7 @@ if (!isMultiplayer) then {
 
 call A3U_fnc_checkMods;
 
-if (A3A_hasACE) then {call A3A_fnc_initACE};
+if (A3A_hasACE) then {call FUNCMAIN(initACE)};
 
 if (["WBK_IMS_ANIMS_2"] call A3U_fnc_hasAddon) then {
     [player] call A3U_fnc_IMS_stealthKill;

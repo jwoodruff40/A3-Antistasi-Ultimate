@@ -9,7 +9,7 @@ params ["_typeX", "_positionTel", "_quantity", "_mine"];
 private _typeExp = FactionGet(reb,"unitExp");
 private _typeTruck = FactionGet(reb,"vehiclesTruck") # 0;
 
-private _costs = 2*(server getVariable _typeExp) + ([_typeTruck] call A3A_fnc_vehiclePrice);
+private _costs = 2*(server getVariable _typeExp) + ([_typeTruck] call FUNCMAIN(vehiclePrice));
 [-2,(-1*_costs)] remoteExec ["A3A_fnc_resourcesFIA",2];
 
 private _index = _mine call jn_fnc_arsenal_itemType;
@@ -29,20 +29,20 @@ private _taskId = "Mines" + str A3A_taskCount;
 
 private _groupX = createGroup teamPlayer;
 
-[_groupX, _typeExp, (getMarkerPos respawnTeamPlayer), [], 0, "NONE"] call A3A_fnc_createUnit;
+[_groupX, _typeExp, (getMarkerPos respawnTeamPlayer), [], 0, "NONE"] call FUNCMAIN(createUnit);
 sleep 1;
-[_groupX, _typeExp, (getMarkerPos respawnTeamPlayer), [], 0, "NONE"] call A3A_fnc_createUnit;
+[_groupX, _typeExp, (getMarkerPos respawnTeamPlayer), [], 0, "NONE"] call FUNCMAIN(createUnit);
 _groupX setGroupId ["MineF"];
 
-private _road = [getMarkerPos respawnTeamPlayer] call A3A_fnc_findNearestGoodRoad;
+private _road = [getMarkerPos respawnTeamPlayer] call FUNCMAIN(findNearestGoodRoad);
 private _pos = position _road findEmptyPosition [1,30,_typeTruck];
 
 private _truckX = _typeTruck createVehicle _pos;
 
 _groupX addVehicle _truckX;
-{[_x] spawn A3A_fnc_FIAinit; [_x] orderGetIn true} forEach units _groupX;
-[_truckX, teamPlayer] call A3A_fnc_AIVEHinit;
-[_truckX] spawn A3A_fnc_vehDespawner;
+{[_x] spawn FUNCMAIN(FIAinit); [_x] orderGetIn true} forEach units _groupX;
+[_truckX, teamPlayer] call FUNCMAIN(AIVEHinit);
+[_truckX] spawn FUNCMAIN(vehDespawner);
 leader _groupX setBehaviour "SAFE";
 theBoss hcSetGroup [_groupX];
 _truckX allowCrewInImmobile true;
@@ -66,7 +66,7 @@ if ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} !=
 	theBoss hcRemoveGroup _groupX;
 	[petros,"hint",localize "STR_hints_build_minefield_engie_start"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 
-	[_groupX, "Patrol_Area", 25, 50, 100, true, _positionTel, true] call A3A_fnc_patrolLoop;
+	[_groupX, "Patrol_Area", 25, 50, 100, true, _positionTel, true] call FUNCMAIN(patrolLoop);
 	
 	sleep 30;
 	if ((alive _truckX) and (units _groupX findIf {alive _x} != -1)) then
@@ -78,17 +78,17 @@ if ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} !=
 			private _mineX = createMine [_typeX,_positionTel,[],100];
 			teamPlayer revealMine _mineX;
 		};
-		[_taskId, "Mines", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		[_taskId, "Mines", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		sleep 15;
-		[_taskId, "Mines", 0] spawn A3A_fnc_taskDelete;
+		[_taskId, "Mines", 0] spawn FUNCMAIN(taskDelete);
 		[2,_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
 		}
 	else
 		{
-		[_taskId, "Mines", "FAILED"] call A3A_fnc_taskSetState;
+		[_taskId, "Mines", "FAILED"] call FUNCMAIN(taskSetState);
 		sleep 15;
 		theBoss hcRemoveGroup _groupX;
-		[_taskId, "Mines", 0] spawn A3A_fnc_taskDelete;
+		[_taskId, "Mines", 0] spawn FUNCMAIN(taskDelete);
 		deleteVehicle units _groupX;
 		deleteGroup _groupX;
 		deleteVehicle _truckX;
@@ -97,10 +97,10 @@ if ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} !=
 	}
 else
 	{
-	[_taskId, "Mines", "FAILED"] call A3A_fnc_taskSetState;
+	[_taskId, "Mines", "FAILED"] call FUNCMAIN(taskSetState);
 	sleep 15;
 	theBoss hcRemoveGroup _groupX;
-	[_taskId, "Mines", 0] spawn A3A_fnc_taskDelete;
+	[_taskId, "Mines", 0] spawn FUNCMAIN(taskDelete);
 	deleteVehicle units _groupX;
 	deleteGroup _groupX;
 	deleteVehicle _truckX;

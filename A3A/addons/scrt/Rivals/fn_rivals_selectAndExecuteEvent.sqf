@@ -37,21 +37,21 @@ private _eventType = selectRandomWeighted _eventsWithWeights;
 
 switch (_eventType) do {
 	case (CARDEMO): {
-		[[], "SCRT_fnc_rivals_encounter_carDemo"] call A3A_fnc_scheduler;
+		[[], "SCRT_fnc_rivals_encounter_carDemo"] call FUNCMAIN(scheduler);
 	};
 	case (UAVGRENADE): {
-		[[], "SCRT_fnc_rivals_encounter_uavFlyby"] call A3A_fnc_scheduler;
+		[[], "SCRT_fnc_rivals_encounter_uavFlyby"] call FUNCMAIN(scheduler);
 	};
 	case (ROVINGMORTAR): {
-		[[], "SCRT_fnc_rivals_encounter_rovingMortar"] call A3A_fnc_scheduler;
+		[[], "SCRT_fnc_rivals_encounter_rovingMortar"] call FUNCMAIN(scheduler);
 	};
 	case (HELIRAID): {
-		[[], "SCRT_fnc_rivals_encounter_heliRaid"] call A3A_fnc_scheduler;
+		[[], "SCRT_fnc_rivals_encounter_heliRaid"] call FUNCMAIN(scheduler);
 	};
 	case (SKIRMISH_OCCVSRIV): {
-		[[], "SCRT_fnc_rivals_encounter_OccVsRivalsSkirmish"] call A3A_fnc_scheduler;
+		[[], "SCRT_fnc_rivals_encounter_OccVsRivalsSkirmish"] call FUNCMAIN(scheduler);
 	};
 	case (SKIRMISH_POLICEVSRIV): {
-		[[], "SCRT_fnc_rivals_encounter_policeVsRivalsskirmish"] call A3A_fnc_scheduler;
+		[[], "SCRT_fnc_rivals_encounter_policeVsRivalsskirmish"] call FUNCMAIN(scheduler);
 	};
 };

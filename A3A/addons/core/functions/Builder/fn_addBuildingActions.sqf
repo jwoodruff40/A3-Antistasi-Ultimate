@@ -18,8 +18,8 @@ _plankObject addAction [
         _arguments params ["_holdTime"];
 
         if !(isNull objectParent _caller) exitWith {};
-        if !(_caller call A3A_fnc_isEngineer) exitWith {};
-        if !([_caller] call A3A_fnc_canFight) exitWith {};
+        if !(_caller call FUNCMAIN(isEngineer)) exitWith {};
+        if !([_caller] call FUNCMAIN(canFight)) exitWith {};
         if (_caller distance _target >= 10) exitWith {};
 
         [
@@ -32,7 +32,7 @@ _plankObject addAction [
                 _caller isEqualTo player
                 && {alive _caller}
                 && {!isNull _target}
-                && {[_caller] call A3A_fnc_canFight}
+                && {[_caller] call FUNCMAIN(canFight)}
                 && {isNull objectParent _caller}
                 && {_caller distance _target < 10}
             },
@@ -51,7 +51,7 @@ _plankObject addAction [
     true,
     true,
     "",
-    "isNull objectParent player && {player call A3A_fnc_isEngineer && {(player distance _target < 8)}}",
+    "isNull objectParent player && {player call FUNCMAIN(isEngineer) && {(player distance _target < 8)}}",
     8,
     false
 ];
@@ -67,6 +67,6 @@ _plankObject addAction [
     true,
     true,
     "",
-    "player call A3A_fnc_isEngineer",
+    "player call FUNCMAIN(isEngineer)",
     8
 ];

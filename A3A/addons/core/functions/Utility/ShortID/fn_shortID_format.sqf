@@ -9,9 +9,9 @@ Public: Yes
 Dependency: <CODE> fn_uintToHex needs to initialise before running this code.
 
 Example:
-    [1280,1] call A3A_fnc_shortID_format;  // "000500-000001"
-    [16777215,16777215] call A3A_fnc_shortID_format;  // "ffffff-ffffff"
-    call A3A_fnc_shortID_create call A3A_fnc_shortID_format;  // "000500-000002"
+    [1280,1] call FUNCMAIN(shortID_format);  // "000500-000001"
+    [16777215,16777215] call FUNCMAIN(shortID_format);  // "ffffff-ffffff"
+    call FUNCMAIN(shortID_create) call FUNCMAIN(shortID_format);  // "000500-000002"
 */
 params ["_mostSignificant","_leastSignificant"];
-(_mostSignificant call A3A_fnc_uint24ToHex) + "-" + (_leastSignificant call A3A_fnc_uint24ToHex);
+(_mostSignificant call FUNCMAIN(uint24ToHex)) + "-" + (_leastSignificant call FUNCMAIN(uint24ToHex));

@@ -33,7 +33,7 @@ if (!isServer) exitWith {
 	false;
 };
 
-private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call A3A_fnc_getNestedObject;
+private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call FUNCMAIN(getNestedObject);
 private _name = _varspace getVariable ["name","NO NAME"];
 private _detainee = _varspace getVariable ["player",objNull];
 
@@ -41,10 +41,10 @@ private _playerStats = format["Player: %1 [%2]", _name, _UID];
 
 private _releaseFromSentence = {
 	[_name] remoteExecCall ["A3A_fnc_punishment_removeActionForgive",0,false];
-	[_UID,"remove"] call A3A_fnc_punishment_oceanGulag;
+	[_UID,"remove"] call FUNCMAIN(punishment_oceanGulag);
 };
 private _forgiveStats = {
-	private _varspace = [missionNamespace,"A3A_FFPun",_UID,"timeTotal",nil] call A3A_fnc_setNestedObject;
+	private _varspace = [missionNamespace,"A3A_FFPun",_UID,"timeTotal",nil] call FUNCMAIN(setNestedObject);
 	_varspace setVariable ["offenceTotal",nil];
 	_varspace setVariable ["overhead",nil];
 	_varspace setVariable ["sentenceEndTime",nil];
@@ -70,7 +70,7 @@ switch (_source) do {
 		true;
 	};
 	case "forgive": {
-		[missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",0] call A3A_fnc_setNestedObject;
+		[missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",0] call FUNCMAIN(setNestedObject);
 		true;
 	};
 	default {

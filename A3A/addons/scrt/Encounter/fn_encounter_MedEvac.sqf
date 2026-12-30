@@ -108,7 +108,7 @@ _crashedVehicle setHit ["HitEngine", 0.5 + random 0.5];
 // Universal damage
 _crashedVehicle setHit ["HitFuel", 0.3 + random 0.7];
 _crashedVehicle setFuel 0;
-[_crashedVehicle, _side] call A3A_fnc_AIVEHinit;
+[_crashedVehicle, _side] call FUNCMAIN(AIVEHinit);
 _crashedVehicle setPos (_crashedVehicle modelToWorld [random [1,2,4.5], 0, 0]); // Physical displacement
 _vehicles pushBack _crashedVehicle;
 
@@ -130,8 +130,8 @@ private _seatCount = [_vehicleClass, false] call BIS_fnc_crewCount;
 
 // Create crew according to seat count (max 3)
 for "_i" from 1 to _seatCount do {
-    private _crew = [_groupCrew, _crewClass, _roadPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-    [_crew] call A3A_fnc_NATOinit;
+    private _crew = [_groupCrew, _crewClass, _roadPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
+    [_crew] call FUNCMAIN(NATOinit);
 	_crew removeItems "FirstAidKit";
 	_crew setDamage 0.9;
 };
@@ -167,7 +167,7 @@ private _roadconMedical = roadsConnectedTo ((_roadMedical select {(position _x) 
 private _dirvehMedical = if (_roadconMedical isNotEqualTo []) then {[_roadMedical select 0, _roadconMedical select 0] call BIS_fnc_dirTo} else {random 360};
 private _roadPositionMedical = getPos (_roadMedical select 0);
 
-private _MedicalVehicleData = [_roadPositionMedical, _dirvehMedical, _MedicalVehicleClass, _side] call A3A_fnc_spawnVehicle;
+private _MedicalVehicleData = [_roadPositionMedical, _dirvehMedical, _MedicalVehicleClass, _side] call FUNCMAIN(spawnVehicle);
 private _MedicalVehicle = _MedicalVehicleData select 0;
 _vehicles pushBack _MedicalVehicle;
 private _groupMedical = _MedicalVehicleData select 2;
@@ -178,7 +178,7 @@ private _groupMedevac = createGroup civilian;
 } forEach (units _groupMedical);
 _groups pushBack _groupMedevac;
 
-[_MedicalVehicle, _side] call A3A_fnc_AIVEHinit;
+[_MedicalVehicle, _side] call FUNCMAIN(AIVEHinit);
 _MedicalVehicle setDir _dirvehMedical; // Random direction for the medical vehicle
 
 private _wp = _groupMedevac addWaypoint [_roadPosition, 20];
@@ -250,8 +250,8 @@ waitUntil {
     }}
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

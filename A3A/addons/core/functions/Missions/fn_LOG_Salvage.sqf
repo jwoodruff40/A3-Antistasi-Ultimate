@@ -46,7 +46,7 @@ private _limit = if (_difficultX) then {
 _limit params ["_dateLimitNum", "_displayTime"];
 
 //Name of seaport marker
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _title = localize "STR_A3A_Missions_LOG_Salvage_task_header";
 private _text = format [localize "STR_A3A_Missions_LOG_Salvage_task_desc", _nameDest, _displayTime];
 private _taskId = "LOG" + str A3A_taskCount;
@@ -74,7 +74,7 @@ private _crateContents = selectRandom [
 	[_box, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0, 0, 0, 0, 0, 0, 0, 0],
 	[_box, 0, 0, 10, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 ];
-_crateContents call A3A_fnc_fillLootCrate;
+_crateContents call FUNCMAIN(fillLootCrate);
 [_box] remoteExec ["SCRT_fnc_common_addActionMove", [teamPlayer, civilian], _box];
 Debug("Box spawned");
 
@@ -109,16 +109,16 @@ if (_typeSDV != "") then {
 		private _SDVmarker = selectRandom [_mrk1Pos, _mrk2Pos, _mrk3Pos];
 		_vehSDV = createVehicle [_typeSDV, _SDVmarker, [], 30, "NONE"];
 		_vehSDV setPos [getPos _vehSDV select 0, getPos _vehSDV select 1, (getPos _vehSDV select 2) - 7];
-		[_vehSDV, _sideX] call A3A_fnc_AIVEHinit;
+		[_vehSDV, _sideX] call FUNCMAIN(AIVEHinit);
 		for "_i" from 1 to 2 do {
 			private _diver = _diversGroup createUnit [_diverType, getPos _vehSDV, [], 10, "NONE"];
 			_diver setPos [getPos _diver select 0, getPos _diver select 1, (getPos _diver select 2) - 8];
-			[_diver] call A3A_fnc_NATOinit;
+			[_diver] call FUNCMAIN(NATOinit);
    		};
 		for "_i" from 1 to 2 do {
 			private _diver = _diversGroup2 createUnit [_diverType, getPos _vehSDV, [], 10, "NONE"];
 			_diver setPos [getPos _diver select 0, getPos _diver select 1, (getPos _diver select 2) - 8];
-			[_diver] call A3A_fnc_NATOinit;
+			[_diver] call FUNCMAIN(NATOinit);
    		};
    };
 	private _diversWaypoint = _diversGroup addWaypoint [selectRandom _markers, 30];
@@ -130,12 +130,12 @@ if (_typeSDV != "") then {
 };
 
 private _veh = createVehicle [_typeVeh, _boatSpawnLocation, [], 0, "NONE"];
-[_veh, _sideX] call A3A_fnc_AIVEHinit;
-private _vehCrewGroup = [_positionX,_sideX, _typeGroup] call A3A_fnc_spawnGroup;
+[_veh, _sideX] call FUNCMAIN(AIVEHinit);
+private _vehCrewGroup = [_positionX,_sideX, _typeGroup] call FUNCMAIN(spawnGroup);
 private _vehCrew = units _vehCrewGroup;
 {_x moveInAny _veh} forEach (_vehCrew);
 _vehCrewGroup addVehicle _veh;
-{[_x,""] call A3A_fnc_NATOinit} forEach _vehCrew;
+{[_x,""] call FUNCMAIN(NATOinit)} forEach _vehCrew;
 
 //While the boat is alive, we remove undercover from nearby players
 [_veh, [_mrk1Pos, _mrk2Pos, _mrk3Pos]] spawn {
@@ -167,33 +167,33 @@ if (dateToNumber date > _dateLimitNum) then {
 private _bonus = [1, 2] select (_difficultX);
 
 if (_timeout && alive _box) then {
-	[_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;
-	[-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+	[_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
+	[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     Info("Mission Failed");
 	deleteVehicle _box;
 } else {
-	[_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
+	[_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 	[0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 	{ 
-		[30,_x] call A3A_fnc_addScorePlayer;
-    	[300 * _bonus,_x] call A3A_fnc_addMoneyPlayer;
+		[30,_x] call FUNCMAIN(addScorePlayer);
+    	[300 * _bonus,_x] call FUNCMAIN(addMoneyPlayer);
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
-	[10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-    [100*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
+    [100*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
     Info("Mission Succeeded");
 };
 
-[_taskId, "LOG", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "LOG", 1200] spawn FUNCMAIN(taskDelete);
 Debug("set delete task timer");
 
 deleteMarker _mrk1;
 deleteMarker _mrk2;
 deleteVehicle _ship;
 
-[_vehCrewGroup] spawn A3A_fnc_groupDespawner;
-[_veh] spawn A3A_fnc_vehDespawner;
+[_vehCrewGroup] spawn FUNCMAIN(groupDespawner);
+[_veh] spawn FUNCMAIN(vehDespawner);
 if (_typeSDV != "") then {
-	[_diversGroup2] spawn A3A_fnc_groupDespawner;
-	[_diversGroup] spawn A3A_fnc_groupDespawner;
-	[_vehSDV] spawn A3A_fnc_vehDespawner;
+	[_diversGroup2] spawn FUNCMAIN(groupDespawner);
+	[_diversGroup] spawn FUNCMAIN(groupDespawner);
+	[_vehSDV] spawn FUNCMAIN(vehDespawner);
 };

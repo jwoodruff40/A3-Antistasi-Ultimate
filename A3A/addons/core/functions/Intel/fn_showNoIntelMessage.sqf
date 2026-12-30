@@ -40,6 +40,6 @@ private _message = if !GVAR(HaveIntelTranslations) then {
     ];
 };
 
-[localize "STR_intel_search_intel_header", _message] call A3A_fnc_customHint;
+[localize "STR_intel_search_intel_header", _message] call FUNCMAIN(customHint);
 
 nil;

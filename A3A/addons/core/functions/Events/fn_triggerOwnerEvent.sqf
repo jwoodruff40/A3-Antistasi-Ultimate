@@ -17,9 +17,9 @@ Optional:
 Example:
     (begin example)
     // Server
-    ["MyEvent1", nil, 2] call A3A_fnc_triggerOwnerEvent;
+    ["MyEvent1", nil, 2] call FUNCMAIN(triggerOwnerEvent);
     // All but the server
-    ["MyEvent1", "Hello, world", -2] call A3A_fnc_triggerOwnerEvent;
+    ["MyEvent1", "Hello, world", -2] call FUNCMAIN(triggerOwnerEvent);
     (end example)
 
 Returns:

@@ -1,13 +1,13 @@
 class Extended_InitPost_EventHandlers {
     class A3AU_TerrainSmoother_Base_F {
         class ADDON  {
-            clientInit = QUOTE(call A3A_fnc_handlerTerrainObjectHiderPostInitClient);
+            clientInit = QUOTE(call FUNCMAIN(handlerTerrainObjectHiderPostInitClient));
         };
     };
 
     class A3AU_VegetationCleaner_Base_F {
         class ADDON {
-            clientInit = QUOTE(call A3A_fnc_handlerTerrainObjectHiderPostInitClient);
+            clientInit = QUOTE(call FUNCMAIN(handlerTerrainObjectHiderPostInitClient));
         };
     };
 
@@ -19,7 +19,7 @@ class Extended_InitPost_EventHandlers {
 
     class GVAR(BB_TerrainObjectHider_Base) {
         class ADDON {
-            clientInit = QUOTE(call A3A_fnc_handlerTerrainObjectHiderPostInitClient);
+            clientInit = QUOTE(call FUNCMAIN(handlerTerrainObjectHiderPostInitClient));
         };
     };
 };

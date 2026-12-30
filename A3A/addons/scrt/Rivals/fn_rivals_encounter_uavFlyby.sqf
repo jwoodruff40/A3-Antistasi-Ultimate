@@ -123,8 +123,8 @@ for "_i" from 0 to _uavQuantity - 1 do {
 		(_velocity select 2)
 	];
 
-	[Rivals, _uav] call A3A_fnc_RivalsCreateVehicleCrew;
-	[_uav, Rivals] call A3A_fnc_AIVEHinit;
+	[Rivals, _uav] call FUNCMAIN(RivalsCreateVehicleCrew);
+	[_uav, Rivals] call FUNCMAIN(AIVEHinit);
 
 	_vehicles pushBack _uav;
 
@@ -228,7 +228,7 @@ for "_i" from 0 to _uavQuantity - 1 do {
 	_wp2 setWaypointTimeout [4, 5, 6];
 	_wp2 setWaypointStatements [
 		"true", 
-		"private _uav = vehicle this; private _groupUav = group (crew _uav select 1); [_uav] spawn A3A_fnc_vehDespawner; [_groupUav] spawn A3A_fnc_groupDespawner; _uav removeEventHandler ['Hit', (_uav getVariable ['ehId', 0])];"
+		"private _uav = vehicle this; private _groupUav = group (crew _uav select 1); [_uav] spawn FUNCMAIN(vehDespawner); [_groupUav] spawn FUNCMAIN(groupDespawner); _uav removeEventHandler ['Hit', (_uav getVariable ['ehId', 0])];"
 	];
 };
 
@@ -240,9 +240,9 @@ waitUntil { sleep 5;
 
 {
 	_x removeEventHandler ['Hit', (_x getVariable ['ehId', 0])];
-	[_x] spawn A3A_fnc_vehDespawner;
+	[_x] spawn FUNCMAIN(vehDespawner);
 } forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isRivalEventInProgress = false;
 publicVariableServer "isRivalEventInProgress";

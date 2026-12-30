@@ -22,7 +22,7 @@ if (!isNil "_enemyUnits" && {_enemyUnits isNotEqualTo []}) then {
     } forEach _enemyUnits;
 
     private _friendlyUnits = allUnits select {
-        side (group _x) == teamPlayer && {_x distance2D _position < 500 && {[_x] call A3A_fnc_canFight}} 
+        side (group _x) == teamPlayer && {_x distance2D _position < 500 && {[_x] call FUNCMAIN(canFight)}} 
     };
 
     {

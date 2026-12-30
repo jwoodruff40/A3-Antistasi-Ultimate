@@ -52,7 +52,7 @@ _caller addEventHandler
     {
         private _caller = _this select 0;
         if (
-            ([_caller] call A3A_fnc_canFight) &&                        //Caller is still able to fight
+            ([_caller] call FUNCMAIN(canFight)) &&                        //Caller is still able to fight
             {(time <= (_caller getVariable ["laptopSearchTime",time])) &&     //Time is not yet finished
             {!(_caller getVariable ["cancelLaptopSearch",false]) &&           //Search hasn't been cancelled
             {(isNull objectParent _caller)}}}                           //Caller has not entered a vehicle
@@ -78,7 +78,7 @@ private _wasCancelled = _caller getVariable ["cancelLaptopSearch", false];
 _caller setVariable ["cancelLaptopSearch", nil];
 
 if(_wasCancelled) exitWith {
-    [(localize "STR_millaptop_cancel_header"), (localize "STR_millaptop_cancel_description")] call A3A_fnc_customHint;
+    [(localize "STR_millaptop_cancel_header"), (localize "STR_millaptop_cancel_description")] call FUNCMAIN(customHint);
     _caller setVariable ["laptopSearchDone", nil];
     [_laptop, "rivals_quest"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_laptop];
 };

@@ -24,7 +24,7 @@ switch (_mode) do
     case ("onLoad"):
     {
         // * Populate the preset dropdowns
-        { ["populatePresetLB", [_x]] call A3A_fnc_setupParamsTab } forEach [_presetSizeCtrl, _presetDiffCtrl, _presetCstmCtrl];
+        { ["populatePresetLB", [_x]] call FUNCMAIN(setupParamsTab) } forEach [_presetSizeCtrl, _presetDiffCtrl, _presetCstmCtrl];
 
         { ctrlEnable [_x, false] } forEach [A3A_IDC_SETUP_PARAMSPRESETS_CSTM_SAVEBUTTON, A3A_IDC_SETUP_PARAMSPRESETS_CSTM_RENAMEBUTTON, A3A_IDC_SETUP_PARAMSPRESETS_CSTM_DELETEBUTTON];
 
@@ -116,7 +116,7 @@ switch (_mode) do
                 _valsCtrl ctrlCommit 0;
                 _allCtrls pushBack _valsCtrl;
 
-                _valsCtrl ctrlAddEventHandler ["LBSelChanged", { ["paramChangedHandler", _this] call A3A_fnc_setupParamsTab; }];
+                _valsCtrl ctrlAddEventHandler ["LBSelChanged", { ["paramChangedHandler", _this] call FUNCMAIN(setupParamsTab); }];
             };
         } forEach ("true" configClasses (A3A_SETUP_CONFIGFILE >> "A3A" >> "Params"));
 
@@ -156,7 +156,7 @@ switch (_mode) do
         _paramsTable setVariable ["allTextCtrls", _allTextCtrls];
         _paramsTable setVariable ["allValsCtrls", _allValsCtrls];
 
-        ["update", [0]] call A3A_fnc_setupParamsTab;
+        ["update", [0]] call FUNCMAIN(setupParamsTab);
     };
 
 	case ("update"):
@@ -234,7 +234,7 @@ switch (_mode) do
             case (lbCurSel _presetDiffCtrl isNotEqualTo -1): { [lbCurSel _presetSizeCtrl, lbCurSel _presetDiffCtrl] };
             case (lbCurSel _presetCstmCtrl isNotEqualTo -1): { [lbCurSel _presetCstmCtrl] };
         };
-        private _presetParamsHM = if (_selectedPreset isEqualType []) then { ["getPresetParams", [_selectedPreset]] call A3A_fnc_setupParamsTab } else { nil };
+        private _presetParamsHM = if (_selectedPreset isEqualType []) then { ["getPresetParams", [_selectedPreset]] call FUNCMAIN(setupParamsTab) } else { nil };
         
         // Should be array of [varname, value] pairs
         // Written by setupLoadgameTab
@@ -270,7 +270,7 @@ switch (_mode) do
                 _thisCtrl lbSetColor [_forEachIndex, [[0.85, 0.85, 0, 1], [1, 1, 1, 1]] select (_forEachIndex isEqualTo _index)]
             } forEach _vals;
 
-            ["updateParamLock", [[_x], _saveExists]] call A3A_fnc_setupParamsTab;
+            ["updateParamLock", [[_x], _saveExists]] call FUNCMAIN(setupParamsTab);
         } forEach (_paramsTable getVariable "allCtrls");
     };
 
@@ -333,8 +333,8 @@ switch (_mode) do
                 _presetDiffCtrl lbSetValue [_hardDiffPrefix, 2];
             };
             case (_lb isEqualTo _presetCstmCtrl): {
-                private _customPresets = [] call A3A_fnc_collectParamPresetData;
-                { ["addPresetToLB", [_x, _y]] call A3A_fnc_setupParamsTab } forEach (_customPresets);
+                private _customPresets = [] call FUNCMAIN(collectParamPresetData);
+                { ["addPresetToLB", [_x, _y]] call FUNCMAIN(setupParamsTab) } forEach (_customPresets);
             };
         };
     };
@@ -348,7 +348,7 @@ switch (_mode) do
             private _lb = _x;
             lbClear _lb;
             _lb lbSetCurSel -1;
-            ["populatePresetLB", [_lb]] call A3A_fnc_setupParamsTab;
+            ["populatePresetLB", [_lb]] call FUNCMAIN(setupParamsTab);
         } forEach _listboxes;
     };
 
@@ -363,22 +363,22 @@ switch (_mode) do
             case (_control isEqualTo _presetSizeCtrl && {_lbCurSel isNotEqualTo -1}): {
                 private _diffIndex = lbCurSel _presetDiffCtrl;
                 if (_diffIndex isEqualTo -1) then { _presetDiffCtrl lbSetCurSel 0 };
-                ["clearLBSelection", [_presetCstmCtrl]] call A3A_fnc_setupParamsTab;
+                ["clearLBSelection", [_presetCstmCtrl]] call FUNCMAIN(setupParamsTab);
             };
             case (_control isEqualTo _presetDiffCtrl && {_lbCurSel isNotEqualTo -1}): {
                 private _sizeIndex = lbCurSel _presetSizeCtrl;
                 if (_sizeIndex isEqualTo -1) then { _presetSizeCtrl lbSetCurSel 0 };
-                ["clearLBSelection", [_presetCstmCtrl]] call A3A_fnc_setupParamsTab;
+                ["clearLBSelection", [_presetCstmCtrl]] call FUNCMAIN(setupParamsTab);
             };
             case (_control isEqualTo _presetCstmCtrl && {_lbCurSel isNotEqualTo -1}): {
-                ["clearLBSelection", [[_presetSizeCtrl, _presetDiffCtrl]]] call A3A_fnc_setupParamsTab;
+                ["clearLBSelection", [[_presetSizeCtrl, _presetDiffCtrl]]] call FUNCMAIN(setupParamsTab);
             };
         };
 
         ctrlEnable [A3A_IDC_SETUP_PARAMSPRESETS_CSTM_SAVEBUTTON, lbCurSel _presetCstmCtrl isNotEqualTo -1 || {(trim ctrlText A3A_IDC_SETUP_PARAMSPRESETS_CSTM_NAME) isNotEqualTo ""}];
         ctrlEnable [A3A_IDC_SETUP_PARAMSPRESETS_CSTM_DELETEBUTTON, lbCurSel _presetCstmCtrl isNotEqualTo -1];
 
-        ['fillParams'] call A3A_fnc_setupParamsTab;
+        ['fillParams'] call FUNCMAIN(setupParamsTab);
     };
 
     case ("addPresetToLB"):
@@ -403,12 +403,12 @@ switch (_mode) do
             };
         };
         if (_presetName isEqualTo "") then { _presetName = format ["Preset %1", (lbSize _presetCstmCtrl) + 1] };
-        if (isNil "_presetParams") then { _presetParams = ["getParams"] call A3A_fnc_setupParamsTab };
-        [_presetName, _presetParams] call A3A_fnc_saveParamPreset;
+        if (isNil "_presetParams") then { _presetParams = ["getParams"] call FUNCMAIN(setupParamsTab) };
+        [_presetName, _presetParams] call FUNCMAIN(saveParamPreset);
         
         // Add the new preset to the custom presets dropdown and select it
         if (_newPreset || _renamePreset) then {
-            ["addPresetToLB", [_presetName, _presetParams]] call A3A_fnc_setupParamsTab;
+            ["addPresetToLB", [_presetName, _presetParams]] call FUNCMAIN(setupParamsTab);
             _presetCstmCtrl lbSetCurSel ((lbSize _presetCstmCtrl) -1);
         };
 
@@ -423,8 +423,8 @@ switch (_mode) do
         private _presetName = _presetData select 0;
         private _presetNameNew = ctrlText A3A_IDC_SETUP_PARAMSPRESETS_CSTM_NAME;
 
-        ["deletePreset", [_presetName, _presetIndex]] call A3A_fnc_setupParamsTab;
-        ["savePreset", [_presetNameNew, _presetParams, true]] call A3A_fnc_setupParamsTab;
+        ["deletePreset", [_presetName, _presetIndex]] call FUNCMAIN(setupParamsTab);
+        ["savePreset", [_presetNameNew, _presetParams, true]] call FUNCMAIN(setupParamsTab);
     };
 
     case ("deletePreset"):
@@ -434,7 +434,7 @@ switch (_mode) do
         if (isNil "_presetIndex") then { _presetIndex = lbCurSel A3A_IDC_SETUP_PARAMSPRESETS_CSTM };
         private _presetData = parseSimpleArray (lbData [A3A_IDC_SETUP_PARAMSPRESETS_CSTM, _presetIndex]);
         if (isNil "_presetName") then { _presetName = _presetData select 0 };
-        [_presetName, [], true] call A3A_fnc_saveParamPreset;
+        [_presetName, [], true] call FUNCMAIN(saveParamPreset);
         lbDelete [A3A_IDC_SETUP_PARAMSPRESETS_CSTM, _presetIndex];
     };
 
@@ -500,7 +500,7 @@ switch (_mode) do
                 _depCtrl setVariable ["lockedByDependency", false];
             };
 
-            ["updateParamLock", [[_depCtrl, _thisCtrl]]] call A3A_fnc_setupParamsTab;
+            ["updateParamLock", [[_depCtrl, _thisCtrl]]] call FUNCMAIN(setupParamsTab);
         } forEach (_dependencies);
 
         // specific cases that change available faction selections
@@ -530,12 +530,12 @@ switch (_mode) do
         private _searchActive = _searchString isNotEqualTo "";
 
         ctrlSetText [A3A_IDC_SETUP_PARAMSSEARCH_BUTTON, "\A3\ui_f\data\GUI\RscCommon\RscButtonSearch\" + (["search_start_ca.paa", "search_end_ca.paa"] select _searchActive)];
-        ["update", [[lbCurSel _paramsType, _searchString] select _searchActive]] call A3A_fnc_setupParamsTab;
+        ["update", [[lbCurSel _paramsType, _searchString] select _searchActive]] call FUNCMAIN(setupParamsTab);
     };
 
     case ("clearSearch"):
     {
         ctrlSetText [A3A_IDC_SETUP_PARAMSSEARCH_EDITBOX, ""];
-        ["updateSearch"] call A3A_fnc_setupParamsTab;
+        ["updateSearch"] call FUNCMAIN(setupParamsTab);
     };
 };

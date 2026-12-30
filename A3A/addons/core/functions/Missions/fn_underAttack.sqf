@@ -3,7 +3,7 @@ params ["_markerX", "_sideEny", "_sideX", ["_roadblockTemp", true], ["_isRival",
 
 if ([_markerX] call BIS_fnc_taskExists) exitWith {}; 
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _nameENY = if (_sideEny == teamPlayer) then
 {
 	FactionGet(reb,"name")

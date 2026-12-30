@@ -48,7 +48,7 @@ if !(toLower _locationType in [
 [{
     params["_marker","_locationType"];
     Debug_2("Crewing statics/vehicles near %1 marker %2",str _locationType,str _marker);
-    [_marker] spawn A3A_fnc_updateRebelStatics;
+    [_marker] spawn FUNCMAIN(updateRebelStatics);
 }, [_marker, _locationType], 5] call CBA_fnc_waitAndExecute;
 
 nil;

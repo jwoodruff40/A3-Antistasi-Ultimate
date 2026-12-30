@@ -18,7 +18,7 @@
     Example: 
         _unit addEventHandler["FiredNear", {
             params ["_unit"];
-            [_unit, _thisEvent, _thisEventHandler] call A3A_fnc_civilianFiredNearEH;
+            [_unit, _thisEvent, _thisEventHandler] call FUNCMAIN(civilianFiredNearEH);
         }];
 
     License: MIT License
@@ -34,7 +34,7 @@ private _anim = "ApanPercMstpSnonWnonDnon_ApanPknlMstpSnonWnonDnon";
 // We let the waypoint stuff happen in scheduled space.
 [_unit] spawn {
     params ["_unit"];
-    private _positionX = [getPosATL _unit, 100, 200, 0, 0, -1, 0] call A3A_fnc_getSafePos;
+    private _positionX = [getPosATL _unit, 100, 200, 0, 0, -1, 0] call FUNCMAIN(getSafePos);
     _unit doMove _positionX;
     _unit forceWalk false;
     _unit setSpeedMode "FULL";
@@ -48,7 +48,7 @@ private _anim = "ApanPercMstpSnonWnonDnon_ApanPknlMstpSnonWnonDnon";
     _unit forceWalk true;
     _unit addEventHandler["FiredNear", {
         params ["_unit"];
-        [_unit, _thisEvent, _thisEventHandler] call A3A_fnc_civilianFiredNearEH;
+        [_unit, _thisEvent, _thisEventHandler] call FUNCMAIN(civilianFiredNearEH);
     }];
 };
 

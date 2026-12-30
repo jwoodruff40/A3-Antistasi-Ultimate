@@ -1,8 +1,8 @@
 class A3A_BlackMarketDialog : A3A_TabbedDialogBlackmarket
 {
     idd = A3A_IDD_BLACKMARKETVEHICLEDIALOG;
-    onLoad = "['onLoad'] spawn A3A_fnc_blackMarketDialog";
-    onUnload = "['onUnload'] spawn A3A_fnc_blackMarketDialog";
+    onLoad = "['onLoad'] spawn FUNCMAIN(blackMarketDialog)";
+    onUnload = "['onUnload'] spawn FUNCMAIN(blackMarketDialog)";
 
     class Controls
     {
@@ -49,7 +49,7 @@ class A3A_BlackMarketDialog : A3A_TabbedDialogBlackmarket
                 {
                     idc = A3A_IDC_BLACKMARKETSEARCH_EDITBOX;
                     tooltip = "$STR_antistasi_dialogs_vehicle_search_tooltip";
-                    onEditChanged = "[""search""] call A3A_fnc_blackMarketDialog";
+                    onEditChanged = "[""search""] call FUNCMAIN(blackMarketDialog)";
                     colorBackground[] = {0,0,0,0};
                     x = QUOTE(120 * GRID_W);
                     y = 0;
@@ -60,7 +60,7 @@ class A3A_BlackMarketDialog : A3A_TabbedDialogBlackmarket
                 {
                     idc = A3A_IDC_BLACKMARKETSEARCH_BUTTON;
                     text = "\A3\ui_f\data\GUI\RscCommon\RscButtonSearch\search_start_ca.paa";
-                    onButtonClick = "[""clearSearch""] call A3A_fnc_blackMarketDialog";
+                    onButtonClick = "[""clearSearch""] call FUNCMAIN(blackMarketDialog)";
                     x = QUOTE(155 * GRID_W);
                     y = 0;
                     w = QUOTE(5 * GRID_W);

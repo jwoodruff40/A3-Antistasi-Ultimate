@@ -10,7 +10,7 @@ if (player != theBoss) exitWith {
 };
 
 private _rebelSpawners = units teamPlayer select { _x getVariable ["spawner",false] };
-private _isEnemyNear = _rebelSpawners findIf { [getPosATL _x] call A3A_fnc_enemyNearCheck } != -1;
+private _isEnemyNear = _rebelSpawners findIf { [getPosATL _x] call FUNCMAIN(enemyNearCheck) } != -1;
 
 if (_isEnemyNear) exitWith {
 	[

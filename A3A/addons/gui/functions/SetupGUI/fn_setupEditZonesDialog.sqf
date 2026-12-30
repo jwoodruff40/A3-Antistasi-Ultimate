@@ -57,7 +57,7 @@ switch (_mode) do
         publicVariable "revealedZones";
         publicVariable "markersImmune";
 
-        ["updateZoneVisibility", []] call A3A_fnc_setupEditZonesDialog;
+        ["updateZoneVisibility", []] call FUNCMAIN(setupEditZonesDialog);
     };
 
     case ("onUnload"): {
@@ -89,24 +89,24 @@ switch (_mode) do
 
         private _nearMarker = [_display getVariable "dangerZones", _posClicked] call BIS_fnc_nearestPosition;
         if (markerPos _nearMarker distance2D _posClicked > 500) exitWith {
-            [_titleStr, localize "STR_antistasi_dialogs_setup_ez_feedback_nomarker"] call A3A_fnc_customHint;
+            [_titleStr, localize "STR_antistasi_dialogs_setup_ez_feedback_nomarker"] call FUNCMAIN(customHint);
         };
 
         if (surfaceIsWater _posClicked) exitWith {
-            [_titleStr, localize "STR_antistasi_dialogs_setup_ez_feedback_inwater"] call A3A_fnc_customHint;
+            [_titleStr, localize "STR_antistasi_dialogs_setup_ez_feedback_inwater"] call FUNCMAIN(customHint);
         };
 
         if (_posClicked findIf { (_x < 0) || (_x > worldSize) } != -1) exitWith {
-            [_titleStr, localize "STR_antistasi_dialogs_setup_ez_feedback_outsidemap"] call A3A_fnc_customHint;
+            [_titleStr, localize "STR_antistasi_dialogs_setup_ez_feedback_outsidemap"] call FUNCMAIN(customHint);
         };
 
 
         private _markerSide = sidesX getVariable [_nearMarker, Occupants];
         private _wasInvader = _markerSide isEqualTo Invaders;
         sidesX setVariable [_nearMarker, [Invaders, Occupants] select _wasInvader];
-        [_nearMarker] call A3A_fnc_mrkUpdate;
+        [_nearMarker] call FUNCMAIN(mrkUpdate);
 
-        ["updateZoneVisibility", []] call A3A_fnc_setupEditZonesDialog;
+        ["updateZoneVisibility", []] call FUNCMAIN(setupEditZonesDialog);
     };
 
     case ("updateZoneVisibility"):

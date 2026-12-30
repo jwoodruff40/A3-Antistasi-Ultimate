@@ -67,7 +67,7 @@ if(_hasAir && {!_hasLand}) then
 else
 {
   //Convoy is either pure land or combined air and land find way
-  _route = [_origin, _destination] call A3A_fnc_findPath;
+  _route = [_origin, _destination] call FUNCMAIN(findPath);
   if(_hasAir) then {_type = "Mixed"} else {_type = "Land"};
 };
 
@@ -105,4 +105,4 @@ else
 
 Info_5("CreateConvoy[%1]: Created convoy with %2 m/s and a total of %3 waypoints, marker is %4%5",_convoyID,_velocity,count _route,_markerPrefix,_markerType);
 
-[_convoyID, _route, _markerArray, _velocity, _units, _convoySide, _convoyType, (!_hasLand)] spawn A3A_fnc_convoyMovement;
+[_convoyID, _route, _markerArray, _velocity, _units, _convoySide, _convoyType, (!_hasLand)] spawn FUNCMAIN(convoyMovement);

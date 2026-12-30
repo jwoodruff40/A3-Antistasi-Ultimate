@@ -16,7 +16,7 @@ Dependencies:
     <NONE>
 
 Example:
-    ["outpost1", getPos player] call A3A_fnc_arePositionsConnected;
+    ["outpost1", getPos player] call FUNCMAIN(arePositionsConnected);
 */
 
 params
@@ -25,8 +25,8 @@ params
     ["_pos2", [0,0,0], ["", []]]
 ];
 
-private _node1 = if (_pos1 isEqualType "") then {[_pos1] call A3A_fnc_getMarkerNavPoint} else {[_pos1] call A3A_fnc_getNearestNavPoint};
-private _node2 = if (_pos2 isEqualType "") then {[_pos2] call A3A_fnc_getMarkerNavPoint} else {[_pos2] call A3A_fnc_getNearestNavPoint};
+private _node1 = if (_pos1 isEqualType "") then {[_pos1] call FUNCMAIN(getMarkerNavPoint)} else {[_pos1] call FUNCMAIN(getNearestNavPoint)};
+private _node2 = if (_pos2 isEqualType "") then {[_pos2] call FUNCMAIN(getMarkerNavPoint)} else {[_pos2] call FUNCMAIN(getNearestNavPoint)};
 
-private _result = [_node1, _node2] call A3A_fnc_areNodesConnected;
+private _result = [_node1, _node2] call FUNCMAIN(areNodesConnected);
 _result;

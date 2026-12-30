@@ -4,7 +4,7 @@ Maintainer: Caleb Serafin
     Only needs to run once per machine.
 Public: No.
 Example:
-    call A3A_fnc_uintToHexGenTables;
+    call FUNCMAIN(uintToHexGenTables);
 */
 A3A_base16LookupTable = ["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f"];
 

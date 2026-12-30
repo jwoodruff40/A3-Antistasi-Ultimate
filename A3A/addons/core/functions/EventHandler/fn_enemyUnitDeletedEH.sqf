@@ -30,7 +30,7 @@ if (_side != Occupants and _side != Invaders) then {
 
 //Debug_3("Enemy delete handler called with side %1, type %2, pool %3", _side, _unit getVariable "UnitType", _pool);
 
-if (_unit call A3A_fnc_canFight) then 
+if (_unit call FUNCMAIN(canFight)) then 
 {
     // Refund if we paid for this unit in advance
     if (_pool == "attack" or _pool == "defence") then {

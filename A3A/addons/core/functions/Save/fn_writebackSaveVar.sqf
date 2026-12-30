@@ -23,7 +23,7 @@ isNil {
     private _oldTarget = if (!isNil "A3A_saveTarget") then { A3A_saveTarget } else { [] };
     if (!isNil "_saveTarget") then { A3A_saveTarget = _saveTarget };
 
-    [_varName, _varValue] call A3A_fnc_setStatVariable;
+    [_varName, _varValue] call FUNCMAIN(setStatVariable);
 
     if (A3A_saveTarget#0 isEqualType false) then { saveMissionProfileNamespace } else { saveProfileNamespace };
 

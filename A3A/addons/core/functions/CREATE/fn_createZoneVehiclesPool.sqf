@@ -20,7 +20,7 @@
 		Scheduled (by virtue of being called from the createAIXXX functions; doesn't have to be)
 	
 	Usage:
-		private _pool = [_faction, ["vehiclesTrucks"], [2]] call A3A_fnc_createZoneVehiclesPool;
+		private _pool = [_faction, ["vehiclesTrucks"], [2]] call FUNCMAIN(createZoneVehiclesPool);
 	
 	Return:
 		_pool <ARRAY> (weighted)

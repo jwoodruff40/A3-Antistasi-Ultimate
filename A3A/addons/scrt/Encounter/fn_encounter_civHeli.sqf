@@ -36,18 +36,18 @@ Info_2("%1 will be used as center of the event at %2 position.",name _player,str
 private _finPosition = [_originPosition, 2500, (random 360)] call BIS_fnc_relPos;
 
 private _spawnPosition = [_originPosition, 1400, 1600, 0, 0, 1] call BIS_fnc_findSafePos;
-private _civHeliData = [[(_spawnPosition select 0), (_spawnPosition select 1), 100 + random 200], 0, selectRandom (A3A_faction_civ get "vehiclesCivHeli"), civilian] call A3A_fnc_spawnVehicle;
+private _civHeliData = [[(_spawnPosition select 0), (_spawnPosition select 1), 100 + random 200], 0, selectRandom (A3A_faction_civ get "vehiclesCivHeli"), civilian] call FUNCMAIN(spawnVehicle);
 private _heliVeh = _civHeliData select 0;
-[_heliVeh, civilian] call A3A_fnc_AIVEHinit;
+[_heliVeh, civilian] call FUNCMAIN(AIVEHinit);
 private _heliCrew = _civHeliData select 1;
 
 if (random 100 < 30) then {
-    private _civ = [(_civHeliData select 2), A3A_faction_civ get "unitPress", [0,0,0], [],0, "NONE"] call A3A_fnc_createUnit;
+    private _civ = [(_civHeliData select 2), A3A_faction_civ get "unitPress", [0,0,0], [],0, "NONE"] call FUNCMAIN(createUnit);
     _civ assignAsCargo _heliVeh;
     _civ moveInCargo _heliVeh;
 };
 
-{[_x] spawn A3A_fnc_civilianInitEH} forEach _heliCrew;
+{[_x] spawn FUNCMAIN(civilianInitEH)} forEach _heliCrew;
 private _heliGroup = _civHeliData select 2;
 
 _groups pushBack _heliGroup;
@@ -76,8 +76,8 @@ _wp3 setWaypointSpeed "NORMAL";
 private _timeOut = time + 600;
 waitUntil { sleep 5; (currentWaypoint _heliGroup == 3) || (time > _timeOut) || !(canMove _heliVeh) || !alive (driver _heliVeh)};
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

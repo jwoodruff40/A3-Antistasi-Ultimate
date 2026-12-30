@@ -14,7 +14,7 @@ Public: yes
 Dependencies:
 
 Example:
-    [_veh] call A3A_fnc_remainingFuel
+    [_veh] call FUNCMAIN(remainingFuel)
 */
 
 params [["_vehicle", objNull, [objNull]]];

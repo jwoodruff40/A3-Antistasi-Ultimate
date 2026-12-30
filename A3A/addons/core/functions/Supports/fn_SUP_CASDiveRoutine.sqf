@@ -24,11 +24,11 @@ _plane setDir (_spawnPos getDir _suppCenter);
 _plane setPosATL (_spawnPos vectorAdd [0, 0, 500]);
 _plane setVelocityModelSpace [0, 150, 0];
 _plane flyInHeight 500;
-[_plane, _side, _resPool] call A3A_fnc_AIVehInit;
-[_plane, "CASDIVE"] call A3A_fnc_setPlaneLoadout;
+[_plane, _side, _resPool] call FUNCMAIN(AIVehInit);
+[_plane, "CASDIVE"] call FUNCMAIN(setPlaneLoadout);
 
-private _group = [_side, _plane] call A3A_fnc_createVehicleCrew;
-{ [_x, nil, false, _resPool] call A3A_fnc_NATOinit } forEach units _group;
+private _group = [_side, _plane] call FUNCMAIN(createVehicleCrew);
+{ [_x, nil, false, _resPool] call FUNCMAIN(NATOinit) } forEach units _group;
 (driver _plane) action ["ManualFire", _plane];
 _group deleteGroupWhenEmpty true;
 _group setBehaviourStrong "CARELESS";
@@ -40,20 +40,20 @@ _plane addEventHandler ["Killed", {
 
 // should we be passing the timeout around here? Or have separate timeouts for bomb & CAS?
 if (!isNil {_plane getVariable "bombRacks"}) then {
-    [_suppData, _plane, _group, _reveal] call A3A_fnc_SUP_CASDiveBomb;
+    [_suppData, _plane, _group, _reveal] call FUNCMAIN(SUP_CASDiveBomb);
 };
 
 // if (canFire _plane && canMove _plane && side _plane == _side && {}) then {
-//     [_suppData, _plane, _group, _reveal] call A3A_fnc_SUP_CASApproach;
+//     [_suppData, _plane, _group, _reveal] call FUNCMAIN(SUP_CASApproach);
 // };
 
 _suppData set [4, 0];           // Set activesupport radius to zero, enabling cleanup
 
-[_group] spawn A3A_fnc_groupDespawner;
-[_plane] spawn A3A_fnc_vehDespawner;
+[_group] spawn FUNCMAIN(groupDespawner);
+[_plane] spawn FUNCMAIN(vehDespawner);
 
 //Have the plane fly back home
-if (canMove _plane && {driver _plane call A3A_fnc_canFight}) then
+if (canMove _plane && {driver _plane call FUNCMAIN(canFight)}) then
 {
     while {waypoints _group isNotEqualTo []} do { deleteWaypoint [_group, 0] };
     private _wpBase = _group addWaypoint [_spawnPos, 0];

@@ -28,16 +28,16 @@ private _targDir = _spawnPos getDir _targetPos;
 _plane setDir _targDir;
 _plane setPosATL _spawnPos;                                           // setPosATL kills velocity
 _plane setVelocityModelSpace [0, 100, 0];
-[_plane, _side, _resPool] call A3A_fnc_AIVEHInit;
+[_plane, _side, _resPool] call FUNCMAIN(AIVEHInit);
 
-private _group = [_side, _plane] call A3A_fnc_createVehicleCrew;
+private _group = [_side, _plane] call FUNCMAIN(createVehicleCrew);
 _group deleteGroupWhenEmpty true;
 {
-    [_x, nil, false, _resPool] call A3A_fnc_NATOinit; 
+    [_x, nil, false, _resPool] call FUNCMAIN(NATOinit); 
     _x disableAI "TARGET";
     _x disableAI "AUTOTARGET";
 } forEach units _group;
-[-10 * count units _group, _side, _resPool] call A3A_fnc_addEnemyResources;
+[-10 * count units _group, _side, _resPool] call FUNCMAIN(addEnemyResources);
 
 // Should we really have these?
 _plane addEventHandler ["Killed", {
@@ -46,8 +46,8 @@ _plane addEventHandler ["Killed", {
 }];
 
 //["_reveal", "_position", "_side", "_supportType", "_markerType", "_markerLifeTime"]
-[_reveal, _targetPos, _side, "Airstrike", 150, 120] spawn A3A_fnc_showInterceptedSupportCall;
-//[_side, format ["%1_coverage", _supportName]] spawn A3A_fnc_clearTargetArea;
+[_reveal, _targetPos, _side, "Airstrike", 150, 120] spawn FUNCMAIN(showInterceptedSupportCall);
+//[_side, format ["%1_coverage", _supportName]] spawn FUNCMAIN(clearTargetArea);
 
 
 //Determine speed and bomb count on aggression
@@ -80,7 +80,7 @@ _wp2 setWaypointBehaviour "CARELESS";
     if(isNull (objectParent _pilot)) exitWith {};
     sleep (((_pos distance2D _pilot) - 250) / (speed vehicle _pilot / 3.6));
     if(isNull (objectParent _pilot)) exitWith {};
-    _bombParams spawn A3A_fnc_airbomb;
+    _bombParams spawn FUNCMAIN(airbomb);
 };
 
 private _wp3 = _group addWaypoint [_endBombPosition, 1];
@@ -99,8 +99,8 @@ waitUntil { sleep 2; (currentWaypoint _group > 3) or (time > _timeOut) };
 
 if (time >_timeOut) then {
     Info_1("Plane for %1 did not return before timeout",_supportName);
-    [_group] spawn A3A_fnc_groupDespawner;
-    [_plane] spawn A3A_fnc_vehDespawner;
+    [_group] spawn FUNCMAIN(groupDespawner);
+    [_plane] spawn FUNCMAIN(vehDespawner);
 } else {
     Info_1("Cleaning up %1",_supportName);
     deleteVehicle units _group;

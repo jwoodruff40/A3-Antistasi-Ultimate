@@ -447,7 +447,7 @@ switch (_mode) do
         if (_failedFactions isNotEqualTo []) then {
             private _msg = "Couldn't load factions from save:";
             { _msg = _msg + endl + _x } forEach _failedFactions;
-            ["Setup", _msg] spawn A3A_fnc_customHint;
+            ["Setup", _msg] spawn FUNCMAIN(customHint);
         };
 
         // Add the non-loadable factions back in
@@ -462,7 +462,7 @@ switch (_mode) do
         [A3A_IDC_SETUP_CIVILIANSLISTBOX, _factions#3, _savedFactions#3] call _fnc_fillListBox;
         [A3A_IDC_SETUP_RIVALSLISTBOX, _factions#4, _savedFactions#4] call _fnc_fillListBox;
 
-        ["update", [_expandLBs]] call A3A_fnc_setupFactionsTab;
+        ["update", [_expandLBs]] call FUNCMAIN(setupFactionsTab);
     };
 
 

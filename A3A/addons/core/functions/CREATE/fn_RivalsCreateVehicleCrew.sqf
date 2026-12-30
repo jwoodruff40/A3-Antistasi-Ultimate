@@ -17,7 +17,7 @@
 		_group - Group with crew members [GROUP]
 
     Example(s):
-		[west, _myVehicle, FactionGet(occ,"crew")] call A3A_fnc_RivalsCreateVehicleCrew;
+		[west, _myVehicle, FactionGet(occ,"crew")] call FUNCMAIN(RivalsCreateVehicleCrew);
 */
 
 params ["_group", "_vehicle", "_unitType"];
@@ -37,13 +37,13 @@ if (unitIsUAV _vehicle) then {
 };
 
 if (isNil "_unitType") then {
-	_unitType = [Rivals, _vehicle] call A3A_fnc_RivalsCrewTypeForVehicle;
+	_unitType = [Rivals, _vehicle] call FUNCMAIN(RivalsCrewTypeForVehicle);
 };
 
 private _type = typeOf _vehicle;
 private _config = configFile >> "CfgVehicles" >> _type;
 if (getNumber (_config >> "hasDriver") > 0 && isNull driver _vehicle) then {
-	private _driver = [_group, _unitType, getPos _vehicle, [], 10] call A3A_fnc_RivalsCreateUnit;
+	private _driver = [_group, _unitType, getPos _vehicle, [], 10] call FUNCMAIN(RivalsCreateUnit);
 	_driver assignAsDriver _vehicle;
 	_driver moveInDriver _vehicle;
 };
@@ -60,7 +60,7 @@ private _fnc_addCrewToTurrets = {
 		if (getNumber (_turretConfig >> "hasGunner") == 0 || getNumber (_turretConfig >> "dontCreateAI") != 0) then { continue };
 		if (!_isHeli && {getNumber (_turretConfig >> "showAsCargo") > 0}) then { continue };
 		if (isNull (_vehicle turretUnit _turretPath)) then {
-			private _gunner = [_group, _unitType, getPos _vehicle, [], 10] call A3A_fnc_RivalsCreateUnit;
+			private _gunner = [_group, _unitType, getPos _vehicle, [], 10] call FUNCMAIN(RivalsCreateUnit);
 			_gunner assignAsTurret [_vehicle, _turretPath];
 			_gunner moveInTurret [_vehicle, _turretPath];
 		};

@@ -153,7 +153,7 @@ _display setVariable[QGVAR(storeItems), _storeItems];
     if (isNil "_result") exitWith {
         [{
             playSound "A3AP_UiFailure";
-            [localize "STR_notifiers_fail_type", LLSTRING(RetrieveArsenalDataTimeout)] call A3A_fnc_customHint;
+            [localize "STR_notifiers_fail_type", LLSTRING(RetrieveArsenalDataTimeout)] call FUNCMAIN(customHint);
         }] call CBA_fnc_execNextFrame;
 
         while { dialog } do { closeDialog 0 };

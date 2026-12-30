@@ -10,7 +10,7 @@
 
 		The example below would output an error to the console.
 		private _filename = "fn_log";
-		[1, "Message", _filename] call A3A_fnc_log;
+		[1, "Message", _filename] call FUNCMAIN(log);
 **/
 
 params ["_level", "_message", ["_file", "No File Specified"]];
@@ -22,9 +22,9 @@ if (_level > LogLevel) exitWith {};
 
 // Sets up the actual log event.
 private _logLine = if (_level >= 1 && {_level <= 4}) then {
-	(systemTimeUTC call A3A_fnc_systemTime_format_S) + " | Antistasi | " + ["Error","Info","Debug","Verbose"]#(_level-1) + " | File=" + _file + " | " + _message;
+	(systemTimeUTC call FUNCMAIN(systemTime_format_S)) + " | Antistasi | " + ["Error","Info","Debug","Verbose"]#(_level-1) + " | File=" + _file + " | " + _message;
 } else {
-	(systemTimeUTC call A3A_fnc_systemTime_format_S) + " | Antistasi | Error | File=fn_log | Invalid Log Level | Dump=" + str _this;
+	(systemTimeUTC call FUNCMAIN(systemTime_format_S)) + " | Antistasi | Error | File=fn_log | Invalid Log Level | Dump=" + str _this;
 };
 
 if (isNil "blockServerLogging" && _toServer && !isServer) then {

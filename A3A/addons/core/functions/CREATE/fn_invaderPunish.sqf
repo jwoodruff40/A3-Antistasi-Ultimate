@@ -33,9 +33,9 @@ forcedSpawn pushBack _mrkDest; publicVariable "forcedSpawn";
 
 private _posDest = getMarkerPos _mrkDest;
 private _posOrigin = getMarkerPos _mrkOrigin;
-private _size = [_mrkDest] call A3A_fnc_sizeMarker;
+private _size = [_mrkDest] call FUNCMAIN(sizeMarker);
 
-private _nameDest = [_mrkDest] call A3A_fnc_localizar;
+private _nameDest = [_mrkDest] call FUNCMAIN(localizar);
 private _taskId = "invaderPunish" + str A3A_taskCount;
 [[teamPlayer,civilian,Occupants],_taskId,[format [localize "STR_invaderPunish_desc",_nameDest,FactionGet(inv,"name")],format [localize "STR_invaderPunish_task",FactionGet(inv,"name")],_mrkDest],_posDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
 [_taskId, "invaderPunish", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
@@ -50,7 +50,7 @@ if (isNil "_delay") then {
 private _vehCount = round (2 + random 1 + A3A_balancePlayerScale);
 
 //params ["_side", "_airbase", "_target", "_resPool", "_vehCount", "_delay", "_modifiers", "_attackType", "_reveal"];
-private _data = [Invaders, _mrkOrigin, _mrkDest, "attack", _vehCount, _delay, ["airboost", "specops"]] call A3A_fnc_createAttackForceMixed;
+private _data = [Invaders, _mrkOrigin, _mrkDest, "attack", _vehCount, _delay, ["airboost", "specops"]] call FUNCMAIN(createAttackForceMixed);
 _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 
 // May as well do it properly here
@@ -60,7 +60,7 @@ A3A_supportStrikes pushBack [Invaders, "TROOPS", markerPos _mrkDest, time + 1800
 // Call up some artillery
 private _artyTargPos = _posDest getPos [_size/3, random 360];
 // ["_side", "_target", "_resPool", "_precision", "_reveal", "_delay"];
-[Invaders, _artyTargPos, "attack", 0, 0, 0] call A3A_fnc_requestArtillery;
+[Invaders, _artyTargPos, "attack", 0, 0, 0] call FUNCMAIN(requestArtillery);
 
 
 // Spawn in the "civilians" (rebel defenders)
@@ -81,16 +81,16 @@ while {count _civilians < _numCiv} do
     };
     for "_i" from 1 to (4 min (_numCiv - count _civilians)) do
     {
-        private _identity = [A3A_faction_civ, FactionGet(reb,"unitUnarmed")] call A3A_fnc_createRandomIdentity;
-        private _civ = [_groupCivil, FactionGet(reb,"unitUnarmed"), _pos, [], 0, "NONE", _identity] call A3A_fnc_createUnit;
-        [_civ, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call A3A_fnc_setIdentity;
+        private _identity = [A3A_faction_civ, FactionGet(reb,"unitUnarmed")] call FUNCMAIN(createRandomIdentity);
+        private _civ = [_groupCivil, FactionGet(reb,"unitUnarmed"), _pos, [], 0, "NONE", _identity] call FUNCMAIN(createUnit);
+        [_civ, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call FUNCMAIN(setIdentity);
         _civ forceAddUniform selectRandom (A3A_faction_civ get "uniforms");
         _civ addHeadgear selectRandom (A3A_faction_civ get "headgear");
         [_civ, selectRandom _civWeapons, 5, 0] call BIS_fnc_addWeapon;
         _civ setSkill 0.5;
         _civilians pushBack _civ;
     };
-    [_groupCivil, "Patrol_Defend", 0, 100, -1, true, _pos, false] call A3A_fnc_patrolLoop;
+    [_groupCivil, "Patrol_Defend", 0, 100, -1, true, _pos, false] call FUNCMAIN(patrolLoop);
 };
 
 
@@ -102,8 +102,8 @@ private _soldiers = [];
 
 waitUntil {
     sleep 10;
-//    Debug_4("Soldiers %1 initial, %2 active. Civs %3 initial, %4 active", count _soldiers, {_x call A3A_fnc_canFight} count _soldiers, count _civilians, {alive _x} count _civilians);
-    ({_x call A3A_fnc_canFight} count _soldiers < count _soldiers / 3)
+//    Debug_4("Soldiers %1 initial, %2 active. Civs %3 initial, %4 active", count _soldiers, {_x call FUNCMAIN(canFight)} count _soldiers, count _civilians, {alive _x} count _civilians);
+    ({_x call FUNCMAIN(canFight)} count _soldiers < count _soldiers / 3)
     or (time > _missionMinTime and ({alive _x} count _civilians < count _civilians / 4))
     or (time > _missionExpireTime)
 };
@@ -114,26 +114,26 @@ private _fnc_adjustNearCities = {
         private _dist = getMarkerPos _x distance2D _position;
         if (_dist > _maxDist) then { continue };
         private _suppChange = linearConversion [0, _maxDist, _dist, _maxSupport, 0, true];
-        [0,_suppChange,_x,false] spawn A3A_fnc_citySupportChange;		// don't scale this by pop
+        [0,_suppChange,_x,false] spawn FUNCMAIN(citySupportChange);		// don't scale this by pop
     } forEach citiesX;
 };
 
-if (({_x call A3A_fnc_canFight} count _soldiers < count _soldiers / 3) or (time > _missionExpireTime)) then {
+if (({_x call FUNCMAIN(canFight)} count _soldiers < count _soldiers / 3) or (time > _missionExpireTime)) then {
     Info_1("Rebels defeated a punishment attack against %1",_mrkDest);
-    [_taskId, "invaderPunish", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "invaderPunish", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     [_posDest, 30, 3000] call _fnc_adjustNearCities;
 
     [Occupants, -10, 90] remoteExec ["A3A_fnc_addAggression",2];
     {
-        [round (7*tierWar), _x] call A3A_fnc_addScorePlayer;
-        [round (75*tierWar), _x] call A3A_fnc_addMoneyPlayer;
+        [round (7*tierWar), _x] call FUNCMAIN(addScorePlayer);
+        [round (75*tierWar), _x] call FUNCMAIN(addMoneyPlayer);
     } forEach (call SCRT_fnc_misc_getRebelPlayers);
 
-    [10,theBoss] call A3A_fnc_addScorePlayer;
-    [round (100*((tierWar/3) max 1)), theBoss, true] call A3A_fnc_addMoneyPlayer;
+    [10,theBoss] call FUNCMAIN(addScorePlayer);
+    [round (100*((tierWar/3) max 1)), theBoss, true] call FUNCMAIN(addMoneyPlayer);
 } else {
     Info_1("Rebels lost a punishment attack against %1",_mrkDest);
-    [_taskId, "invaderPunish", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "invaderPunish", "FAILED"] call FUNCMAIN(taskSetState);
     [_posDest, -30, 3000] call _fnc_adjustNearCities;
 
     // Invaders pay extra to destroy a city
@@ -147,23 +147,23 @@ if (({_x call A3A_fnc_canFight} count _soldiers < count _soldiers / 3) or (time 
         private _mineX = createMine [selectRandom _mineTypes,_posDest,[],_size];
         Invaders revealMine _mineX;
     };
-    [_mrkDest] call A3A_fnc_destroyCity;
+    [_mrkDest] call FUNCMAIN(destroyCity);
     // Putting this stuff here is a bit gross, but currently there's no cityFlip function. Usually done by resourceCheck.
     sidesX setVariable [_mrkDest, Invaders, true];
     garrison setVariable [_mrkDest, [], true];
-    [_mrkDest] call A3A_fnc_mrkUpdate;
+    [_mrkDest] call FUNCMAIN(mrkUpdate);
 };
 
 sleep 60;
-[_taskId, "invaderPunish", 0] spawn A3A_fnc_taskDelete;
+[_taskId, "invaderPunish", 0] spawn FUNCMAIN(taskDelete);
 
 bigAttackInProgress = false; publicVariable "bigAttackInProgress";
 forcedSpawn = forcedSpawn - [_mrkDest]; publicVariable "forcedSpawn";
 
 
 // Order remaining aggressor units back to base, hand them to the group despawner
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _vehicles;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach _crewGroups + _cargoGroups;
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehicles;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach _crewGroups + _cargoGroups;
 
 // When the city marker is despawned, get rid of the civilians
 waitUntil {sleep 5; (spawner getVariable _mrkDest == 2)};

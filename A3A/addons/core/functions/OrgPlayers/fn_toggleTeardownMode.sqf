@@ -15,8 +15,8 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3A_fnc_toggleTeardownMode; // Toggle mode
-    [theBoss, true] call A3A_fnc_toggleTeardownMode; // Force mode on for boss
+    [] call FUNCMAIN(toggleTeardownMode); // Toggle mode
+    [theBoss, true] call FUNCMAIN(toggleTeardownMode); // Force mode on for boss
     (end example)
 
 Returns:
@@ -45,7 +45,7 @@ _player setVariable[QGVAR(isTeardownActive), _forceMode];
         "STR_A3A_teardownModeDisabled_text",
         "STR_A3A_teardownModeEnabled_text"
     ] select(_this getVariable QGVAR(isTeardownActive));
-    [localize "STR_commander_menu_toggle_teardown_mode_button", localize _message] call A3A_fnc_customHint;
+    [localize "STR_commander_menu_toggle_teardown_mode_button", localize _message] call FUNCMAIN(customHint);
 }, _player] call CBA_fnc_execNextFrame;
 
 nil;

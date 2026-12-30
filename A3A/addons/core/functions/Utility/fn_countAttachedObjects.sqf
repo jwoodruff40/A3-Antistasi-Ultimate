@@ -18,12 +18,12 @@
     Public: Yes
     Dependencies:
 
-    Example: [_object] call A3A_fnc_countAttachedObjects;
+    Example: [_object] call FUNCMAIN(countAttachedObjects);
 
     License: MIT License
 */
 params [["_object", objNull, [objNull]]];
 
-count ([_object] call A3A_fnc_attachedObjects);
+count ([_object] call FUNCMAIN(attachedObjects));
 
 

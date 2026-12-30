@@ -86,7 +86,7 @@ private _fn_sendSupport =
     [_markerSide, false, _threat, _vehicle] remoteExecCall ["A3A_fnc_addRecentDamage", 2];
 
     // Let support system decide whether it's worth reacting to
-    private _revealValue = [getMarkerPos _marker, _markerSide] call A3A_fnc_calculateSupportCallReveal;
+    private _revealValue = [getMarkerPos _marker, _markerSide] call FUNCMAIN(calculateSupportCallReveal);
     [_markerSide, _vehicle, markerPos _marker, 4, _revealValue] remoteExec ["A3A_fnc_requestSupport", 2];
 
     _supportCallAt = time + 30;
@@ -167,7 +167,7 @@ while {!(isNull _vehicle) && {alive _vehicle && {(crew _vehicle) isNotEqualTo []
 
         {
             //Assuming you only get a single one each second, need to split it otherwise
-            private _warningText = format [localize "STR_A3A_base_airspace_control_warning", [_x] call A3A_fnc_localizar];
+            private _warningText = format [localize "STR_A3A_base_airspace_control_warning", [_x] call FUNCMAIN(localizar)];
             [localize "STR_info_bar_undercover_break_title", _warningText] remoteExec ["A3A_fnc_customHint", (crew _vehicle)];
         } forEach (_newAirports + _newOutposts + _newMilbases);
 

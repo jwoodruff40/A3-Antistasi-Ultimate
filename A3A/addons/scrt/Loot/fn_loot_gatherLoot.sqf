@@ -10,7 +10,7 @@ params ["_vehicle", "_radius", ["_overridePosition",[]]];
 private _time = serverTime;
 private _looter = remoteExecutedOwner;
 
-if (_overridePosition isEqualTo [] && {[getPosATL _vehicle, _radius] call A3A_fnc_enemyNearCheck}) exitWith {
+if (_overridePosition isEqualTo [] && {[getPosATL _vehicle, _radius] call FUNCMAIN(enemyNearCheck)}) exitWith {
     [localize "STR_antistasi_actions_loot_around_text", localize "STR_antistasi_actions_looter_enemies_nearby"] remoteExecCall ["SCRT_fnc_misc_deniedHint", _looter];
 };
 
@@ -178,7 +178,7 @@ if (_moneyEarned > 0) then {
     if (_playersCount > 0) then {
         private _incomePerPlayer = round(_moneyEarned / _playersCount);
         {
-            [_incomePerPlayer, _x] call A3A_fnc_addMoneyPlayer;
+            [_incomePerPlayer, _x] call FUNCMAIN(addMoneyPlayer);
         } forEach _allPlayers;
 
         [localize "STR_antistasi_actions_common_notifications_money_found_title", localize "STR_antistasi_actions_common_notifications_money_found_text"] remoteExecCall [QFUNCMAIN(customHint), [teamPlayer, civilian]];

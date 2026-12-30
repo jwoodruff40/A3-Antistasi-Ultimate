@@ -55,7 +55,7 @@ if (_payout isNotEqualTo false) then {
     };
 
     if !is3DENPreview then {
-        [_payout] call A3A_fnc_resourcesPlayer;
+        [_payout] call FUNCMAIN(resourcesPlayer);
     };
 };
 

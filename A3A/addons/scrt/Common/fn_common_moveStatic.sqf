@@ -16,7 +16,7 @@ if (!(isNull attachedTo _thingX)) exitWith {
 if (!isNull objectParent _playerX) exitWith {
 	[(localize "STR_antistasi_actions_move_assets_header_failure"), (localize "STR_antistasi_actions_move_assets_vehicle_failure")] call SCRT_fnc_misc_deniedHint;
 };
-if (([_playerX] call A3A_fnc_countAttachedObjects) > 0) exitWith {
+if (([_playerX] call FUNCMAIN(countAttachedObjects)) > 0) exitWith {
 	[(localize "STR_antistasi_actions_move_assets_header_failure"), (localize "STR_antistasi_actions_move_assets_attach_failure")] call SCRT_fnc_misc_deniedHint;
 };
 
@@ -109,7 +109,7 @@ _thingX enableSimulationGlobal true;
 //Save static position if it is inside marker
 private _sites = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
 private _markerX = [_sites,_playerX] call BIS_fnc_nearestPosition;
-private _size = [_markerX] call A3A_fnc_sizeMarker;
+private _size = [_markerX] call FUNCMAIN(sizeMarker);
 private _positionX = getMarkerPos _markerX;
 
 if (_playerX distance2D _positionX < _size) then {
@@ -120,6 +120,6 @@ if (_playerX distance2D _positionX < _size) then {
     private _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
     private _pos = position _thingX;
     if (_markersX findIf {_pos inArea _x} != -1) then {
-        [(localize "STR_antistasi_actions_move_assets_static_deployed_header"), (localize "STR_antistasi_actions_move_assets_static_deployed_hint")] call A3A_fnc_customHint;
+        [(localize "STR_antistasi_actions_move_assets_static_deployed_header"), (localize "STR_antistasi_actions_move_assets_static_deployed_hint")] call FUNCMAIN(customHint);
     };
 };

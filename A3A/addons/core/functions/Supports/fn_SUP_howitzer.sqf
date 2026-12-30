@@ -27,7 +27,7 @@ if (A3U_disablePATCOMMortars) exitWith {
 private _faction = Faction(_side);
 private _vehType = selectRandom (_faction get "staticHowitzers");
 private _shellType = _faction get "howitzerMagazineHE";
-([_vehType, _shellType] call A3A_fnc_getArtilleryRanges) params ["_minRange", "_maxRange"];
+([_vehType, _shellType] call FUNCMAIN(getArtilleryRanges)) params ["_minRange", "_maxRange"];
 
 Info_6("Howitzer support %1 against %2 will be carried out by a %3 with %4 mags, min range %5 max %6",_supportName,_targPos,_vehType,_shellType,_minRange,_maxRange);
 
@@ -43,13 +43,13 @@ if(_possibleBases isEqualTo []) exitWith { Debug("No bases found for howitzer su
 private _base = selectRandom _possibleBases;
 
 // Spawn in howitzer
-private _vehicle = [_vehType, markerPos _base, 50, 5, true] call A3A_fnc_safeVehicleSpawn;
+private _vehicle = [_vehType, markerPos _base, 50, 5, true] call FUNCMAIN(safeVehicleSpawn);
 _vehicle setVariable ["shellType", _shellType];
-[_vehicle, _side, _resPool] call A3A_fnc_AIVehInit;
+[_vehicle, _side, _resPool] call FUNCMAIN(AIVehInit);
 
 // Spawn in crew
-private _group = [_side, _vehicle] call A3A_fnc_createVehicleCrew;
-{ [_x, nil, false, _resPool] call A3A_fnc_NATOinit } forEach units _group;
+private _group = [_side, _vehicle] call FUNCMAIN(createVehicleCrew);
+{ [_x, nil, false, _resPool] call FUNCMAIN(NATOinit) } forEach units _group;
 _group deleteGroupWhenEmpty true;
 
 private _aggro = [aggressionInvaders, aggressionOccupants] select (_side == Occupants);
@@ -64,9 +64,9 @@ if (_target isEqualType objNull) then {
 // name, side, suppType, pos, radius, remTargets, targets
 private _suppData = [_supportName, _side, "HOWITZER", markerPos _base, _maxRange, _targArray, _minRange];
 A3A_activeSupports pushBack _suppData;
-[_suppData, _vehicle, _group, _delay, _reveal, true] spawn A3A_fnc_SUP_mortarRoutine;
+[_suppData, _vehicle, _group, _delay, _reveal, true] spawn FUNCMAIN(SUP_mortarRoutine);
 
-[_reveal, _side, "HOWITZER", _targPos, _delay] spawn A3A_fnc_showInterceptedSetupCall;
+[_reveal, _side, "HOWITZER", _targPos, _delay] spawn FUNCMAIN(showInterceptedSetupCall);
 
 // Mortar cost (might be free?) + extra support cost for balance
 (A3A_vehicleResourceCosts getOrDefault [_vehType, 0]) + 125;

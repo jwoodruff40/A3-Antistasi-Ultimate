@@ -56,7 +56,7 @@ _crashedVehicle setDamage 0.7;
 _crashedVehicle setHit ["wheel_2_1_steering", 1];
 _crashedVehicle setHit ["wheel_1_1_steering", 1];
 _crashedVehicle setFuel 0.3;
-[_crashedVehicle, Rivals] call A3A_fnc_AIVEHinit;
+[_crashedVehicle, Rivals] call FUNCMAIN(AIVEHinit);
 
 _vehicles append [_crater, _crashedVehicle];
 
@@ -92,7 +92,7 @@ if (_damagedBuildings isNotEqualTo []) then {
 };
 
 private _leaderIntelGroup = createGroup Rivals;
-private _intelLeader = [_leaderIntelGroup, A3A_faction_riv get "unitCL", _markerPosition, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
+private _intelLeader = [_leaderIntelGroup, A3A_faction_riv get "unitCL", _markerPosition, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
 _intelLeader setVariable ["canBeInterrogated", true]; //to remove search intel action
 _intelLeader setDamage 0.7;
 _intelLeader setCaptive true;
@@ -206,8 +206,8 @@ for "_i" from 0 to count _rivalsClasses - 1 do {
 		[], //blacklist positions
 		[_roadPosition, _roadPosition] //default position
 	] call BIS_fnc_findSafePos;
-    private _soldier = [_rivalsGroup, (_rivalsClasses select _i), _bodyPosition, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
-    [_soldier] call A3A_fnc_NATOinit;
+    private _soldier = [_rivalsGroup, (_rivalsClasses select _i), _bodyPosition, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
+    [_soldier] call FUNCMAIN(NATOinit);
 
 	private _anim = selectRandom [
 		"Acts_StaticDeath_01",
@@ -305,7 +305,7 @@ sleep 8;
 	_intelLeader setDamage 1;
 	deleteVehicle rivalsLaptop;
 
-	[_marker, false, 1000] spawn A3A_fnc_blackout;
+	[_marker, false, 1000] spawn FUNCMAIN(blackout);
 };
 
 Info("Laptop is activated, spawning additional group.");
@@ -315,7 +315,7 @@ Info("Laptop is activated, spawning additional group.");
 
 sleep 2;
 
-[[_markerPosition, true], "SCRT_fnc_rivals_encounter_rovingMortar"] call A3A_fnc_scheduler;
+[[_markerPosition, true], "SCRT_fnc_rivals_encounter_rovingMortar"] call FUNCMAIN(scheduler);
 
 
 [
@@ -347,13 +347,13 @@ private _group1Position = [
 		[], //blacklist positions
 		[_roadPosition, _roadPosition] //default position
 	] call BIS_fnc_findSafePos;
-private _group1 = [_group1Position, Rivals, selectRandom (A3A_faction_riv get "groupsFireteam")] call A3A_fnc_RivalsSpawnGroup;
+private _group1 = [_group1Position, Rivals, selectRandom (A3A_faction_riv get "groupsFireteam")] call FUNCMAIN(RivalsSpawnGroup);
 _groups pushBack _group1;
 private _group1Wp = _group1 addWaypoint [_laptopPosition, 5];
 _group1Wp setWaypointType "MOVE";
 _group1Wp setWaypointCombatMode "YELLOW";
 _group1Wp setWaypointSpeed "FULL";
-// _group1 spawn A3A_fnc_attackDrillAI;
+// _group1 spawn FUNCMAIN(attackDrillAI);
 
 private _group2Position = [
 		_roadPosition, //center
@@ -366,16 +366,16 @@ private _group2Position = [
 		[], //blacklist positions
 		[_roadPosition, _roadPosition] //default position
 	] call BIS_fnc_findSafePos;
-private _group2 = [_group2Position, Rivals, selectRandom (A3A_faction_riv get "groupsFireteam")] call A3A_fnc_RivalsSpawnGroup;
+private _group2 = [_group2Position, Rivals, selectRandom (A3A_faction_riv get "groupsFireteam")] call FUNCMAIN(RivalsSpawnGroup);
 _groups pushBack _group2;
 private _group2Wp = _group2 addWaypoint [_laptopPosition, 5];
 _group2Wp setWaypointType "MOVE";
 _group2Wp setWaypointCombatMode "YELLOW";
 _group2Wp setWaypointSpeed "FULL";
-// _group2 spawn A3A_fnc_attackDrillAI;
+// _group2 spawn FUNCMAIN(attackDrillAI);
 
 {
-	[_x] call A3A_fnc_NATOinit;
+	[_x] call FUNCMAIN(NATOinit);
 } forEach ((units _group1) + (units _group2));
 
 _road = objNull;
@@ -391,11 +391,11 @@ _roadcon = roadsConnectedTo (selectRandom _road);
 _dirveh = if(_roadcon isNotEqualTo []) then {[_road select 0, _roadcon select 0] call BIS_fnc_DirTo} else {random 360};
 _roadPosition = getPos (_road select 0);
 
-private _rivalVehData = [_roadPosition, 0, selectRandom (A3A_faction_riv get "vehiclesRivalsLightArmed"), Rivals] call A3A_fnc_RivalsSpawnVehicle;
+private _rivalVehData = [_roadPosition, 0, selectRandom (A3A_faction_riv get "vehiclesRivalsLightArmed"), Rivals] call FUNCMAIN(RivalsSpawnVehicle);
 private _rivalVeh = _rivalVehData select 0;
-[_rivalVeh, Rivals] call A3A_fnc_AIVEHinit;
+[_rivalVeh, Rivals] call FUNCMAIN(AIVEHinit);
 private _rivalVehCrew = _rivalVehData select 1;
-{[_x] call A3A_fnc_NATOinit} forEach _rivalVehCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _rivalVehCrew;
 private _rivalVehGroup = _rivalVehData select 2;
 
 private _rivalVehGroupWp = _rivalVehGroup addWaypoint [_laptopPosition, 5];
@@ -432,23 +432,23 @@ switch (true) do {
 if (dateToNumber date < _dateLimitNum && {(call SCRT_fnc_misc_getRebelPlayers) findIf {alive _x && {_x distance2D _intelLeaderPosition < 1000}} != -1}) then {
 	[0,10,_markerPosition] remoteExec ["A3A_fnc_citySupportChange",2];
 	{ 
-		[10,_x] call A3A_fnc_addScorePlayer;
-    	[300,_x] call A3A_fnc_addMoneyPlayer;
+		[10,_x] call FUNCMAIN(addScorePlayer);
+    	[300,_x] call FUNCMAIN(addMoneyPlayer);
 	 } forEach (call SCRT_fnc_misc_getRebelPlayers);
-	[10,theBoss] call A3A_fnc_addScorePlayer;
-    [200,theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[10,theBoss] call FUNCMAIN(addScorePlayer);
+    [200,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 };
 
 sleep 10;
 [] remoteExecCall ["SCRT_fnc_rivals_activate", 2];
-[_taskId, "RIV_ENC", "SUCCEEDED"] call A3A_fnc_taskSetState;
+[_taskId, "RIV_ENC", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
 sleep 30;
 
 deleteVehicle _effects;
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
-[_taskId, "RIV_ENC", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "RIV_ENC", 1200] spawn FUNCMAIN(taskDelete);
 
 Info("Investigate the Battleground task cleanup completed.");

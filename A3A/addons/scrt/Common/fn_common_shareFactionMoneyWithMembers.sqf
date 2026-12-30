@@ -16,7 +16,7 @@ private _affectedPlayers = call SCRT_fnc_misc_getRebelPlayers;
 if (membershipEnabled) then {
     _affectedPlayers = _affectedPlayers select { 
         private _uid = getPlayerUID _x;
-        private _isMember = _x call A3A_fnc_isMember;
+        private _isMember = _x call FUNCMAIN(isMember);
        _isMember
     };
 };

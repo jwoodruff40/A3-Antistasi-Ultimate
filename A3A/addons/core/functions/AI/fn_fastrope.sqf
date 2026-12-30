@@ -35,11 +35,11 @@ waitUntil {sleep 1; (not alive _veh) or ((speed _veh < 2) and (speed _veh > -1))
 
 _veh setVelocity [0,0,0];
 if (canMove _veh) then {
-    [_veh, "open"] spawn A3A_fnc_HeliDoors;
+    [_veh, "open"] spawn FUNCMAIN(HeliDoors);
 };
 if (alive _veh && canMove _veh) then
 {   
-	// [_veh] call A3A_fnc_smokeCoverAuto;
+	// [_veh] call FUNCMAIN(smokeCoverAuto);
 	{
 		if (!alive _x) then { continue };
 
@@ -70,7 +70,7 @@ if (alive _veh && canMove _veh) then
 	} forEach units _groupX;
 };
 
-waitUntil {sleep 1; (not alive _veh) or ((assignedCargo _veh isEqualTo []) and (([_veh] call A3A_fnc_countAttachedObjects) == 0))};
+waitUntil {sleep 1; (not alive _veh) or ((assignedCargo _veh isEqualTo []) and (([_veh] call FUNCMAIN(countAttachedObjects)) == 0))};
 
 sleep 3;
 _veh flyInHeight _midHeight;
@@ -78,14 +78,14 @@ _veh flyInHeight _midHeight;
 _veh limitSpeed (2 * getNumber(configOf _veh >> "maxSpeed"));	// remove the limit
 
 if (canMove _veh) then {
-    [_veh, "close"] spawn A3A_fnc_HeliDoors;
+    [_veh, "close"] spawn FUNCMAIN(HeliDoors);
 };
 
 if !(_reinf) then
 	{
 	private _wp2 = _groupX addWaypoint [(position (leader _groupX)), 0];
 	_wp2 setWaypointType "MOVE";
-	_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) spawn A3A_fnc_attackDrillAI"];
+	_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) spawn FUNCMAIN(attackDrillAI)"];
 	_wp2 = _groupX addWaypoint [_positionX, 1];
 	_wp2 setWaypointType "MOVE";
 	_wp2 setWaypointStatements ["true","if !(local this) exitWith {}; {if (side _x != side this) then {this reveal [_x,4]}} forEach allUnits"];
@@ -98,7 +98,7 @@ else
 	_wp2 setWaypointType "MOVE";
 };
 
-if ([_veh, _heli, _positionX] call A3A_fnc_checkAndSpawnAttack) exitWith {};
+if ([_veh, _heli, _positionX] call FUNCMAIN(checkAndSpawnAttack)) exitWith {};
 
 private _wp3 = _heli addWaypoint [_posOrigin, 1];
 _wp3 setWaypointType "MOVE";

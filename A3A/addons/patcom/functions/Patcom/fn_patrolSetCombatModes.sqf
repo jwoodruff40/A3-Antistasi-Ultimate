@@ -19,7 +19,7 @@
     Public: No
 
     Example: 
-    [_group] call A3A_fnc_patrolSetCombatModes;
+    [_group] call FUNCMAIN(patrolSetCombatModes);
 
     License: MIT License
 */

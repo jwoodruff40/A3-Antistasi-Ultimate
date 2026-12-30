@@ -28,7 +28,7 @@ private _fnc_placed = {
 		[0,(-1 * _cost)] remoteExec ["A3A_fnc_resourcesFIA",2];
 	}
 	else {
-		[-1 * _cost] call A3A_fnc_resourcesPlayer;
+		[-1 * _cost] call FUNCMAIN(resourcesPlayer);
 		_vehicle setVariable ["ownerX",getPlayerUID player,true];
 	};
 

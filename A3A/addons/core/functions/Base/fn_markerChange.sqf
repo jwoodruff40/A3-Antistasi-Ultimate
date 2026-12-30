@@ -20,7 +20,7 @@ private _textX = "";
 private _prestigeOccupants = [0, 0];
 private _prestigeInvaders = [0, 0];
 private _flagX = objNull;
-private _size = [_markerX] call A3A_fnc_sizeMarker;
+private _size = [_markerX] call FUNCMAIN(sizeMarker);
 
 if ((!(_markerX in citiesX)) and (spawner getVariable _markerX != 2)) then {
 	private _flagsX = nearestObjects [_positionX, ["FlagCarrierCore"], _size];
@@ -31,7 +31,7 @@ if (isNil "_flagX") then {_flagX = objNull};
 switch (_loser) do {
 	case teamPlayer: {
 		_textX = format ["%1 ",FactionGet(reb,"name")];
-		[] call A3A_fnc_tierCheck;
+		[] call FUNCMAIN(tierCheck);
 	};
 	case Occupants: {
 		_textX = format ["%1 ",FactionGet(occ,"name")];
@@ -68,7 +68,7 @@ if (_winner == teamPlayer) then
 	_uavs apply { [_x] remoteExec ["deleteVehicleCrew", _x] };
 
 	// Cap to 0.6 max to reward captures without previous support calls
-	private _resources = [_loser, teamPlayer, _markerX, 0.6] call A3A_fnc_maxDefenceSpend;
+	private _resources = [_loser, teamPlayer, _markerX, 0.6] call FUNCMAIN(maxDefenceSpend);
 
 	// Don't send anything if it'd be too small
 	private _minAttack = (1 + random 0.5) * A3A_balanceResourceRate;
@@ -77,10 +77,10 @@ if (_winner == teamPlayer) then
 	};
 
 	private _vehCount = round (random 0.5 + _resources / A3A_balanceVehicleCost);
-	private _reveal = [markerPos _markerX] call A3A_fnc_calculateSupportCallReveal;
-	_reveal = [_loser, markerPos _markerX, _reveal] call A3A_fnc_useRadioKey;
+	private _reveal = [markerPos _markerX] call FUNCMAIN(calculateSupportCallReveal);
+	_reveal = [_loser, markerPos _markerX, _reveal] call FUNCMAIN(useRadioKey);
 
-	[[_markerX, _loser, _vehCount, _reveal], "A3A_fnc_singleAttack"] call A3A_fnc_scheduler;
+	[[_markerX, _loser, _vehCount, _reveal], "A3A_fnc_singleAttack"] call FUNCMAIN(scheduler);
 
 	// just estimates here. 
 	A3A_supportStrikes pushBack [_loser, "TROOPS", markerPos _markerX, time + 2700, 2700, _resources];
@@ -103,7 +103,7 @@ else
 	private _garrison = [];
 	private _request = [];
 	{
-		private _line = [_x, _winner] call A3A_fnc_createGarrisonLine;
+		private _line = [_x, _winner] call FUNCMAIN(createGarrisonLine);
 		if (_forEachIndex == _indexToReinf) then {
 			_garrison pushBack ["", [], []];		// empty garrison line
 			_request pushBack _line;
@@ -117,7 +117,7 @@ else
 	//End ========================================================================
 };
 
-[_markerX, [_loser, _winner]] call A3A_fnc_updateReinfState;
+[_markerX, [_loser, _winner]] call FUNCMAIN(updateReinfState);
 Debug_1("Garrison set for %1",_markerX);
 
 if !(_markerX in airportsX) then
@@ -133,7 +133,7 @@ if !(_markerX in airportsX) then
 	};
 };
 
-[_markerX] call A3A_fnc_mrkUpdate;
+[_markerX] call FUNCMAIN(mrkUpdate);
 _sides = _sides - [_winner,_loser];
 _other = _sides select 0;
 
@@ -154,7 +154,7 @@ switch (true) do {
 			};
 		} else {
 			server setVariable [_markerX,dateToNumber date,true];
-			[_markerX,60] call A3A_fnc_addTimeForIdle;
+			[_markerX,60] call FUNCMAIN(addTimeForIdle);
 			if (_winner == Occupants) then
 			{
 				[10,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
@@ -186,7 +186,7 @@ switch (true) do {
 	case (_markerX in outposts): {
 		if (_winner != teamPlayer) then {
 			server setVariable [_markerX,dateToNumber date,true];
-			[_markerX,30] call A3A_fnc_addTimeForIdle;
+			[_markerX,30] call FUNCMAIN(addTimeForIdle);
 			if (_loser == teamPlayer) then
 			{
 				Debug("aggroEvent | Rebels lost an outpost");
@@ -230,7 +230,7 @@ switch (true) do {
 			};
 		};
 
-		if ([] call A3A_fnc_isRiverportMap) then {
+		if ([] call FUNCMAIN(isRiverportMap)) then {
 			["TaskSucceeded", ["", localize "STR_notifiers_riverport_taken"]] remoteExec ["BIS_fnc_showNotification",_winner];
 			["TaskFailed", ["", localize "STR_notifiers_riverport_lost"]] remoteExec ["BIS_fnc_showNotification",_loser];
 			["TaskUpdated",["",format [localize "STR_notifiers_riverport_lost_other",_textX]]] remoteExec ["BIS_fnc_showNotification",_other];
@@ -281,7 +281,7 @@ switch (true) do {
 			};
 		} else {
 			server setVariable [_markerX,dateToNumber date,true];
-			[_markerX,60] call A3A_fnc_addTimeForIdle;
+			[_markerX,60] call FUNCMAIN(addTimeForIdle);
 			if (_winner == Occupants) then {
 				[10,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 			}
@@ -312,7 +312,7 @@ switch (true) do {
 
 Debug_1("Notification and points done for marker change at %1",_markerX);
 
-{[_markerX,_x] spawn A3A_fnc_deleteControls} forEach controlsX;
+{[_markerX,_x] spawn FUNCMAIN(deleteControls)} forEach controlsX;
 
 if (_winner in [Invaders, teamPlayer] && {_markerX in citiesX}) then {
 	private _closestAdminMarker = [milAdministrationsX, _markerX] call BIS_fnc_nearestPosition;
@@ -323,13 +323,13 @@ if (_winner in [Invaders, teamPlayer] && {_markerX in citiesX}) then {
 };
 
 if (_winner == teamPlayer) then {
-	[] call A3A_fnc_tierCheck;
+	[] call FUNCMAIN(tierCheck);
 
 	//Convert all of the static weapons to teamPlayer, essentially. Make them mannable by AI.
 	//Make the size larger, as rarely does the marker cover the whole outpost.
 	private _staticWeapons = nearestObjects [_positionX, ["LandVehicle", "Ship"], _size * 1.5, true];
 	{
-		[_x, teamPlayer, true] call A3A_fnc_vehKilledOrCaptured;
+		[_x, teamPlayer, true] call FUNCMAIN(vehKilledOrCaptured);
 		staticsToSave pushBackUnique _x;
 	} forEach _staticWeapons;
 	publicVariable "staticsToSave";
@@ -341,8 +341,8 @@ if (_winner == teamPlayer) then {
 		sleep 2;
 		if (_markerX in seaports) then {[_flagX,"seaport"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_flagX]};
 	};
-    [Occupants, _prestigeOccupants#0, _prestigeOccupants#1, true] spawn A3A_fnc_addAggression;
-    [Invaders, _prestigeInvaders#0, _prestigeInvaders#1, true] spawn A3A_fnc_addAggression;
+    [Occupants, _prestigeOccupants#0, _prestigeOccupants#1, true] spawn FUNCMAIN(addAggression);
+    [Invaders, _prestigeInvaders#0, _prestigeInvaders#1, true] spawn FUNCMAIN(addAggression);
 }
 else 
 	{
@@ -351,7 +351,7 @@ else
 	staticsToSave = staticsToSave - _staticWeapons;
 	publicVariable "staticsToSave";
 	{
-		[_x, _winner, true] call A3A_fnc_vehKilledOrCaptured;
+		[_x, _winner, true] call FUNCMAIN(vehKilledOrCaptured);
 	} forEach _staticWeapons;
 
 	// Clear out captured statics on marker despawn
@@ -380,8 +380,8 @@ else
 		};
 	};
 	if (_loser == teamPlayer) then {
-        [Occupants, _prestigeOccupants#0, _prestigeOccupants#1, true] spawn A3A_fnc_addAggression;
-        [Invaders, _prestigeInvaders#0, _prestigeInvaders#1, true] spawn A3A_fnc_addAggression;
+        [Occupants, _prestigeOccupants#0, _prestigeOccupants#1, true] spawn FUNCMAIN(addAggression);
+        [Invaders, _prestigeInvaders#0, _prestigeInvaders#1, true] spawn FUNCMAIN(addAggression);
 	};
 
 	//if side somehow manages to capture point after their defeat -

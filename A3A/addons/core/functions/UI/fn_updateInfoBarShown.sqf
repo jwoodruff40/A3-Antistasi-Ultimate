@@ -16,7 +16,7 @@ Dependencies:
     <HASHMAP> A3A_InfoBarRegistre
 
 Example:
-    [] call A3A_fnc_updateInfoBarShown;
+    [] call FUNCMAIN(updateInfoBarShown);
 */
 
 if (isNil "A3A_InfoBarRegistre") exitWith {};

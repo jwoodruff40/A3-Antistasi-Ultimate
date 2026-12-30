@@ -40,7 +40,7 @@ _vehicle setVariable [QGVAR(lockpickAction),
             _arguments params ["_duration"];
 
             if !([_target, _caller] call A3U_fnc_lockpickOnStart) exitWith {};
-            if !([_caller] call A3A_fnc_canFight) exitWith {};
+            if !([_caller] call FUNCMAIN(canFight)) exitWith {};
 
             //predefine lockpick break on original duration (saves lockpicks on shortened durations)
             private _lockpickBreakTime = -1;
@@ -74,7 +74,7 @@ _vehicle setVariable [QGVAR(lockpickAction),
                     //Stop the progress bar if the lockpick breaks after certain time
                     private _elapsedTime = _this param [2, 0];
                     if (_lockpickBreakTime >= 0 && {_elapsedTime >= _lockpickBreakTime}) exitWith {
-                        [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_tool_break"] call A3A_fnc_customHint;
+                        [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_tool_break"] call FUNCMAIN(customHint);
                         [_target, QGVAR(LockpickToolBreak)] remoteExecCall ["say3D", 0, true];
                         [_caller, _target getVariable QGVAR(lockpickUsed)] call A3U_fnc_useMagazineItem;
                         _target setVariable [QGVAR(lockpickUsed), nil];
@@ -85,7 +85,7 @@ _vehicle setVariable [QGVAR(lockpickAction),
                     //Check that the hacker is still kickin'
                     _caller isEqualTo player
                     && {alive _caller}
-                    && {[_caller] call A3A_fnc_canFight}
+                    && {[_caller] call FUNCMAIN(canFight)}
                     && {!isNull _target}
                     && {[_caller, _target] call A3U_fnc_canInteract}
                     && {[_target] call A3U_fnc_isLocked}

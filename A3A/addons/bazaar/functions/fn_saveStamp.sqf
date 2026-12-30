@@ -3,5 +3,5 @@
 // "" when there is none yet, or no Antistasi save system. Cheap (one
 // getVariable), so it can be checked every frame (fn_syncCommit).
 if (isNil "A3A_fnc_returnSavedStat" || {isNil "A3A_saveTarget"}) exitWith { "" };
-private _v = ["saveTime"] call A3A_fnc_returnSavedStat;
+private _v = ["saveTime"] call FUNCMAIN(returnSavedStat);
 if (isNil "_v") then { "" } else { str _v }

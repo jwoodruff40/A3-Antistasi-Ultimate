@@ -16,7 +16,7 @@
     Public: No
 
     Example:
-        [_vehicles] call A3A_fnc_addEWJammer;
+        [_vehicles] call FUNCMAIN(addEWJammer);
 */
 #include "..\..\script_component.hpp"
 

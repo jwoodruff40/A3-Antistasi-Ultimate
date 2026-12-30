@@ -27,7 +27,7 @@ if(_mode == "ADD") then {
                 ] spawn SCRT_fnc_ui_showMessage;
             };
 
-            if ([_positionX] call A3A_fnc_enemyNearCheck) exitWith {
+            if ([_positionX] call FUNCMAIN(enemyNearCheck)) exitWith {
                 [
                     localize "STR_notifiers_fail_type",
                     localize "STR_antistasi_journal_entry_header_AI_1",  
@@ -36,7 +36,7 @@ if(_mode == "ADD") then {
                 ] spawn SCRT_fnc_ui_showMessage;
             };
 
-            ["add", _site] spawn A3A_fnc_garrisonDialog;
+            ["add", _site] spawn FUNCMAIN(garrisonDialog);
         },
         []
 	] call BIS_fnc_addStackedEventHandler;

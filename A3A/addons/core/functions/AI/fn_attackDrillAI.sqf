@@ -5,7 +5,7 @@ private _groupX = _this;
 if !(isNil {_groupX getVariable "A3A_AIScriptHandle"}) exitWith {};			// hmm
 _groupX setVariable ["A3A_AIScriptHandle", _thisScript];
 
-private _objectivesX = _groupX call A3A_fnc_enemyList;
+private _objectivesX = _groupX call FUNCMAIN(enemyList);
 _groupX setVariable ["objectivesX",_objectivesX];
 _groupX setVariable ["taskX","Patrol"];
 private _sideX = side _groupX;
@@ -19,7 +19,7 @@ private _flankers = [];
 {
 if (alive _x) then
 	{
-	private _result = _x call A3A_fnc_typeOfSoldier;
+	private _result = _x call FUNCMAIN(typeOfSoldier);
 	_x setVariable ["maneuvering",false];
 	if (_result == "Normal") then
 		{
@@ -50,7 +50,7 @@ if (count _mortarsX == 1) then
 	_mortarsX append ((units _groupX) select {_x getVariable ["typeOfSoldier",""] == "StaticBase"});
 	if (count _mortarsX > 1) then
 		{
-		_mortarsX spawn A3A_fnc_staticMGDrill;
+		_mortarsX spawn FUNCMAIN(staticMGDrill);
 		}
 	else
 		{
@@ -63,7 +63,7 @@ if (count _mgs == 1) then
 	_mgs append ((units _groupX) select {_x getVariable ["typeOfSoldier",""] == "StaticBase"});
 	if (count _mgs == 2) then
 		{
-		_mgs spawn A3A_fnc_staticMGDrill;
+		_mgs spawn FUNCMAIN(staticMGDrill);
 		}
 	else
 		{
@@ -93,10 +93,10 @@ while {true} do
 	{
 	if !(isPlayer (leader _groupX)) then
 		{
-		_movable = _movable select {[_x] call A3A_fnc_canFight};
-		_baseOfFire = _baseOfFire select {[_x] call A3A_fnc_canFight};
-		_flankers = _flankers select {[_x] call A3A_fnc_canFight};
-		_objectivesX = _groupX call A3A_fnc_enemyList;
+		_movable = _movable select {[_x] call FUNCMAIN(canFight)};
+		_baseOfFire = _baseOfFire select {[_x] call FUNCMAIN(canFight)};
+		_flankers = _flankers select {[_x] call FUNCMAIN(canFight)};
+		_objectivesX = _groupX call FUNCMAIN(enemyList);
 		_groupX setVariable ["objectivesX",_objectivesX];
 		if (_objectivesX isNotEqualTo []) then
 			{
@@ -123,26 +123,26 @@ while {true} do
 			private _numNearFriends = count _allNearFriends;
 			private _numObjectives = count _objectivesX;
 			private _taskX = _groupX getVariable ["taskX","Patrol"];
-			private _nearX = _groupX call A3A_fnc_nearEnemy;
-			private _soldiers = ((units _groupX) select {[_x] call A3A_fnc_canFight}) - [_groupX getVariable ["mortarX",objNull]];
+			private _nearX = _groupX call FUNCMAIN(nearEnemy);
+			private _soldiers = ((units _groupX) select {[_x] call FUNCMAIN(canFight)}) - [_groupX getVariable ["mortarX",objNull]];
 			private _numSoldiers = count _soldiers;
 
 			// Support calls may work here, but disabled for now
 			if !(isNull _air) then
 			{
-                //[_groupX, _air] spawn A3A_fnc_callForSupport;
+                //[_groupX, _air] spawn FUNCMAIN(callForSupport);
 				_groupX setVariable ["taskX","Hide"];
 				_taskX = "Hide";
 			};
 			if !(isNull _tank) then
 			{
-                //[_groupX, _tank] spawn A3A_fnc_callForSupport;
+                //[_groupX, _tank] spawn FUNCMAIN(callForSupport);
 				_groupX setVariable ["taskX","Hide"];
 				_taskX = "Hide";
 			};
 			if (_numObjectives > 2 * _numNearFriends and !isNull _nearX) then
 			{
-                //[_groupX, _nearX] spawn A3A_fnc_callForSupport;
+                //[_groupX, _nearX] spawn FUNCMAIN(callForSupport);
 				_groupX setVariable ["taskX","Hide"];
 				_taskX = "Hide";
 			};
@@ -209,18 +209,18 @@ while {true} do
 						if !(isNull _nearX) then
 							{
 							{
-							[_x,_nearX] call A3A_fnc_suppressingFire;
+							[_x,_nearX] call FUNCMAIN(suppressingFire);
 							} forEach _baseOfFire select {(_x getVariable ["typeOfSoldier",""] == "MGMan") or (_x getVariable ["typeOfSoldier",""] == "StaticGunner")};
 
 							if (sunOrMoon < 1) then
 								{
 									private _noNvgIndex = (units _groupX) findIf { private _currentHMD = hmd _x; _currentHMD == "" || {_currentHMD in dummyNVGs}};	
 									if (_noNvgIndex != -1) then {
-										if (([_LeaderX] call A3A_fnc_canFight) and (primaryWeapon _LeaderX in allGrenadeLaunchers)) then {
-											[_LeaderX, _sideX, _nearX] call A3A_fnc_useFlares
+										if (([_LeaderX] call FUNCMAIN(canFight)) and (primaryWeapon _LeaderX in allGrenadeLaunchers)) then {
+											[_LeaderX, _sideX, _nearX] call FUNCMAIN(useFlares)
 										} else {
 											{
-												[_x,_nearX] call A3A_fnc_suppressingFire;
+												[_x,_nearX] call FUNCMAIN(suppressingFire);
 											} forEach _baseOfFire select {(_x getVariable ["typeOfSoldier",""] == "Normal") and (count (getArray (configFile >> "CfgWeapons" >> primaryWeapon _x >> "muzzles")) == 2)};
 										};
 									};
@@ -250,30 +250,30 @@ while {true} do
 							if (_flankers isNotEqualTo []) then
 								{
 								{
-								[_x,_x,_nearX] spawn A3A_fnc_chargeWithSmoke;
+								[_x,_x,_nearX] spawn FUNCMAIN(chargeWithSmoke);
 								} forEach (_baseOfFire select {(_x getVariable ["typeOfSoldier",""] == "Normal")});
-								if ([getPosASL _nearX] call A3A_fnc_isBuildingPosition) then
+								if ([getPosASL _nearX] call FUNCMAIN(isBuildingPosition)) then
 									{
 									private _engineerX = objNull;
 									private _building = nearestBuilding _nearX;
 									if !(_building getVariable ["assaulted",false]) then
 										{
 										{
-										if ((_x call A3A_fnc_typeOfSoldier == "Engineer") and {_x != leader _x} and {!(_x getVariable ["maneuvering",true])} and {_x distance _nearX < 50}) exitWith {_engineerX = _x};
+										if ((_x call FUNCMAIN(typeOfSoldier) == "Engineer") and {_x != leader _x} and {!(_x getVariable ["maneuvering",true])} and {_x distance _nearX < 50}) exitWith {_engineerX = _x};
 										} forEach _baseOfFire;
 										if !(isNull _engineerX) then
 											{
-											[_engineerX,_nearX,_building] spawn A3A_fnc_destroyBuilding;
+											[_engineerX,_nearX,_building] spawn FUNCMAIN(destroyBuilding);
 											}
 										else
 											{
-											[[_flankers,_nearX] call BIS_fnc_nearestPosition,_nearX,_building] spawn A3A_fnc_assaultBuilding;
+											[[_flankers,_nearX] call BIS_fnc_nearestPosition,_nearX,_building] spawn FUNCMAIN(assaultBuilding);
 											};
 										};
 									}
 								else
 									{
-									[_flankers,_nearX] spawn A3A_fnc_doFlank;
+									[_flankers,_nearX] spawn FUNCMAIN(doFlank);
 									};
 								};
 							};
@@ -290,7 +290,7 @@ while {true} do
 				else
 					{
 					_movable = _movable select {!(_x getVariable ["maneuvering",false])};
-					_movable spawn A3A_fnc_hideInBuilding;
+					_movable spawn FUNCMAIN(hideInBuilding);
 					};
 				};
 			}
@@ -298,7 +298,7 @@ while {true} do
 			{
 			if (_groupX getVariable ["taskX","Patrol"] != "Patrol") then
 				{
-				if (_groupX getVariable ["taskX","Patrol"] == "Hide") then {_groupX call A3A_fnc_recallGroup};
+				if (_groupX getVariable ["taskX","Patrol"] == "Hide") then {_groupX call FUNCMAIN(recallGroup)};
 				_groupX setVariable ["taskX","Patrol"];
 				};
 			if (side _groupX == teamPlayer) then
@@ -306,7 +306,7 @@ while {true} do
 				if (time >= _groupX getVariable ["autoRearm",time]) then
 					{
 					_groupX setVariable ["autoRearm",time + 120];
-					{[_x] spawn A3A_fnc_autoRearm; sleep 1} forEach (_movable select {!(_x getVariable ["maneuvering",false])});
+					{[_x] spawn FUNCMAIN(autoRearm); sleep 1} forEach (_movable select {!(_x getVariable ["maneuvering",false])});
 					};
 				};
 			if (!isNull(_groupX getVariable ["transporte",objNull]) and !(_groupX getVariable ["A3A_forceDismount",false])) then

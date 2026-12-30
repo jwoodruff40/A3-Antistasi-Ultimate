@@ -151,5 +151,5 @@ if ((_exemption isNotEqualTo "")) exitWith {
 };
 
 ///////////////Drop The Hammer//////////////
-[_instigator,_timeAdded,_offenceAdded,_victim,_customMessage] call A3A_fnc_punishment;
+[_instigator,_timeAdded,_offenceAdded,_victim,_customMessage] call FUNCMAIN(punishment);
 "PROSECUTED";

@@ -10,7 +10,7 @@
 * Enviroment: Scheduled
 *
 * Example:
-* [] spawn A3A_fnc_outOfBounds;
+* [] spawn FUNCMAIN(outOfBounds);
 *
 * Public: [Yes]
 */
@@ -31,7 +31,7 @@ while {alive player} do {
 		if (_timeLeft isEqualTo 0) then {player call BIS_fnc_neutralizeUnit} else {
 			_timerResetTimeOut = 60;
 			_timeLeft = _timeLeft -1;
-			[localize "STR_A3A_punishment_oob_header", format [localize "STR_A3A_punishment_oob", _timeLeft]] call A3A_fnc_customHint;
+			[localize "STR_A3A_punishment_oob_header", format [localize "STR_A3A_punishment_oob", _timeLeft]] call FUNCMAIN(customHint);
 		};
 	} else {
 		if (_timerResetTimeOut == 0) then {

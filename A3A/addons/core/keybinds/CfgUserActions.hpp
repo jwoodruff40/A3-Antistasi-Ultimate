@@ -1,4 +1,4 @@
-#define ACTIONINTERNAL(type) "["##type##", _this] call A3A_fnc_keyActions"
+#define ACTIONINTERNAL(type) "["##type##", _this] call FUNCMAIN(keyActions)"
 #define ACTION(type) ACTIONINTERNAL(QGVAR(type))
 class CfgUserActions {
     class GVAR(battleMenu) {

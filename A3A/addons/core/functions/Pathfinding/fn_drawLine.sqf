@@ -18,7 +18,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [_startPos, _endPos, "ColorGreen", 100] call A3A_fnc_drawLine;
+    [_startPos, _endPos, "ColorGreen", 100] call FUNCMAIN(drawLine);
 */
 
 params

@@ -20,7 +20,7 @@ if (!local _group) exitWith {
 };
 if (sidesX getVariable _marker != side _group) exitWith {
     Error("Target marker changed side, switching to RTB");
-    [_group] spawn A3A_fnc_enemyReturnToBase;
+    [_group] spawn FUNCMAIN(enemyReturnToBase);
 };
 if (leader _group distance2D markerPos _marker > 500) then {
     ServerInfo_1("Warning: Garrisoning group %1m from marker",leader _group distance2D markerPos _marker);

@@ -25,7 +25,7 @@ private _squadType = A3A_faction_reb get "groupSquad";
 private _truckType = selectRandom (A3A_faction_reb get "vehiclesTruck");
 
 private _formatX = [_riflemanType] + _squadType;
-private _groupX = [["Synd_HQ"] call A3A_fnc_findAiSpawnPosition, teamPlayer, _formatX] call A3A_fnc_spawnGroup;
+private _groupX = [["Synd_HQ"] call FUNCMAIN(findAiSpawnPosition), teamPlayer, _formatX] call FUNCMAIN(spawnGroup);
 private _helperData = ["outpost"] call FUNCMAIN(findSpawnHelperPosition);
 _helperData params["_spawnPos", "_spawnDir"];
 
@@ -35,7 +35,7 @@ _truckX setDir _spawnDir;
 _groupX setGroupId ["Road"];
 _groupX addVehicle _truckX;
 {
-    [_x] call A3A_fnc_FIAinit
+    [_x] call FUNCMAIN(FIAinit)
 } forEach units _groupX;
 leader _groupX setBehaviour "SAFE";
 (units _groupX) orderGetIn true;
@@ -46,7 +46,7 @@ private _units = units _groupX;
 waitUntil {
 	sleep 1;
 	(!isNil "cancelEstabTask" && {cancelEstabTask}) || 
-	{_units findIf {[_x] call A3A_fnc_canFight} == -1 || 
+	{_units findIf {[_x] call FUNCMAIN(canFight)} == -1 || 
 	{units _groupX findIf {alive _x && {_x distance _position < 35}} != -1 ||
 	{(dateToNumber date > _dateLimitNum)}}}
 };
@@ -54,11 +54,11 @@ waitUntil {
 switch (true) do {
 	case (!isNil "cancelEstabTask" && {cancelEstabTask}): {
 		[_hrCost,_moneyCost] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[_taskId, "outpostTask", "CANCELED"] call A3A_fnc_taskSetState;
+		[_taskId, "outpostTask", "CANCELED"] call FUNCMAIN(taskSetState);
 		sleep 3;
 		deleteMarker _marker;
 	};
-	case (_units findIf {[_x] call A3A_fnc_canFight && {_x distance _position < 35}} != -1): {
+	case (_units findIf {[_x] call FUNCMAIN(canFight) && {_x distance _position < 35}} != -1): {
 		if (isPlayer leader _groupX) then {
 			private _owner = (leader _groupX) getVariable ["owner",leader _groupX];
 			(leader _groupX) remoteExec ["removeAllActions",leader _groupX];
@@ -82,18 +82,18 @@ switch (true) do {
 		_marker setMarkerText "";
 		private _garrison = [_riflemanType] + _squadType;
 		garrison setVariable [_marker,_garrison,true];
-		[_taskId, "outpostTask", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		[_taskId, "outpostTask", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		[CBA_EVENT_SERVER_CREATE_REBEL_CONTROL, [_marker, "roadblock"]] call FUNCMAIN(triggerLocalEvent);
 		[_marker] remoteExec ["A3A_fnc_mrkUpdate", 0, true];
 	};
 	default {
-		[_taskId, "outpostTask", "FAILED"] call A3A_fnc_taskSetState;
+		[_taskId, "outpostTask", "FAILED"] call FUNCMAIN(taskSetState);
 		sleep 3;
 		deleteMarker _marker;
 	};
 };
 
-[_taskId, "outpostTask", 0] spawn A3A_fnc_taskDelete;
+[_taskId, "outpostTask", 0] spawn FUNCMAIN(taskDelete);
 cancelEstabTask = nil;
 estabNetworkId = nil;
 _commanderNetworkId publicVariableClient "estabNetworkId";

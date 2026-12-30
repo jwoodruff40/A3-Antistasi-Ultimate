@@ -38,7 +38,7 @@ _markerNames apply {
 };
 
 _uniqueMarkerNames apply {
-    [_x] call A3A_fnc_mrkUpdate;
+    [_x] call FUNCMAIN(mrkUpdate);
 };
 
 nil;

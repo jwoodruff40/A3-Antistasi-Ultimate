@@ -14,7 +14,7 @@ if (isNil "_player") exitWith {
     publicVariableServer "isEventInProgress";
 };
 
-private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call A3A_fnc_isFrontlineNoFIA && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
+private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call FUNCMAIN(isFrontlineNoFIA) && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
 private _frontlineSitesNearPlayer = ((outposts + milbases + airportsX + resourcesX + factories + citiesX) select {(_x in _frontLine) && {((getMarkerPos _x) distance2D _player <= distanceSPWN*2.5) && {sidesX getVariable [_x,sideUnknown] != teamPlayer}}}) call BIS_fnc_arrayShuffle;
 
 if (_frontlineSitesNearPlayer isEqualTo []) exitWith {
@@ -42,8 +42,8 @@ private _fnc_spawngroups = {
 	params ["_amount","_amount2", "_vehiclesAmount" , "_vehiclesAmount2" , "_difficult" , "_difficult2"];
 	for "_i" from 1 to _amount do {
 		private _skirmishpositionActuall = [_skirmishposition, 40, 200, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
-		private _InfGroup = [_skirmishpositionActuall, _side, _specOpsArray] call A3A_fnc_spawnGroup;
-		{[_x] call A3A_fnc_NATOinit} forEach units _InfGroup;
+		private _InfGroup = [_skirmishpositionActuall, _side, _specOpsArray] call FUNCMAIN(spawnGroup);
+		{[_x] call FUNCMAIN(NATOinit)} forEach units _InfGroup;
 		_InfGroup setBehaviourStrong "AWARE";
 		private _wp = _InfGroup addWaypoint [_skirmishposition, 50];
 		_wp setWaypointSpeed "NORMAL";
@@ -55,29 +55,29 @@ private _fnc_spawngroups = {
 					(_faction get "vehiclesMilitiaLightArmed") + (_faction get "vehiclesMilitiaCars"))
 		};///add a check for a crew or vehicle type, if met order getout because weak vehicle or unarmed.
 		private _skirmishpositionActuallveh = [_skirmishpositionActuall, 10, 50, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
-		private _vehicledata = [_skirmishpositionActuallveh, 0, _vehicles, _side] call A3A_fnc_spawnVehicle;
+		private _vehicledata = [_skirmishpositionActuallveh, 0, _vehicles, _side] call FUNCMAIN(spawnVehicle);
 		private _vehicle = _vehicledata select 0;
 		private _vehiclegroup = _vehicledata select 2;
-		[_vehicle, Occupants] call A3A_fnc_AIVEHinit;
+		[_vehicle, Occupants] call FUNCMAIN(AIVEHinit);
 		_vehiclegroup setBehaviourStrong "AWARE";
 		units _vehiclegroup join _InfGroup;
 		if (_difficult) then {
 			private _UAVtype = selectRandom (_faction get "uavsPortable");
 			private _uav = createVehicle [_UAVtype, _skirmishpositionActuall, [], 0, "FLY"];
-			[_side, _uav] call A3A_fnc_createVehicleCrew;
-			[_uav, _side] call A3A_fnc_AIVEHinit;
+			[_side, _uav] call FUNCMAIN(createVehicleCrew);
+			[_uav, _side] call FUNCMAIN(AIVEHinit);
 			_vehiclesArray pushBack _uav;
 			private _groupUAV = group (crew _uav select 1);
 			{[_x] joinSilent _InfGroup} forEach units _groupUAV;
 		};
-		[_InfGroup, "Patrol_Attack", 0, 300, 1000, true, _skirmishposition, true] call A3A_fnc_patrolLoop;
-		[_vehiclegroup, "Patrol_Area", 0, 300, 1000, true, _skirmishposition, false] call A3A_fnc_patrolLoop;
+		[_InfGroup, "Patrol_Attack", 0, 300, 1000, true, _skirmishposition, true] call FUNCMAIN(patrolLoop);
+		[_vehiclegroup, "Patrol_Area", 0, 300, 1000, true, _skirmishposition, false] call FUNCMAIN(patrolLoop);
 		_vehiclesArray pushBack _vehicle;
 	};
 	for "_i" from 1 to _amount2 do {
 		private _skirmishpositionActuall2 = [_skirmishposition2, 100, 150, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
-		private _InfGroup2 = [_skirmishpositionActuall2, _side2, _specOpsArray2] call A3A_fnc_spawnGroup;
-		{[_x] call A3A_fnc_NATOinit} forEach units _InfGroup2;
+		private _InfGroup2 = [_skirmishpositionActuall2, _side2, _specOpsArray2] call FUNCMAIN(spawnGroup);
+		{[_x] call FUNCMAIN(NATOinit)} forEach units _InfGroup2;
 		_InfGroup2 setBehaviourStrong "AWARE";
 		private _wp = _InfGroup2  addWaypoint [_skirmishposition, 50];
 		_wp setWaypointSpeed "NORMAL";
@@ -90,22 +90,22 @@ private _fnc_spawngroups = {
 					(_faction2 get "vehiclesMilitiaLightArmed") + (_faction2 get "vehiclesMilitiaCars"))
 		};
 		private _skirmishpositionActuall2veh = [_skirmishpositionActuall2, 10, 50, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
-		private _vehicledata2 = [_skirmishpositionActuall2veh, 0,_vehicles2, _side2] call A3A_fnc_spawnVehicle;
+		private _vehicledata2 = [_skirmishpositionActuall2veh, 0,_vehicles2, _side2] call FUNCMAIN(spawnVehicle);
 		private _vehicle2 = _vehicledata2 select 0;
 		private _vehiclegroup2 = _vehicledata2 select 2;
-		[_vehicle2, Invaders] call A3A_fnc_AIVEHinit;
+		[_vehicle2, Invaders] call FUNCMAIN(AIVEHinit);
 		_vehiclegroup2 setBehaviourStrong "AWARE";
 		units _vehiclegroup2 join _InfGroup2;
 		/* if (_difficult2) then {
 			_UAV2type = selectRandom (_faction2 get "uavsPortable");
 			_uav2 = createVehicle [_UAV2type, _skirmishpositionActuall2, [], 0, "FLY"];
-			[_side2, _uav2] call A3A_fnc_createVehicleCrew;
+			[_side2, _uav2] call FUNCMAIN(createVehicleCrew);
 			_vehiclesArray2 pushBack _uav2;
 			_groupUAV2 = group (crew _uav2 select 1);
 			{[_x] joinSilent _InfGroup2} forEach units _groupUAV2;
 		}; */ // for some reason, it can't create second uav
-		[_InfGroup2, "Patrol_Attack", 0, 300, 1000, true, _skirmishposition, true] call A3A_fnc_patrolLoop;
-		[_vehiclegroup2, "Patrol_Area", 0, 300, 1000, true, _skirmishposition, true] call A3A_fnc_patrolLoop;
+		[_InfGroup2, "Patrol_Attack", 0, 300, 1000, true, _skirmishposition, true] call FUNCMAIN(patrolLoop);
+		[_vehiclegroup2, "Patrol_Area", 0, 300, 1000, true, _skirmishposition, true] call FUNCMAIN(patrolLoop);
 		_vehiclesArray2 pushBack _vehicle2;
 	};
 };
@@ -169,9 +169,9 @@ waitUntil {time > _timeOut && (call SCRT_fnc_misc_getRebelPlayers) inAreaArray [
 /* _player distance2D _skirmishposition > 2000   */
 ///If someone survived -> move to base from the check above?
 ///some sort of check needed to delete groups and vehicles smart way
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _InfGroups;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _InfGroups2;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _InfGroups;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _InfGroups2;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

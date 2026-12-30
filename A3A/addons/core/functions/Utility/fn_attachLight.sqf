@@ -19,7 +19,7 @@ Optional:
 
 Example:
     (begin example)
-    [myObject1, [1,0.8,0.6,1], [0.2,0.16,0.12,1], 5, true, 1, 50] call A3A_fnc_attachLight;
+    [myObject1, [1,0.8,0.6,1], [0.2,0.16,0.12,1], 5, true, 1, 50] call FUNCMAIN(attachLight);
     (end example)
 
 Returns:

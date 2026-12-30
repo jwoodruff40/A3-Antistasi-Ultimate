@@ -25,10 +25,10 @@ private _targPos = markerPos _mrkDest;
 
 ServerInfo_1("Starting attack with parameters %1",_this);
 
-private _airbase = [_side, markerPos _mrkDest] call A3A_fnc_availableBasesAir;
+private _airbase = [_side, markerPos _mrkDest] call FUNCMAIN(availableBasesAir);
 
 //params ["_side", "_airbase", "_target", "_resPool", "_vehCount", "_delay", "_modifiers", "_attackType", "_reveal"];
-private _data = [_side, _airbase, _mrkDest, "defence", _vehCount, 0, [], "CounterAttack", _reveal] call A3A_fnc_createAttackForceMixed;
+private _data = [_side, _airbase, _mrkDest, "defence", _vehCount, 0, [], "CounterAttack", _reveal] call FUNCMAIN(createAttackForceMixed);
 _data params ["", "_vehicles", "_crewGroups", "_cargoGroups"];
 
 // Prepare despawn conditions
@@ -45,7 +45,7 @@ while {true} do
         _victory = true;
     };
 
-    private _curSoldiers = { !fleeing _x and _x call A3A_fnc_canFight } count _soldiers;
+    private _curSoldiers = { !fleeing _x and _x call FUNCMAIN(canFight) } count _soldiers;
     if (_curSoldiers < count _soldiers * 0.25) exitWith {
         ServerInfo_1("Small attack to %1 has been defeated, starting despawn routines",_mrkDest);
     };
@@ -58,9 +58,9 @@ while {true} do
     sleep 30;
 };
 
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _vehicles;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach _crewGroups;
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehicles;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach _crewGroups;
 {
-    [_x, [nil, _mrkDest] select _victory] spawn A3A_fnc_enemyReturnToBase;
+    [_x, [nil, _mrkDest] select _victory] spawn FUNCMAIN(enemyReturnToBase);
     sleep 10;
 } forEach _cargoGroups;

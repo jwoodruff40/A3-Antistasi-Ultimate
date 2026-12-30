@@ -50,7 +50,7 @@ if (_isTooCloseToOutposts || _nearRoads isEqualTo []) then {
 Info_1("Initial position: %1",_spawnPosition);
 
 
-private _routeNodes = ([_spawnPosition, _positionX] call A3A_fnc_findPath) apply {_x select 0};
+private _routeNodes = ([_spawnPosition, _positionX] call FUNCMAIN(findPath)) apply {_x select 0};
 
 if (_routeNodes isEqualTo []) exitWith {
 	Error_1("Couldn't find path from starting position to %1, aborting and rerolling ordinary supplies mission.",_markerX);
@@ -74,7 +74,7 @@ private _radiusX = 5;
 
 while {true} do {
     _roads = _startNode nearRoads _radiusX;
-    if (_roads isNotEqualTo [] && {_roads findIf {[position _x, _positionX] call A3A_fnc_arePositionsConnected} != -1}) exitWith {};
+    if (_roads isNotEqualTo [] && {_roads findIf {[position _x, _positionX] call FUNCMAIN(arePositionsConnected)} != -1}) exitWith {};
     _radiusX = _radiusX + 5;
 };
 
@@ -139,7 +139,7 @@ _truck setDir _dirVeh;
 _truck setDamage (random [0.3,0.5,0.7]);
 _truck setHit ["wheel_2_1_steering", 0.5];
 _truck setHit ["wheel_1_1_steering", 0.5];
-[_truck, teamPlayer] call A3A_fnc_AIVEHinit;
+[_truck, teamPlayer] call FUNCMAIN(AIVEHinit);
 _vehicles pushBack _truck;
 
 
@@ -160,7 +160,7 @@ if !(_return isEqualType 0) then {
 };
 
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _taskId = "SUPP" + str A3A_taskCount;
 [
 	[teamPlayer,civilian],
@@ -218,9 +218,9 @@ if (dateToNumber date < _dateLimitNum) then {
 			[], //blacklist positions
 			[_startingRoadPosition, _startingRoadPosition] //default position
 		] call BIS_fnc_findSafePos;
-		private _crew = [_groupCrew, selectRandom _crewClasses, _position, [], 0, "NONE"] call A3A_fnc_createUnit;
-		[_crew, 0] call A3A_fnc_equipRebel;	
-		[_crew] call A3A_fnc_NATOinit;
+		private _crew = [_groupCrew, selectRandom _crewClasses, _position, [], 0, "NONE"] call FUNCMAIN(createUnit);
+		[_crew, 0] call FUNCMAIN(equipRebel);	
+		[_crew] call FUNCMAIN(NATOinit);
 
 		_crew setDamage 1;
 		private _dir = [_crew, _truck] call BIS_fnc_dirTo;
@@ -264,9 +264,9 @@ if (dateToNumber date < _dateLimitNum) then {
 	_weapon setDir ([_weapon, _truck] call BIS_fnc_dirTo);
 	_vehicles pushBack _weapon;
 
-	private _gunner = [_groupGunner, _faction get "unitRifle", _positionX, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
-	[_gunner] call A3A_fnc_NATOinit;
-	[_gunner, Rivals] call A3A_fnc_AIVEHinit;
+	private _gunner = [_groupGunner, _faction get "unitRifle", _positionX, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
+	[_gunner] call FUNCMAIN(NATOinit);
+	[_gunner, Rivals] call FUNCMAIN(AIVEHinit);
 	_gunner moveInGunner _weapon;
 	_groups pushBack _groupGunner;
 
@@ -292,20 +292,20 @@ if (dateToNumber date < _dateLimitNum) then {
 		(_faction get "groupsFireteam")
 	};
 
-	private _barricadePatrolGroup = [_barricadePos, Rivals, (selectRandom _patrolPool)] call A3A_fnc_RivalsSpawnGroup;
+	private _barricadePatrolGroup = [_barricadePos, Rivals, (selectRandom _patrolPool)] call FUNCMAIN(RivalsSpawnGroup);
 	(units _barricadePatrolGroup) apply {
-		[_x,""] call A3A_fnc_NATOinit;
+		[_x,""] call FUNCMAIN(NATOinit);
 	};
 
-	[_barricadePatrolGroup, "Patrol_Defend", 0, 200, -1, true, _barricadePos, false] call A3A_fnc_patrolLoop;
+	[_barricadePatrolGroup, "Patrol_Defend", 0, 200, -1, true, _barricadePos, false] call FUNCMAIN(patrolLoop);
 	_groups pushBack _barricadePatrolGroup;
 
-	private _truckPatrolGroup = [_startingRoadPosition, Rivals, (selectRandom _patrolPool)] call A3A_fnc_RivalsSpawnGroup;
+	private _truckPatrolGroup = [_startingRoadPosition, Rivals, (selectRandom _patrolPool)] call FUNCMAIN(RivalsSpawnGroup);
 	(units _truckPatrolGroup) apply {
-		[_x,""] call A3A_fnc_NATOinit;
+		[_x,""] call FUNCMAIN(NATOinit);
 	};
 
-	[_truckPatrolGroup, "Patrol_Area", 50, 150, 250, true, (position _truck), false] call A3A_fnc_patrolLoop;
+	[_truckPatrolGroup, "Patrol_Area", 50, 150, 250, true, (position _truck), false] call FUNCMAIN(patrolLoop);
 
 	_groups pushBack _truckPatrolGroup;
 };
@@ -320,20 +320,20 @@ private _factor = [1, 1.5] select (_isDifficult);
 switch(true) do {
 	case (dateToNumber date > _dateLimitNum): {
 		Info("Failure, time is out.");
-		[_taskId, "SUPP", "FAILED"] call A3A_fnc_taskSetState;
+		[_taskId, "SUPP", "FAILED"] call FUNCMAIN(taskSetState);
 		[5*_factor,-5*_factor,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-		[-10*_factor, theBoss] call A3A_fnc_addScorePlayer;
+		[-10*_factor, theBoss] call FUNCMAIN(addScorePlayer);
 	};
 	case (_foodSacks inArea [_positionX, 50, 50, 0, false, -1] && {isNull attachedTo _foodSacks and isNull ropeAttachedTo _foodSacks }): {
 		Info("Success, box is in the city.");
 		[petros,"hint", format [localize "STR_A3A_Missions_SUPP_Supplies_success", _nameDest], localize "STR_A3A_Missions_SUPP_Supplies_tip_header"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-		[_taskId, "SUPP", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		[_taskId, "SUPP", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		{ 
-			[round (15*_factor),_x] call A3A_fnc_addScorePlayer;
-    		[round (300*_factor),_x] call A3A_fnc_addMoneyPlayer;
+			[round (15*_factor),_x] call FUNCMAIN(addScorePlayer);
+    		[round (300*_factor),_x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
-		[5*_factor,theBoss] call A3A_fnc_addScorePlayer;
-    	[round (100*_factor), theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[5*_factor,theBoss] call FUNCMAIN(addScorePlayer);
+    	[round (100*_factor), theBoss, true] call FUNCMAIN(addMoneyPlayer);
 		[-15*_factor, 15*_factor , _markerX] remoteExec ["A3A_fnc_citySupportChange",2];
 		Debug("aggroEvent | Rebels won a supply mission");
 		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
@@ -345,20 +345,20 @@ switch(true) do {
 	};
 	default {
 		Error("Unknown mission state, aborting.");
-		[_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
+		[_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
 	};
 };
 
 sleep 30;
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 deleteVehicle _others;
 
 deleteVehicle _foodSacks;
 private _emptybox = "Land_Pallet_F" createVehicle (getPos _foodSacks);
 [_emptybox, true] remoteExec[QFUNCMAIN(despawnQueueEntity), 2];
 
-[_taskId, "SUPP", 900] spawn A3A_fnc_taskDelete;
+[_taskId, "SUPP", 900] spawn FUNCMAIN(taskDelete);
 
 Info("Salvage ambushed truck cleanup complete.");

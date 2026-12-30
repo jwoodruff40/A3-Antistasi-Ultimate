@@ -16,7 +16,7 @@ Returns:
     <OBJECT> Admin unit if online/Local Host or objNull if no admin.
 
 Examples:
-    [] call A3A_fnc_getAdmin;
+    [] call FUNCMAIN(getAdmin);
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community

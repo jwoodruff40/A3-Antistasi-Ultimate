@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [player, "30Rnd_65x39_caseless_mag"] call A3A_fnc_useMagazineItem;
+    [player, "30Rnd_65x39_caseless_mag"] call FUNCMAIN(useMagazineItem);
     (end example)
 
 Returns:

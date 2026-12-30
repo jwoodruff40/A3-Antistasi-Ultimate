@@ -15,9 +15,9 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent1"] call A3A_fnc_triggerRemoteEvent;
-    ["MyEvent1", "Hello, world"] call A3A_fnc_triggerRemoteEvent;
-    ["MyEvent1", [0, 42, 1337]] call A3A_fnc_triggerRemoteEvent;
+    ["MyEvent1"] call FUNCMAIN(triggerRemoteEvent);
+    ["MyEvent1", "Hello, world"] call FUNCMAIN(triggerRemoteEvent);
+    ["MyEvent1", [0, 42, 1337]] call FUNCMAIN(triggerRemoteEvent);
     (end example)
 
 Returns:

@@ -25,7 +25,7 @@ private _prestigeBLUFOR = nil;
 _popFIA = round _popFIA;
 _popAAF = round _popAAF;
 
-[localize "STR_A3A_cityinfo_header", format [localize "STR_A3A_cityinfo_general_info",_pop, _popFIA, _popAAF, _popCSAT,FactionGet(occ,"name"),FactionGet(reb,"name"),getText (configFile >> "CfgWorlds" >> worldName >> "description")]] call A3A_fnc_customHint;
+[localize "STR_A3A_cityinfo_header", format [localize "STR_A3A_cityinfo_general_info",_pop, _popFIA, _popAAF, _popCSAT,FactionGet(occ,"name"),FactionGet(reb,"name"),getText (configFile >> "CfgWorlds" >> worldName >> "description")]] call FUNCMAIN(customHint);
 
 if (!visibleMap) then {openMap true};
 
@@ -67,7 +67,7 @@ while {visibleMap} do {
         private _faction = Faction(_side);
 		private _nameFaction = _faction get "name";
 		if (_siteX == "Synd_HQ") then {
-			_textX = format ["%2 HQ%1",[_siteX] call A3A_fnc_garrisonInfo,FactionGet(reb,"name")];
+			_textX = format ["%2 HQ%1",[_siteX] call FUNCMAIN(garrisonInfo),FactionGet(reb,"name")];
 		};
 		if (_siteX in citiesX) then {
 			_dataX = A3A_townData get _siteX;
@@ -75,7 +75,7 @@ while {visibleMap} do {
 			_numCiv = _dataX select 0;
 			_prestigeOPFOR = round (_dataX select 2);
 			_prestigeBLUFOR = round (_dataX select 3);
-			_power = [_siteX] call A3A_fnc_getSideRadioTowerInfluence;
+			_power = [_siteX] call FUNCMAIN(getSideRadioTowerInfluence);
 			_textX = format [localize "STR_A3A_cityinfo_text_1",_siteX,_numCiv,_prestigeOPFOR,_prestigeBLUFOR,"%",FactionGet(occ,"name"),FactionGet(reb,"name")];
 			private _positionX = getMarkerPos _siteX;
 			private _result = switch (_power) do {
@@ -87,18 +87,18 @@ while {visibleMap} do {
 
 			_textX = format [localize "STR_A3A_cityinfo_influence",_textX,_result];
 			if (_siteX in destroyedSites) then {_textX = format [localize "STR_A3A_cityinfo_destroyed",_textX]};
-			if (sidesX getVariable [_siteX,sideUnknown] == teamPlayer) then {_textX = format ["%1<br/>%2",_textX,[_siteX] call A3A_fnc_garrisonInfo]};
+			if (sidesX getVariable [_siteX,sideUnknown] == teamPlayer) then {_textX = format ["%1<br/>%2",_textX,[_siteX] call FUNCMAIN(garrisonInfo)]};
 		};
 		if (_siteX in airportsX) then {
 			if (not(sidesX getVariable [_siteX,sideUnknown] == teamPlayer)) then {
 				_textX = format [localize "STR_A3A_cityinfo_airport",_nameFaction];
-				_busy = [_siteX,true] call A3A_fnc_airportCanAttack;
+				_busy = [_siteX,true] call FUNCMAIN(airportCanAttack);
 				if (_busy) then {_textX = format [localize "STR_A3A_cityinfo_status_idle",_textX]} else {_textX = format [localize "STR_A3A_cityinfo_status_busy",_textX]};
 
 				_textX = [_siteX, _textX, [40, 20]] call _measureGarrison;
 			}
 			else {
-				_textX = format [localize "STR_A3A_cityinfo_airport_rebel",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+				_textX = format [localize "STR_A3A_cityinfo_airport_rebel",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 			};
 		};
 		if (_siteX in resourcesX) then {
@@ -107,7 +107,7 @@ while {visibleMap} do {
 				_textX = [_siteX, _textX, [30, 10]] call _measureGarrison;
 			}
 			else {
-				_textX = format [localize "STR_A3A_cityinfo_resources_rebel",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+				_textX = format [localize "STR_A3A_cityinfo_resources_rebel",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 			};
 			if (_siteX in destroyedSites) then {_textX = format [localize "STR_A3A_cityinfo_destroyed",_textX]};
 		};
@@ -117,19 +117,19 @@ while {visibleMap} do {
 				_textX = [_siteX, _textX, [16, 8]] call _measureGarrison;
 			}
 			else {
-				_textX = format [localize "STR_A3A_cityinfo_factory_rebel",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+				_textX = format [localize "STR_A3A_cityinfo_factory_rebel",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 			};
 			if (_siteX in destroyedSites) then {_textX = format [localize "STR_A3A_cityinfo_destroyed",_textX]};
 		};
 		if (_siteX in outposts) then {
 			if (not(sidesX getVariable [_siteX,sideUnknown] == teamPlayer)) then {
 				_textX = format [localize "STR_A3A_cityinfo_outpost",_nameFaction];
-				_busy = [_siteX,true] call A3A_fnc_airportCanAttack;
+				_busy = [_siteX,true] call FUNCMAIN(airportCanAttack);
 				if (_busy) then {_textX = format [localize "STR_A3A_cityinfo_status_idle",_textX]} else {_textX = format [localize "STR_A3A_cityinfo_status_busy",_textX]};
 				_textX = [_siteX, _textX, [16, 8]] call _measureGarrison;
 			}
 			else {
-				_textX = format [localize "STR_A3A_cityinfo_outpost_rebel",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+				_textX = format [localize "STR_A3A_cityinfo_outpost_rebel",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 			};
 		};
 		if (_siteX in seaports) then {
@@ -139,41 +139,41 @@ while {visibleMap} do {
 				_textX = [_siteX, _textX, [20, 8]] call _measureGarrison;
 			}
 			else {
-				_textX = format [localize "STR_A3A_cityinfo_seaport_rebel",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+				_textX = format [localize "STR_A3A_cityinfo_seaport_rebel",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 			};
 		};
 		if (_siteX in milbases) then {
 			if (not(sidesX getVariable [_siteX,sideUnknown] == teamPlayer)) then {
 				_textX = format [localize "STR_A3A_cityinfo_milbase",_nameFaction];
-				_busy = [_siteX,true] call A3A_fnc_airportCanAttack;
+				_busy = [_siteX,true] call FUNCMAIN(airportCanAttack);
 				if (_busy) then {_textX = format [localize "STR_A3A_cityinfo_status_idle",_textX]} else {_textX = format [localize "STR_A3A_cityinfo_status_busy",_textX]};
 				_textX = [_siteX, _textX, [40, 20]] call _measureGarrison;
 			}
 			else {
-				_textX = format [localize "STR_A3A_cityinfo_milbase_rebel",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+				_textX = format [localize "STR_A3A_cityinfo_milbase_rebel",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 			};
 		};
 		if (_siteX in watchpostsFIA) then {
 			_textX = format [localize "STR_A3A_cityinfo_watchpost",_nameFaction];
 		};
 		if (_siteX in roadblocksFIA) then {
-			_textX = format [localize "STR_A3A_cityinfo_roadblock",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+			_textX = format [localize "STR_A3A_cityinfo_roadblock",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 		};
 		if (_siteX in aapostsFIA) then {
-			_textX = format [localize "STR_A3A_cityinfo_aaempl",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+			_textX = format [localize "STR_A3A_cityinfo_aaempl",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 		};
 		if (_siteX in atpostsFIA) then {
-			_textX = format [localize "STR_A3A_cityinfo_atempl",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+			_textX = format [localize "STR_A3A_cityinfo_atempl",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 		};
 		if (_siteX in hmgpostsFIA) then {
-			_textX = format [localize "STR_A3A_cityinfo_hmgempl",[_siteX] call A3A_fnc_garrisonInfo,_nameFaction];
+			_textX = format [localize "STR_A3A_cityinfo_hmgempl",[_siteX] call FUNCMAIN(garrisonInfo),_nameFaction];
 		};
 		if (hideEnemyMarkers) then {
 			if (_siteX in markersImmune || {(sidesX getVariable [_siteX,sideUnknown]) == teamPlayer}) then {
-				[localize "STR_A3A_cityinfo_header", _textX] call A3A_fnc_customHint;
+				[localize "STR_A3A_cityinfo_header", _textX] call FUNCMAIN(customHint);
 			};
 		} else {
-			[localize "STR_A3A_cityinfo_header", _textX] call A3A_fnc_customHint;
+			[localize "STR_A3A_cityinfo_header", _textX] call FUNCMAIN(customHint);
 		};
 	};
 	positionTel = [];

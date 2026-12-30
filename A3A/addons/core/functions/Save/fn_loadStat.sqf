@@ -11,7 +11,7 @@ Public: yes
 Dependencies:
 
 Example:
-    [_varName,_varValue] call A3A_fnc_loadStat;
+    [_varName,_varValue] call FUNCMAIN(loadStat);
 */
 
 params ["_varName", "_varValue"];
@@ -221,7 +221,7 @@ switch (_varName) do {
             garrison setVariable [format ["%1_garrison", (_x select 0)], +(_x select 1), true];
             garrison setVariable [format ["%1_requested", (_x select 0)], +(_x select 2), true];
             garrison setVariable [format ["%1_over", (_x select 0)], +(_x select 3), true];
-            [(_x select 0)] call A3A_fnc_updateReinfState;
+            [(_x select 0)] call FUNCMAIN(updateReinfState);
         } forEach _varvalue;
     };
 
@@ -231,7 +231,7 @@ switch (_varName) do {
             private _posAnt = _varvalue select _i;
             private _mrk = [mrkAntennas, _posAnt] call BIS_fnc_nearestPosition;
             private _antenna = [antennas,_mrk] call BIS_fnc_nearestPosition;
-            {if (([antennas,_x] call BIS_fnc_nearestPosition) == _antenna) then {[_x,false] spawn A3A_fnc_blackout}} forEach citiesX;
+            {if (([antennas,_x] call BIS_fnc_nearestPosition) == _antenna) then {[_x,false] spawn FUNCMAIN(blackout)}} forEach citiesX;
             antennas = antennas - [_antenna];
             antennasDead pushBack _antenna;
             _antenna removeAllEventHandlers "Killed";
@@ -319,7 +319,7 @@ switch (_varName) do {
             { _x hideObjectGlobal true } forEach (nearestTerrainObjects [position petros,["tree","bush"],70]);
         };
         if (count _varValue == 3) then {
-            [] spawn A3A_fnc_buildHQ;
+            [] spawn FUNCMAIN(buildHQ);
         } else {
             boxX setDir ((_varValue select 1) select 0);
             boxX setPos ((_varValue select 1) select 1);
@@ -329,7 +329,7 @@ switch (_varName) do {
             vehicleBox setDir ((_varValue select 4) select 0);
             vehicleBox setPos ((_varValue select 4) select 1);
         };
-        {_x setPos _posHQ} forEach ((call A3A_fnc_playableUnits) select {side _x == teamPlayer});
+        {_x setPos _posHQ} forEach ((call FUNCMAIN(playableUnits)) select {side _x == teamPlayer});
     };
 
     case 'staticsX': {
@@ -367,10 +367,10 @@ switch (_varName) do {
                 _veh setPosWorld _posVeh;
                 _veh setVectorDirAndUp [_xVectorDir,_xVectorUp];
             };
-            [_veh, teamPlayer] call A3A_fnc_AIVEHinit;                  // Calls initObject instead if it's a buyable item
+            [_veh, teamPlayer] call FUNCMAIN(AIVEHinit);                  // Calls initObject instead if it's a buyable item
 
             if !(isNil "_objectSaveData") then {
-                [_veh, _objectSaveData] call A3A_fnc_applyObjectSaveData;
+                [_veh, _objectSaveData] call FUNCMAIN(applyObjectSaveData);
             };
 
             // TODO: Check whether various buyable items turn up as "Building"
@@ -419,19 +419,19 @@ switch (_varName) do {
                     //Should be done after all the other init is completed if we really want it
                     // case "rebelAttack": {
                     //     if(attackCountdownInvaders > attackCountdownOccupants) then {
-                    //         [Invaders] spawn A3A_fnc_rebelAttack;
+                    //         [Invaders] spawn FUNCMAIN(rebelAttack);
                     //     } else {
-                    //         [Occupants] spawn A3A_fnc_rebelAttack;
+                    //         [Occupants] spawn FUNCMAIN(rebelAttack);
                     //     };
                     // };
                     // case "DEF_HQ": {
-                    //     [] spawn A3A_fnc_attackHQ;
+                    //     [] spawn FUNCMAIN(attackHQ);
                     // };
                     case "TRADER": {
                         [] remoteExec ["SCRT_fnc_trader_prepareTraderQuest", 2];
                     };
                     // default {
-                    //     [_x,clientOwner,true] call A3A_fnc_missionRequest;
+                    //     [_x,clientOwner,true] call FUNCMAIN(missionRequest);
                     // };
                 };   
             } forEach _varValue;
@@ -455,7 +455,7 @@ switch (_varName) do {
 
     case 'testingTimerIsActive': {
         if(_varValue) then {
-            [] spawn A3A_fnc_startTestingTimer;
+            [] spawn FUNCMAIN(startTestingTimer);
         };
         testingTimerIsActive = _varValue;
     };

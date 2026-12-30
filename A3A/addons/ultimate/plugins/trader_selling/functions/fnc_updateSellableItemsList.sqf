@@ -48,7 +48,7 @@ if (_quitIfListEmpty && { _items isEqualTo [] }) exitWith {
     [
         localize LSTRING(AdvSell_DisplayNameShort),
         localize LSTRING(AdvSell_NothingToSell)
-    ] call A3A_fnc_customHint;
+    ] call FUNCMAIN(customHint);
     playSound "A3AP_UiFailure";
     closeDialog 0;
 };

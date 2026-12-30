@@ -16,7 +16,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [] call A3A_fnc_loadNavGrid;
+    [] call FUNCMAIN(loadNavGrid);
 */
 #include "..\..\script_component.hpp"
 
@@ -66,7 +66,7 @@ A3A_navCellHM = createHashMap;
         if (_li isNotEqualTo []) then { _position = (_li#0#0) };
     };
 */
-    _index call A3A_fnc_addToNavCells;
+    _index call FUNCMAIN(addToNavCells);
 } forEach navGrid;
 
 roadDataDone = true;

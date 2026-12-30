@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [_object] call A3A_fnc_makeObjectLocal;
+    [_object] call FUNCMAIN(makeObjectLocal);
     (end example)
 
 Returns:

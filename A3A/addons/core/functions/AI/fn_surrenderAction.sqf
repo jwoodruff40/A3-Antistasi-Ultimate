@@ -79,7 +79,7 @@ for "_i" from 0 to 2 do {
 private _backpack = backpack _unit;
 if (_backpack != "") then {
 	// because backpacks are often subclasses containing items
-	_backpack = _backpack call A3A_fnc_basicBackpack;
+	_backpack = _backpack call FUNCMAIN(basicBackpack);
 	_boxX addBackpackCargoGlobal [_backpack, 1];
 };
 _unit setUnitLoadout [ [], [], [], [uniform _unit, []], [], [], "", "", [], ["","","","","",""] ];
@@ -111,7 +111,7 @@ private _handlerDamage = _unit addEventHandler ["HandleDamage", {
 	params ["_unit","_part","_damage"];
 	if (_damage < 0.2) exitWith {};
 	[_unit, "remove"] remoteExec ["A3A_fnc_flagaction", [teamPlayer, civilian], _unit];
-	[_unit, side group _unit] spawn A3A_fnc_fleeToSide;
+	[_unit, side group _unit] spawn FUNCMAIN(fleeToSide);
 	_unit removeEventHandler ["HandleDamage", _thisEventHandler];
 	nil;
 }];

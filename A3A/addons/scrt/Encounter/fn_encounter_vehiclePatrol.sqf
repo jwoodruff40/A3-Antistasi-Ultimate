@@ -13,7 +13,7 @@ if (isNil "_player") exitWith {
 
 private _originPosition = position _player;
 
-private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call A3A_fnc_isFrontlineNoFIA && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
+private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call FUNCMAIN(isFrontlineNoFIA) && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
 
 if (_frontLine isNotEqualTo []) exitWith {
     Error("Position is near frontline, need to select appropriate event.");
@@ -63,20 +63,20 @@ if (_vehicleClass == "") exitWith {
     [VEH_PATROL] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
 };
 
-private _patrolVehicle1Data = [_roadPosition, _dirveh, _vehicleClass, _side] call A3A_fnc_spawnVehicle;
+private _patrolVehicle1Data = [_roadPosition, _dirveh, _vehicleClass, _side] call FUNCMAIN(spawnVehicle);
 private _patrolVehicle1 = _patrolVehicle1Data select 0;
 _patrolVehicle1 limitSpeed 50;
-[_patrolVehicle1, _side] call A3A_fnc_AIVEHinit;
+[_patrolVehicle1, _side] call FUNCMAIN(AIVEHinit);
 
 private _patrolVehicle1Crew = _patrolVehicle1Data select 1;
-{[_x] call A3A_fnc_NATOinit} forEach _patrolVehicle1Crew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _patrolVehicle1Crew;
 private _patrolGroup1 = _patrolVehicle1Data select 2;
 
 _groups pushBack _patrolGroup1;
 _vehicles pushBack _patrolVehicle1;
 
-private _typeCargoGroup = [_vehicleClass, _side] call A3A_fnc_cargoSeats;
-private _cargoGroup = [_roadPosition, _side, _typeCargoGroup, true,false] call A3A_fnc_spawnGroup;
+private _typeCargoGroup = [_vehicleClass, _side] call FUNCMAIN(cargoSeats);
+private _cargoGroup = [_roadPosition, _side, _typeCargoGroup, true,false] call FUNCMAIN(spawnGroup);
 
 {
     _x assignAsCargo _patrolVehicle1;
@@ -125,8 +125,8 @@ waitUntil {
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D (position _patrolVehicle1) < distanceSPWN} == -1
 }}};
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

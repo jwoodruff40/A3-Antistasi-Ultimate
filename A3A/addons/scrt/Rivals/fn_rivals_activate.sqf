@@ -27,7 +27,7 @@ publicVariable "areRivalsDiscovered";
 
 //initial handicap so players won't be immediately at max rivals activity (ahem, "inactivity")
 [85, (100/baseRivalsDecay), true] call SCRT_fnc_rivals_reduceActivity;
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 
 Info_1("Setting up %1 hideout and cell locations in non-friendly cities and controls...",A3A_faction_riv get "name");
 
@@ -37,7 +37,7 @@ private _locations = [];
 
 private _radius = (sqrt 2 / 2 * worldSize) / (3 + 2);
 
-private _frontLineCities = citiesX select {([_x] call A3A_fnc_isFrontline && {sidesX getVariable [_x,sideUnknown] != teamPlayer})}; ///look here on how fn_frontline works
+private _frontLineCities = citiesX select {([_x] call FUNCMAIN(isFrontline) && {sidesX getVariable [_x,sideUnknown] != teamPlayer})}; ///look here on how fn_frontline works
 private _cities = (citiesX select {!(_x in _frontLineCities) && {sidesX getVariable [_x,sideUnknown] != teamPlayer}}) call BIS_fnc_arrayShuffle;
 private _controls = (controlsX select {
     private _control = _x;

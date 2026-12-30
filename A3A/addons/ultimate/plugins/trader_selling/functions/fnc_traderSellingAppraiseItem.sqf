@@ -39,7 +39,7 @@ Example:
         private _basePrice = 100;
 
         _basePrice + _answer;
-    }, ["Hello, world.", 42, 1337]] call A3A_fnc_traderSellingAppraiseItem;
+    }, ["Hello, world.", 42, 1337]] call FUNCMAIN(traderSellingAppraiseItem);
     (end example)
 
 Returns:

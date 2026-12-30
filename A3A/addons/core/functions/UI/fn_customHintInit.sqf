@@ -18,7 +18,7 @@ Returns:
     <BOOLEAN> true if successful; false if already initialised/server/HC; nil if it has crashed.
 
 Examples:
-    [] call A3A_fnc_customHintInit;
+    [] call FUNCMAIN(customHintInit);
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -39,7 +39,7 @@ A3A_customHint_hexChars = ["0","1","2","3","4","5","6","7","8","9","A","B","C","
 addMissionEventHandler ["EachFrame", {
     if (A3A_customHint_RenderFrameCount >= 15) then {  // Render loop does not need to run every frame. 4Hz should be enough.
         A3A_customHint_RenderFrameCount = 1;
-        [] call A3A_fnc_customHintRender;
+        [] call FUNCMAIN(customHintRender);
     } else {
         A3A_customHint_RenderFrameCount = A3A_customHint_RenderFrameCount + 1;
     };

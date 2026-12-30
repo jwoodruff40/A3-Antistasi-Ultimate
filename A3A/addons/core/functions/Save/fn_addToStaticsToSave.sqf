@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [cursorTarget] call A3A_fnc_addToStaticsToSave;
+    [cursorTarget] call FUNCMAIN(addToStaticsToSave);
     (end example)
 
 Returns:

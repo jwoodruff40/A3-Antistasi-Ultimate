@@ -21,11 +21,11 @@ if(_maxUnitSend < 3 && {!_bypass}) exitWith
 private _unitsSend = [];
 
 //Hard copy, need to work on this
-private _reinf = +([_target] call A3A_fnc_getRequested);
+private _reinf = +([_target] call FUNCMAIN(getRequested));
 private _side = sidesX getVariable [_base, sideUnknown];
 private _faction = Faction(_side);
 
-private _maxRequested = [_reinf, false] call A3A_fnc_countGarrison;
+private _maxRequested = [_reinf, false] call FUNCMAIN(countGarrison);
 private _maxVehiclesNeeded = _maxRequested select 0;
 private _maxCargoSpaceNeeded = _maxRequested select 2;
 private _currentUnitCount = 0;
@@ -137,7 +137,7 @@ while {_currentUnitCount < (_maxUnitSend - 2) && {_maxCargoSpaceNeeded+_maxVehic
     {
         //Assigning crew
         private _crewMember = _faction get "unitCrew";
-        private _crew = [_currentSelected, _crewMember] call A3A_fnc_getVehicleCrew;
+        private _crew = [_currentSelected, _crewMember] call FUNCMAIN(getVehicleCrew);
         _currentUnitCount = _currentUnitCount + 1 + _crewSeats;
 
         //Assigning cargo

@@ -95,8 +95,8 @@ switch (_mode) do
         if ((cbChecked _newGameCtrl and !cbChecked _copyGameCtrl) or !_sameMap) then { _factions = [[], [], []] };
         if (_factions isNotEqualTo (_display getVariable "savedFactions")) then {
             _display setVariable ["savedFactions", _factions];
-            ["fillFactions"] call A3A_fnc_setupFactionsTab;
-            ["fillContent"] call A3A_fnc_setupFactionsTab;
+            ["fillFactions"] call FUNCMAIN(setupFactionsTab);
+            ["fillContent"] call FUNCMAIN(setupFactionsTab);
         };
 
         // If it's not a new game or load params or copy game is checked, load params
@@ -105,16 +105,16 @@ switch (_mode) do
         if ((_sameMap and !cbChecked _newGameCtrl) or cbChecked _copyGameCtrl or cbChecked _oldParamsCtrl) then {
             if (count _params > 0 and _params isNotEqualTo (_display getVariable "savedParams")) then { 
                 _display setVariable ["savedParams", _params];
-                ["fillParams"] call A3A_fnc_setupParamsTab;
+                ["fillParams"] call FUNCMAIN(setupParamsTab);
             };
         } else {
             if (cbChecked _newGameCtrl && {!(_display getVariable ["paramsChangedSinceReset", false])}) then { 
                 _display setVariable ["savedParams", createHashMap];
-                ["fillParams"] call A3A_fnc_setupParamsTab;
+                ["fillParams"] call FUNCMAIN(setupParamsTab);
             };
         };
-        // ["clearLBSelection", [[_display displayCtrl A3A_IDC_SETUP_PARAMSPRESETS_SIZE, _display displayCtrl A3A_IDC_SETUP_PARAMSPRESETS_DIFF, _display displayCtrl A3A_IDC_SETUP_PARAMSPRESETS_CSTM]]] call A3A_fnc_setupParamsTab;
-        // ["fillParams"] call A3A_fnc_setupParamsTab;
+        // ["clearLBSelection", [[_display displayCtrl A3A_IDC_SETUP_PARAMSPRESETS_SIZE, _display displayCtrl A3A_IDC_SETUP_PARAMSPRESETS_DIFF, _display displayCtrl A3A_IDC_SETUP_PARAMSPRESETS_CSTM]]] call FUNCMAIN(setupParamsTab);
+        // ["fillParams"] call FUNCMAIN(setupParamsTab);
     };
 
     case ("setSaveData"):
@@ -137,7 +137,7 @@ switch (_mode) do
             if (_varname == "name") then { _listboxCtrl setVariable ["nameCtrls", _ctrls] };
         } forEach _saveBoxColumns;
 
-        ["selectSave", [-1]] call A3A_fnc_setupLoadgameTab;
+        ["selectSave", [-1]] call FUNCMAIN(setupLoadgameTab);
     };
 
     case ("saveListClick"):
@@ -148,8 +148,8 @@ switch (_mode) do
         private _rowIndex = floor (_mpos#1 / (4*GRID_H));
         if (_rowIndex >= count A3A_setup_saveData) exitWith {};                      // ignore clicks below saves
         if (_rowIndex == _listboxCtrl getVariable "rowIndex") exitWith {};          // ignore if already selected
-        ["selectSave", [_rowIndex]] call A3A_fnc_setupLoadgameTab;
-        ["enableParamsTab"] call A3A_fnc_setupDialog;
+        ["selectSave", [_rowIndex]] call FUNCMAIN(setupLoadgameTab);
+        ["enableParamsTab"] call FUNCMAIN(setupDialog);
     };
 
     case ("saveListDoubleClick"):
@@ -168,7 +168,7 @@ switch (_mode) do
         };
         if ((worldName != _saveData get "map")) exitWith {};
 
-        ["startGame"] call A3A_fnc_setupLoadgameTab;
+        ["startGame"] call FUNCMAIN(setupLoadgameTab);
     };
 
     case ("selectSave"):
@@ -182,8 +182,8 @@ switch (_mode) do
         _selectBar ctrlCommit 0;
 
         _listBoxCtrl setVariable ["rowIndex", _rowIndex];
-        ["updateSaveInfoText"] call A3A_fnc_setupLoadgameTab;
-        ["update"] call A3A_fnc_setupLoadgameTab;
+        ["updateSaveInfoText"] call FUNCMAIN(setupLoadgameTab);
+        ["update"] call FUNCMAIN(setupLoadgameTab);
     };
 
     case ("startGame"):
@@ -216,8 +216,8 @@ switch (_mode) do
         _saveData set ["useNewNamespace", cbChecked _newSaveCtrl];
 
         // Factions tab: [factions, addonvics, DLC]
-        private _factions = ["getFactions"] call A3A_fnc_setupFactionsTab;
-        private _contentData = ["getContent"] call A3A_fnc_setupFactionsTab;
+        private _factions = ["getFactions"] call FUNCMAIN(setupFactionsTab);
+        private _contentData = ["getContent"] call FUNCMAIN(setupFactionsTab);
         _saveData set ["factions", _factions];
         _saveData set ["addonVics", _contentData#0];
         _saveData set ["DLC", _contentData#1];
@@ -234,7 +234,7 @@ switch (_mode) do
         _confirmText = _confirmText + endl + format [localize "STR_antistasi_dialogs_setup_confirm_factions", _factionNames#0, _factionNames#1, _factionNames#2, _factionNames#3, _factionNames#4];
 
         // Params tab: Array of [name, value]
-        private _savedParams = ["getParams"] call A3A_fnc_setupParamsTab;
+        private _savedParams = ["getParams"] call FUNCMAIN(setupParamsTab);
         _saveData set["params", _savedParams];
 
         // Set data & function for confirmation, then open confirmation box
@@ -249,7 +249,7 @@ switch (_mode) do
         // Send the start request to the server and close dialog
 
         (_display getVariable "newSaveData") remoteExec ["A3A_fnc_startGame", 2];
-        ["serverClose"] call A3A_fnc_setupDialog;          // make sure the confirm dialog is closed first
+        ["serverClose"] call FUNCMAIN(setupDialog);          // make sure the confirm dialog is closed first
     };
 
     case ("updateSaveInfoText"):
@@ -265,24 +265,24 @@ switch (_mode) do
 
     case ("newGameCheck"):
     {
-        ["updateSaveInfoText"] call A3A_fnc_setupLoadGameTab;
-        ["update"] call A3A_fnc_setupLoadgameTab;
-        ["enableParamsTab"] call A3A_fnc_setupDialog;
+        ["updateSaveInfoText"] call FUNCMAIN(setupLoadGameTab);
+        ["update"] call FUNCMAIN(setupLoadgameTab);
+        ["enableParamsTab"] call FUNCMAIN(setupDialog);
     };
 
     case ("copyGameCheck"):
     {
         // exitWith so that we don't infinite loop
-        if (cbChecked _copyGameCtrl && cbChecked _oldParamsCtrl) exitWith { _oldParamsCtrl cbSetChecked false; ["updateSaveInfoText"] call A3A_fnc_setupLoadGameTab };
-        ["updateSaveInfoText"] call A3A_fnc_setupLoadGameTab;
-        ["update"] call A3A_fnc_setupLoadgameTab;
+        if (cbChecked _copyGameCtrl && cbChecked _oldParamsCtrl) exitWith { _oldParamsCtrl cbSetChecked false; ["updateSaveInfoText"] call FUNCMAIN(setupLoadGameTab) };
+        ["updateSaveInfoText"] call FUNCMAIN(setupLoadGameTab);
+        ["update"] call FUNCMAIN(setupLoadgameTab);
     };
 
     case ("oldParamsCheck"):
     {
-        if (cbChecked _copyGameCtrl && cbChecked _oldParamsCtrl) exitWith { _copyGameCtrl cbSetChecked false;  ["updateSaveInfoText"] call A3A_fnc_setupLoadGameTab };
-        ["updateSaveInfoText"] call A3A_fnc_setupLoadGameTab;
-        ["update"] call A3A_fnc_setupLoadgameTab;
+        if (cbChecked _copyGameCtrl && cbChecked _oldParamsCtrl) exitWith { _copyGameCtrl cbSetChecked false;  ["updateSaveInfoText"] call FUNCMAIN(setupLoadGameTab) };
+        ["updateSaveInfoText"] call FUNCMAIN(setupLoadGameTab);
+        ["update"] call FUNCMAIN(setupLoadgameTab);
     };
 
     case ("oldNamespaceCheck"):
@@ -317,7 +317,7 @@ switch (_mode) do
         private _saveData = A3A_setup_saveData select _index;
         [_saveData get "serverID", _saveData get "gameID", _saveData get "map"] remoteExecCall ["A3A_fnc_deleteSave", 2];
         A3A_setup_saveData deleteAt _index;
-        ["setSaveData"] call A3A_fnc_setupLoadgameTab;
+        ["setSaveData"] call FUNCMAIN(setupLoadgameTab);
     };
 
     case ("renameGame"):

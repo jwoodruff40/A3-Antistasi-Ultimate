@@ -19,7 +19,7 @@
         Unscheduled
     
     Usage:
-        [_unit, _caller] call A3A_fnc_dialogCivFinished;
+        [_unit, _caller] call FUNCMAIN(dialogCivFinished);
     
     Return:
         true (success) false (failure)
@@ -47,7 +47,7 @@ if (_unit getVariable ["A3U_civDialogHasSpoken", false]) exitWith {
 
 private _city = [citiesX, _unit] call BIS_fnc_nearestPosition; 
 private _citySide = sidesX getVariable [_city, sideUnknown];
-private _possibleMarkers = [citiesX, _unit, true] call A3A_fnc_findIfNearAndHostile;
+private _possibleMarkers = [citiesX, _unit, true] call FUNCMAIN(findIfNearAndHostile);
 
 private _isDialogSuccessful = ((captive _caller || _citySide isEqualTo teamPlayer) && (4 >= random 10) && (_possibleMarkers isNotEqualTo []));
 
@@ -120,7 +120,7 @@ if (_isDialogSuccessful) exitWith {
             };
         };
     } else {
-        private _intel = ["Civilian", Occupants] call A3A_fnc_selectIntel;
+        private _intel = ["Civilian", Occupants] call FUNCMAIN(selectIntel);
         private _intelMessage = "";
 
         switch (_intel) do 

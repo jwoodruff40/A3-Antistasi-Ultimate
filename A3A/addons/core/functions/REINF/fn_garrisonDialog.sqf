@@ -13,7 +13,7 @@ private ["_garrison","_costs","_hr","_size"];
 // _positionX = getMarkerPos _nearX;
 
 // if (getMarkerPos _nearX distance _positionTel > 40) exitWith {
-// 	["Garrison", "You must click near a marked zone."] call A3A_fnc_customHint;
+// 	["Garrison", "You must click near a marked zone."] call FUNCMAIN(customHint);
 // #ifdef UseDoomGUI
 // 	ERROR("Disabled due to UseDoomGUI Switch.")
 // #else
@@ -22,15 +22,15 @@ private ["_garrison","_costs","_hr","_size"];
 // };
 
 // if (not(sidesX getVariable [_nearX,sideUnknown] == teamPlayer)) exitWith {
-// 	["Garrison", format ["That zone does not belong to %1.",FactionGet(reb,"name")]] call A3A_fnc_customHint;
+// 	["Garrison", format ["That zone does not belong to %1.",FactionGet(reb,"name")]] call FUNCMAIN(customHint);
 // #ifdef UseDoomGUI
 // 	ERROR("Disabled due to UseDoomGUI Switch.")
 // #else
 // 	_nul=CreateDialog "build_menu";
 // #endif
 // };
-// if ([_positionX] call A3A_fnc_enemyNearCheck) exitWith {
-// 	["Garrison", "You cannot manage this garrison while there are enemies nearby."] call A3A_fnc_customHint;
+// if ([_positionX] call FUNCMAIN(enemyNearCheck)) exitWith {
+// 	["Garrison", "You cannot manage this garrison while there are enemies nearby."] call FUNCMAIN(customHint);
 // #ifdef UseDoomGUI
 // 	ERROR("Disabled due to UseDoomGUI Switch.")
 // #else
@@ -39,7 +39,7 @@ private ["_garrison","_costs","_hr","_size"];
 // };
 
 // if (_nearX in forcedSpawn) exitWith {
-// 	["Garrison", "You cannot manage this garrison when there's a major attack incoming."] call A3A_fnc_customHint;
+// 	["Garrison", "You cannot manage this garrison when there's a major attack incoming."] call FUNCMAIN(customHint);
 // #ifdef UseDoomGUI
 // 	ERROR("Disabled due to UseDoomGUI Switch.")
 // #else
@@ -83,7 +83,7 @@ if (_typeX == "rem") then {
 			_costs = round (_costs * 0.75);
 		};
 		case (_roadblockFIA): {
-			_costs = [(A3A_faction_reb get "vehiclesLightArmed") # 0] call A3A_fnc_vehiclePrice; //car with mg
+			_costs = [(A3A_faction_reb get "vehiclesLightArmed") # 0] call FUNCMAIN(vehiclePrice); //car with mg
 			_hr = 1; //static gunner
 			{
 				_costs = _costs + (server getVariable [_x,0]);
@@ -92,7 +92,7 @@ if (_typeX == "rem") then {
 			_costs = round (_costs * 0.75);
 		};
 		case (_aapostFIA): {
-			_costs = [(A3A_faction_reb get "staticAA") # 0] call A3A_fnc_vehiclePrice; //AA
+			_costs = [(A3A_faction_reb get "staticAA") # 0] call FUNCMAIN(vehiclePrice); //AA
 			_hr = 1; //static gunner
 			{
 				_costs = _costs + (server getVariable [_x,0]);
@@ -101,7 +101,7 @@ if (_typeX == "rem") then {
 			_costs = round (_costs * 0.75);
 		};
 		case (_atpostFIA): {
-			_costs = [(A3A_faction_reb get "staticAT") # 0] call A3A_fnc_vehiclePrice; //AT
+			_costs = [(A3A_faction_reb get "staticAT") # 0] call FUNCMAIN(vehiclePrice); //AT
 			_hr = 1; //static gunner
 			{
 				_costs = _costs + (server getVariable [_x,0]);
@@ -110,7 +110,7 @@ if (_typeX == "rem") then {
 			_costs = round (_costs * 0.75);
 		};
 		case (_hmgpostFIA): {
-			_costs = [(A3A_faction_reb get "staticMGs") # 0] call A3A_fnc_vehiclePrice; //HMG
+			_costs = [(A3A_faction_reb get "staticMGs") # 0] call FUNCMAIN(vehiclePrice); //HMG
 			_hr = 1; //static gunner
 			{
 				_costs = _costs + (server getVariable [_x,0]);
@@ -170,7 +170,7 @@ if (_typeX == "rem") then {
 		};
 	};
 
-	[_site] call A3A_fnc_mrkUpdate;
+	[_site] call FUNCMAIN(mrkUpdate);
 
 	[
 		localize "STR_notifiers_fail_type",
@@ -184,7 +184,7 @@ if (_typeX == "rem") then {
 	};
 
 	positionXGarr = _site;
-	[localize "STR_garrison_garrison_header", format ["Info%1",[_site] call A3A_fnc_garrisonInfo]] call A3A_fnc_customHint;
+	[localize "STR_garrison_garrison_header", format ["Info%1",[_site] call FUNCMAIN(garrisonInfo)]] call FUNCMAIN(customHint);
 	createDialog "garrisonRecruit";
 	sleep 1;
 	disableSerialization;

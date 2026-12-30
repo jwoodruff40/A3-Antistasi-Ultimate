@@ -7,7 +7,7 @@ if (_amount == 0) exitWith {};
 if (!hasInterface) exitWith {};
 
 if (!isNil "A3A_fnc_resourcesPlayer") then {
-	[_amount] call A3A_fnc_resourcesPlayer;
+	[_amount] call FUNCMAIN(resourcesPlayer);
 } else {
 	private _m = player getVariable ["moneyX", -1];
 	if (_m >= 0) then {

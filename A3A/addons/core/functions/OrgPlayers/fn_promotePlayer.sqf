@@ -7,7 +7,7 @@ private _promoted = false;
 {
 	private _player = _x getVariable ["owner", _x];
 	private _pointsX = _player getVariable ["score",0];
-	private _dataX = [_player] call A3A_fnc_numericRank;
+	private _dataX = [_player] call FUNCMAIN(numericRank);
 	private _newRank = _dataX select 1;
 	private _rank = _x getVariable ["rankX","PRIVATE"];
 	if (_rank == "COLONEL") exitWith {};
@@ -26,7 +26,7 @@ private _promoted = false;
 		_textX = format ["%1%2: %3.<br/>",_textX, name _player, _newRank];
 		sleep 5;
 	};
-} forEach ((call A3A_fnc_playableUnits) select {(side (group _x) in [teamPlayer, civilian])});
+} forEach ((call FUNCMAIN(playableUnits)) select {(side (group _x) in [teamPlayer, civilian])});
 
 Debug(_textX);
 

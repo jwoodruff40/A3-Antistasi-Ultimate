@@ -7,7 +7,7 @@ if (!isServer and hasInterface) exitWith{};
 
 (60 call SCRT_fnc_misc_getTimeLimit) params ["_dateLimitNum", "_displayTime"];
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 
 private _taskId = "REP" + str A3A_taskCount;
 [
@@ -31,68 +31,68 @@ private _groupX = nil;
 private _veh = nil;
 if (spawner getVariable _markerX != 2) then {
 	_truckCreated = true;
-	private _size = [_markerX] call A3A_fnc_sizeMarker;
-	private _road = [getPos _antennaDead] call A3A_fnc_findNearestGoodRoad;
+	private _size = [_markerX] call FUNCMAIN(sizeMarker);
+	private _road = [getPos _antennaDead] call FUNCMAIN(findNearestGoodRoad);
 	private _pos = position _road;
 	_pos = _pos findEmptyPosition [1,60,"B_T_Truck_01_repair_F"];
 	_veh = createVehicle [selectRandom (FactionGet(occ,"vehiclesRepairTrucks")), _pos, [], 0, "NONE"];
 	_veh allowDamage false;
 	_veh setDir (getDir _road);
-	[_veh, Occupants] call A3A_fnc_AIVEHinit;
+	[_veh, Occupants] call FUNCMAIN(AIVEHinit);
 	_groupX = createGroup Occupants;
 
 	sleep 5;
 	_veh allowDamage true;
 
 	for "_i" from 1 to 3 do {
-		private _unit = [_groupX, FactionGet(occ,"unitCrew"), _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
-		[_unit,""] call A3A_fnc_NATOinit;
+		private _unit = [_groupX, FactionGet(occ,"unitCrew"), _pos, [], 0, "NONE"] call FUNCMAIN(createUnit);
+		[_unit,""] call FUNCMAIN(NATOinit);
 		sleep 2;
 	};
 
 	waitUntil {sleep 1;(dateToNumber date > _dateLimitNum) or (not alive _veh)};
 
 	if (not alive _veh) then {
-		[_taskId, "REP", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		[_taskId, "REP", "SUCCEEDED"] call FUNCMAIN(taskSetState);
         [Occupants, 15, 90] remoteExec ["A3A_fnc_addAggression", 2];
         [Invaders, 5, 60] remoteExec ["A3A_fnc_addAggression", 2];
 		[1200, Occupants] remoteExec ["A3A_fnc_timingCA",2];
 		{
-			[10,_x] call A3A_fnc_addScorePlayer;
-    		[250,_x] call A3A_fnc_addMoneyPlayer;
+			[10,_x] call FUNCMAIN(addScorePlayer);
+    		[250,_x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
-		[5,theBoss] call A3A_fnc_addScorePlayer;
-		[150,theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[5,theBoss] call FUNCMAIN(addScorePlayer);
+		[150,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	};
 };
 
 
 if (dateToNumber date > _dateLimitNum) then {
 	if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
-		[_taskId, "REP", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		[_taskId, "REP", "SUCCEEDED"] call FUNCMAIN(taskSetState);
         [Occupants, 15, 90] remoteExec ["A3A_fnc_addAggression", 2];
         [Invaders, 5, 60] remoteExec ["A3A_fnc_addAggression", 2];
 		[1200, Occupants] remoteExec ["A3A_fnc_timingCA",2];
 		{ 
-			[10,_x] call A3A_fnc_addScorePlayer;
-    	   	[250,_x] call A3A_fnc_addMoneyPlayer; 
+			[10,_x] call FUNCMAIN(addScorePlayer);
+    	   	[250,_x] call FUNCMAIN(addMoneyPlayer); 
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
-		[5,theBoss] call A3A_fnc_addScorePlayer;
-		[150,theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[5,theBoss] call FUNCMAIN(addScorePlayer);
+		[150,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	} else {
-		[_taskId, "REP", "FAILED"] call A3A_fnc_taskSetState;
+		[_taskId, "REP", "FAILED"] call FUNCMAIN(taskSetState);
 		//[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 		[-600, Occupants] remoteExec ["A3A_fnc_timingCA",2];
-		[-10,theBoss] call A3A_fnc_addScorePlayer;
+		[-10,theBoss] call FUNCMAIN(addScorePlayer);
 	};
 	[_antennaDead] remoteExec ["A3A_fnc_rebuildRadioTower", 2];
 };
 
-[_taskId, "REP", 30] spawn A3A_fnc_taskDelete;
+[_taskId, "REP", 30] spawn FUNCMAIN(taskDelete);
 
 waitUntil {sleep 1; (spawner getVariable _markerX == 2)};
 
 // could make these guys return home, too much work atm
 if (isNil "_groupX") exitWith {};
-[_groupX] spawn A3A_fnc_groupDespawner;
-[_veh] spawn A3A_fnc_vehDespawner;
+[_groupX] spawn FUNCMAIN(groupDespawner);
+[_veh] spawn FUNCMAIN(vehDespawner);

@@ -6,7 +6,7 @@ private _veh = cursorTarget;
 if (isNull _veh) exitWith {[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_not_looking_at_veh"] call SCRT_fnc_misc_deniedHint;};
 if (!alive _veh) exitWith {[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_destroyed"] call SCRT_fnc_misc_deniedHint;};
 
-if ([getPosATL player] call A3A_fnc_enemyNearCheck) exitWith {
+if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) exitWith {
 	[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_enemies_near"] call SCRT_fnc_misc_deniedHint
 };
 
@@ -72,5 +72,5 @@ bombRuns = _newBombRuns;
 publicVariable "bombRuns";
 [] remoteExec ["A3A_fnc_statistics", theBoss];
 
-[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_success"] call A3A_fnc_customHint;
+[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_success"] call FUNCMAIN(customHint);
 playSound "A3AP_UiSuccess";

@@ -14,8 +14,8 @@ Optional:
 
 Example:
     (begin example)
-    [0, 10] call A3A_fnc_arrayRange; // [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    [0, 10, { _this * _this }] call A3A_fnc_arrayRange; // [0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+    [0, 10] call FUNCMAIN(arrayRange); // [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    [0, 10, { _this * _this }] call FUNCMAIN(arrayRange); // [0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
     (end example)
 
 Returns:

@@ -28,7 +28,7 @@ while {true} do
     aggressionStackInvaders = aggressionStackInvaders select {(_x select 0) * (_x select 1) < 0};
 
     prestigeIsChanging = false;
-    [] call A3A_fnc_calculateAggression;
+    [] call FUNCMAIN(calculateAggression);
 
     // Update the recent kill lists, clear out expired entries
     { _x set [2, _x#2 - 1000] } forEach A3A_recentDamageOcc;
@@ -72,7 +72,7 @@ while {true} do
 
     if (A3A_resourcesAttackOcc > 0 && !bigAttackInProgress) then
     {
-        private _success = [Occupants] call A3A_fnc_chooseAttack;
+        private _success = [Occupants] call FUNCMAIN(chooseAttack);
         if (!_success) then {
             // something went wrong, don't spam
             A3A_resourcesAttackOcc = A3A_resourcesAttackOcc - _resRateAtk*10;
@@ -100,7 +100,7 @@ while {true} do
 
         if (A3A_resourcesAttackInv > 0 && !bigAttackInProgress) then
         {
-            private _success = [Invaders] call A3A_fnc_chooseAttack;
+            private _success = [Invaders] call FUNCMAIN(chooseAttack);
             if (!_success) then {
                 // something went wrong, don't spam
                 A3A_resourcesAttackInv = A3A_resourcesAttackInv - _resRateAtk*10;

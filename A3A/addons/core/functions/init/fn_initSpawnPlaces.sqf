@@ -206,7 +206,7 @@ _heliSpawns = [];
 _planeSpawns = [];
 {
     private _hangar = _x;
-    { if ([_hangar, _x] call A3A_fnc_isWithinMarkerArea) then { breakTo "main" } } forEach _hangarMarker;
+    { if ([_hangar, _x] call FUNCMAIN(isWithinMarkerArea)) then { breakTo "main" } } forEach _hangarMarker;
     _pos = getPos _x;
     _pos set [2, ((_pos select 2) + 0.1) max 0.1];
     _dir = direction _x;

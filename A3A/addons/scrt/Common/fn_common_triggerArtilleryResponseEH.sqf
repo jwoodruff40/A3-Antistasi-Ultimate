@@ -28,11 +28,11 @@ if (random 100 < _chance) then {
     } forEach allGroups;
 
     private _airports = airportsX select {
-        (getMarkerPos _x distance _artillery < distanceForAirAttack) and {([_x,true] call A3A_fnc_airportCanAttack) and (sidesX getVariable [_x,sideUnknown] != teamPlayer)}
+        (getMarkerPos _x distance _artillery < distanceForAirAttack) and {([_x,true] call FUNCMAIN(airportCanAttack)) and (sidesX getVariable [_x,sideUnknown] != teamPlayer)}
     };
 
     private _milbases = airportsX select {
-        (getMarkerPos _x distance _artillery < distanceForLandAttack) and {([_positionX, getMarkerPos _x] call A3A_fnc_arePositionsConnected) and (sidesX getVariable [_x,sideUnknown] != teamPlayer)}
+        (getMarkerPos _x distance _artillery < distanceForLandAttack) and {([_positionX, getMarkerPos _x] call FUNCMAIN(arePositionsConnected)) and (sidesX getVariable [_x,sideUnknown] != teamPlayer)}
     };
 
     private _bases = _airports + _milbases;
@@ -41,7 +41,7 @@ if (random 100 < _chance) then {
         private _base = selectRandom _bases;
         private _sideX = sidesX getVariable [_base, sideUnknown];
         
-        private _reveal = [_positionX, _sideX] call A3A_fnc_calculateSupportCallReveal;
+        private _reveal = [_positionX, _sideX] call FUNCMAIN(calculateSupportCallReveal);
         [_sideX, _artillery, markerPos _base, (random [0.5, 2.5, 4]), _reveal] remoteExec ["A3A_fnc_requestSupport", 2];
     };
 

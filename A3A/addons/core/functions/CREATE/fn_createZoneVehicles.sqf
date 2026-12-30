@@ -23,7 +23,7 @@
 		Scheduled
 	
 	Usage:
-		([_markerX, _sideX, _pool, 3] call A3A_fnc_createZoneVehicles) params ["_vehicles", "_spawnsUsed"];
+		([_markerX, _sideX, _pool, 3] call FUNCMAIN(createZoneVehicles)) params ["_vehicles", "_spawnsUsed"];
 	
 	Return:
 		[_vehicles, _spawnsUsed] <ARRAY>
@@ -38,7 +38,7 @@ private _spawnsUsed = [];
 if (_pool isEqualTo []) exitWith { [_vehicles, _spawnsUsed] };
 
 for "_i" from 1 to _count do {
-	private _spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
+	private _spawnParameter = [_markerX, "Vehicle"] call FUNCMAIN(findSpawnPosition);
 	if !(_spawnParameter isEqualType []) exitWith {};
 	_spawnsUsed pushBack _spawnParameter#2;
 
@@ -48,7 +48,7 @@ for "_i" from 1 to _count do {
 		_veh = createVehicle [_type, (_spawnParameter select 0), [], 0, "CAN_COLLIDE"];
 		_veh setDir (_spawnParameter select 1);
 	};
-	[_veh, _sideX] call A3A_fnc_AIVEHinit;
+	[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 	_vehicles pushBack _veh;
 };
 

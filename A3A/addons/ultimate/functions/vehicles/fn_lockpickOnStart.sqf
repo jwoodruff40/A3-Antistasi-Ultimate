@@ -23,11 +23,11 @@ if !assert(params[
 if !assert(!isNull _vehicle) exitWith { false };
 if !assert(!isNull _unit) exitWith { false };
 
-private _isEngineer = [_unit] call A3A_fnc_isEngineer;
+private _isEngineer = [_unit] call FUNCMAIN(isEngineer);
 private _lockpickKit = "";
 
 if (!_isEngineer && {!GVAR(allowLockpickKits)}) exitWith {
-    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_not_engineer"] call A3A_fnc_customHint;
+    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_not_engineer"] call FUNCMAIN(customHint);
     false
 };
 
@@ -36,7 +36,7 @@ if (!_isEngineer) then {
 };
 
 if (!_isEngineer && {_lockpickKit isEqualTo ""}) exitWith {
-    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_not_engineer_no_lockpicks"] call A3A_fnc_customHint;
+    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_not_engineer_no_lockpicks"] call FUNCMAIN(customHint);
     false
 };
 

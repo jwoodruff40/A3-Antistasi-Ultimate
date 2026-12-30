@@ -50,10 +50,10 @@ private _napalmRadius = 30;
 private _napalmID = -2;
 private _storageNamespace = locationNull;
 isNil {
-    _napalmID = [localNamespace,"A3A_NapalmRegister","IDCounter",-1] call A3A_fnc_getNestedObject;
+    _napalmID = [localNamespace,"A3A_NapalmRegister","IDCounter",-1] call FUNCMAIN(getNestedObject);
     _napalmID = _napalmID + 1;
-    [localNamespace,"A3A_NapalmRegister","IDCounter",_napalmID] call A3A_fnc_setNestedObject;
-    _storageNamespace = [localNamespace,"A3A_NapalmRegister",str _napalmID,"active",true] call A3A_fnc_setNestedObject;
+    [localNamespace,"A3A_NapalmRegister","IDCounter",_napalmID] call FUNCMAIN(setNestedObject);
+    _storageNamespace = [localNamespace,"A3A_NapalmRegister",str _napalmID,"active",true] call FUNCMAIN(setNestedObject);
 };
 
 playSound3D ["a3\sounds_f\weapons\explosion\expl_big_3.wss", objNull, false, AGLToASL _pos, 5, 0.6, 3000];   // Isn't actually audible at 3km, by 500m it's competing with footsteps.

@@ -9,10 +9,10 @@ if !(_antenna in antennasDead) exitWith { Error("Attempted to rebuild invalid ra
 Info_1("Repairing Antenna %1",str _antenna);
 
 antennasDead = antennasDead - [_antenna]; publicVariable "antennasDead";
-[_antenna] call A3A_fnc_repairRuinedBuilding;
+[_antenna] call FUNCMAIN(repairRuinedBuilding);
 antennas pushBack _antenna; publicVariable "antennas";
 
-{if ([antennas,_x] call BIS_fnc_nearestPosition == _antenna) then {[_x,true] spawn A3A_fnc_blackout}} forEach citiesX;
+{if ([antennas,_x] call BIS_fnc_nearestPosition == _antenna) then {[_x,true] spawn FUNCMAIN(blackout)}} forEach citiesX;
 
 private _mrkFinal = createMarker [format ["Ant%1", mapGridPosition _antenna], getPos _antenna];
 _mrkFinal setMarkerShapeLocal "ICON";
@@ -26,12 +26,12 @@ private _mrk = [mrkAntennas, _antenna] call BIS_fnc_nearestPosition;
 _mrk setMarkerTypeLocal "A3AU_radiotower_mrk";
 _mrk setMarkerColor "ColorWhite";
 
-[_mrk] call A3A_fnc_mrkUpdate;
+[_mrk] call FUNCMAIN(mrkUpdate);
 
 _antenna addEventHandler ["Killed", {
     params ["_antenna"];
     _antenna removeAllEventHandlers "Killed";
-    {if ([antennas,_x] call BIS_fnc_nearestPosition == _antenna) then {[_x,false] spawn A3A_fnc_blackout}} forEach citiesX;
+    {if ([antennas,_x] call BIS_fnc_nearestPosition == _antenna) then {[_x,false] spawn FUNCMAIN(blackout)}} forEach citiesX;
     
     private _mrk = [mrkAntennas, _antenna] call BIS_fnc_nearestPosition;
     antennas = antennas - [_antenna];
@@ -43,7 +43,7 @@ _antenna addEventHandler ["Killed", {
     publicVariable "antennasDead"; 
     
     // Force UI update to show the "(Destroyed)" suffix again
-    [_mrk] call A3A_fnc_mrkUpdate;
+    [_mrk] call FUNCMAIN(mrkUpdate);
     
     ["TaskSucceeded",["", localize "STR_notifiers_radiotower_destroyed"]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
     ["TaskFailed",["", localize "STR_notifiers_radiotower_destroyed"]] remoteExec ["BIS_fnc_showNotification",Occupants];

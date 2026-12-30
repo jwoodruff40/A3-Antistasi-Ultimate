@@ -41,7 +41,7 @@ if (side player isEqualTo teamPlayer) then {
 
 
 	_index =player createDiarySubject ["Features", localize "STR_antistasi_journal_entry_header_features_detail_name"];
-	player createDiaryRecord ["Features",[format [localize "STR_antistasi_journal_entry_header_Features_17"],format [localize "STR_antistasi_journal_entry_text_Features_17", FactionGet(reb,"breachingExplosivesAPC") call A3A_fnc_createBreachChargeText, "<br></br><br></br>", FactionGet(reb,"breachingExplosivesTank") call A3A_fnc_createBreachChargeText]]];
+	player createDiaryRecord ["Features",[format [localize "STR_antistasi_journal_entry_header_Features_17"],format [localize "STR_antistasi_journal_entry_text_Features_17", FactionGet(reb,"breachingExplosivesAPC") call FUNCMAIN(createBreachChargeText), "<br></br><br></br>", FactionGet(reb,"breachingExplosivesTank") call FUNCMAIN(createBreachChargeText)]]];
 	player createDiaryRecord ["Features",[format [localize "STR_antistasi_journal_entry_header_Features_16"],format [localize "STR_antistasi_journal_entry_text_Features_16"]]];
 	player createDiaryRecord ["Features",[format [localize "STR_antistasi_journal_entry_header_Features_12"],format [localize "STR_antistasi_journal_entry_text_Features_12"]]];
 	player createDiaryRecord ["Features",[format [localize "STR_antistasi_journal_entry_header_Features_11"],format [localize "STR_antistasi_journal_entry_text_Features_11"]]];

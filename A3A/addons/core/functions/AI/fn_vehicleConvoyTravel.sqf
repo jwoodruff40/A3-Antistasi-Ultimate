@@ -61,7 +61,7 @@ while {true} do
         ServerDebug("Vehicle arrived at destination");
         { deleteWaypoint _x } forEachReversed waypoints (group _vehicle);
         if !(isNull (gunner _vehicle)) then { // If the vehicle has gunner, make them patrol
-            [(group _vehicle), "Patrol_Area", 25, 100, 250, true, _destination, false] call A3A_fnc_patrolLoop;
+            [(group _vehicle), "Patrol_Area", 25, 100, 250, true, _destination, false] call FUNCMAIN(patrolLoop);
         } else { // Otherwise kick out everyone including driver
             private _crew = crew _vehicle;
             {

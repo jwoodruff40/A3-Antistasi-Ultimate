@@ -16,7 +16,7 @@ if ((missionNamespace getVariable ["ABZ_funds", 0]) == 1) then {
 		// refuses while Antistasi is halfway through a change, so the queued
 		// fallback below is only a safety net
 		if (missionNamespace getVariable ["resourcesIsChanging", false]) then {
-			[0, _amount] spawn A3A_fnc_resourcesFIA;	// [HR, money]
+			[0, _amount] spawn FUNCMAIN(resourcesFIA);	// [HR, money]
 		} else {
 			_srv setVariable ["resourcesFIA", round (_f + _amount), true];
 		};

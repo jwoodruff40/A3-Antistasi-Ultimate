@@ -35,4 +35,4 @@ isNil {
     deleteVehicle _object;
 };
 
-[_package] call A3A_fnc_initObject;
+[_package] call FUNCMAIN(initObject);

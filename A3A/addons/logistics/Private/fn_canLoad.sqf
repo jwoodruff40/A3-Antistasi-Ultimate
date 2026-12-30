@@ -65,7 +65,7 @@ private _allowed = if (!_weapon) then {true} else {
 if !(_allowed) exitWith {-5}; //weapon not allowed on vehicle
 
 if ((_object isKindOf "CAManBase") and (
-    ( [_object] call A3A_fnc_canFight )
+    ( [_object] call FUNCMAIN(canFight) )
     or !( isNull (_object getVariable ["helped",objNull]) )
     or !( isNull attachedTo _object )
 )) exitWith {-6}; //conscious man

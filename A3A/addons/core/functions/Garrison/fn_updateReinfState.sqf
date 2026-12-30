@@ -25,7 +25,7 @@ else
 };
 
 
-private _ratio = [_marker] call A3A_fnc_getGarrisonRatio;
+private _ratio = [_marker] call FUNCMAIN(getGarrisonRatio);
 
 //Remove old entry
 if(_loser != teamPlayer) then

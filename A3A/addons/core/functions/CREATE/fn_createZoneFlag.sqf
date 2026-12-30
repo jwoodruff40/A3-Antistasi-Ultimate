@@ -18,7 +18,7 @@
 		Server, unscheduled
 	
 	Usage:
-		[_markerX] call A3A_fnc_createZoneFlag;
+		[_markerX] call FUNCMAIN(createZoneFlag);
 	
 	Return:
 		_return <ARRAY>
@@ -41,7 +41,7 @@ private _faction = Faction(_sideX);
 private _typeVehX = _faction get "flag";
 private ["_flagX", "_return"];
 
-private _spawnParameter = [_markerX, "flag"] call A3A_fnc_findSpawnPosition;
+private _spawnParameter = [_markerX, "flag"] call FUNCMAIN(findSpawnPosition);
 if (_spawnParameter isEqualType []) then {
 	_flagX = createVehicle [_typeVehX, (_spawnParameter select 0), [], 0, "NONE"];
 	_flagX setDir (_spawnParameter select 1); // this probably doesn't matter, but eh why not?

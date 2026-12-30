@@ -21,10 +21,10 @@ Environment: Any
 Public: Yes
 
 Example:
-    [3463463] call A3A_fnc_secondsToTimeSpan;  // [false,40,2,4,23,0,0,0]
-    [[3463463] call A3A_fnc_secondsToTimeSpan] call A3A_fnc_timeSpan_format;  // ~"40 Days 2 Hours 4 Minutes 23 Seconds"
+    [3463463] call FUNCMAIN(secondsToTimeSpan);  // [false,40,2,4,23,0,0,0]
+    [[3463463] call FUNCMAIN(secondsToTimeSpan)] call FUNCMAIN(timeSpan_format);  // ~"40 Days 2 Hours 4 Minutes 23 Seconds"
 
-    ([[serverTime] call A3A_fnc_secondsToTimeSpan] call A3A_fnc_timeSpan_format) + " since mission started.";  // ~ "9 Hours 30 Minutes 9 Seconds 812 Milliseconds 499 Microseconds 961 Nanoseconds since mission started."
+    ([[serverTime] call FUNCMAIN(secondsToTimeSpan)] call FUNCMAIN(timeSpan_format)) + " since mission started.";  // ~ "9 Hours 30 Minutes 9 Seconds 812 Milliseconds 499 Microseconds 961 Nanoseconds since mission started."
 */
 params [
     ["_secondsIn",0,[ 0 ]]

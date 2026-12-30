@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [] call A3A_fnc_patrolInit;
+        [] call FUNCMAIN(patrolInit);
 
     License: MIT License
 */

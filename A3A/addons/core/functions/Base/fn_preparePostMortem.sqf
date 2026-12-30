@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [player] call A3A_fnc_preparePostMortem;
+    [player] call FUNCMAIN(preparePostMortem);
     (end example)
 
 Returns:

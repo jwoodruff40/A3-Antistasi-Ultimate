@@ -18,7 +18,7 @@
     Public: Yes
     Dependencies:
 
-    Example: [_object] call A3A_fnc_attachedObjectList;
+    Example: [_object] call FUNCMAIN(attachedObjectList);
 
     License: MIT License
 

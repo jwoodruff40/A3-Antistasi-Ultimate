@@ -333,7 +333,7 @@ class rebelMenu
 					shadow = 2;			
 					colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.376])","(profilenamespace getvariable ['GUI_BCG_RGB_G',0.125])","(profilenamespace getvariable ['GUI_BCG_RGB_B',0.043])",1};
 					tooltip = "$STR_commander_menu_personal_save_button_tooltip";
-					action = "closeDialog 0; closeDialog 0; [] spawn A3A_fnc_persistentSave;";				
+					action = "closeDialog 0; closeDialog 0; [] spawn FUNCMAIN(persistentSave);";				
 				};
 			};
 		};

@@ -18,7 +18,7 @@
         Unscheduled
     
     Usage:
-        [_unit] call A3A_fnc_dialogCiv;
+        [_unit] call FUNCMAIN(dialogCiv);
     
     Return:
         false if failure is handled

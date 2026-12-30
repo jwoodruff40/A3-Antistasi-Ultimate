@@ -57,4 +57,4 @@ publicVariable "rallyProps";
 rallyPointRoot setVariable ["remainingTravels", rallyPointSpawnCount, true]; // rallyPointSpawnCount is used to disable the rally points AND set the amount of uses PER rp
 publicVariable "rallyPointRoot";
 
-[rallyPointMarker] call A3A_fnc_mrkUpdate; // If we do this before remainingTravels is set then it doesn't work properly
+[rallyPointMarker] call FUNCMAIN(mrkUpdate); // If we do this before remainingTravels is set then it doesn't work properly

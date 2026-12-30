@@ -31,7 +31,7 @@ private _fnc_selfReviveCountdownStart = {
 						[(([0] call BIS_fnc_countdown) / 60) + .01, "HH:MM"] call BIS_fnc_timetostring
 					],
 					true
-				] call A3A_fnc_customHint
+				] call FUNCMAIN(customHint)
 			}
 		];
 	}
@@ -46,7 +46,7 @@ private _fnc_selfReviveCountdownStart = {
 						localize "STR_antistasi_actions_unconscious_self_withstand_ready"
 					],
 					true
-				] call A3A_fnc_customHint
+				] call FUNCMAIN(customHint)
 			}
 		];
 	};
@@ -119,7 +119,7 @@ if (_isPlayer) then {
 	if (isDiscordRichPresenceActive) then {
 		private _possibleMarkers = outposts + airportsX + resourcesX + factories + seaports + milbases + ["NATO_carrier", "CSAT_carrier"];
 		private _nearestMarker = [_possibleMarkers, player] call BIS_fnc_nearestPosition;
-		private _locationName = [_nearestMarker] call A3A_fnc_localizar;
+		private _locationName = [_nearestMarker] call FUNCMAIN(localizar);
 
 		if(player distance2D (getMarkerPos _nearestMarker) < 300) then {
 			[["UpdateState", format ["Lying incapacitated at the %1", _locationName]]] call SCRT_fnc_misc_updateRichPresence;
@@ -142,7 +142,7 @@ while {time < _bleedOut && _unit getVariable ["incapacitated",false] && alive _u
 	_helper = _unit getVariable ["helped", objNull];
 
 	if (isNull _helper and _nextRequest < time) then {
-		_helper = [_unit] call A3A_fnc_askHelp;
+		_helper = [_unit] call FUNCMAIN(askHelp);
 		private _requestGap = (2 + (_unit getVariable ["helpFailed", 0]))^2;
 		_nextRequest = if (isPlayer _unit) then { time + _requestGap/2 } else { time + _requestGap };
 	};
@@ -221,7 +221,7 @@ if (_isPlayer and (_unit getVariable ["respawn",false])) exitWith {};
 
 if (time > _bleedOut) exitWith {
 	if (_isPlayer) then {
-		_unit call A3A_fnc_respawn;
+		_unit call FUNCMAIN(respawn);
 		[] call _fnc_selfReviveCountdownStop;
 	}
 	else {

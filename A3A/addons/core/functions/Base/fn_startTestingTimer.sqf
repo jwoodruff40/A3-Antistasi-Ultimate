@@ -16,7 +16,7 @@
 //Ensure that script can sleep
 if !(canSuspend) exitWith
 {
-    [] spawn A3A_fnc_startTestingTimer;
+    [] spawn FUNCMAIN(startTestingTimer);
 };
 #include "..\..\script_component.hpp"
 

@@ -8,7 +8,7 @@
  * Returns:
  *    [[["mag1", 1]]] Array with a sub-array for each muzzle, containing arrays - each array has the mag class and mag size.
  * Example Usage:
- *    ["weapon_class"] call A3A_fnc_loadout_additionalMuzzleMags
+ *    ["weapon_class"] call FUNCMAIN(loadout_additionalMuzzleMags)
  */
 
 params ["_class"];

@@ -26,7 +26,7 @@ private _limit = if (_difficultX) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 
 private _taskId = "LOG" + str A3A_taskCount;
 
@@ -77,34 +77,34 @@ private _squad1Position = [
 ] call BIS_fnc_findSafePos;
 
 //spawning airdrop interceptors
-private _escortVehicleData = [_squad1Position, 0, _escortClass, _sideX] call A3A_fnc_spawnVehicle;
+private _escortVehicleData = [_squad1Position, 0, _escortClass, _sideX] call FUNCMAIN(spawnVehicle);
 private _escortVeh = _escortVehicleData select 0;
 
-private _infantrySquadArray  = [_escortClass, _sideX] call A3A_fnc_cargoSeats;
+private _infantrySquadArray  = [_escortClass, _sideX] call FUNCMAIN(cargoSeats);
 
 Info_2("Vehicle: %1, infantry array: %2",_escortClass,str _infantrySquadArray);
 
 private _vehCrew = crew _escortVeh;
-{[_x] call A3A_fnc_NATOinit} forEach _vehCrew;
-[_escortVeh, _sideX] call A3A_fnc_AIVEHinit;
+{[_x] call FUNCMAIN(NATOinit)} forEach _vehCrew;
+[_escortVeh, _sideX] call FUNCMAIN(AIVEHinit);
 private _escortVehicleGroup = _escortVehicleData select 2;
 _groups pushBack _escortVehicleGroup;
 _vehicles pushBack _escortVeh;
 
 //spawning airdrop interceptor inf
 private _typeGroup = selectRandom ([_faction, "groupsTierSmall"] call SCRT_fnc_unit_flattenTier);
-private _groupX = [_squad1Position, _sideX, _typeGroup] call A3A_fnc_spawnGroup;
+private _groupX = [_squad1Position, _sideX, _typeGroup] call FUNCMAIN(spawnGroup);
 {
     _x assignAsCargo _escortVeh; 
     _x moveInCargo _escortVeh; 
     [_x] join _escortVehicleGroup; 
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _groupX;
 deleteGroup _groupX;
 
-private _infGroup1 = [_squad1Position, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+private _infGroup1 = [_squad1Position, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
 {
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _infGroup1;
 _groups pushBack _infGroup1;
 
@@ -121,9 +121,9 @@ if(_difficultX) then {
         [_positionX, _positionX]
     ] call BIS_fnc_findSafePos;
 
-    private _infGroup2 = [_squad2Position, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+    private _infGroup2 = [_squad2Position, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
     {
-        [_x] call A3A_fnc_NATOinit;
+        [_x] call FUNCMAIN(NATOinit);
     } forEach units _infGroup2;
     _groups pushBack _infGroup2;
 
@@ -176,7 +176,7 @@ if(_smokes isNotEqualTo []) then {
     private _direction = [_initialPlanePosition, _positionX] call BIS_fnc_DirTo;
 
     private _planeType = selectRandom (FactionGet(reb,"vehiclesPlane"));
-    private _planeData = [[_initialPlanePosition select 0, _initialPlanePosition select 1, _height], _direction, _planeType, teamPlayer] call A3A_fnc_spawnVehicle;
+    private _planeData = [[_initialPlanePosition select 0, _initialPlanePosition select 1, _height], _direction, _planeType, teamPlayer] call FUNCMAIN(spawnVehicle);
     _planeVeh = _planeData select 0;
     _planeVeh setPosATL [getPosATL _planeVeh select 0, getPosATL _planeVeh select 1, _height];
     _planeVeh disableAI "TARGET";
@@ -234,7 +234,7 @@ if(alive _planeVeh) then {
     _box1 enableRopeAttach true;
     _box1 allowDamage false;
     [_box1] call A3A_Logistics_fnc_addLoadAction;
-    [_box1, teamPlayer] call A3A_fnc_AIVEHinit;
+    [_box1, teamPlayer] call FUNCMAIN(AIVEHinit);
     
     //at least one dropped box counts as successful airdrop
     _airDropHappened = true;
@@ -250,10 +250,10 @@ if(alive _planeVeh) then {
     _box2 enableRopeAttach true;
     _box2 allowDamage false;
     [_box2] call A3A_Logistics_fnc_addLoadAction;
-    [_box2, teamPlayer] call A3A_fnc_AIVEHinit;
+    [_box2, teamPlayer] call FUNCMAIN(AIVEHinit);
 
     if (_box2Class isEqualTo (_faction get "ammobox")) then {
-        [_box2] spawn A3A_fnc_fillLootCrate;
+        [_box2] spawn FUNCMAIN(fillLootCrate);
     };
 
     _boxes append [_box1, _box2];
@@ -310,43 +310,43 @@ switch(true) do {
         } forEach _boxes;
 
         { 
-            [300 * _boxesCount,_x] call A3A_fnc_addMoneyPlayer;
-            [10 * _boxesCount, _x] call A3A_fnc_addScorePlayer;
+            [300 * _boxesCount,_x] call FUNCMAIN(addMoneyPlayer);
+            [10 * _boxesCount, _x] call FUNCMAIN(addScorePlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
-        [10, theBoss] call A3A_fnc_addScorePlayer;
-        [250, theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [10, theBoss] call FUNCMAIN(addScorePlayer);
+        [250, theBoss, true] call FUNCMAIN(addMoneyPlayer);
 
-        [_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     };
     case (dateToNumber date > _dateLimitNum): {
         Info("Fail, mission Expired.");
-        [2, "Fail, mission Expired.", "fn_LOG_Airdrop", true] call A3A_fnc_log;
-        [_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;
-        [-25,theBoss] call A3A_fnc_addScorePlayer;
+        [2, "Fail, mission Expired.", "fn_LOG_Airdrop", true] call FUNCMAIN(log);
+        [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
+        [-25,theBoss] call FUNCMAIN(addScorePlayer);
     }; 
     //if plane crashed before, then mission failed, but it's not our fault
     case (!(_airDropHappened)): {
         Info("Fail, plane was shot down.");
-        [_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "FAILED"] call FUNCMAIN(taskSetState);
     };
     default {
         Warning("Unknown condition, aborting mission");
-        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call FUNCMAIN(taskSetState);
     };
 };
 
 sleep 30;
 
-[_taskId, "LOG", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "LOG", 1200] spawn FUNCMAIN(taskDelete);
 
 deleteVehicle _boxes;
 
 {
-    [_x] spawn A3A_fnc_vehDespawner
+    [_x] spawn FUNCMAIN(vehDespawner)
 } forEach _vehicles;
 
 {
-    [_x] spawn A3A_fnc_groupDespawner
+    [_x] spawn FUNCMAIN(groupDespawner)
 } forEach _groups;
 
 if(!isNil "_planeVeh" || {!isNull _planeVeh}) then {

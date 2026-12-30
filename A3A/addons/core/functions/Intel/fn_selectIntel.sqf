@@ -195,7 +195,7 @@ if (_text isEqualTo "") then {
                 {
                     // These aren't active at the moment
                     private _convoyMarker = "";
-                    [] call A3A_fnc_cleanConvoyMarker;
+                    [] call FUNCMAIN(cleanConvoyMarker);
                     if(_side == Occupants) then
                     {
                         _convoyMarker = (server getVariable ["convoyMarker_Occupants", []]);
@@ -253,7 +253,7 @@ if (_text isEqualTo "") then {
                 };
                 case (CONVOYS):
                 {
-                    [] call A3A_fnc_cleanConvoyMarker;
+                    [] call FUNCMAIN(cleanConvoyMarker);
                     private _convoyMarkers = [];
                     if(_side == Occupants) then
                     {
@@ -278,12 +278,12 @@ if (_text isEqualTo "") then {
                     {
                         private _potentials = (outposts + milbases + airportsX + resourcesX + factories) select { sidesX getVariable [_x, sideUnknown] != teamPlayer };
                         private _site = [_potentials, petros] call BIS_fnc_nearestPosition;
-                        private _base = [_site] call A3A_fnc_findBasesForConvoy;
-                        private _fromName = [_base] call A3A_fnc_localizar;
-                        private _toName = [_site] call A3A_fnc_localizar;
+                        private _base = [_site] call FUNCMAIN(findBasesForConvoy);
+                        private _fromName = [_base] call FUNCMAIN(localizar);
+                        private _toName = [_site] call FUNCMAIN(localizar);
                         _text = format [localize "STR_intel_convoy_route", _fromName, _toName];
                         if (_base != "" && {_site != ""}) then {
-                            [[_site, _base, "", "legacy", -1, true],"A3A_fnc_convoy"] call A3A_fnc_scheduler;
+                            [[_site, _base, "", "legacy", -1, true],"A3A_fnc_convoy"] call FUNCMAIN(scheduler);
                         };
                     } else {
                         private _worldName = [] call SCRT_fnc_misc_getWorldName;

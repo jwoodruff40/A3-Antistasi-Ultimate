@@ -82,7 +82,7 @@ while {_supportCreated == "" and _weightedSupports isNotEqualTo []} do
     _weightedSupports deleteAt _index;            // delete both type and weight
   
     // params ["_type", "_side", "_caller", "_maxSpend", "_target", "_targPos", "_reveal", ["_delay", -1]];
-    _supportCreated = [_supportChoice, _side, _resPool, 200, _target, _targPos, _reveal, _delay] call A3A_fnc_createSupport;
+    _supportCreated = [_supportChoice, _side, _resPool, 200, _target, _targPos, _reveal, _delay] call FUNCMAIN(createSupport);
 };
 
 if (_supportCreated == "") then {

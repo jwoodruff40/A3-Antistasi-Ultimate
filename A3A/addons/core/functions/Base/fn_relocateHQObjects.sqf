@@ -26,8 +26,8 @@ posHQ = _newPosition; publicVariable "posHQ";
 "Synd_HQ" setMarkerPos _newPosition;
 chopForest = false; publicVariable "chopForest";
 
-[respawnTeamPlayer, 1, teamPlayer] call A3A_fnc_setMarkerAlphaForSide;
-[respawnTeamPlayer, 1, civilian] call A3A_fnc_setMarkerAlphaForSide;
+[respawnTeamPlayer, 1, teamPlayer] call FUNCMAIN(setMarkerAlphaForSide);
+[respawnTeamPlayer, 1, civilian] call FUNCMAIN(setMarkerAlphaForSide);
 
 // Move headless client logic objects near HQ so that firedNear EH etc. work more reliably
 private _hcpos = _newPosition vectorAdd [-100, -100, 0];

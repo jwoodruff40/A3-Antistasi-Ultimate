@@ -96,17 +96,17 @@ if (_sites isNotEqualTo [] && {_sites findIf {private _markerPos = getMarkerPos 
     };
 };
 
-private _mortar = [selectRandom (A3A_faction_riv get "staticMortars"), _spawnPosition, 5, 5, true] call A3A_fnc_safeVehicleSpawn;
-[_mortar, Rivals] call A3A_fnc_AIVEHinit;
+private _mortar = [selectRandom (A3A_faction_riv get "staticMortars"), _spawnPosition, 5, 5, true] call FUNCMAIN(safeVehicleSpawn);
+[_mortar, Rivals] call FUNCMAIN(AIVEHinit);
 _vehicles pushBack _mortar;
 
 Info_1("Roving mortar has been created at %1 position.",str _spawnPosition);
 
-private _mortarGroup = [Rivals, _mortar, A3A_faction_riv get "unitRifle"] call A3A_fnc_RivalsCreateVehicleCrew;
+private _mortarGroup = [Rivals, _mortar, A3A_faction_riv get "unitRifle"] call FUNCMAIN(RivalsCreateVehicleCrew);
 _groups pushBack _mortarGroup;
 
 _mortar setVariable ["shellType", A3A_faction_riv get "mortarMagazineHE", true];
-[_mortar] call A3A_fnc_addArtilleryTrailEH;
+[_mortar] call FUNCMAIN(addArtilleryTrailEH);
 
 private _patrolPosition = [
     _spawnPosition,
@@ -124,14 +124,14 @@ private _carPos =  [_spawnPosition, (random [4,6,8]), (random 360)] call BIS_fnc
 private _car = (selectRandom (A3A_faction_riv get "vehiclesRivalsCars")) createVehicle _spawnPosition;
 private _dirCar = [_mortar, _car] call BIS_fnc_dirTo;
 _car setDir _dirCar + (random 90);
-[_car, Rivals] call A3A_fnc_AIVEHinit;
+[_car, Rivals] call FUNCMAIN(AIVEHinit);
 _car engineOn true;
 
 _vehicles pushBack _car;
 
-private _patrolGroup = [_patrolPosition, Rivals, (selectRandom (A3A_faction_riv get "groupsSentry"))] call A3A_fnc_RivalsSpawnGroup;
+private _patrolGroup = [_patrolPosition, Rivals, (selectRandom (A3A_faction_riv get "groupsSentry"))] call FUNCMAIN(RivalsSpawnGroup);
 {
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _patrolGroup;
 [_patrolGroup, _spawnPosition, 150] call bis_fnc_taskPatrol;
 _groups pushBack _patrolGroup;
@@ -191,9 +191,9 @@ private _timeOut = time + 1800;
 waitUntil { sleep 5; (time > _timeOut) || (_mortar getVariable ['isFireMissionEnded', false]) || !alive _mortar};
 
 {
-	[_x] spawn A3A_fnc_vehDespawner;
+	[_x] spawn FUNCMAIN(vehDespawner);
 } forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 //usually overriden position means that encounter used as support or task event (yeah,it's dirty)
 if (isNil "_overridePosition") then {

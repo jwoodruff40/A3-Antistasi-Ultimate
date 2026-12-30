@@ -74,7 +74,7 @@ for "_i" from 1 to (_pointsCount - 1) do
       if(_roadBlockCountdown <= 0) then
       {
         //Have a fight
-        _isSimulated = [_units, _currentRoadBlock] call A3A_fnc_roadblockFight;
+        _isSimulated = [_units, _currentRoadBlock] call FUNCMAIN(roadblockFight);
         _isDestroyed = !_isSimulated;
       };
     }
@@ -99,7 +99,7 @@ for "_i" from 1 to (_pointsCount - 1) do
         if(spawner getVariable _currentRoadBlock == 2) then
         {
           _isSimulated = false;
-          [_convoyID, _units, _currentPos, [_remainingRoute] call A3A_fnc_trimPath, _markerArray, _convoySide, _convoyType, _maxSpeed, _isAir] call A3A_fnc_spawnConvoy;
+          [_convoyID, _units, _currentPos, [_remainingRoute] call FUNCMAIN(trimPath), _markerArray, _convoySide, _convoyType, _maxSpeed, _isAir] call FUNCMAIN(spawnConvoy);
         }
         else
         {
@@ -113,10 +113,10 @@ for "_i" from 1 to (_pointsCount - 1) do
     };
 
     //Currently only triggered by teamPlayer units!
-    if([distanceSPWN * 0.9, 1, _currentPos, teamPlayer] call A3A_fnc_distanceUnits) then
+    if([distanceSPWN * 0.9, 1, _currentPos, teamPlayer] call FUNCMAIN(distanceUnits)) then
     {
       _isSimulated = false;
-      [_convoyID, _units, _currentPos, [_remainingRoute] call A3A_fnc_trimPath, _markerArray, _convoySide, _convoyType, _maxSpeed, _isAir] call A3A_fnc_spawnConvoy;
+      [_convoyID, _units, _currentPos, [_remainingRoute] call FUNCMAIN(trimPath), _markerArray, _convoySide, _convoyType, _maxSpeed, _isAir] call FUNCMAIN(spawnConvoy);
     };
   };
 
@@ -127,7 +127,7 @@ if(!_isSimulated) exitWith {};
 
 Debug_1("ConvoyMovement[%1]: Convoy arrived at destination!",_convoyID);
 
-[_convoyID, (_route select 0) select 0, (_route select (_pointsCount - 1) select 0) , _units, _convoySide, _convoyType] spawn A3A_fnc_onConvoyArrival;
+[_convoyID, (_route select 0) select 0, (_route select (_pointsCount - 1) select 0) , _units, _convoySide, _convoyType] spawn FUNCMAIN(onConvoyArrival);
 
 sleep 10;
 deleteMarker _convoyMarker;

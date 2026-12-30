@@ -105,12 +105,12 @@ waitUntil {
     (call BIS_fnc_listPlayers) findIf {(side _x) in [teamPlayer, civilian] && {_x inArea _trigger}} != -1
 };
 
-[_taskId, "TRADER", "SUCCEEDED"] call A3A_fnc_taskSetState;
+[_taskId, "TRADER", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
 {
-    [5,_x] call A3A_fnc_addScorePlayer;
+    [5,_x] call FUNCMAIN(addScorePlayer);
 } forEach (call SCRT_fnc_misc_getRebelPlayers);
-[10,theBoss] call A3A_fnc_addScorePlayer;
+[10,theBoss] call FUNCMAIN(addScorePlayer);
 
 traderPosition = _traderPosition;
 publicVariable "traderPosition";
@@ -135,6 +135,6 @@ deleteVehicle _smokeEffect;
 deleteVehicle _trigger;
 deleteMarker _traderMarkerVague;
 
-[traderMarker] call A3A_fnc_mrkUpdate;
+[traderMarker] call FUNCMAIN(mrkUpdate);
 
-[_taskId, "TRADER", 5] spawn A3A_fnc_taskDelete;
+[_taskId, "TRADER", 5] spawn FUNCMAIN(taskDelete);

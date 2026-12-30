@@ -13,7 +13,7 @@ Environment: Any
 Public: No
 Dependencies:
 
-Example: [_marker] call A3A_fnc_getGarrisonLimit;
+Example: [_marker] call FUNCMAIN(getGarrisonLimit);
 
 License: MIT License
 */

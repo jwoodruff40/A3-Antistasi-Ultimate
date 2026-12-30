@@ -19,21 +19,21 @@ Example:
 params ["_unit"];
 
 if (_unit == Petros) exitWith {
-	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_petros"] call A3A_fnc_customHint;
+	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_petros"] call FUNCMAIN(customHint);
 };
 if (isPlayer _unit) exitWith {
-	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_no_player"] call A3A_fnc_customHint;
+	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_no_player"] call FUNCMAIN(customHint);
 };
 if (!(alive _unit) or (_unit getVariable ["incapacitated",false]))  exitWith {
-	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_alive_only"] call A3A_fnc_customHint;
+	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_alive_only"] call FUNCMAIN(customHint);
 };
 if (side _unit != teamPlayer) exitWith {
-	[localize "STR_control_unit_hint_header", format [localize "STR_control_unit_error_rebel_only",A3A_faction_reb get "name"]] call A3A_fnc_customHint;
+	[localize "STR_control_unit_hint_header", format [localize "STR_control_unit_error_rebel_only",A3A_faction_reb get "name"]] call FUNCMAIN(customHint);
 };
 
 private _owner = player getVariable ["owner",player];
 if (_owner!=player) exitWith {
-	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_ai_recursion"] call A3A_fnc_customHint;
+	[localize "STR_control_unit_hint_header", localize "STR_control_unit_error_ai_recursion"] call FUNCMAIN(customHint);
 };
 
 private _face = face _unit;
@@ -54,7 +54,7 @@ private _playerEh = player addEventHandler ["HandleDamage", {
 	group player selectLeader player;
 	_player setVariable ["controlReturned", true];
 
-	[localize "STR_control_unit_hint_header", localize "STR_control_unit_damage_control_return_player"] call A3A_fnc_customHint;
+	[localize "STR_control_unit_hint_header", localize "STR_control_unit_damage_control_return_player"] call FUNCMAIN(customHint);
 
 	nil;
 }];
@@ -66,7 +66,7 @@ private _unitEh = _unit addEventHandler ["HandleDamage", {
 	group player selectLeader player;
 	_unit setVariable ["controlReturned", true];
 
-	[localize "STR_control_unit_hint_header",localize "STR_control_unit_damage_control_return_ai"] call A3A_fnc_customHint;
+	[localize "STR_control_unit_hint_header",localize "STR_control_unit_damage_control_return_ai"] call FUNCMAIN(customHint);
 
 	nil;
 }];
@@ -74,7 +74,7 @@ private _unitEh = _unit addEventHandler ["HandleDamage", {
 selectPlayer _unit;
 // group player selectLeader _unit; ///control should remain in player hands
 //otherwise unit will lose his identity
-[_unit, createHashMapFromArray [["face", _face], ["speaker", _speaker]]] call A3A_fnc_setIdentity;
+[_unit, createHashMapFromArray [["face", _face], ["speaker", _speaker]]] call FUNCMAIN(setIdentity);
 
 private _timeX = aiControlTime;
 
@@ -84,18 +84,18 @@ private _returnActionId = _unit addAction [(localize "STR_antistasi_actions_retu
 	_unit setVariable ["controlReturned", true];
 	selectPlayer _player;
 }];
-private _healActionId = [_originalBody, "heal2"] call A3A_fnc_flagaction; 
+private _healActionId = [_originalBody, "heal2"] call FUNCMAIN(flagaction); 
 
 private _layer = ["A3A_infoCenter"] call BIS_fnc_rscLayer;
 [localize "STR_antistasi_actions_unconscious_action_possessed",0,0,3,0,0,_layer] spawn bis_fnc_dynamicText;
 
 waitUntil {
 	sleep 1; 
-	[localize "STR_control_unit_hint_header", format [localize "STR_control_unit_time_to_return_to_original_body", _timeX]] call A3A_fnc_customHint; 
+	[localize "STR_control_unit_hint_header", format [localize "STR_control_unit_time_to_return_to_original_body", _timeX]] call FUNCMAIN(customHint); 
 	_timeX = _timeX - 1; 
 
 	_timeX == -1 || 
-	{!([_unit] call A3A_fnc_canFight) || 
+	{!([_unit] call FUNCMAIN(canFight)) || 
 	{!(_originalBody getVariable ["incapacitated",false]) || 
 	{_unit getVariable ["controlReturned", false] ||
 	{_originalBody getVariable ["controlReturned", false]
@@ -118,7 +118,7 @@ _unit setVariable ["controlReturned", nil];
 _unit setVariable ["A3A_player", nil];
 _unit removeEventHandler ["HandleDamage",_unitEh];
 
-[localize "STR_control_unit_hint_header", localize "STR_control_unit_return_to_original_body"] call A3A_fnc_customHint;
+[localize "STR_control_unit_hint_header", localize "STR_control_unit_return_to_original_body"] call FUNCMAIN(customHint);
 
 sleep 1;
 

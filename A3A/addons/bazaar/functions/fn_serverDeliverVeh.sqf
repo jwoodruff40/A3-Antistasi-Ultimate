@@ -27,7 +27,7 @@ _veh lock 2;
 // the enemy side first - that would route through Antistasi's "captured"
 // path: enemy resources, aggression and city-support changes)
 if (!isNil "A3A_fnc_AIVEHinit" && {!isNil "teamPlayer"}) then {
-	[_veh, teamPlayer] call A3A_fnc_AIVEHinit;
+	[_veh, teamPlayer] call FUNCMAIN(AIVEHinit);
 } else {
 	clearWeaponCargoGlobal _veh;
 	clearMagazineCargoGlobal _veh;
@@ -64,8 +64,8 @@ _veh setVariable ["ABZ_bought", true, true];
 		&& {!isNil "staticsToSave"}
 		&& {_v isKindOf "LandVehicle" || {_v isKindOf "Air"}}
 		&& {!(_v in staticsToSave)}) then {
-		if (!isNil "A3A_fnc_lockStatic" && {!unitIsUAV _v} && {!isNil "A3A_fnc_isWithinNearestFriendlyMarker"} && {[_v] call A3A_fnc_isWithinNearestFriendlyMarker}) then {
-			_v call A3A_fnc_lockStatic;
+		if (!isNil "A3A_fnc_lockStatic" && {!unitIsUAV _v} && {!isNil "A3A_fnc_isWithinNearestFriendlyMarker"} && {[_v] call FUNCMAIN(isWithinNearestFriendlyMarker)}) then {
+			_v call FUNCMAIN(lockStatic);
 		};
 		staticsToSave pushBack _v;
 		publicVariable "staticsToSave";

@@ -16,7 +16,7 @@ if (count _this > 1) then {
 	};
 };
 
-[_unit] call A3A_fnc_initRevive;
+[_unit] call FUNCMAIN(initRevive);
 _unit allowFleeing 0;
 
 private _typeX = _unit getVariable "unitType";
@@ -32,7 +32,7 @@ if (_typeX isEqualTo FactionGet(reb,"unitSniper")) then {
 	_unit setSkill ["aimingShake",_skill + 0.2];
 };
 
-[_unit, 2] call A3A_fnc_equipRebel;			// 2 = garrison unit
+[_unit, 2] call FUNCMAIN(equipRebel);			// 2 = garrison unit
 _unit selectWeapon (primaryWeapon _unit);
 
 _unit addEventHandler ["Killed", {

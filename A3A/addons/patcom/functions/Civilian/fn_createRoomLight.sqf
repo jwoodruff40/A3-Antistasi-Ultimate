@@ -14,7 +14,7 @@
     Public: Yes
 
     Example: 
-    _light = [_building] call A3A_FNC_createRoomLight;
+    _light = [_building] call FUNCMAIN(createRoomLight);
 
     License: MIT License
 */

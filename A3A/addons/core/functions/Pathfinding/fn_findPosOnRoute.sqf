@@ -17,10 +17,10 @@ Returns:
 
 Example:
     Spawn two vehicles along a route spaced by 20m, then delete the navpoints behind the vehicles:
-    _state = [_route, 0, []] call A3A_fnc_findPosOnRoute;
+    _state = [_route, 0, []] call FUNCMAIN(findPosOnRoute);
     _vehicle = createVehicle [_vehType, ASLtoAGL (_state#0)];
     _vehicle setVectorDir (_state#1);
-    _state = [_route, 20, _state] call A3A_fnc_findPosOnRoute;
+    _state = [_route, 20, _state] call FUNCMAIN(findPosOnRoute);
     _vehicle2 = createVehicle [_vehType2, ASLtoAGL (_state#0)];
     _vehicle2 setVectorDir (_state#1);
     _route = _route select [_state#2, count _route];
@@ -55,7 +55,7 @@ while {true} do
         private _road1 = roadAt (_route select _routeIdx);
         private _road2 = roadAt (_route select _routeIdx+1);
         if !(isNull _road1 or isNull _road2) then {
-            _roads = [_road1, _road2] call A3A_fnc_roadAStar;
+            _roads = [_road1, _road2] call FUNCMAIN(roadAStar);
         };
         _routeIdx = _routeIdx + 1;
         _vecReady = true;
@@ -64,7 +64,7 @@ while {true} do
     // Generate new vector and direction, either from roads or route
     _vecStart = _vecEnd;
     if (count _roads >= 2) then {
-        _vecEnd = [_roads select 0, _roads select 1] call A3A_fnc_roadConnPoint;
+        _vecEnd = [_roads select 0, _roads select 1] call FUNCMAIN(roadConnPoint);
         _roads deleteAt 0;
     } else {
         _vecEnd = ATLToASL (_route select _routeIdx);

@@ -30,10 +30,10 @@ private _possibleMarkers = [];
 switch (_type) do {
 	case "AS": {
 		//find apropriate sites
-		_possibleMarkers = [airportsX + milbases + citiesX, petros, true] call A3A_fnc_findIfNearAndHostile;
+		_possibleMarkers = [airportsX + milbases + citiesX, petros, true] call FUNCMAIN(findIfNearAndHostile);
 		_possibleMarkers = _possibleMarkers select {spawner getVariable _x != 0};
 		//add controlsX not on roads and on the 'frontier'
-		private _controlsX = [controlsX, petros, true] call A3A_fnc_findIfNearAndHostile;
+		private _controlsX = [controlsX, petros, true] call FUNCMAIN(findIfNearAndHostile);
 		private _nearbyFriendlyMarkers = markersX select {
 			(getMarkerPos _x inArea [getMarkerPos respawnTeamPlayer, distanceMission+distanceSPWN, distanceMission+distanceSPWN, 0, false])
 			and (sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer)
@@ -84,7 +84,7 @@ switch (_type) do {
 
 	case "CON": {
 		//find apropriate sites
-		_possibleMarkers = [outposts + milAdministrationsX + seaports + factories + resourcesX + (controlsX select {isOnRoad (getMarkerPos _x)}), petros, true] call A3A_fnc_findIfNearAndHostile;
+		_possibleMarkers = [outposts + milAdministrationsX + seaports + factories + resourcesX + (controlsX select {isOnRoad (getMarkerPos _x)}), petros, true] call FUNCMAIN(findIfNearAndHostile);
 		
 		if (_possibleMarkers isEqualTo []) exitWith {
 			if (!_silent) then {
@@ -99,7 +99,7 @@ switch (_type) do {
 			[[_site],"A3A_fnc_CON_MilAdmin"] remoteExec ["A3A_fnc_scheduler",2];
 		};
 
-		private _possibleFrontlineMarkers = ([airportsX + milbases + outposts + seaports + factories + resourcesX, petros, true] call A3A_fnc_findIfNearAndHostile) select {_x call A3A_fnc_isFrontlineNoFia};
+		private _possibleFrontlineMarkers = ([airportsX + milbases + outposts + seaports + factories + resourcesX, petros, true] call FUNCMAIN(findIfNearAndHostile)) select {_x call FUNCMAIN(isFrontlineNoFia)};
 		if (_possibleFrontlineMarkers isNotEqualTo []) then {
 			private _site = selectRandom _possibleFrontlineMarkers;
 			[[_site],"A3A_fnc_CON_Outpost_Compet"] remoteExec ["A3A_fnc_scheduler",2];
@@ -111,10 +111,10 @@ switch (_type) do {
 
 	case "DES": {
 		//find apropriate sites
-		_possibleMarkers = [airportsX, petros, true] call A3A_fnc_findIfNearAndHostile;
+		_possibleMarkers = [airportsX, petros, true] call FUNCMAIN(findIfNearAndHostile);
 		_possibleMarkers = _possibleMarkers select {spawner getVariable _x != 0};
 
-		private _controlsX = [controlsX select {!(isOnRoad (getMarkerPos _x))}, petros, true] call A3A_fnc_findIfNearAndHostile;
+		private _controlsX = [controlsX select {!(isOnRoad (getMarkerPos _x))}, petros, true] call FUNCMAIN(findIfNearAndHostile);
 		private _nearbyFriendlyMarkers = markersX select {
 			(getMarkerPos _x inArea [getMarkerPos respawnTeamPlayer, distanceMission+distanceSPWN, distanceMission+distanceSPWN, 0, false])
 			and (sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer)
@@ -163,10 +163,10 @@ switch (_type) do {
 
 	case "LOG": {
 		//Add unspawned outposts for ammo trucks, and seaports for salvage
-		_possibleMarkers = [seaports + outposts, petros, true] call A3A_fnc_findIfNearAndHostile;
+		_possibleMarkers = [seaports + outposts, petros, true] call FUNCMAIN(findIfNearAndHostile);
 		_possibleMarkers = _possibleMarkers select {(_x in seaports) or (spawner getVariable _x != 0)};
 
-		private _controlsX = ([controlsX, petros, true] call A3A_fnc_findIfNearAndHostile) select {!isOnRoad (getMarkerPos _x)};
+		private _controlsX = ([controlsX, petros, true] call FUNCMAIN(findIfNearAndHostile)) select {!isOnRoad (getMarkerPos _x)};
 		_possibleMarkers append _controlsX;
 
 		//append banks in hostile cities
@@ -238,11 +238,11 @@ switch (_type) do {
 	};
 
 	case "RES": {
-		_possibleMarkers = [citiesX, petros, true] call A3A_fnc_findIfNearAndHostile;
+		_possibleMarkers = [citiesX, petros, true] call FUNCMAIN(findIfNearAndHostile);
 		{
 			private _spawner = spawner getVariable _x;
 			if (_spawner != 0) then {_possibleMarkers pushBack _x};
-		} forEach ([airportsX + outposts + milbases, petros, true] call A3A_fnc_findIfNearAndHostile);
+		} forEach ([airportsX + outposts + milbases, petros, true] call FUNCMAIN(findIfNearAndHostile));
 
 		if (_possibleMarkers isEqualTo []) then {
 			if (!_silent) then {
@@ -253,7 +253,7 @@ switch (_type) do {
 			private _site = selectRandom _possibleMarkers;
 
 			private _shipwreckPosition = [0,0,0];
-			if (([] call A3A_fnc_isSeaportMap) && {random 100 < 20}) then {
+			if (([] call FUNCMAIN(isSeaportMap)) && {random 100 < 20}) then {
 				_shipwreckPosition = [
 					(getMarkerPos _site),
 					0,
@@ -313,7 +313,7 @@ switch (_type) do {
 			private _site = _x;
 			if ((getMarkerPos _site) distance (getMarkerPos respawnTeamPlayer) > distanceMission) then {continue};
 			if (sidesX getVariable [_site, teamPlayer] == teamPlayer) then {continue};
-			private _base = [_site, _possibleBases] call A3A_fnc_findBasesForConvoy;
+			private _base = [_site, _possibleBases] call FUNCMAIN(findBasesForConvoy);
 			if (_base != "") then {
 				_possibleMarkers pushBack _site;
 				_convoyPairs pushBack [_site, _base];

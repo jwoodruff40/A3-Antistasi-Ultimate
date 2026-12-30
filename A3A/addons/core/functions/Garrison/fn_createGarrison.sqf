@@ -34,7 +34,7 @@ while {!(_preferred isEqualType [])} do
   };
   for "_i" from 0 to ((count _preferred) - 1) do
   {
-    _line = [_preferred select _i, _side] call A3A_fnc_createGarrisonLine;
+    _line = [_preferred select _i, _side] call FUNCMAIN(createGarrisonLine);
 
     _start = ((_preferred select _i) select 0) select [0,3];
     _index = ["LAN", "HEL", "AIR"] findIf {_x == _start};
@@ -60,5 +60,5 @@ while {!(_preferred isEqualType [])} do
       DebugArray("Garrison on "+_marker+" is now set",_garrison);
   };
 
-  [_marker] call A3A_fnc_updateReinfState;
+  [_marker] call FUNCMAIN(updateReinfState);
 } forEach _markerArray;

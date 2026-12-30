@@ -49,7 +49,7 @@ private _UID = getPlayerUID _instigator;
 private _name = name _instigator;
 private _currentTime = (floor serverTime);
 
-private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call A3A_fnc_getNestedObject;
+private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call FUNCMAIN(getNestedObject);
 private _timeTotal = _varspace getVariable ["timeTotal",0];
 private _offenceTotal = _varspace getVariable ["offenceTotal",0];
 private _lastTime = _varspace getVariable ["lastOffenceTime",_currentTime];
@@ -77,7 +77,7 @@ _timeTotal = _timeTotal * (1-_depreciationCoef) ^(_periodDelta/3000);           
 _timeTotal = _timeTotal + _timeAdded;
 
 //////////Saves data to instigator//////////
-private _varspace = [missionNamespace,"A3A_FFPun",_UID,"timeTotal",_timeTotal] call A3A_fnc_setNestedObject;
+private _varspace = [missionNamespace,"A3A_FFPun",_UID,"timeTotal",_timeTotal] call FUNCMAIN(setNestedObject);
 _varspace setVariable ["offenceTotal",_offenceTotal];
 _varspace setVariable ["lastOffenceTime",_currentTime];
 _varspace setVariable ["overhead",_overhead];
@@ -105,7 +105,7 @@ if (_offenceTotal < 1) exitWith {"WARNING";};
 
 ////////Exit Remote Control (if any)////////
 if (_instigator isEqualTo _originalBody) then {
-	[_UID,_timeTotal] spawn A3A_fnc_punishment_sentence_server;  // Scope is within unscheduled space.
+	[_UID,_timeTotal] spawn FUNCMAIN(punishment_sentence_server);  // Scope is within unscheduled space.
 } else {
 	if (isPlayer _instigator && isPlayer _originalBody && _instigator isNotEqualTo _originalBody) then {
 		Error("Pre UAV set: "+_name+" ["+_UID+"]'s owner variable indicates that " + name _originalBody+" ["+getPlayerUID _originalBody+"] is the original body. customMessage: "+_customMessage);
@@ -128,7 +128,7 @@ if (_instigator isEqualTo _originalBody) then {
 			private _timeOutLog = ["TIMED-OUT | Gave up waiting for ",_name," [",_UID,"] to exit remote control."] joinString "";
 			Error(_timeOutLog);
 		};
-		[_UID,_timeTotal] call A3A_fnc_punishment_sentence_server; // Scope is within scheduled space.
+		[_UID,_timeTotal] call FUNCMAIN(punishment_sentence_server); // Scope is within scheduled space.
 	};
 };
 "GUILTY";

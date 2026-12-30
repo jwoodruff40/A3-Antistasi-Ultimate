@@ -16,7 +16,7 @@
         A3A_RivalsVehClassToCrew [HASHMAP]     // Should be declares in fn_initVarServer.sqf
 
     Example(s):
-        [west,cursorObject] call A3A_fnc_crewTypeForVehicle;  // Returns some NATO Crew Unit type
+        [west,cursorObject] call FUNCMAIN(crewTypeForVehicle);  // Returns some NATO Crew Unit type
 */
 #include "..\..\script_component.hpp"
 params ["_side", "_vehicle"];

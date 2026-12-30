@@ -47,9 +47,9 @@ sleep 1;
 
 [_veh,"Move_Outpost_Static"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _veh];
 
-private _groupX = [_positionX, teamPlayer, _garrison, true, false] call A3A_fnc_spawnGroup;
+private _groupX = [_positionX, teamPlayer, _garrison, true, false] call FUNCMAIN(spawnGroup);
 private _groupXUnits = units _groupX;
-_groupXUnits apply { [_x,_markerX] spawn A3A_fnc_FIAinitBases; };
+_groupXUnits apply { [_x,_markerX] spawn FUNCMAIN(FIAinitBases); };
 
 private _crewManIndex = _groupXUnits findIf  {(_x getVariable "unitType") == (A3A_faction_reb get "unitRifle")};
 if (_crewManIndex != -1) then {
@@ -61,7 +61,7 @@ if (_crewManIndex != -1) then {
 _groupX setBehaviour "AWARE";
 _groupX setCombatMode "YELLOW";
 
-[_veh, teamPlayer] call A3A_fnc_AIVEHinit;
+[_veh, teamPlayer] call FUNCMAIN(AIVEHinit);
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelAtEmpl", true]] call FUNCMAIN(triggerLocalEvent);
 

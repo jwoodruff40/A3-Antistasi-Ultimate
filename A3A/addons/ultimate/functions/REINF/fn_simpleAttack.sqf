@@ -16,6 +16,6 @@ private _data = [
     _vehCount, 
     _delay, 
     _modifiers
-] call A3A_fnc_createAttackForceMixed;
+] call FUNCMAIN(createAttackForceMixed);
 
 _data;

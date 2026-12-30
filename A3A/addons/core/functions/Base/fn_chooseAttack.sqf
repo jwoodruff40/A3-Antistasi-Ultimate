@@ -16,7 +16,7 @@ Info_1("Starting attack choice script for side %1",_side);
 
 
 // Make a weighted list of rebel attack targets
-private _targetsAndWeights = [teamPlayer, _side] call A3A_fnc_findAttackTargets;
+private _targetsAndWeights = [teamPlayer, _side] call FUNCMAIN(findAttackTargets);
 _targetsAndWeights params ["_targets", "_weights"];
 
 // Give targets within mission distance higher weight
@@ -39,7 +39,7 @@ private _rebWeightMul = call {
 if (gameMode == 1) then 
 {
     private _enemySide = [Occupants, Invaders] select (_side == Occupants); 
-    private _targetsAndWeightsEnemy = [_enemySide, _side] call A3A_fnc_findAttackTargets;
+    private _targetsAndWeightsEnemy = [_enemySide, _side] call FUNCMAIN(findAttackTargets);
     if (_targetsAndWeightsEnemy#0 isEqualTo []) exitWith {};
 
     // Reduce chance of attacking rebels a bit at lower war tiers & aggro
@@ -105,14 +105,14 @@ if (_targetMrk in citiesX) exitWith {
     if (_side isEqualTo Invaders && {_arePunishmentsAllowed}) then {
         // Punishment, unsimulated
         Info_2("Starting punishment mission from %1 to %2",_originMrk,_targetMrk);
-        [-400, _side, "attack"] call A3A_fnc_addEnemyResources;
+        [-400, _side, "attack"] call FUNCMAIN(addEnemyResources);
         bigAttackInProgress = true; publicVariable "bigAttackInProgress";
-        [_targetMrk, _originMrk] spawn A3A_fnc_invaderPunish;
+        [_targetMrk, _originMrk] spawn FUNCMAIN(invaderPunish);
     } else {
         // Supply convoy, unsimulated
         Info_2("Sending supply convoy from %1 to %2",_originMrk,_targetMrk);
-        [-200, _side, "attack"] call A3A_fnc_addEnemyResources;
-        [[_targetMrk, _originMrk, "Supplies", "attack"],"A3A_fnc_convoy"] call A3A_fnc_scheduler;
+        [-200, _side, "attack"] call FUNCMAIN(addEnemyResources);
+        [[_targetMrk, _originMrk, "Supplies", "attack"],"A3A_fnc_convoy"] call FUNCMAIN(scheduler);
     };
     Info_3("Resources for: %1. | Attack: %2 | Defence: %3 |",_side,_resourcesAttackSide,_resourcesDefenceSide);
     true;
@@ -120,10 +120,10 @@ if (_targetMrk in citiesX) exitWith {
 
 if (_targetMrk == "Synd_HQ") exitWith {
     Info_1("Starting HQ attack from %1",_originMrk);
-    [-400, _side, "attack"] call A3A_fnc_addEnemyResources;
+    [-400, _side, "attack"] call FUNCMAIN(addEnemyResources);
     bigAttackInProgress = true; publicVariable "bigAttackInProgress";
     HQAttackInProgress = true; publicVariable "HQAttackInProgress";
-    [_side, _originMrk] spawn A3A_fnc_attackHQ;
+    [_side, _originMrk] spawn FUNCMAIN(attackHQ);
     true;
 };
 
@@ -139,27 +139,27 @@ if((spawner getVariable _targetMrk) != 2 || (sidesX getVariable _targetMrk) == t
     };
 
     Info_3("Starting waved attack with %1 waves from %2 to %3",_waves,_originMrk,_targetMrk);
-    [-400, _side, "attack"] call A3A_fnc_addEnemyResources;
+    [-400, _side, "attack"] call FUNCMAIN(addEnemyResources);
     bigAttackInProgress = true; publicVariable "bigAttackInProgress";
-    [_targetMrk, _originMrk, _waves] spawn A3A_fnc_wavedAttack;
+    [_targetMrk, _originMrk, _waves] spawn FUNCMAIN(wavedAttack);
     true;
 }
 else
 {
     // Get the available defence resources
     private _defSide = [Occupants, Invaders] select (_side == Occupants);
-    private _defResources = [_defSide, _side, _targetMrk, 1] call A3A_fnc_maxDefenceSpend;      // might need multiplier?
+    private _defResources = [_defSide, _side, _targetMrk, 1] call FUNCMAIN(maxDefenceSpend);      // might need multiplier?
 
     // subtract that from defender and equal quantity for attacker
-    [-_defResources, _defSide, "defence"] call A3A_fnc_addEnemyResources;
+    [-_defResources, _defSide, "defence"] call FUNCMAIN(addEnemyResources);
 
     // land units are a bit cheaper, attack is generally more expensive than defence
     private _atkResources = _defResources + _localThreat + _flyoverThreat;
     _atkResources = 400 + _atkResources * (0.75 + 2^(-_countLandAttackBases));
-    [-_atkResources, _side, "attack"] call A3A_fnc_addEnemyResources;
+    [-_atkResources, _side, "attack"] call FUNCMAIN(addEnemyResources);
 
     // Flip marker and add garrison once flipped
-    [_side, _targetMrk] spawn A3A_fnc_markerChange;        // add simulation param here? or just rely on spawn status?
+    [_side, _targetMrk] spawn FUNCMAIN(markerChange);        // add simulation param here? or just rely on spawn status?
     Info_4("Simulated capture of %1 by %2, atk resources %3, def resources %4",_targetMrk,_side,_atkResources,_defResources);
 
     sleep 10;
@@ -169,7 +169,7 @@ else
     };
 
     // Get the garrison for free because we already paid for them in the simulated attack
-    private _maxTroops = 12 max round ((0.5 + random 0.5) * ([_targetMrk] call A3A_fnc_garrisonSize));
+    private _maxTroops = 12 max round ((0.5 + random 0.5) * ([_targetMrk] call FUNCMAIN(garrisonSize)));
     private _soldiers = [];
     private _faction = Faction(_side);
     private _groups = (_faction get "groupsTierMedium") apply {[_x] call SCRT_fnc_unit_getTiered};
@@ -179,6 +179,6 @@ else
         _soldiers append selectRandom (_groups + _squads);
     };
     _soldiers resize _maxTroops;
-    [_soldiers, _side, _targetMrk, 0] spawn A3A_fnc_garrisonUpdate;
+    [_soldiers, _side, _targetMrk, 0] spawn FUNCMAIN(garrisonUpdate);
     true;
 };

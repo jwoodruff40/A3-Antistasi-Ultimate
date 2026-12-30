@@ -8,7 +8,7 @@
  * Returns:
  *    Magazine class string
  * Example Usage:
- *    ["my_weapon_class"] call A3A_fnc_loadout_defaultWeaponMag
+ *    ["my_weapon_class"] call FUNCMAIN(loadout_defaultWeaponMag)
  */
 
 params ["_class"];

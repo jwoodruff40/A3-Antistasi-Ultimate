@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [_unit] call A3A_fnc_getReloadTime;
+        [_unit] call FUNCMAIN(getReloadTime);
 
     License: MIT License
 

@@ -24,7 +24,7 @@ while {(alive _morty0) and (alive _morty1)} do
 	_morty1 assignAsGunner _mortarX;
 	[_morty1] orderGetIn true;
 	[_morty1] allowGetIn true;
-	[_mortarX, side _groupX] call A3A_fnc_AIVEHinit;
+	[_mortarX, side _groupX] call FUNCMAIN(AIVEHinit);
 
 	waitUntil {sleep 1; !unitReady _morty0 || {units _groupX findIf {!alive _x} != -1}};
 

@@ -11,7 +11,7 @@ if (isNil "_location") then {
 		_location = getPosATL petros;
 	} else {
 		// Use Petros' saved position if no location is passed.
-		private _petrosPosition = "petrosPosition" call A3A_fnc_returnSavedStat;
+		private _petrosPosition = "petrosPosition" call FUNCMAIN(returnSavedStat);
 		if (isNil "_petrosPosition") then {
 			_location = getMarkerPos respawnTeamPlayer;
 		} else {
@@ -32,8 +32,8 @@ private _petrosIdentity = A3A_faction_reb getOrDefault [
 ];
 
 private _oldPetros = petros;
-petros = [_groupPetros, FactionGet(reb,"unitPetros"), _location, [], _radius, "NONE", _petrosIdentity] call A3A_fnc_createUnit;
+petros = [_groupPetros, FactionGet(reb,"unitPetros"), _location, [], _radius, "NONE", _petrosIdentity] call FUNCMAIN(createUnit);
 publicVariable "petros";
 deleteVehicle _oldPetros;		// Petros should now be leader unless there's a player in the group
 
-call A3A_fnc_initPetros;
+call FUNCMAIN(initPetros);

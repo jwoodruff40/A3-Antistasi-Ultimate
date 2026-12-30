@@ -11,7 +11,7 @@ if !(isNil "_navIndex") exitWith { _navIndex };
 private _spawnPoint = server getVariable ["spawn_"+_marker, _marker];
 private _pos = markerPos _spawnPoint;
 
-_navIndex = [_pos] call A3A_fnc_getNearestNavPoint;
+_navIndex = [_pos] call FUNCMAIN(getNearestNavPoint);
 A3A_markerNavPoints set [_marker, _navIndex];
 
 _navIndex;

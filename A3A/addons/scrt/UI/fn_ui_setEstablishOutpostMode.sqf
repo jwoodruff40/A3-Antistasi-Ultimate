@@ -22,7 +22,7 @@ if ("outpostTask" in A3A_activeTasks) exitWith {
     ] spawn SCRT_fnc_ui_showMessage;
 };
 
-if (!([player] call A3A_fnc_hasRadio)) exitWith {
+if (!([player] call FUNCMAIN(hasRadio))) exitWith {
     [
         localize "STR_notifiers_fail_type",
         localize "STR_notifiers_trader_establish_outpost_header",  

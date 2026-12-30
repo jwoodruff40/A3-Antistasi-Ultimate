@@ -33,7 +33,7 @@ if (!isNil "A3A_selfRevivePPHandle") then {
 
 // Already cleared by box or respawn
 if (!_instant && !isNil { player getVariable "A3A_selfReviveTimeout" }) then {
-    [localize "STR_A3A_selfRevive_title", localize "STR_A3A_selfRevive_timeout"] call A3A_fnc_customHint;
+    [localize "STR_A3A_selfRevive_title", localize "STR_A3A_selfRevive_timeout"] call FUNCMAIN(customHint);
 };
 player setVariable ["A3A_selfReviveTimeout", nil];
 

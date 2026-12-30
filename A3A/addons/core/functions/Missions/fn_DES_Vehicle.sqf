@@ -11,7 +11,7 @@ private _sideX = [Invaders, Occupants] select (sidesX getVariable [_markerX,side
 private _faction = Faction(_sideX);
 private _limit = ([120, 30] select _difficultX) call SCRT_fnc_misc_getTimeLimit;
 _limit params ["_dateLimitNum", "_displayTime"];
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _typeVehX = selectRandom (_faction get "vehiclesAA");
 
 private _taskId = "DES" + str A3A_taskCount;
@@ -37,7 +37,7 @@ private _timeElapsedOrCompleted = {
 	dateToNumber date > _dateLimitNum || {call _vehicleDestroyedOrStolen}
 };
 private _rebelsSpotted = {
-	([distanceSPWN,0,leader _groupX,teamPlayer] call A3A_fnc_distanceUnits) findIf {leader _groupX knowsAbout _x > 1.4} != -1
+	([distanceSPWN,0,leader _groupX,teamPlayer] call FUNCMAIN(distanceUnits)) findIf {leader _groupX knowsAbout _x > 1.4} != -1
 };
 
 // Wait for the zone to spawn in, or for time to run out
@@ -45,7 +45,7 @@ waitUntil {sleep 1; dateToNumber date > _dateLimitNum || {spawner getVariable _m
 private _spawned = spawner getVariable _markerX == 0;
 
 if (_spawned) then {
-	private _size = [_markerX] call A3A_fnc_sizeMarker;
+	private _size = [_markerX] call FUNCMAIN(sizeMarker);
 	private _pos = if (_size > 40) then {
 		[_positionX, 10, _size, 10, 0, 0.3, 0] call BIS_fnc_findSafePos
 	} else {
@@ -54,7 +54,7 @@ if (_spawned) then {
 	_veh = createVehicle [_typeVehX, _pos, [], 0, "NONE"];
 	_veh allowDamage false;
 	_veh setDir random 360;
-	[_veh, _sideX] call A3A_fnc_AIVEHinit;
+	[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 
 	_groupX = createGroup _sideX;
 
@@ -62,8 +62,8 @@ if (_spawned) then {
 	_veh allowDamage true;
 	private _typeX = _faction get "unitCrew";
 	for "_i" from 1 to 3 do {
-		private _unit = [_groupX, _typeX, _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
-		[_unit,""] call A3A_fnc_NATOinit;
+		private _unit = [_groupX, _typeX, _pos, [], 0, "NONE"] call FUNCMAIN(createUnit);
+		[_unit,""] call FUNCMAIN(NATOinit);
 		sleep 2;
 	};
 
@@ -76,31 +76,31 @@ if (_spawned) then {
 };
 
 if (_spawned && {call _vehicleDestroyedOrStolen}) then {
-	[_taskId, "DES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+	[_taskId, "DES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 	[0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 	[_sideX, 10, 60] remoteExec ["A3A_fnc_addAggression", 2];
 	private _support = [5, 10] select (_sideX == Invaders);
 	[0,_support*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	[1200*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 	{
-		[15*_bonus, _x] call A3A_fnc_addScorePlayer;
-		[300*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+		[15*_bonus, _x] call FUNCMAIN(addScorePlayer);
+		[300*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
-	[5*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-	[200*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[5*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
+	[200*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 } else {
-	[_taskId, "DES", "FAILED"] call A3A_fnc_taskSetState;
+	[_taskId, "DES", "FAILED"] call FUNCMAIN(taskSetState);
 	[-5*_bonus,-100*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 	[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	[-600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
-	[-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+	[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 };
 
-[_taskId, "DES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "DES", 1200] spawn FUNCMAIN(taskDelete);
 
 waitUntil {sleep 1; (spawner getVariable _markerX == 2)};
 
 if (_spawned) then {
-	[_groupX] spawn A3A_fnc_groupDespawner;
-	[_veh] spawn A3A_fnc_vehDespawner;
+	[_groupX] spawn FUNCMAIN(groupDespawner);
+	[_veh] spawn FUNCMAIN(vehDespawner);
 };

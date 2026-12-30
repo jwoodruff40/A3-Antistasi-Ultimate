@@ -14,10 +14,10 @@ private _targetPos = if (_buildingPos isEqualTo []) then {
 _unit doMove _targetPos;
 
 waitUntil[{
-	!([_unit] call A3A_fnc_canFight) || { !([_nearX] call A3A_fnc_canFight) }
+	!([_unit] call FUNCMAIN(canFight)) || { !([_nearX] call FUNCMAIN(canFight)) }
 }, 60, 5];
 
 _building setVariable["assaulted", false];
 _unit setVariable["maneuvering", false];
 
-_unit call A3A_fnc_recallGroup;
+_unit call FUNCMAIN(recallGroup);

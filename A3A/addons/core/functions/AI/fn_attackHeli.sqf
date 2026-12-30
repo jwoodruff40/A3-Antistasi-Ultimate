@@ -43,7 +43,7 @@ private _timeout = time + 60 + (_vehicle distance2D _targPos) / 50;
 while {true} do {
     sleep 10;
     if !(alive _vehicle and canFire _vehicle and canMove _vehicle) exitWith {};
-    if !((_noGunner or gunner _vehicle call A3A_fnc_canFight) and driver _vehicle call A3A_fnc_canFight) exitWith {};
+    if !((_noGunner or gunner _vehicle call FUNCMAIN(canFight)) and driver _vehicle call FUNCMAIN(canFight)) exitWith {};
 
     if (_approach and { _vehicle distance2D _wayPos < 300}) then { _timeout = -1; _approach = false };
     if (currentWaypoint _group > 0 or time > _timeout ) then {
@@ -57,5 +57,5 @@ while {true} do {
 
 ServerInfo("Attack heli aborted due to damage");
 _group setVariable ["A3A_AIScriptHandle", nil];
-[_vehicle] spawn A3A_fnc_VEHDespawner;
-[_group] spawn A3A_fnc_enemyReturnToBase;
+[_vehicle] spawn FUNCMAIN(VEHDespawner);
+[_group] spawn FUNCMAIN(enemyReturnToBase);

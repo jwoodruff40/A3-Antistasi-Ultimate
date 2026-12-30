@@ -21,10 +21,10 @@ switch _typeX do
             _flag addAction [
                 format ["<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\meet_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_recruit_units"],
                 {
-                    if ([getPosATL player] call A3A_fnc_enemyNearCheck) then {
-                        [localize "STR_antistasi_actions_unit_recruitment", localize "STR_antistasi_actions_unit_recruitment_distance_check_failure"] call A3A_fnc_customHint;
+                    if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) then {
+                        [localize "STR_antistasi_actions_unit_recruitment", localize "STR_antistasi_actions_unit_recruitment_distance_check_failure"] call FUNCMAIN(customHint);
                     } else { 
-                        [] spawn A3A_fnc_unit_recruit; 
+                        [] spawn FUNCMAIN(unit_recruit); 
                     };
                 },nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4
             ];
@@ -35,8 +35,8 @@ switch _typeX do
         _flag addAction [
             format ["<img image='a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_buy_vehicle"], 
             {
-                if ([getPosATL player] call A3A_fnc_enemyNearCheck) then {
-                    [localize "STR_antistasi_actions_buy_vehicle", localize "STR_antistasi_actions_buy_vehicle_distance_check_failure"] call A3A_fnc_customHint
+                if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) then {
+                    [localize "STR_antistasi_actions_buy_vehicle", localize "STR_antistasi_actions_buy_vehicle_distance_check_failure"] call FUNCMAIN(customHint)
                 } else {
                     createDialog "A3A_BuyVehicleDialog";
                 };
@@ -53,9 +53,9 @@ switch _typeX do
                     createDialog "missionMenu";
                 #endif
             },
-            nil,0,false,true,"","([_this] call A3A_fnc_isMember or _this == theBoss) and (petros == leader group petros)",4
+            nil,0,false,true,"","([_this] call FUNCMAIN(isMember) or _this == theBoss) and (petros == leader group petros)",4
         ];
-        petros addAction [localize "STR_antistasi_actions_move_this_asset", A3A_fnc_carryItem,nil,0,false,true,"","(_this == theBoss) and (petros == leader group petros) and (isNull objectParent _this) and !(call A3A_fnc_isCarrying)"];
+        petros addAction [localize "STR_antistasi_actions_move_this_asset", A3A_fnc_carryItem,nil,0,false,true,"","(_this == theBoss) and (petros == leader group petros) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))"];
         petros addAction [format ["<img image='a3\ui_f\data\igui\cfg\actions\takeflag_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_build_hq"], A3A_fnc_buildHQ,nil,0,false,true,"","(_this == theBoss) and (petros != leader group petros)",4];
     };
     case "truckX":
@@ -113,7 +113,7 @@ switch _typeX do
             _actionX = _flag addAction [
                 format [(format ["<img size='1.8' <img image='\a3\ui_f\data\igui\cfg\actions\take_ca.paa' /> <t>%1</t>", localize "STR_antistasi_actions_carry"]),name _flag], 
                 A3A_fnc_carry,nil,5,true,false,"",
-                "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (isNull attachedTo _target) and !(_this getVariable [""helping"",false]) and !(call A3A_fnc_isCarrying);",4
+                "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (isNull attachedTo _target) and !(_this getVariable [""helping"",false]) and !(call FUNCMAIN(isCarrying));",4
             ];
             _flag setUserActionText [_actionX,format [localize "STR_antistasi_actions_carry", name _flag],"<t size='2'><img image='\a3\ui_f\data\igui\cfg\actions\take_ca.paa'/></t>"];
             if (reviveKitsEnabled) then {
@@ -203,10 +203,10 @@ switch _typeX do
     case "captureX":
     {
         // Uses the optional param to determine whether the call of captureX is a release or a recruit
-        _flag addAction [format ["<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_release_action"], { _this spawn A3A_fnc_captureX; },[false, false],6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
-        _flag addAction [format ["<img image='a3\missions_f_oldman\data\img\holdactions\holdaction_follow_start_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_recruit_to_faction_action"], { _this spawn A3A_fnc_captureX; },[true,false],0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
+        _flag addAction [format ["<img image='\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_release_action"], { _this spawn FUNCMAIN(captureX); },[false, false],6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
+        _flag addAction [format ["<img image='a3\missions_f_oldman\data\img\holdactions\holdaction_follow_start_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_recruit_to_faction_action"], { _this spawn FUNCMAIN(captureX); },[true,false],0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
         if (recruitToPlayerSquad) then {
-            _flag addAction [format ["<img image='a3\missions_f_oldman\data\img\holdactions\holdaction_follow_start_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_recruit_to_squad_action"], { _this spawn A3A_fnc_captureX; },[true,true],0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
+            _flag addAction [format ["<img image='a3\missions_f_oldman\data\img\holdactions\holdaction_follow_start_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_recruit_to_squad_action"], { _this spawn FUNCMAIN(captureX); },[true,true],0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
         };
         _flag addAction [format ["<img image='\a3\missions_f_oldman\data\img\holdactions\holdaction_talk_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_interrogate_action"], A3A_fnc_interrogate, nil, 0, false, true, "", "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (_target getVariable ['canBeInterrogated', false])",4];
         _flag addAction [format ["<img image='\a3\ui_f_oldman\data\igui\cfg\holdactions\map_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_reveal_action"],SCRT_fnc_common_reveal,false,6,true,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4];
@@ -235,10 +235,10 @@ switch _typeX do
             _flag addAction [
                 format ["<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\meet_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_recruit_units"], 
                 {
-                    if ([getPosATL player] call A3A_fnc_enemyNearCheck) then {
-                        [localize "STR_antistasi_actions_unit_recruitment", localize "STR_antistasi_actions_unit_recruitment_distance_check_failure"] call A3A_fnc_customHint;
+                    if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) then {
+                        [localize "STR_antistasi_actions_unit_recruitment", localize "STR_antistasi_actions_unit_recruitment_distance_check_failure"] call FUNCMAIN(customHint);
                     } else { 
-                        [] spawn A3A_fnc_unit_recruit; 
+                        [] spawn FUNCMAIN(unit_recruit); 
                     };
                 },nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])",4
             ];
@@ -246,8 +246,8 @@ switch _typeX do
         _flag addAction [
             format ["<img image='a3\ui_f\data\igui\cfg\simpletasks\types\truck_ca.paa' size='1.6' shadow=2 /> <t>%1</t>",  localize "STR_antistasi_actions_buy_vehicle"], 
             {
-                if ([getPosATL player] call A3A_fnc_enemyNearCheck) then {
-                    [localize "STR_antistasi_dialogs_buy_vehicle_frame_text", localize "STR_antistasi_actions_buy_vehicle_distance_check_failure"] call A3A_fnc_customHint;
+                if ([getPosATL player] call FUNCMAIN(enemyNearCheck)) then {
+                    [localize "STR_antistasi_dialogs_buy_vehicle_frame_text", localize "STR_antistasi_actions_buy_vehicle_distance_check_failure"] call FUNCMAIN(customHint);
                 } else {
                     createDialog "A3A_BuyVehicleDialog";
                 }
@@ -265,7 +265,7 @@ switch _typeX do
             true,
             false,
             "",
-            "!([_target] call A3A_fnc_canFight) && !(_target getVariable ['intelSearchDone', false]) && isPlayer _this",
+            "!([_target] call FUNCMAIN(canFight)) && !(_target getVariable ['intelSearchDone', false]) && isPlayer _this",
             4
         ];
     };
@@ -301,11 +301,11 @@ switch _typeX do
     };
 
     #define VEHICLE_STATIC_COND(aiFlagVar1) \
-        QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call A3A_fnc_isMember} && {[ARR_2(_target,aiFlagVar1)] call A3A_fnc_canAIMountVehicle})
+        QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call FUNCMAIN(isMember)} && {[ARR_2(_target,aiFlagVar1)] call FUNCMAIN(canAIMountVehicle)})
     #define MOVE_ASSET_COND \
-        QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call A3A_fnc_isMember} &&\
+        QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call FUNCMAIN(isMember)} &&\
         {_target getVariable[ARR_2(QQUOTE(ownerSide),teamPlayer)] == teamPlayer} && {locked _target < 2} && {isNull attachedTo _target} &&\
-        {crew _target isEqualTo []} && {!(call A3A_fnc_isCarrying)})
+        {crew _target isEqualTo []} && {!(call FUNCMAIN(isCarrying))})
     case "static":
     {
         _flag addAction [localize "STR_antistasi_actions_move_static_allow_ai", A3A_fnc_unlockStatic, nil, 1, false, true, "", VEHICLE_STATIC_COND(true), 4];

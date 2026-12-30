@@ -15,7 +15,7 @@ Dependencies:
     <NIL>
 
 Example:
-    [_myMortar] call A3A_fnc_addArtilleryTrailEH;
+    [_myMortar] call FUNCMAIN(addArtilleryTrailEH);
 */
 
 

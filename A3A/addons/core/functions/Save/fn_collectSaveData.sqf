@@ -7,7 +7,7 @@
 // Optional (new) save vars used by the selector
 private _optionalVars = ["name", "version", "saveTime", "ended", "params", "factions", "DLC", "addonVics"];
 
-private _fnc_gameMissing = { isNil {"membersX" call A3A_fnc_returnSavedStat} };
+private _fnc_gameMissing = { isNil {"membersX" call FUNCMAIN(returnSavedStat)} };
 private _saveData = [];
 private _campaignIDs = [];
 private _serverID = profileNamespace getVariable ["ss_ServerID",""];
@@ -22,7 +22,7 @@ private _saveList = [profileNamespace getVariable "antistasiUltimate2SavedGames"
     if (call _fnc_gameMissing) then { continue };	   // check there's actually data
 
     private _game = createHashMapFromArray [["serverID", _serverID], ["gameID", _cid], ["map", _map]];
-    { _game set [_x, _x call A3A_fnc_returnSavedStat] } forEach _optionalVars;
+    { _game set [_x, _x call FUNCMAIN(returnSavedStat)] } forEach _optionalVars;
 
     // backwards compatibility for older "new" save formats
     if (_game getOrDefault["params", createHashMap, true] isEqualType []) then {
@@ -48,7 +48,7 @@ private _saveList2 = [missionProfileNamespace getVariable "antistasiUltimate2Sav
     if (call _fnc_gameMissing) then { continue };	   // check there's actually data
 
     private _game = createHashMapFromArray [["serverID", false], ["gameID", _cid], ["map", _map]];
-    { _game set [_x, _x call A3A_fnc_returnSavedStat] } forEach _optionalVars;
+    { _game set [_x, _x call FUNCMAIN(returnSavedStat)] } forEach _optionalVars;
 
     // backwards compatibility for older "new" save formats
     if (_game getOrDefault["params", createHashMap, true] isEqualType []) then {

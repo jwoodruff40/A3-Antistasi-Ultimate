@@ -33,7 +33,7 @@ if (_remainingTravels < 1) exitWith {
 private _rallyPoint = rallyProps select 0;
 private _rallyPosition = position _rallyPoint;
 
-if ([position _rallyPoint, 50] call A3A_fnc_enemyNearCheck) exitWith {
+if ([position _rallyPoint, 50] call FUNCMAIN(enemyNearCheck)) exitWith {
     [localize "STR_A3AP_rally_header", localize "STR_A3AP_rally_enemy_surrounding"] call SCRT_fnc_misc_deniedHint;
 };
 
@@ -76,7 +76,7 @@ cutText [localize "STR_cut_RP_FT_success", "BLACK IN", 1];
 _remainingTravels = _remainingTravels - 1;
 rallyPointRoot setVariable ["remainingTravels", _remainingTravels, true];
 
-[rallyPointMarker] call A3A_fnc_mrkUpdate;
+[rallyPointMarker] call FUNCMAIN(mrkUpdate);
 
 if (_remainingTravels < 1) then {
     remoteExecCall ["SCRT_fnc_rally_deleteRallyPoint",2];

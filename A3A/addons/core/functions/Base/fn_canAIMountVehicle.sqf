@@ -17,9 +17,9 @@ Optional:
 Example:
     (begin example)
     // Basic check
-    [objectParent player] call A3A_fnc_canAIMountVehicle;
+    [objectParent player] call FUNCMAIN(canAIMountVehicle);
     // Override AI flag requirement; vehicle must be locked for AI
-    [objectParent player, true] call A3A_fnc_canAIMountVehicle;
+    [objectParent player, true] call FUNCMAIN(canAIMountVehicle);
     (end example)
 
 Returns:

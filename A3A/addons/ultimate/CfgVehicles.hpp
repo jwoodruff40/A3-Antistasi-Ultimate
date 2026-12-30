@@ -51,8 +51,8 @@ class A3AU_RebHelipad_base_F: Helipad_base_F
     authors[] = {"wersal454", "UnseenKill"};
 
     EGVAR(core,restorePriority) = 95;
-    EGVAR(core,onBuildingCompleted) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
-    EGVAR(core,onBuildingLoaded) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
+    EGVAR(core,onBuildingCompleted) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
+    EGVAR(core,onBuildingLoaded) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
 
     class EGVAR(core,Properties) 
     {
@@ -118,8 +118,8 @@ class A3AU_TerrainSmoother_Base_F: Land_Shovel_F
 
     EGVAR(core,isBuilding) = 1;
     EGVAR(core,restorePriority) = 100;
-    EGVAR(core,onBuildingCompleted) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
-    EGVAR(core,onBuildingLoaded) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
+    EGVAR(core,onBuildingCompleted) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
+    EGVAR(core,onBuildingLoaded) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
 
     class EGVAR(core,Properties) 
     {
@@ -190,8 +190,8 @@ class A3AU_VegetationCleaner_Base_F: Land_Axe_F
 
     EGVAR(core,isBuilding) = 1;
     EGVAR(core,restorePriority) = 100;
-    EGVAR(core,onBuildingCompleted) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
-    EGVAR(core,onBuildingLoaded) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
+    EGVAR(core,onBuildingCompleted) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
+    EGVAR(core,onBuildingLoaded) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
 
     class EGVAR(core,Properties) 
     {
@@ -263,8 +263,8 @@ class GVAR(BB_TerrainObjectHider_Base) : Land_ButaneTorch_F
 
     EGVAR(core,isBuilding) = 1;
     EGVAR(core,restorePriority) = 90;
-    EGVAR(core,onBuildingCompleted) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
-    EGVAR(core,onBuildingLoaded) = QUOTE(call A3A_fnc_handlerTerrainManipulator);
+    EGVAR(core,onBuildingCompleted) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
+    EGVAR(core,onBuildingLoaded) = QUOTE(call FUNCMAIN(handlerTerrainManipulator));
 
     class EGVAR(core,Properties) 
     {

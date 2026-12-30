@@ -83,14 +83,14 @@ private ["_nameX", "_item", "_itemMod", "_itemType", "_categories"];           /
     _nameX = configName _x;
 
     // If in disabledMods, remove. Don't need itemType for this so we do it first
-    _itemMod = _x call A3A_fnc_getModOfConfigClass;
+    _itemMod = _x call FUNCMAIN(getModOfConfigClass);
     if (_itemMod in A3A_disabledMods) then { continue };
 
     // Filter items by current factions/modset
-    _itemType = _nameX call A3A_fnc_itemType;
+    _itemType = _nameX call FUNCMAIN(itemType);
     if !([_x, _itemMod, _itemType] call _fnc_filter) then { continue };
 
-    _categories = [_nameX, _itemType] call A3A_fnc_equipmentClassToCategories;
+    _categories = [_nameX, _itemType] call FUNCMAIN(equipmentClassToCategories);
     {
         //We're not returning a default value with getVariable, becuase it *must* be instantiated before now. If it isn't, we *need* it to error.
         (missionNamespace getVariable ("all" + _x)) pushBack _nameX;         // uniqueness should be guaranteed by base weapon filtering

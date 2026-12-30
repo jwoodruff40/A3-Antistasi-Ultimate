@@ -648,7 +648,7 @@ SA_Pickup_Tow_Ropes_Action_Check = {
 };
 
 SA_Can_Pickup_Tow_Ropes = {
-	isNull (player getVariable ["SA_Tow_Ropes_Vehicle", objNull]) && count (missionNamespace getVariable ["SA_Nearby_Tow_Vehicles",[]]) > 0 && isNull objectParent player && !(call A3A_fnc_isCarrying);
+	isNull (player getVariable ["SA_Tow_Ropes_Vehicle", objNull]) && count (missionNamespace getVariable ["SA_Nearby_Tow_Vehicles",[]]) > 0 && isNull objectParent player && !(call FUNCMAIN(isCarrying));
 };
 
 SA_TOW_SUPPORTED_VEHICLES = [
@@ -702,7 +702,7 @@ SA_Is_Supported_Cargo = {
 
 SA_Hint = {
     params ["_msg",["_isSuccess",true]];
-    [(localize "STR_antistasi_actions_towing_hint_header"), _msg] call A3A_fnc_customHint;
+    [(localize "STR_antistasi_actions_towing_hint_header"), _msg] call FUNCMAIN(customHint);
 };
 
 SA_Hide_Object_Global = {

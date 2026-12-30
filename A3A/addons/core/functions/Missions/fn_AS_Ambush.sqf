@@ -32,13 +32,13 @@ private _departingLimit = if (_difficult) then {
 };
 _departingLimit params ["_departingDateLimitNum", "_departingDisplayTime"];
 
-private _originName = [_missionOrigin] call A3A_fnc_localizar;
+private _originName = [_missionOrigin] call FUNCMAIN(localizar);
 
 //choosing enemy destination site
 private _potentialSites = (outposts + milbases + airportsX + resourcesX + factories + seaports) select {
     private _potentialPos = getMarkerPos _x;
     sidesX getVariable [_x,sideUnknown] == _sideX && 
-    {[_x, _missionOrigin] call A3A_fnc_arePositionsConnected && 
+    {[_x, _missionOrigin] call FUNCMAIN(arePositionsConnected) && 
     {_missionOriginPos distance _potentialPos < 2500 && 
     {_missionOriginPos distance _potentialPos > 1200}}}
 };
@@ -53,7 +53,7 @@ if (isNil "_destinationSite") exitWith {
     Error("Problems with finding proper delivery site, rerequesting new AS mission.");
 };
 
-private _destinationName = [_destinationSite] call A3A_fnc_localizar;
+private _destinationName = [_destinationSite] call FUNCMAIN(localizar);
 private _destinationPosition = getMarkerPos _destinationSite;
 
 private _markerColor = ["colorOPFOR", "colorBLUFOR"] select (_sideX == Occupants);
@@ -123,45 +123,45 @@ private _taskId = "AS" + str A3A_taskCount;
 
 
 //spawning escort
-private _escortVehicleData = [position _roadE, 0, _escortVehicleClass, _sideX] call A3A_fnc_spawnVehicle;
+private _escortVehicleData = [position _roadE, 0, _escortVehicleClass, _sideX] call FUNCMAIN(spawnVehicle);
 private _escortVeh = _escortVehicleData select 0;
 _escortVeh limitSpeed 45;
-[_escortVeh, "Officer Convoy"] spawn A3A_fnc_inmuneConvoy;
+[_escortVeh, "Officer Convoy"] spawn FUNCMAIN(inmuneConvoy);
 private _escortVehCrew = crew _escortVeh;
-{[_x] call A3A_fnc_NATOinit} forEach _escortVehCrew;
-[_escortVeh, _sideX] call A3A_fnc_AIVEHinit;
+{[_x] call FUNCMAIN(NATOinit)} forEach _escortVehCrew;
+[_escortVeh, _sideX] call FUNCMAIN(AIVEHinit);
 private _escortVehicleGroup = _escortVehicleData select 2;
 _groups pushBack _escortVehicleGroup;
 _vehicles pushBack _escortVeh;
 
 //spawning escort inf
-private _groupX = [position _roadE, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+private _groupX = [position _roadE, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
 {
     _x assignAsCargo _escortVeh; 
     // _x moveInCargo _escortVeh; 
     [_x] join _escortVehicleGroup; 
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _groupX;
 deleteGroup _groupX;
 
 //officer and his vehicle
-private _officerVehicleData = [position _roadR, 0, _officerVehicleClass, _sideX] call A3A_fnc_spawnVehicle;
+private _officerVehicleData = [position _roadR, 0, _officerVehicleClass, _sideX] call FUNCMAIN(spawnVehicle);
 private _officerVeh = _officerVehicleData select 0;
 _officerVeh limitSpeed 45;
-[_officerVeh, "Officer Convoy"] spawn A3A_fnc_inmuneConvoy;
+[_officerVeh, "Officer Convoy"] spawn FUNCMAIN(inmuneConvoy);
 private _officerVehCrew = crew _officerVeh;
-{[_x] call A3A_fnc_NATOinit} forEach _officerVehCrew;
-[_officerVeh, _sideX] call A3A_fnc_AIVEHinit;
+{[_x] call FUNCMAIN(NATOinit)} forEach _officerVehCrew;
+[_officerVeh, _sideX] call FUNCMAIN(AIVEHinit);
 private _officerVehicleGroup = _officerVehicleData select 2;
 _groups pushBack _officerVehicleGroup;
 _vehicles pushBack _officerVeh;
 
 private _groupOfficer = createGroup _sideX;
-private _officer =  [_groupOfficer, _officerClass, position _roadR, [], 0, "NONE"] call A3A_fnc_createUnit;
+private _officer =  [_groupOfficer, _officerClass, position _roadR, [], 0, "NONE"] call FUNCMAIN(createUnit);
 _officer allowDamage false;
 
 [_officer] join _officerVehicleGroup; 
-[_officer] call A3A_fnc_NATOinit;
+[_officer] call FUNCMAIN(NATOinit);
 _officerVehicleGroup selectLeader _officer;
 deleteGroup _groupOfficer;
 
@@ -201,37 +201,37 @@ switch(true) do {
     case (_officer inArea _destinationSite || {dateToNumber date > _dateLimitNum}): {
         Info("Officer has reached destination or time is out, fail.");
 
-        [_taskId, "AS", "FAILED"] call A3A_fnc_taskSetState;
+        [_taskId, "AS", "FAILED"] call FUNCMAIN(taskSetState);
 
         [-900, _sideX] remoteExec ["A3A_fnc_timingCA",2];
-        [-10,theBoss] call A3A_fnc_addScorePlayer;
+        [-10,theBoss] call FUNCMAIN(addScorePlayer);
     };
     case (!alive _officer): {
         Info("Officer died, success.");
-        [_taskId, "AS", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        [_taskId, "AS", "SUCCEEDED"] call FUNCMAIN(taskSetState);
         [0, 600] remoteExec ["A3A_fnc_resourcesFIA",2];
         [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
         { 
-            [20,_x] call A3A_fnc_addScorePlayer;
-            [400,_x] call A3A_fnc_addMoneyPlayer;
+            [20,_x] call FUNCMAIN(addScorePlayer);
+            [400,_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
-        [10,theBoss] call A3A_fnc_addScorePlayer;
-        [400,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [10,theBoss] call FUNCMAIN(addScorePlayer);
+        [400,theBoss, true] call FUNCMAIN(addMoneyPlayer);
     };
     default {
         Error("Unexpected behaviour, cancelling mission.");
-        [_taskId, "AS", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "AS", "CANCELED"] call FUNCMAIN(taskSetState);
     };
 };
 
 
 sleep 30;
 
-[_taskId, "AS", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "AS", 1200] spawn FUNCMAIN(taskDelete);
 
 deleteMarker _officerDestinationMarker;
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 Info("Officer Ambush clean up complete.");

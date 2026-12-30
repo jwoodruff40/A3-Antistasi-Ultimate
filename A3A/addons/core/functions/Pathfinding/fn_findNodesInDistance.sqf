@@ -17,7 +17,7 @@ Dependencies:
     <ARRAY> navGrid
 
 Example:
-    [pos player, 500] call A3A_fnc_findNodesInDistance;
+    [pos player, 500] call FUNCMAIN(findNodesInDistance);
 */
 
 params
@@ -32,7 +32,7 @@ params
 
 private _deltaTime = time;
 
-private _startNavIndex = [_startPos] call A3A_fnc_getNearestNavPoint;
+private _startNavIndex = [_startPos] call FUNCMAIN(getNearestNavPoint);
 
 if(_startNavIndex == -1) exitWith
 {
@@ -87,7 +87,7 @@ while {_openList isNotEqualTo []} do
                 private _newDistance = (_current select 1) + (_conData select 2);
                 if(_newDistance < _distance) then
                 {
-                    _openList = [_openList, [_conNode, _newDistance, 0]] call A3A_fnc_listInsert;
+                    _openList = [_openList, [_conNode, _newDistance, 0]] call FUNCMAIN(listInsert);
                     missionNamespace setVariable [format ["PF_%1", str (_conNode select 0)], WORKSTATE_OPENED];
                     _touchedNodes pushBack (str (_conNode select 0));
                 }
@@ -111,7 +111,7 @@ while {_openList isNotEqualTo []} do
                         //New way is shorter, adapt node
                         _openData set [1, _newDistance];
                     };
-                    _openList = [_openList, _openData] call A3A_fnc_listInsert;
+                    _openList = [_openList, _openData] call FUNCMAIN(listInsert);
                 };
             };
         };

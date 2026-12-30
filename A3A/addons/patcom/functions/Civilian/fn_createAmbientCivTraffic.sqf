@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [[_marker], "A3A_fnc_createAmbientCivTraffic"] call A3A_fnc_scheduler;
+        [[_marker], "A3A_fnc_createAmbientCivTraffic"] call FUNCMAIN(scheduler);
 
     License: MIT License
 
@@ -43,7 +43,7 @@ private _vehiclesX = [];
 private _groupsPatrol = [];
 private _vehPatrol = [];
 private _dataX = A3A_townData get _markerX;
-private _area = [_markerX] call A3A_fnc_sizeMarker;
+private _area = [_markerX] call FUNCMAIN(sizeMarker);
 private _positionX = getMarkerPos (_markerX);
 private _numCiv = (_dataX#0);
 private _numVeh = (_dataX#1);
@@ -83,7 +83,7 @@ while {(spawner getVariable _spawnKey != 2) and (_countParked < _numParked)} do 
     private _road = roadAt _p1;
     
     if (!isNull _road) then {
-        if (((nearestObjects [_p1, ["Car", "Truck"], 5]) isEqualTo []) and !([50,1,_road,teamPlayer] call A3A_fnc_distanceUnits)) then {
+        if (((nearestObjects [_p1, ["Car", "Truck"], 5]) isEqualTo []) and !([50,1,_road,teamPlayer] call FUNCMAIN(distanceUnits))) then {
             _dirveh = 0;
             private _roadcon = roadsConnectedTo [_road, true];
 
@@ -106,10 +106,10 @@ while {(spawner getVariable _spawnKey != 2) and (_countParked < _numParked)} do 
 			_veh allowDamage true;
 
             // Magazine, Weapon, Item, Backpack, True = Clear
-            [_veh, true, true, true, true] call A3A_fnc_clearVehicleCargo;
+            [_veh, true, true, true, true] call FUNCMAIN(clearVehicleCargo);
 
             _vehiclesX pushBack _veh;
-            [_veh, civilian] spawn A3A_fnc_AIVEHinit;
+            [_veh, civilian] spawn FUNCMAIN(AIVEHinit);
             _veh setVariable ["originalPos", getPosATL _veh];
             };
         };
@@ -127,7 +127,7 @@ if (_mrkMar isNotEqualTo []) then {
             // Getting spawn positions can sometimes return empty array.
             // We keep trying to get a safe pos until one is found.
             private _spawnPosition = [];
-            _spawnPosition = [(getMarkerPos (_mrkMar select 0)), 5, 50, 5, 2, 0, 0] call A3A_fnc_getSafePos;
+            _spawnPosition = [(getMarkerPos (_mrkMar select 0)), 5, 50, 5, 2, 0, 0] call FUNCMAIN(getSafePos);
             if (_spawnPosition isEqualTo [0,0]) then {
                 Debug_1("%1 could not be spawned because no valid spawn position was found.",_typeVehX);
                 continue;
@@ -137,10 +137,10 @@ if (_mrkMar isNotEqualTo []) then {
             _veh setDir (random 360);
 
             // Magazine, Weapon, Item, Backpack, True = Clear
-            [_veh, true, true, true, true] call A3A_fnc_clearVehicleCargo;
+            [_veh, true, true, true, true] call FUNCMAIN(clearVehicleCargo);
 
             _vehiclesX pushBack _veh;
-            [_veh, civilian] spawn A3A_fnc_AIVEHinit;
+            [_veh, civilian] spawn FUNCMAIN(AIVEHinit);
             _veh setVariable ["originalPos", getPosATL _veh];
 
             sleep 1;
@@ -148,9 +148,9 @@ if (_mrkMar isNotEqualTo []) then {
     };
 };
 
-if ([_markerX,false] call A3A_fnc_fogCheck > 0.2) then {
+if ([_markerX,false] call FUNCMAIN(fogCheck) > 0.2) then {
     private _countTraffic = 0;
-    private _patrolCities = [_markerX] call A3A_fnc_citiesToCivPatrol;
+    private _patrolCities = [_markerX] call FUNCMAIN(citiesToCivPatrol);
 
     if (_patrolCities isNotEqualTo []) then {
         while {(spawner getVariable _spawnKey != 2) and (_countTraffic < _numTraffic)} do {
@@ -181,22 +181,22 @@ if ([_markerX,false] call A3A_fnc_fogCheck > 0.2) then {
                     _veh setDir _dirveh;
 
                     // Magazine, Weapon, Item, Backpack, True = Clear
-                    [_veh, true, true, true, true] call A3A_fnc_clearVehicleCargo;
+                    [_veh, true, true, true, true] call FUNCMAIN(clearVehicleCargo);
 
                     // Add vehicle to currently spawned vehicles patrolling array. Used for deletion later.
                     _vehPatrol pushBack _veh;
 
                     // Creat AI Unit to add into Civilian Vehicle
-                    private _civ = [_groupP, FactionGet(civ,"unitMan"), (getPosATL _p1), [],0, "NONE"] call A3A_fnc_createUnit;
+                    private _civ = [_groupP, FactionGet(civ,"unitMan"), (getPosATL _p1), [],0, "NONE"] call FUNCMAIN(createUnit);
 
                     // Add Event Handlers to Civilian inside vehicle
-                    [_civ] spawn A3A_fnc_civilianInitEH;
+                    [_civ] spawn FUNCMAIN(civilianInitEH);
 
                     // Move drive into the vehicle
                     _civ moveInDriver _veh;
 
                     // Add event handlers to vehicle
-                    [_veh, civilian] call A3A_fnc_AIVEHInit;
+                    [_veh, civilian] call FUNCMAIN(AIVEHInit);
 
                     // Add Civilian to vehicle
                     _groupP addVehicle _veh;
@@ -237,10 +237,10 @@ waitUntil {sleep 1; (spawner getVariable _spawnKey == 2)};
     // delete all parked vehicles that haven't been stolen
     if (_x getVariable "ownerSide" == civilian) then {
         if (_x distance2D (_x getVariable "originalPos") < 100) then { deleteVehicle _x }
-        else { [_x] spawn A3A_fnc_VEHdespawner };
+        else { [_x] spawn FUNCMAIN(VEHdespawner) };
     };
 } forEach _vehiclesX;
 
 // Chuck all the civ vehicle patrols into the despawners
-{ [_x] spawn A3A_fnc_groupDespawner } forEach _groupsPatrol;
-{ [_x] spawn A3A_fnc_VEHdespawner } forEach _vehPatrol;
+{ [_x] spawn FUNCMAIN(groupDespawner) } forEach _groupsPatrol;
+{ [_x] spawn FUNCMAIN(VEHdespawner) } forEach _vehPatrol;

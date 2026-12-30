@@ -149,7 +149,7 @@ switch (true) do {
         _insignia = selectRandom _regularInsignia;
     };
 };
-[_unit, createHashMapFromArray [["face", _face], ["speaker", _voice], ["pitch", (random [0.9, 1, 1.1])]]] call A3A_fnc_setIdentity;
+[_unit, createHashMapFromArray [["face", _face], ["speaker", _voice], ["pitch", (random [0.9, 1, 1.1])]]] call FUNCMAIN(setIdentity);
 _unit setSkill _skill;
 
 private _hiddenSelections = getArray (configFile >> "CfgVehicles" >> (uniform _unit) >> "hiddenSelections");

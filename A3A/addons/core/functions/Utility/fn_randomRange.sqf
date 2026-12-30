@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [5,10] call A3A_fnc_randomRange;
+    [5,10] call FUNCMAIN(randomRange);
     (end example)
 
 Returns:

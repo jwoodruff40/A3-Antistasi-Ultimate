@@ -46,7 +46,7 @@ private _fnc_in = {
 
 private _reb = _all getOrDefault ["vehiclesReb", []];
 if (_reb isEqualType [] && {_class in _reb} && {!isNil "A3A_fnc_vehiclePrice"}) exitWith {
-	([_class] call A3A_fnc_vehiclePrice) / 2
+	([_class] call FUNCMAIN(vehiclePrice)) / 2
 };
 switch (true) do {
 	case ([[_all], ["vehiclesLight"]] call _fnc_in): { 750 };

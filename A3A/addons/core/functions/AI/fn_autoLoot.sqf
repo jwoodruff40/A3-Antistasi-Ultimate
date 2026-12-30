@@ -1,7 +1,7 @@
 params ["_unit", "_truckX"];
 
 if ((isPlayer _unit) or (player != leader group player)) exitWith {};
-if !([_unit] call A3A_fnc_canFight) exitWith {};
+if !([_unit] call FUNCMAIN(canFight)) exitWith {};
 if (_unit getVariable ["helping",false]) exitWith {_unit groupChat localize "STR_chats_autoloot_rearm_heal_in_progress"};
 private _rearming = _unit getVariable "rearming";
 if (_rearming) exitWith {_unit groupChat localize "STR_chats_autoloot_rearm_in_progress"; _unit setVariable ["rearming",false]};
@@ -59,7 +59,7 @@ _unit action ["GetOut",_truckX];
 
 private _continuar = true;
 
-while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "rearming") and (alive _truckX) and (_bigTimeout > time)} do
+while {_continuar and ([_unit] call FUNCMAIN(canFight)) and (_unit getVariable "rearming") and (alive _truckX) and (_bigTimeout > time)} do
 	{
 	if (isNull _target) exitWith {_continuar = false};
 	_target setVariable ["busy",true];
@@ -94,13 +94,13 @@ while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "re
 			_target setVariable ["busy",true];
 			_unit doMove (getPosATL _target);
 			_timeOut = time + 60;
-			waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) or (isNull _target) or (_unit distance _target < 3) or (_timeOut < time) or (unitReady _unit)};
+			waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) or (isNull _target) or (_unit distance _target < 3) or (_timeOut < time) or (unitReady _unit)};
 			if (_unit distance _target < 3) then
 				{
 				{if (!(_x in unlockedMagazines) and !(_x in unlockedItems)) then {_unit addItemToUniform _x}} forEach (uniformItems _target);
 				if (backpack _target != "") then
 					{
-					_unit addBackpack ((backpack _target) call A3A_fnc_basicBackpack);
+					_unit addBackpack ((backpack _target) call FUNCMAIN(basicBackpack));
 					{if (!(_x in unlockedMagazines) and !(_x in unlockedItems)) then {_unit addItemToBackpack _x}} forEach backpackItems _target;
 					removeBackpack _target;
 					};
@@ -122,8 +122,8 @@ while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "re
 
 	_unit doMove (getPosATL _truckX);
 	_timeOut = time + 60;
-	waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) or (!alive _truckX) or (_unit distance _truckX < 8) or (_timeOut < time)};
-	if ((alive _truckX) and ([_unit] call A3A_fnc_canFight)) then
+	waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) or (!alive _truckX) or (_unit distance _truckX < 8) or (_timeOut < time)};
+	if ((alive _truckX) and ([_unit] call FUNCMAIN(canFight))) then
 		{
 		if (_tempPrimary != "") then
 			{

@@ -15,7 +15,7 @@
     Public: No
 
     Example: 
-        [_unit] call A3A_fnc_patrolHandleFormation;
+        [_unit] call FUNCMAIN(patrolHandleFormation);
 
     License: MIT License
 */

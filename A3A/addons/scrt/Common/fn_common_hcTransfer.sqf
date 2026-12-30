@@ -4,16 +4,16 @@ if (theBoss isEqualTo objNull) exitWith {
     [localize "STR_hints_hc_transfer_header", localize "STR_hints_hc_transfer_no_comm"] call SCRT_fnc_misc_deniedHint;
 };
 
-if (!([theBoss] call A3A_fnc_hasRadio)) exitWith {
+if (!([theBoss] call FUNCMAIN(hasRadio))) exitWith {
     [localize "STR_hints_hc_transfer_header", localize "STR_hints_hc_transfer_no_radio_comm"] call SCRT_fnc_misc_deniedHint;
 };
 
-if (!([player] call A3A_fnc_hasRadio)) exitWith {
+if (!([player] call FUNCMAIN(hasRadio))) exitWith {
     [localize "STR_hints_hc_transfer_header", localize "STR_hints_hc_transfer_no_radio"] call SCRT_fnc_misc_deniedHint;
 };
 
 
-if !([player] call A3A_fnc_canFight) exitWith {
+if !([player] call FUNCMAIN(canFight)) exitWith {
     [localize "STR_hints_hc_transfer_header", localize "STR_hints_hc_transfer_combat_ready"] call SCRT_fnc_misc_deniedHint;
 };
 

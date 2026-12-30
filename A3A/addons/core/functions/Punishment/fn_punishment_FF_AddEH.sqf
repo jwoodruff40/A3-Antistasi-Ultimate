@@ -22,7 +22,7 @@ Returns:
 
 Examples:
     if (hasInterface) then {
-        [player] call A3A_fnc_punishment_FF_addEH; // Recommended to add to "onPlayerRespawn.sqf"
+        [player] call FUNCMAIN(punishment_FF_addEH); // Recommended to add to "onPlayerRespawn.sqf"
     };
     [cursorObject,true] remoteExecCall ["A3A_fnc_punishment_FF_addEH",cursorObject,false];
 
@@ -74,21 +74,21 @@ if (A3A_hasACE) then {
 
         HANDLE_ZEUS_EXCEPTION(_unit);
 
-        [_unit,_weapon,_projectile] call A3A_fnc_punishment_FF_checkNearHQ;
+        [_unit,_weapon,_projectile] call FUNCMAIN(punishment_FF_checkNearHQ);
     }] call CBA_fnc_addEventHandler;
     ["ace_explosives_place", {
         params ["_explosive","_dir","_pitch","_unit"];
 
         HANDLE_ZEUS_EXCEPTION(_unit);
 
-        [_unit,"Put",_explosive] call A3A_fnc_punishment_FF_checkNearHQ;
+        [_unit,"Put",_explosive] call FUNCMAIN(punishment_FF_checkNearHQ);
     }] call CBA_fnc_addEventHandler;
     ["ace_throwableThrown", {
         params ["_unit", "_throwable"];
 
         HANDLE_ZEUS_EXCEPTION(_unit);
 
-        [_unit,"Throw",_throwable] call A3A_fnc_punishment_FF_checkNearHQ;
+        [_unit,"Throw",_throwable] call FUNCMAIN(punishment_FF_checkNearHQ);
     }] call CBA_fnc_addEventHandler;
 } else {
     _unit addEventHandler ["FiredMan", {
@@ -96,7 +96,7 @@ if (A3A_hasACE) then {
 
         HANDLE_ZEUS_EXCEPTION(_unit);
 
-        [_unit,_weapon,_projectile] call A3A_fnc_punishment_FF_checkNearHQ;
+        [_unit,_weapon,_projectile] call FUNCMAIN(punishment_FF_checkNearHQ);
     }];
 };
 

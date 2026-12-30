@@ -17,17 +17,17 @@ Optional:
 Example:
     (begin example)
     // Traditional unit count
-    private _counts = [_marker] call A3A_fnc_zoneCountUnits;
+    private _counts = [_marker] call FUNCMAIN(zoneCountUnits);
 
     // Extended unit count with custom position
-    private _counts = [[getPosATL theBoss, 150], 150] call A3A_fnc_zoneCountUnits;
+    private _counts = [[getPosATL theBoss, 150], 150] call FUNCMAIN(zoneCountUnits);
 
     // Traditional unit count with callback
     private _counts = [_marker, 0, {
         params[["_unit", objNull, [objNull]]];
         // Do something with the unit
         hint format["non-friendly %1 is in the zone", name _unit];
-    }] call A3A_fnc_zoneCountUnits;
+    }] call FUNCMAIN(zoneCountUnits);
 
     private _numRebel = _counts get teamPlayer;
     (end example)
@@ -111,7 +111,7 @@ if !(isNil "_friendliesInArea") then {
 
 private _npcUnits = _units select {
     // No air units, no dead or unconscious
-    !(vehicle _x isKindOf "Air") && { _x call A3A_fnc_canFight }
+    !(vehicle _x isKindOf "Air") && { _x call FUNCMAIN(canFight) }
 } select {
     private _value = linearConversion[_radius / 2, _radius, _position distance2D _x, 1, 0, true];
     _sidesCount set[side _x, (_sidesCount get side _x) + _value];

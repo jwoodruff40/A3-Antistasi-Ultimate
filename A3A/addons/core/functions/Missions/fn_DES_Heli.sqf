@@ -7,7 +7,7 @@
 
 	Public: Yes
     Example:
-        ["airport"] call A3A_fnc_DES_Heli;
+        ["airport"] call FUNCMAIN(DES_Heli);
 */
 if (!isServer and hasInterface) exitWith{};
 
@@ -102,7 +102,7 @@ _limit params ["_dateLimitNum", "_displayTime"];
 
 //creating mission
 Info("Creating Helicopter Down mission");
-private _location = [_missionOrigin] call A3A_fnc_localizar;
+private _location = [_missionOrigin] call FUNCMAIN(localizar);
 private _taskId = "DES" + str A3A_taskCount;
 [
     [teamPlayer,civilian],
@@ -128,13 +128,13 @@ sleep 1;
 
 //Spawning escort
 _typeVeh = selectRandom (_faction get "vehiclesLightUnarmed");
-private _vehicleDataE = [position _roadE, 0,_typeVeh, _sideX] call A3A_fnc_spawnVehicle;
+private _vehicleDataE = [position _roadE, 0,_typeVeh, _sideX] call FUNCMAIN(spawnVehicle);
 private _vehE = _vehicleDataE select 0;
 _vehE limitSpeed 50;
-[_vehE,"Escort"] spawn A3A_fnc_inmuneConvoy;
+[_vehE,"Escort"] spawn FUNCMAIN(inmuneConvoy);
 private _vehCrew = crew _vehE;
-{[_x] call A3A_fnc_NATOinit} forEach _vehCrew;
-[_vehE, _sideX] call A3A_fnc_AIVEHinit;
+{[_x] call FUNCMAIN(NATOinit)} forEach _vehCrew;
+[_vehE, _sideX] call FUNCMAIN(AIVEHinit);
 private _groupVeh = _vehicleDataE select 2;
 _groups pushBack _groupVeh;
 _vehicles pushBack _vehE;
@@ -143,8 +143,8 @@ Debug_2("Crash Location: %1, Lite Vehicle: %2",_posCrash,_typeVeh);
 
 //spawning escort inf
 private _typeGroup = selectRandom ([_faction, "groupsTierSmall"] call SCRT_fnc_unit_flattenTier);
-private _groupX = [_missionOriginPos, _sideX, _typeGroup] call A3A_fnc_spawnGroup;
-{_x assignAsCargo _vehE; _x moveInCargo _vehE; [_x] join _groupVeh; [_x] call A3A_fnc_NATOinit} forEach units _groupX;
+private _groupX = [_missionOriginPos, _sideX, _typeGroup] call FUNCMAIN(spawnGroup);
+{_x assignAsCargo _vehE; _x moveInCargo _vehE; [_x] join _groupVeh; [_x] call FUNCMAIN(NATOinit)} forEach units _groupX;
 deleteGroup _groupX;
 
 //moving to crash site
@@ -156,15 +156,15 @@ Debug_2("Placed Group: %1 in Lite Vehicle and set waypoint %2",_typeGroup,_posCr
 
 //creating repair vehicle
 _typeVeh = selectRandom (_faction get "vehiclesRepairTrucks");
-private _vehicleDataR = [position _roadR, 0,_typeVeh, _sideX] call A3A_fnc_spawnVehicle;
+private _vehicleDataR = [position _roadR, 0,_typeVeh, _sideX] call FUNCMAIN(spawnVehicle);
 private _vehR = _vehicleDataR select 0;
 _vehR limitSpeed 50;
-[_vehR, _sideX] call A3A_fnc_AIVEHinit;
+[_vehR, _sideX] call FUNCMAIN(AIVEHinit);
 sleep 1;
-[_vehR,"Repair Truck"] spawn A3A_fnc_inmuneConvoy;
+[_vehR,"Repair Truck"] spawn FUNCMAIN(inmuneConvoy);
 private _groupVehR = _vehicleDataR select 2;
 private _vehCrewR = units _groupVehR;
-{[_x] call A3A_fnc_NATOinit} forEach _vehCrewR;
+{[_x] call FUNCMAIN(NATOinit)} forEach _vehCrewR;
 _groups pushBack _groupVehR;
 _vehicles pushBack _vehR;
 
@@ -194,8 +194,8 @@ _typeGroup = selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_fla
 //if not patrol heli
 if !(_typeVehH in (_faction get "vehiclesHelisLight")) then {
     //spawning guard inf
-    _guard = [_posCrash, _sideX, _typeGroup] call A3A_fnc_spawnGroup;
-    {[_x] call A3A_fnc_NATOinit} forEach units _guard;
+    _guard = [_posCrash, _sideX, _typeGroup] call FUNCMAIN(spawnGroup);
+    {[_x] call FUNCMAIN(NATOinit)} forEach units _guard;
     _groups pushBack _guard;
 
     //tell guard group to guard heli
@@ -210,17 +210,17 @@ if !(_typeVehH in (_faction get "vehiclesHelisLight")) then {
         if (_posVehHT isEqualTo []) then {_posVehHT = _posCrash findEmptyPosition [15, 100 ,_typeVeh]}; //if it fails to find a pos expand and try again
         if (_posVehHT isEqualTo []) exitWith { _vehGuard = _heli};
         _vehGuard = _typeVeh createVehicle _posVehHT;
-        [_vehGuard, _sideX] call A3A_fnc_AIVEHinit;
+        [_vehGuard, _sideX] call FUNCMAIN(AIVEHinit);
         _vehicles pushBack _vehGuard;
     };
 };
 
 //spawning pilots
 _typeGroup = [_faction get "unitPilot", _faction get "unitPilot"];
-private _pilots = [_posCrash,_sideX,_typeGroup] call A3A_fnc_spawnGroup;
-{[_x,""] call A3A_fnc_NATOinit} forEach units _pilots;
+private _pilots = [_posCrash,_sideX,_typeGroup] call FUNCMAIN(spawnGroup);
+{[_x,""] call FUNCMAIN(NATOinit)} forEach units _pilots;
 _groups pushBack _pilots;
-[_heli, _sideX] call A3A_fnc_AIVEHinit;
+[_heli, _sideX] call FUNCMAIN(AIVEHinit);
 
 //tell pilots to hide at heli
 private _pilotsWP = _pilots addWaypoint [_posCrash, 0];
@@ -297,7 +297,7 @@ if (_vehR distance _heli < 50) then {
         (units _pilots) orderGetIn true;
         sleep 1;
         private _notAlivePilots = true;
-        {if ([_x] call A3A_fnc_canFight) exitWith {_notAlivePilots = false}}forEach units _pilots;
+        {if ([_x] call FUNCMAIN(canFight)) exitWith {_notAlivePilots = false}}forEach units _pilots;
 
 
         if (_typeVehH in ( (_faction get "vehiclesHelisLight") + (_faction get "vehiclesHelisTransport") )) then {
@@ -359,21 +359,21 @@ if ((not alive _heli) || (_heli distance (getMarkerPos respawnTeamPlayer) < 100)
     } else {
         Debug_1("%1 was captured",_heli);
     };
-    [_taskId, "DES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "DES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 	[1800*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 	{ 
-        [20*_bonus,_x] call A3A_fnc_addScorePlayer;
-        [300*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+        [20*_bonus,_x] call FUNCMAIN(addScorePlayer);
+        [300*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
     } forEach (call SCRT_fnc_misc_getRebelPlayers);
-	[20*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-    [200*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[20*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
+    [200*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
     if (_isAttackHeli) then {[600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2]};
 } else {
     Debug_2("%1 was successfully recovered by %2, mission failed",_heli,_sideX);
-    [_taskId, "DES", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "DES", "FAILED"] call FUNCMAIN(taskSetState);
     [-600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
-    [-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+    [-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     if (_isAttackHeli) then {[-600*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2]};
 };
 Info("Downed Heli mission completed");
@@ -388,11 +388,11 @@ if (!isNull _smoke) then {
 };
 
 //delete task and markers
-[_taskId, "DES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "DES", 1200] spawn FUNCMAIN(taskDelete);
 deleteMarker _taskMrk;
 deleteMarker _mrkCrash;
 
 //delete units, vehicles and groups
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 Debug("Downed Heli clean up complete");

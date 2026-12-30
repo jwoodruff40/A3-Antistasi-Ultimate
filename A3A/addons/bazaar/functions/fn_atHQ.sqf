@@ -3,4 +3,4 @@
 // Outside Antistasi there is no base, so anywhere counts.
 params [["_pos", [0,0,0], [[], objNull]]];
 
-[_pos, "Synd_HQ"] call A3A_fnc_isWithinMarkerArea;
+[_pos, "Synd_HQ"] call FUNCMAIN(isWithinMarkerArea);

@@ -7,7 +7,7 @@ private _rivalsTaskChance = 5;
 private _traderTaskChance = 5;
 
 private _missionChance = 5 * A3A_activePlayerCount;
-if ((!bigAttackInProgress) and (random 100 < _missionChance)) then {[] spawn A3A_fnc_missionRequest};
+if ((!bigAttackInProgress) and (random 100 < _missionChance)) then {[] spawn FUNCMAIN(missionRequest)};
 
 // sleep 3;
 
@@ -26,7 +26,7 @@ if (_numWreckedAntennas > 0 && {_shouldSpawnRepairThisTick && {!("REP" in A3A_ac
     } forEach antennasDead;
     if (_potentials isNotEqualTo []) then {
         private _potential = selectRandom _potentials;
-        [[_potential select 0,_potential select 1],"A3A_fnc_REP_Antenna"] call A3A_fnc_scheduler;
+        [[_potential select 0,_potential select 1],"A3A_fnc_REP_Antenna"] call FUNCMAIN(scheduler);
     };
 } else {
     private _changingX = false;
@@ -38,7 +38,7 @@ if (_numWreckedAntennas > 0 && {_shouldSpawnRepairThisTick && {!("REP" in A3A_ac
         if (random 100 < _chance) then {
             _changingX = true;
             destroyedSites = destroyedSites - [_x];
-            private _nameX = [_x] call A3A_fnc_localizar;
+            private _nameX = [_x] call FUNCMAIN(localizar);
             ["TaskSucceeded", ["", format [localize "STR_notifiers_city_rebuilt",_nameX]]] remoteExec ["BIS_fnc_showNotification",[teamPlayer,civilian]];
             sleep 2;
         };

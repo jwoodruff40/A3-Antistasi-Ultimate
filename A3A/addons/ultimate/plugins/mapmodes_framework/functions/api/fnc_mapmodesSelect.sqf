@@ -10,8 +10,8 @@
 		0: _id - Provider ID, or empty string for default map <String>
 	
 	Example:
-		["MyAddon_supply"] call A3A_fnc_mapmodesSelect;
-		[""] call A3A_fnc_mapmodesSelect;
+		["MyAddon_supply"] call FUNCMAIN(mapmodesSelect);
+		[""] call FUNCMAIN(mapmodesSelect);
 	
 	Returns:
 		<Boolean> true on success, including same-mode selection. false for malformed

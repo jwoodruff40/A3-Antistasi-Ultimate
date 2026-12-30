@@ -8,7 +8,7 @@ positionTel = [];
 showCommandingMenu "";
 onMapSingleClick "positionTel = _pos; true";
 
-[localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_select_zone"] call A3A_fnc_customHint;
+[localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_select_zone"] call FUNCMAIN(customHint);
 
 waitUntil {sleep 0.5; positionTel isNotEqualTo [] or {!visibleMap}};
 onMapSingleClick "";
@@ -77,7 +77,7 @@ if (_earlyEscape) exitWith {
     [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_fail_no_specific_units"] call SCRT_fnc_misc_deniedHint;
 };
 
-private _limit = [_nearX] call A3A_fnc_getGarrisonLimit;
+private _limit = [_nearX] call FUNCMAIN(getGarrisonLimit);
 private _oldGarrison = garrison getVariable [_nearX, []];
 
 if (_limit != -1) then {
@@ -85,7 +85,7 @@ if (_limit != -1) then {
 
     switch (true) do {
         case (count _oldGarrison == _limit): {
-            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_full_limit"] call A3A_fnc_customHint;
+            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_full_limit"] call FUNCMAIN(customHint);
             _earlyEscape = true;
         };
         case (_newGarrisonCount >= _limit): {
@@ -101,7 +101,7 @@ if (_limit != -1) then {
             } forEach _unitsToRefund;
 
             [count _unitsToRefund,_refundMoney] remoteExec ["A3A_fnc_resourcesFIA",2];
-            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_exceed_limit"] call A3A_fnc_customHint;
+            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_exceed_limit"] call FUNCMAIN(customHint);
         };
         default {
             //proceed as usual
@@ -113,9 +113,9 @@ if (_earlyEscape) exitWith {};
 if (isNull _groupX) then {
     _groupX = createGroup teamPlayer;
     _unitsX joinSilent _groupX;
-    [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_adding_to_garrison"] call A3A_fnc_customHint;
+    [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_adding_to_garrison"] call FUNCMAIN(customHint);
 } else {
-    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_adding_to_garrison_hc", groupId _groupX]] call A3A_fnc_customHint;
+    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_adding_to_garrison_hc", groupId _groupX]] call FUNCMAIN(customHint);
     theBoss hcRemoveGroup _groupX;
 };
 
@@ -187,5 +187,5 @@ if (!_noDeletion) then {
         }];
     } forEach (_unitsX select {alive _x});
     theBoss hcSetGroup [_groupX];
-    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_fail_zone_lost", groupId _groupX]] call A3A_fnc_customHint;
+    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_fail_zone_lost", groupId _groupX]] call FUNCMAIN(customHint);
 };

@@ -18,7 +18,7 @@ Dependencies:
     <HashMap> A3A_faction_all
 
 Example:
-[_unit, _group, _killer] spawn A3A_fnc_AIreactOnKill;
+[_unit, _group, _killer] spawn FUNCMAIN(AIreactOnKill);
 */
 #include "..\..\script_component.hpp"
 
@@ -35,7 +35,7 @@ if((isNil "_killer") || {(isNull _killer) || {side (group _killer) == side _grou
 [side _group, getPosATL _unit, 10, _killer] remoteExec ["A3A_fnc_addRecentDamage", 2];
 
 private _enemy = objNull;
-private _activeGroupMembers = (units _group) select {_x call A3A_fnc_canFight};
+private _activeGroupMembers = (units _group) select {_x call FUNCMAIN(canFight)};
 
 //No group member left in fighting condition, no reaction possible
 if(_activeGroupMembers isEqualTo []) exitWith {};
@@ -43,15 +43,15 @@ if(_activeGroupMembers isEqualTo []) exitWith {};
 //Call help if possible
 if(_group getVariable ["A3A_canCallSupportAt", -1] < time) then {
     if (radiomanSupport isEqualTo false) then { // use radioman
-        [_group, _killer] spawn A3A_fnc_callForSupportInfantry;
+        [_group, _killer] spawn FUNCMAIN(callForSupportInfantry);
     } else { // use SL
-        [_group, _killer] spawn A3A_fnc_callForSupport;
+        [_group, _killer] spawn FUNCMAIN(callForSupport);
     };
 };
 
 // Call for Local battery support.
 if (PATCOM_ARTILLERY_MANAGER) then {
-    [getPos _killer, (random 150), "HE", (round (1 + tierWar / 2)), _group] call A3A_fnc_artilleryFireMission;
+    [getPos _killer, (random 150), "HE", (round (1 + tierWar / 2)), _group] call FUNCMAIN(artilleryFireMission);
 };
 
 if (!fleeing leader _group and random 1 < 0.5) then
@@ -65,7 +65,7 @@ _group setVariable ["A3A_reactingToKill", true];
 
 
 {
-    if !(_x call A3A_fnc_canFight) then { continue };
+    if !(_x call FUNCMAIN(canFight)) then { continue };
     private _enemy = _x findNearestEnemy _x;
 
     call {
@@ -93,19 +93,19 @@ _group setVariable ["A3A_reactingToKill", true];
             if ((random 100) < _fleeChance) then {
                 [_x] spawn SCRT_fnc_common_panicFlee;
             } else {
-                [_x] spawn A3A_fnc_surrenderAction;
+                [_x] spawn FUNCMAIN(surrenderAction);
             };
         };
         if (_x getVariable ["helping", false]) exitWith {};
         if (!isNull _enemy && (primaryWeapon _x in allMachineGuns)) exitWith {
-            if (random 100 < 40) then { [_x,_enemy] spawn A3A_fnc_suppressingFire };
+            if (random 100 < 40) then { [_x,_enemy] spawn FUNCMAIN(suppressingFire) };
         };
         private _noNvgIndex = (units _group) findIf {private _hmd = hmd _x; _hmd == "" || {_hmd in dummyNVGs}};
         if (sunOrMoon == 1 || _noNvgIndex == -1) exitWith {
-            if (random 100 < 35) then { [_x,_x,_enemy] spawn A3A_fnc_chargeWithSmoke };
+            if (random 100 < 35) then { [_x,_x,_enemy] spawn FUNCMAIN(chargeWithSmoke) };
         };
         if (primaryWeapon _x in allGrenadeLaunchers) exitWith {
-            [_x, side (group _x), _enemy] spawn A3A_fnc_useFlares;
+            [_x, side (group _x), _enemy] spawn FUNCMAIN(useFlares);
         };
 	};
     sleep (1 + random 1);

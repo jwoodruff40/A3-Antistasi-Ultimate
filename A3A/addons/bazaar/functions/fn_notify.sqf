@@ -24,7 +24,7 @@ if (!isNil "A3A_fnc_customHint") then {
 		private _old = A3A_customHint_MSGs findIf { (_x param [0, ""]) isEqualTo _header };
 		if (_old > -1) then { A3A_customHint_MSGs deleteAt _old };
 	};
-	[_header, _body, true] call A3A_fnc_customHint;
+	[_header, _body, true] call FUNCMAIN(customHint);
 } else {
 	hintSilent _msg;
 };

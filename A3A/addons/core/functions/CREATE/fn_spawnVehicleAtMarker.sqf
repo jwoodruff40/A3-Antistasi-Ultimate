@@ -29,12 +29,12 @@ if(_vehicle == "" || _marker == "") exitWith
 private _vehicleObj = objNull;
 if(_vehicle isKindOf "Air") exitWith
 {
-    _vehicleObj = [_vehicle, getMarkerPos _marker, 100, 5, true] call A3A_fnc_safeVehicleSpawn;
+    _vehicleObj = [_vehicle, getMarkerPos _marker, 100, 5, true] call FUNCMAIN(safeVehicleSpawn);
     _vehicleObj;
 };
 
 //Get the spawn place of the marker
-private _spawnParams = [_marker, "Vehicle"] call A3A_fnc_findSpawnPosition;
+private _spawnParams = [_marker, "Vehicle"] call FUNCMAIN(findSpawnPosition);
 
 if(_spawnParams isEqualType []) then
 {
@@ -44,7 +44,7 @@ if(_spawnParams isEqualType []) then
         _vehicleObj setDir (_spawnParams select 1);
     };
     _vehicleObj setVariable ["spawnPlace", _spawnParams select 2];
-    [_vehicleObj, sidesX getVariable[_marker, sideUnknown]] call A3A_fnc_AIVEHinit;
+    [_vehicleObj, sidesX getVariable[_marker, sideUnknown]] call FUNCMAIN(AIVEHinit);
 };
 
 _vehicleObj;

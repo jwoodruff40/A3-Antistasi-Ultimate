@@ -16,7 +16,7 @@
 #include "..\..\script_component.hpp"
 params ["_className", ["_noPublish", false], ["_dontAddToArsenal", false]];
 
-private _categories = _className call A3A_fnc_equipmentClassToCategories;
+private _categories = _className call FUNCMAIN(equipmentClassToCategories);
 
 if (!_dontAddToArsenal) then {
 	//Add the equipment to the arsenal.

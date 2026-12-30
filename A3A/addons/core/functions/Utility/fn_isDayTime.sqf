@@ -11,7 +11,7 @@ Optional:
 
 Example:
     (begin example)
-    private _isDay = [] call A3A_fnc_isDaytime;
+    private _isDay = [] call FUNCMAIN(isDaytime);
     (end example)
 
 Returns:

@@ -40,13 +40,13 @@ private _runCallback = {
 // Cancel case
 if (!_finished) exitWith {
     if (_buildPrice > 0) then {
-        [0, _buildPrice] spawn A3A_fnc_resourcesFIA;
+        [0, _buildPrice] spawn FUNCMAIN(resourcesFIA);
     };
 };
 
 // Repair case, just call the repair function
 if (!isNull _repairObj) exitWith {
-    _repairObj call A3A_fnc_repairRuinedBuilding;
+    _repairObj call FUNCMAIN(repairRuinedBuilding);
     [_repairObj, QGVAR(onBuildingRepaired)] call _runCallback;
     [CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED, [_repairObj]] call FUNCMAIN(triggerLocalEvent);
 };
