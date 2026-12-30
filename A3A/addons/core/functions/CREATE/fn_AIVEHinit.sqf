@@ -253,11 +253,11 @@ if(_veh isKindOf "Air") then
     }];
 };
 
-if(([_veh] call A3A_Logistics_fnc_getVehCapacity) > 1) then {
+if(([_veh] call EFUNC(Logistics,getVehCapacity)) > 1) then {
 	_veh addEventHandler ["Killed", {
 		params ["_vehicle", "_killer", "_instigator", "_useEffects"];
 
-		private _cargo = _vehicle call A3A_Logistics_fnc_getCargo;
+		private _cargo = _vehicle call EFUNC(Logistics,getCargo);
 		if (_cargo isEqualTo []) exitWith {};
 
 		_cargo = _cargo select {typeOf _x isEqualTo FactionGet(reb,"lootCrate")};
@@ -280,7 +280,7 @@ if (A3A_vehicleResourceCosts getOrDefault [typeOf _veh, 0] > 0) then {
 
 
 //add logistics loading to loadable objects
-if([typeOf _veh] call A3A_Logistics_fnc_isLoadable) then {[_veh] call A3A_Logistics_fnc_addLoadAction;};
+if([typeOf _veh] call EFUNC(Logistics,isLoadable)) then {[_veh] call EFUNC(Logistics,addLoadAction);};
 
 // deletes vehicle if it exploded on spawn...
 [_veh] spawn FUNCMAIN(cleanserVeh);

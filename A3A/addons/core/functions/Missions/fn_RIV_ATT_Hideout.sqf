@@ -178,7 +178,7 @@ if (dateToNumber date < _dateLimitNum) then {
 
     // Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
     _lootContainer addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
-    [_lootContainer] call A3A_Logistics_fnc_addLoadAction;
+    [_lootContainer] call EFUNC(Logistics,addLoadAction);
 
     private _truckClass = selectRandom (A3A_faction_riv get "vehiclesRivalsTrucks");
     private _vehiclePosAndDir = [_lootContainerPosition, _truckClass, 50, true] call SCRT_fnc_common_findSafePositionForVehicle; 

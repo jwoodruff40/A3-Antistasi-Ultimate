@@ -290,7 +290,7 @@ player addEventHandler ["WeaponAssembled", {
         [_veh] call FUNCMAIN(addToStaticsToSave);
         private _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
         private _pos = position _veh;
-        [_veh] call A3A_Logistics_fnc_addLoadAction;
+        [_veh] call EFUNC(Logistics,addLoadAction);
         if (_markersX findIf {_pos inArea _x} != -1) then {[localize "STR_antistasi_actions_move_assets_static_deployed_header", localize "STR_antistasi_actions_move_assets_static_deployed_hint"] call FUNCMAIN(customHint);};
     };
 }];

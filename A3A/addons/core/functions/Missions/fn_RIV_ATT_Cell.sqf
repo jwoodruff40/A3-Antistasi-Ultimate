@@ -474,7 +474,7 @@ _lootContainerPosition = position _lootContainer;
 
 // Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 _lootContainer addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
-[_lootContainer] call A3A_Logistics_fnc_addLoadAction;
+[_lootContainer] call EFUNC(Logistics,addLoadAction);
 
 private _camoNet = createVehicle ["CamoNet_BLUFOR_F", _lootContainerPosition, [], 0 , "CAN_COLLIDE"];
 _camoNet setDir _direction;

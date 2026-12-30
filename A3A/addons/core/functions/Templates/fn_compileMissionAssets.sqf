@@ -239,10 +239,10 @@ private _vehReb =
 setVar("vehiclesReb",_vehReb);
 
 //trucks that can cary logistics cargo
-private _vehCargoTrucks = (_vehTrucks + OccAndInv("vehiclesCargoTrucks")) select { [_x] call A3A_Logistics_fnc_getVehCapacity > 1 };
+private _vehCargoTrucks = (_vehTrucks + OccAndInv("vehiclesCargoTrucks")) select { [_x] call EFUNC(Logistics,getVehCapacity) > 1 };
 setVar("vehiclesCargoTrucks",_vehCargoTrucks);
 
-private _vehMilitiaCargoTrucks = (_vehTrucks + OccAndInv("vehiclesMilitiaTrucks")) select { [_x] call A3A_Logistics_fnc_getVehCapacity > 1 };
+private _vehMilitiaCargoTrucks = (_vehTrucks + OccAndInv("vehiclesMilitiaTrucks")) select { [_x] call EFUNC(Logistics,getVehCapacity) > 1 };
 setVar("vehiclesMilitiaCargoTrucks",_vehMilitiaCargoTrucks);
 
 missionNamespace setVariable ["A3A_faction_all", A3A_faction_all, true];

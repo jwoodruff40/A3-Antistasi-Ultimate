@@ -31,8 +31,8 @@ if (!alive _object) exitWith {
     nil
 };
 
-if (([_object] call A3A_Logistics_fnc_getCargoNodeType) isEqualTo -1) exitWith {nil};
+if (([_object] call FUNC(getCargoNodeType)) isEqualTo -1) exitWith {nil};
 
 private _jipKey = "A3A_Logistics_" + _action + ((str _object splitString ":") joinString "");
-[_object, _action, _jipKey,_breakUC] remoteExec ["A3A_Logistics_fnc_addAction", 0, _jipKey];
+[_object, _action, _jipKey,_breakUC] remoteExec [QFUNC(addAction), 0, _jipKey];
 nil

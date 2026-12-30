@@ -135,9 +135,9 @@ private _vehiclePlacementMethod = if (getMarkerPos respawnTeamPlayer distance pl
 
         if (_mounts isNotEqualTo []) then {
             private _static = (FactionGet(reb,"staticAA")) # 0 createVehicle _spawnPos;
-            private _nodes = [_vehicle, _static] call A3A_Logistics_fnc_canLoad;
+            private _nodes = [_vehicle, _static] call EFUNC(Logistics,canLoad);
             if (_nodes isEqualType 0) exitWith {};
-            (_nodes + [true]) remoteExecCall["A3A_Logistics_fnc_load", 2];
+            (_nodes + [true]) remoteExecCall[QEFUNC(Logistics,load), 2];
             _static call HR_GRG_fnc_vehInit;
         };
 

@@ -61,7 +61,7 @@ _object setVariable ["A3A_itemPrice", _price, true];
 
 // Let logistics do its own JIPing for the moment
 // Assumption that the object isn't loaded into anything?
-if ([typeOf _object] call A3A_Logistics_fnc_isLoadable) then {[_object] call A3A_Logistics_fnc_addLoadAction};
+if ([typeOf _object] call EFUNC(Logistics,isLoadable)) then {[_object] call EFUNC(Logistics,addLoadAction)};
 
 // All other object actions, hopefully
 private _jipKey = "A3A_initObject_" + ((str _object splitString ":") joinString "");

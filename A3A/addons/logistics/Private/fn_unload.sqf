@@ -101,20 +101,20 @@ _vehicle animateDoor ["Door_rear", 1];
 private _keepUnloading = false;
 if (_cargo isNotEqualTo objNull) then {//cargo not deleted
     //check if its a weapon
-    private _cargoConfig = [_cargo] call A3A_Logistics_fnc_getCargoConfig;
+    private _cargoConfig = [_cargo] call FUNC(getCargoConfig);
     private _weapon = 1 == getNumber (_cargoConfig/"isWeapon");
 
     if (_weapon) then {
         if (_localOnly) then {
-            [_vehicle, _cargo, "A3A_Logistics_weaponAction_" + _objStringCargo] call A3A_Logistics_fnc_removeWeaponAction;
+            [_vehicle, _cargo, "A3A_Logistics_weaponAction_" + _objStringCargo] call FUNC(removeWeaponAction);
         } else {
-            [_vehicle, _cargo, "A3A_Logistics_weaponAction_" + _objStringCargo] remoteExecCall ["A3A_Logistics_fnc_removeWeaponAction",0];
+            [_vehicle, _cargo, "A3A_Logistics_weaponAction_" + _objStringCargo] remoteExecCall [QFUNC(removeWeaponAction),0];
         };
         player setCaptive false; //break undercover for unloading weapon
     };
     _cargo setVariable ["AttachmentOffset", nil, true];
 
-    private _location = ([_cargo] call A3A_Logistics_fnc_getCargoOffsetAndDir)#0;
+    private _location = ([_cargo] call FUNC(getCargoOffsetAndDir))#0;
     private _location = _location vectorAdd _nodeOffset;
     private _bbv = boundingBoxReal _vehicle select 0 select 1;
     private _bbc = boundingBoxReal _cargo select 0 select 1;
@@ -137,19 +137,19 @@ if (_cargo isNotEqualTo objNull) then {//cargo not deleted
     if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
     detach _cargo;
 
-    [_cargo] call A3A_Logistics_fnc_toggleAceActions;
-    [_vehicle, _cargo, true, _instant] call A3A_Logistics_fnc_addOrRemoveObjectMass;
+    [_cargo] call FUNC(toggleAceActions);
+    [_vehicle, _cargo, true, _instant] call FUNC(addOrRemoveObjectMass);
     _cargo lockDriver false;
 } else {_keepUnloading = true};
 if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 
 //unlock seats & turrets
 if (_localOnly) then {
-    [_cargo, false] call A3A_Logistics_fnc_toggleLock;
-    [_vehicle, false, [_seats, _turrets]] call A3A_Logistics_fnc_toggleLock;
+    [_cargo, false] call FUNC(toggleLock);
+    [_vehicle, false, [_seats, _turrets]] call FUNC(toggleLock);
 } else {
-    [_cargo, false] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringCargo];
-    [_vehicle, false, [_seats, _turrets]] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
+    [_cargo, false] remoteExec [QFUNC(toggleLock), 0, "A3A_Logistics_toggleLock" + _objStringCargo];
+    [_vehicle, false, [_seats, _turrets]] remoteExec [QFUNC(toggleLock), 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
 };
 
 if (_isLootcrate) then {
@@ -159,9 +159,9 @@ if (_isLootcrate) then {
 //update list
 _loaded deleteAt 0;
 _vehicle setVariable ["Cargo", _loaded, true];
-[_vehicle] call A3A_Logistics_fnc_refreshVehicleLoad; //refresh list in case theres more on the list but no actuall cargo loaded
+[_vehicle] call FUNC(refreshVehicleLoad); //refresh list in case theres more on the list but no actuall cargo loaded
 
 _vehicle setVariable ["LoadingCargo",nil,true];
 _vehicle animateDoor ["Door_rear", 0];
-if (_keepUnloading and !_lastLoaded) then {[_vehicle] spawn A3A_Logistics_fnc_unload};//if you tried to unload a null obj unload next on list
+if (_keepUnloading and !_lastLoaded) then {[_vehicle] spawn FUNC(unload)};//if you tried to unload a null obj unload next on list
 nil

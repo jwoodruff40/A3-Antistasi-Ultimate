@@ -245,7 +245,7 @@ private _ammoBox = if (garrison getVariable [_marker + "_lootCD", 0] == 0) then 
 	];
 
 	_crateContents call FUNCMAIN(fillLootCrate);
-	[_ammoBox, nil, true] call A3A_Logistics_fnc_addLoadAction;
+	[_ammoBox, nil, true] call EFUNC(Logistics,addLoadAction);
 	[_ammoBox] remoteExec ["SCRT_fnc_common_addActionMove", [teamPlayer, civilian], _ammoBox];
 
 	[_ammoBox] spawn {

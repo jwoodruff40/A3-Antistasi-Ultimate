@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 /*
 Author: Håkon
 Description:
@@ -19,4 +20,4 @@ Example: if ([_obj] call A3A_Logistics_fnc_isLoadable) then {...};
 License: MIT License
 */
 params [["_class","", ["", objNull]]];
-!isNull ([_class] call A3A_Logistics_fnc_getCargoConfig);
+!isNull ([_class] call FUNC(getCargoConfig));

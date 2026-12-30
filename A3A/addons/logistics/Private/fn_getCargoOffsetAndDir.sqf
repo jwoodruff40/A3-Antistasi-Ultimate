@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 /*
     Author: [Håkon]
     [Description]
@@ -18,7 +19,7 @@
 */
 params [["_object", objNull, [objNull, ""]]];
 
-private _config = [_object] call A3A_Logistics_fnc_getCargoConfig;
+private _config = [_object] call FUNC(getCargoConfig);
 if (isNull _config) exitWith { [[0,0,0], [0,0,0]] };
 if (_object isKindOf "CAManBase") exitWith { [[0,0,0], [0,0,0]] };//exception for the mdical system
 

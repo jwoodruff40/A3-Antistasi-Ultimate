@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 // SERVER: takes a Bazaar crate out of whatever vehicle it is loaded in, the
 // way that vehicle's own cargo system would, and leaves it on the ground:
 //   - Antistasi logistics: its own instant unload (frees the mount point,
@@ -16,7 +17,7 @@ if (isNull _c) exitWith { false };
 private _v = attachedTo _c;
 if (isNull _v) exitWith { true };
 private _inAce = _c in (_v getVariable ["ace_cargo_loaded", []]);
-if (alive _v && {!_inAce} && {!isNil "A3A_Logistics_fnc_unload"} && {_v getVariable ["LoadingCargo", false]}) exitWith { false };
+if (alive _v && {!_inAce} && {!isNil QEFUNC(Logistics,unload)} && {_v getVariable ["LoadingCargo", false]}) exitWith { false };
 
 private _done = false;
 if (alive _v) then {
@@ -38,7 +39,7 @@ if (alive _v) then {
 		};
 	};
 	// Antistasi logistics
-	if (!_done && {!_inAce} && {!isNil "A3A_Logistics_fnc_unload"}) then {
+	if (!_done && {!_inAce} && {!isNil QEFUNC(Logistics,unload)}) then {
 		private _cargo = _v getVariable ["Cargo", []];
 		private _i = _cargo findIf { _x isEqualType [] && {(_x param [0, objNull]) isEqualTo _c} };
 		if (_i > -1) then {
@@ -58,7 +59,7 @@ if (alive _v) then {
 			private _stale = time < (_exp select 0) && {_seen == (_exp param [2, -1])};
 			private _before = [_seen, _exp select 1] select _stale;
 			private _cm = getMass _c;
-			[_v, true] call A3A_Logistics_fnc_unload;	// instant: no sleeps, finishes here
+			[_v, true] call EFUNC(Logistics,unload);	// instant: no sleeps, finishes here
 			_done = isNull attachedTo _c;
 			if (_done) then {
 				private _after = (_before - _cm) max (_v getVariable ["default_mass", 0]);

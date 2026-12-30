@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 // SERVER: an OPEN (unlocked) crate beside the stall for single-item
 // purchases sent "as a crate". Repeat buys by the same player within a
 // few minutes land in the same crate. Antistasi's logistics can load it.
@@ -23,8 +24,8 @@ if (isNull _c) then {
 	clearItemCargoGlobal _c;
 	clearBackpackCargoGlobal _c;
 	_c setVariable ["ABZ_openCrate", _uid, true];
-	if (!isNil "A3A_Logistics_fnc_addLoadAction") then {
-		[_c] call A3A_Logistics_fnc_addLoadAction;
+	if (!isNil QEFUNC(Logistics,addLoadAction)) then {
+		[_c] call EFUNC(Logistics,addLoadAction);
 	} else {
 		if (!isNil "ace_cargo_fnc_setSize") then {
 			[_c, 2] call ace_cargo_fnc_setSize;

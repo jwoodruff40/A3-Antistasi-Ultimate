@@ -31,8 +31,8 @@ _c setVariable ["ABZ_heat", 0];
 
 // Antistasi's own logistics can load this crate class into vehicles - hand
 // it the load/unload actions. Without it, ACE cargo if present.
-if (!isNil "A3A_Logistics_fnc_addLoadAction") then {
-	[_c] call A3A_Logistics_fnc_addLoadAction;
+if (!isNil QEFUNC(Logistics,addLoadAction)) then {
+	[_c] call EFUNC(Logistics,addLoadAction);
 } else {
 	if (!isNil "ace_cargo_fnc_setSize") then {
 		[_c, 2] call ace_cargo_fnc_setSize;

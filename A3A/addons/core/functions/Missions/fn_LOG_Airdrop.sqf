@@ -233,7 +233,7 @@ if(alive _planeVeh) then {
     _box1 = [_boxType,position _planeVeh] call SCRT_fnc_common_airdropCargo;
     _box1 enableRopeAttach true;
     _box1 allowDamage false;
-    [_box1] call A3A_Logistics_fnc_addLoadAction;
+    [_box1] call EFUNC(Logistics,addLoadAction);
     [_box1, teamPlayer] call FUNCMAIN(AIVEHinit);
     
     //at least one dropped box counts as successful airdrop
@@ -249,7 +249,7 @@ if(alive _planeVeh) then {
     _box2 = [_box2Class,position _planeVeh] call SCRT_fnc_common_airdropCargo;
     _box2 enableRopeAttach true;
     _box2 allowDamage false;
-    [_box2] call A3A_Logistics_fnc_addLoadAction;
+    [_box2] call EFUNC(Logistics,addLoadAction);
     [_box2, teamPlayer] call FUNCMAIN(AIVEHinit);
 
     if (_box2Class isEqualTo (_faction get "ammobox")) then {

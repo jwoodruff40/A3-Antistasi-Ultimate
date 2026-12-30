@@ -34,7 +34,7 @@ private _pos = (getMarkerPos respawnTeamPlayer) findEmptyPosition [1,50,"Land_Fo
 private _truckX = "Land_FoodSacks_01_cargo_brown_F" createVehicle _pos;
 _truckX enableRopeAttach true;
 _truckX allowDamage false;
-[_truckX] call A3A_Logistics_fnc_addLoadAction;
+[_truckX] call EFUNC(Logistics,addLoadAction);
 _truckX addAction ["Delivery infos",
 	{
 		private _text = format [localize "STR_A3A_Missions_SUPP_Supplies_tip",(_this select 0) getVariable "destinationX"];

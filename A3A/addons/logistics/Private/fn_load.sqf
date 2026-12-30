@@ -86,7 +86,7 @@ if (_isLootcrate) then {
 };
 
 //attach data
-private _offsetAndDir = [_cargo] call A3A_Logistics_fnc_getCargoOffsetAndDir;
+private _offsetAndDir = [_cargo] call FUNC(getCargoOffsetAndDir);
 private _location = _offsetAndDir#0;
 private _location = _location vectorAdd _nodeOffset;
 
@@ -98,11 +98,11 @@ _cargo setVariable ["AttachmentOffset", _location];
 
 //block seats & turrets
 if (_localOnly) then {
-    [_cargo, true] call A3A_Logistics_fnc_toggleLock;
-    [_vehicle, true, [_seats, _turrets]] call A3A_Logistics_fnc_toggleLock;
+    [_cargo, true] call FUNC(toggleLock);
+    [_vehicle, true, [_seats, _turrets]] call FUNC(toggleLock);
 } else {
-    [_cargo, true] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringCargo];
-    [_vehicle, true, [_seats, _turrets]] remoteExecCall ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
+    [_cargo, true] remoteExec [QFUNC(toggleLock), 0, "A3A_Logistics_toggleLock" + _objStringCargo];
+    [_vehicle, true, [_seats, _turrets]] remoteExecCall [QFUNC(toggleLock), 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
 };
 _cargo engineOn false;
 
@@ -143,8 +143,8 @@ private _loadedCargo = [[_cargo,_node]] + _previousLoaded;
 _vehicle setVariable ["Cargo", _loadedCargo, true];
 
 //misc
-[_cargo] call A3A_Logistics_fnc_toggleAceActions;
-[_vehicle, _cargo, nil, _instant] call A3A_Logistics_fnc_addOrRemoveObjectMass;
+[_cargo] call FUNC(toggleAceActions);
+[_vehicle, _cargo, nil, _instant] call FUNC(addOrRemoveObjectMass);
 
 if (_isLootcrate) then {
     [{ _this allowDamage true }, _cargo, 10] call CBA_fnc_waitAndExecute;
@@ -158,11 +158,11 @@ if (_localOnly) exitWith {
 
 if (_weapon) then {
     private _jipKey = "A3A_Logistics_weaponAction_" + _objStringCargo;
-    [_cargo, _vehicle, _jipKey] remoteExec ["A3A_Logistics_fnc_addWeaponAction", 0, _jipKey];
+    [_cargo, _vehicle, _jipKey] remoteExec [QFUNC(addWeaponAction), 0, _jipKey];
 };
 _vehicle animateDoor ["Door_rear", 0];
 _vehicle setVariable ["LoadingCargo",nil,true];
 
 private _jipKey = "A3A_Logistics_unload_" + _objStringVehicle;
-[_vehicle, "unload", _jipKey] remoteExec ["A3A_Logistics_fnc_addAction", 0 ,_jipKey];
+[_vehicle, "unload", _jipKey] remoteExec [QFUNC(addAction), 0 ,_jipKey];
 nil

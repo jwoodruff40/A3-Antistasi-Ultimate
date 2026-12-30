@@ -119,7 +119,7 @@ clearBackpackCargoGlobal _box;
 // Configure logistics properties
 _box enableRopeAttach true;
 _box allowDamage false;
-[_box] call A3A_Logistics_fnc_addLoadAction;
+[_box] call EFUNC(Logistics,addLoadAction);
 [_box, teamPlayer] call FUNCMAIN(AIVEHinit);
 [_box, localize "STR_marker_supply_box"] spawn FUNCMAIN(inmuneConvoy);
 

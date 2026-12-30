@@ -134,7 +134,7 @@ switch _typeX do
                 ] call BIS_fnc_holdActionAdd;
             };
 
-            [_flag] call A3A_Logistics_fnc_addLoadAction;
+            [_flag] call EFUNC(Logistics,addLoadAction);
         };
     };
     case "heal2":

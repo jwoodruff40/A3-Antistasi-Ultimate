@@ -150,11 +150,11 @@ Info("Adding food sacks to cargo...");
 private _foodSacks = createVehicle ["Land_FoodSacks_01_cargo_brown_F", _startingRoadPosition, [], 0, "NONE"];
 _foodSacks enableRopeAttach true;
 _foodSacks allowDamage false;
-[_foodSacks] call A3A_Logistics_fnc_addLoadAction;
-private _return = [_truck, _foodSacks] call A3A_Logistics_fnc_canLoad; 
+[_foodSacks] call EFUNC(Logistics,addLoadAction);
+private _return = [_truck, _foodSacks] call EFUNC(Logistics,canLoad); 
 if !(_return isEqualType 0) then { 
 	_return set [4, true];
-	_return remoteExec ["A3A_Logistics_fnc_load", 2]; 
+	_return remoteExec [QEFUNC(Logistics,load), 2]; 
 } else {
 	Error_3("For some reason no autologistics load. Vehicle: %1, Cargo: %2, Return: %3",(typeOf _truck),(typeOf _foodSacks),(str _return));
 };

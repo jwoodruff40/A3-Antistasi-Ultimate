@@ -110,12 +110,12 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 		if (_lootcrateType == "Land_Pod_Heli_Transport_04_box_F" || _lootcrateType == "Land_Pod_Heli_Transport_04_ammo_F") then{
 			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
 			[_lootCrate] spawn FUNCMAIN(fillLootCrate);
-			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
+			[_lootCrate] call EFUNC(Logistics,addLoadAction);
 			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
 		} else {
 			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
 			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
-			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
+			[_lootCrate] call EFUNC(Logistics,addLoadAction);
 		};
 		if (_lootcrateType == "Land_Pod_Heli_Transport_04_covered_F" || _lootcrateType == "Land_Pod_Heli_Transport_04_bench_F") then {
 			private _heliInfGroup = [_actualspawnPosition, _side, _specOpsArray] call FUNCMAIN(spawnGroup);
@@ -141,7 +141,7 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 	} else {
 		_lootCrate = [_ammoBoxType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
 		[_lootCrate] spawn FUNCMAIN(fillLootCrate);
-		[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
+		[_lootCrate] call EFUNC(Logistics,addLoadAction);
 		// Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 		_lootCrate addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
 	};
@@ -167,11 +167,11 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
 			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
 			[_lootCrate] spawn FUNCMAIN(fillLootCrate);
-			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
+			[_lootCrate] call EFUNC(Logistics,addLoadAction);
 		} else {
 			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call FUNCMAIN(safeVehicleSpawn);
 			[_lootCrate, _side] call FUNCMAIN(AIVEHinit);
-			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
+			[_lootCrate] call EFUNC(Logistics,addLoadAction);
 		};
 		if !(_lootcrateType in _regPods) then {
 			private _unitType = [_side, _lootCrate] call FUNCMAIN(crewTypeForVehicle);
@@ -180,7 +180,7 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 	} else {
 		_lootCrate = [_ammoBoxType, _actualspawnPosition, 15, 5, true] call FUNCMAIN(safeVehicleSpawn);
 		[_lootCrate] spawn FUNCMAIN(fillLootCrate);
-		[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
+		[_lootCrate] call EFUNC(Logistics,addLoadAction);
 		// Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 		_lootCrate addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
 	};

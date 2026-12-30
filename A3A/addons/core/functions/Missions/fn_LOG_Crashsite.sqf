@@ -276,7 +276,7 @@ private _box = _blackboxClass createVehicle _boxPosition;
 _box allowDamage false;
 _box setVectorDirAndUp [[0,0,0], [0,1,0]];
 
-[_box] call A3A_Logistics_fnc_addLoadAction;
+[_box] call EFUNC(Logistics,addLoadAction);
 
 sleep 1;
 _reconVehicle allowDamage true;
@@ -563,16 +563,16 @@ if (_cargoVehicle distance _box < 50 || _cargoVehicle2 distance _box < 50 && (al
 
     if(({alive _x} count units _cargoVehicleGroup) > 3 && {alive _cargoVehicle} && _cargoVehicle distance _box < 50) then {
         Info("Putting blackbox inside truck");
-        private _return = [_cargoVehicle, _box] call A3A_Logistics_fnc_canLoad;
+        private _return = [_cargoVehicle, _box] call EFUNC(Logistics,canLoad);
         if !(_return isEqualType 0) exitWith {
-            _return remoteExec ["A3A_Logistics_fnc_load", 2];
+            _return remoteExec [QEFUNC(Logistics,load), 2];
         };
     } else {
         if (alive _cargoVehicle2) then {
             Info("Putting blackbox inside second truck");
-            private _return = [_cargoVehicle2, _box] call A3A_Logistics_fnc_canLoad;
+            private _return = [_cargoVehicle2, _box] call EFUNC(Logistics,canLoad);
             if !(_return isEqualType 0) then {
-                _return remoteExec ["A3A_Logistics_fnc_load", 2];
+                _return remoteExec [QEFUNC(Logistics,load), 2];
             } else {
                 Info("Players disrupt cargo operation.");
             };

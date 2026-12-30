@@ -197,7 +197,7 @@ _lootContainer setDir _direction;
 _lootContainerPosition = position _lootContainer;
 // Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 _lootContainer addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
-[_lootContainer] call A3A_Logistics_fnc_addLoadAction;
+[_lootContainer] call EFUNC(Logistics,addLoadAction);
 private _truckClass = selectRandom (A3A_faction_riv get "vehiclesRivalsTrucks");
 private _vehiclePosAndDir = [_lootContainerPosition, _truckClass, 50, true] call SCRT_fnc_common_findSafePositionForVehicle; 
 private _truck = createVehicle [_truckClass, (_vehiclePosAndDir select 0), [], 0 , "CAN_COLLIDE"];
@@ -328,11 +328,11 @@ sleep 2;
 private _objText = if (_isDifficult) then {localize "STR_marker_convoy_objective_space"} else {localize "STR_marker_convoy_objective"};
 private _vehObj = [_vehicletransferClass, _objText] call _fnc_spawnConvoyVehicle;
     
-private _return = [_vehObj, _lootContainer] call A3A_Logistics_fnc_canLoad;
+private _return = [_vehObj, _lootContainer] call EFUNC(Logistics,canLoad);
 if (_vehicletransferClass in FactionGet(all,"vehiclesCargoTrucks")) then {
     if !(_return isEqualType 0) then {
         _lootContainer setPos [getPos _vehObj select 0, getPos _vehObj select 1, (getPos _vehObj select 2) + 5];
-        _return remoteExec ["A3A_Logistics_fnc_load", 2];
+        _return remoteExec [QEFUNC(Logistics,load), 2];
     };  
 };
 _convoyVehicles pushBack _vehObj;

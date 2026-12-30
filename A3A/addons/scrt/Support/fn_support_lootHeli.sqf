@@ -37,7 +37,7 @@ clearBackpackCargoGlobal _lootCrate;
 clearItemCargoGlobal _lootCrate;
 clearWeaponCargoGlobal _lootCrate;
 clearMagazineCargoGlobal _lootCrate;
-[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
+[_lootCrate] call EFUNC(Logistics,addLoadAction);
 _heli setSlingLoad _lootCrate;
 
 private _areaMarker = createMarkerLocal ["LootHeliAreaGlobalMarker", _positionDestination];

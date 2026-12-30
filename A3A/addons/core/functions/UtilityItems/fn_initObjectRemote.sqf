@@ -57,7 +57,7 @@ if ("rotate" in _flags) then {
 if ("pack" in _flags) then {
     _object addAction [
         localize "STR_A3A_packObject",
-        { _this#0 call A3A_Logistics_fnc_packObject },
+        { _this#0 call EFUNC(Logistics,packObject) },
         nil, 1.5, true, true, "",
         "(isNull attachedTo _originalTarget)", 10
     ];
@@ -67,7 +67,7 @@ if ("pack" in _flags) then {
 if ("unpack" in _flags) then {
     _object addAction [
         localize "STR_A3A_unpackObject",
-        { _this#0 call A3A_Logistics_fnc_unpackObject },
+        { _this#0 call EFUNC(Logistics,unpackObject) },
         nil, 1.5, true, true, "",
         "(isNull attachedTo _originalTarget)", 10
     ];

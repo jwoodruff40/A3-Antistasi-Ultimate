@@ -362,7 +362,7 @@ SA_Attach_Tow_Ropes = {
 			[_vehicle,_player] call SA_Drop_Tow_Ropes;
 			
 			if (newCarTowing && 
-				{(_cargo call A3A_Logistics_fnc_getCargo) isEqualTo [] && 
+				{(_cargo call EFUNC(Logistics,getCargo)) isEqualTo [] && 
 				{toLowerANSI getText(configOf _cargo >> "simulation") isEqualTo "carx" && 
 				{toLowerANSI getText(configOf _vehicle >> "simulation") in ["carx", "tankx"]}}}
 			) then {

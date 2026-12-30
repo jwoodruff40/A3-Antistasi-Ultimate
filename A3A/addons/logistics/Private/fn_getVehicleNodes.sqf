@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 /*
     Author: [Håkon]
     [Description]
@@ -17,7 +18,7 @@
     Example: private _nodes = [_vehicle] call A3A_Logistics_fnc_getVehicleNodes;
 */
 params [["_vehicle", objNull, [objNull, ""]]];
-private _config = [_vehicle] call A3A_Logistics_fnc_getNodeConfig;
+private _config = [_vehicle] call FUNC(getNodeConfig);
 if (isNull _config) exitWith { [] };
 
 configProperties [(_config/"Nodes"), "true", true] apply {[

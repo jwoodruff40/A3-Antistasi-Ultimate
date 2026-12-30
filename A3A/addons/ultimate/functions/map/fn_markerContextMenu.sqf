@@ -182,7 +182,7 @@ if (_resolvedScreenPosition isEqualTo []) then {
 
 if (_resolvedScreenPosition isEqualTo []) then { _resolvedScreenPosition = getMousePosition; };
 
-private _contextMenu = [_markerName, player] call A3A_ultimate_dynamic_hover_menu_fnc_collectMapContextMenuItems;
+private _contextMenu = [_markerName, player] call EFUNC(ultimate_dynamic_hover_menu,collectMapContextMenuItems);
 
 // --- DYNAMIC WIDTH CALCULATION FOR LOCALIZATIONS ---
 private _paddingX = 0.006 * safeZoneW;
@@ -433,7 +433,7 @@ _contextMenu apply {
 
     _button setVariable[QGVAR(contextMenuEntry), _entry];
     _button setVariable[QGVAR(contextMenuParams), [_markerName, player]];
-    _button ctrlAddEventHandler["ButtonClick", { call A3A_ultimate_dynamic_hover_menu_fnc_onContextMenuEntryClick }];
+    _button ctrlAddEventHandler["ButtonClick", { call EFUNC(ultimate_dynamic_hover_menu,onContextMenuEntryClick) }];
 
     if !(_entry get "active") then {
         _button ctrlEnable false;

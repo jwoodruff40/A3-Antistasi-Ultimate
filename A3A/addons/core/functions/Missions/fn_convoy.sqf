@@ -247,7 +247,7 @@ sleep 2;
 private _objText = if (_difficult) then {localize "STR_marker_convoy_objective_space"} else {localize "STR_marker_convoy_objective"};
 private _vehObj = [_typeVehObj, _objText] call _fnc_spawnConvoyVehicle;
 private _supObj = objNull;
-private _objectiveIsCargo = (_vehObj call A3A_Logistics_fnc_getVehCapacity) > 0;
+private _objectiveIsCargo = (_vehObj call EFUNC(Logistics,getVehCapacity)) > 0;
 
 if (_convoyType isEqualTo "Prisoners") then
 {
@@ -284,7 +284,7 @@ if (_convoyType == "Money") then
             // * put a supply container in the truck so it can be identified more easily as the objective vehicle
         _supObj = "A3AU_moneyCrate_small_01" createVehicle (position _vehObj);
         
-        private _canLoad = [_vehObj, _supObj] call A3A_Logistics_fnc_canLoad;        
+        private _canLoad = [_vehObj, _supObj] call EFUNC(Logistics,canLoad);        
         if (_canLoad isEqualType []) then {
             clearMagazineCargoGlobal _supObj;
             clearWeaponCargoGlobal _supObj;
@@ -292,8 +292,8 @@ if (_convoyType == "Money") then
             clearBackpackCargoGlobal _supObj;
             _supObj setDamage 0.75;
             _supObj lockInventory true; // * don't want pesky inquisitive players to know there's not actually anything in here lol
-            _supObj call A3A_Logistics_fnc_addLoadAction;
-            (_canLoad + [true]) call A3A_Logistics_fnc_load;
+            _supObj call EFUNC(Logistics,addLoadAction);
+            (_canLoad + [true]) call EFUNC(Logistics,load);
         };
     };
     _vehObj setVariable ["A3A_reported", true, true];
@@ -306,7 +306,7 @@ if (_convoyType == "Supplies") then
             _supObj = _x createVehicle (position _vehObj);
         
             // * try to load a large container, then fall back to small box if we can't load large container
-            private _canLoad = [_vehObj, _supObj] call A3A_Logistics_fnc_canLoad;
+            private _canLoad = [_vehObj, _supObj] call EFUNC(Logistics,canLoad);
             if (_canLoad isEqualType -1) then {
                 deleteVehicle _supObj; 
                 continue 
@@ -317,8 +317,8 @@ if (_convoyType == "Supplies") then
                 clearBackpackCargoGlobal _supObj;
                 _supObj setDamage 0.75; // vanilla supply crates are ridiculously strong. Would make destroying (instead of stealing) the cargo way too hard / resource intensive
                 _supObj lockInventory true; // don't want pesky inquisitive players to know there's not actually anything in here lol
-                _supObj call A3A_Logistics_fnc_addLoadAction;
-                (_canLoad + [true]) call A3A_Logistics_fnc_load;
+                _supObj call EFUNC(Logistics,addLoadAction);
+                (_canLoad + [true]) call EFUNC(Logistics,load);
                 break
             };
         } forEach [selectRandom ["Land_PaperBox_01_open_boxes_F", "Land_PaperBox_01_open_water_F", "Land_PaperBox_01_small_stacked_F", "Land_WaterBottle_01_stack_F", "Land_FoodSacks_01_cargo_white_idap_F"], "Land_PaperBox_01_small_closed_white_med_F"];
@@ -560,7 +560,7 @@ if (_objectiveIsCargo) then {
         _driver = driver attachedTo _supObj;
         _vehObj addEventHandler ["Killed", {
             params ["_vehicle", "_killer", "_instigator", "_useEffects"];
-            private _cargoItem = _vehicle call A3A_Logistics_fnc_getCargo select 0;
+            private _cargoItem = _vehicle call EFUNC(Logistics,getCargo) select 0;
             _cargoItem setDamage 1;
             deleteVehicle _cargoItem;
 
@@ -612,7 +612,7 @@ if (_objectiveIsCargo) then {
         _driver = driver attachedTo _supObj;
         _vehObj addEventHandler ["Killed", {
             params ["_vehicle", "_killer", "_instigator", "_useEffects"];
-            private _cargoItem = _vehicle call A3A_Logistics_fnc_getCargo select 0;
+            private _cargoItem = _vehicle call EFUNC(Logistics,getCargo) select 0;
             _cargoItem setDamage 1;
             deleteVehicle _cargoItem;
 

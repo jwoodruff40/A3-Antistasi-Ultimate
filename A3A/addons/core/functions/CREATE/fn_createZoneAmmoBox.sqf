@@ -74,7 +74,7 @@ if (_markerX in airportsX) then {
 		} forEach (A3A_faction_reb get "flyGear");
 	};
 };
-[_ammoBoxX, nil, true] call A3A_Logistics_fnc_addLoadAction;
+[_ammoBoxX, nil, true] call EFUNC(Logistics,addLoadAction);
 
 if (EGVAR(ultimate,lockAmmoBoxes)) then {
 	[_ammoBoxX, true] call A3U_fnc_setLock;

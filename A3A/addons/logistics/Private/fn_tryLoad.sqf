@@ -33,7 +33,7 @@ if (_firstViable isEqualTo -1) exitWith {
 };
 
 private _vehicle = _vehicles select _firstViable;
-private _return = [_vehicle, _cargo] call A3A_Logistics_fnc_canLoad;
+private _return = [_vehicle, _cargo] call FUNC(canLoad);
 if (_return isEqualType 0) exitWith {
 
     private _cargoName = getText (configOf _cargo >> "displayName");
@@ -54,6 +54,6 @@ if (_return isEqualType 0) exitWith {
     };
 };
 
-_return spawn A3A_Logistics_fnc_load;
+_return spawn FUNC(load);
 
 nil

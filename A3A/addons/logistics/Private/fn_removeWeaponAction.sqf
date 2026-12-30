@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 /*
     Author: [Håkon]
     [Description]
@@ -38,7 +39,7 @@ _cargo setVariable ["GetOutEH", nil];
 //remove Undercover break if last weapon
 private _attachedObjects = attachedObjects _vehicle;
 private _weaponCount = _attachedObjects findIf {
-    !isNull ( [_x] call A3A_Logistics_fnc_getCargoConfig )
+    !isNull ( [_x] call FUNC(getCargoConfig) )
 };
 if (_weaponCount isEqualTo -1) then {
     private _undercoverBreak = _vehicle getVariable ["undercoverBreak", -1];
