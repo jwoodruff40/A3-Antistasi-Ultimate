@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _aiUnits = (units (group player)) select {!isPlayer _x && {alive _x} && {_x != petros}};
 
 if (theBoss isEqualTo objNull) exitWith {

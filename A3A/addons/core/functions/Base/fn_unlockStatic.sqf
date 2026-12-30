@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_unlockStatic
     Permit static weapon for garrison AIs. Runs updateRebelStatics on server.

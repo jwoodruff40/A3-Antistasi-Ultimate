@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: authoritative charge for a purchase. The client only pre-checks
 // for UX; the deduction happens HERE so no client-side state (money not yet
 // synced, free-trade fallback) can turn a purchase silently free.

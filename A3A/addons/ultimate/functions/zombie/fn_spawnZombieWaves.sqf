@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [
     ["_waves", 5],
     ["_craterWaves", 3],

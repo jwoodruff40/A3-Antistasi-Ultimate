@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Maintainer: Caleb Serafin, Håkon Rydland
     Converts systemTime or systemTimeUTC array into Sortable date/time pattern (long time, descending order, without AM/PM).

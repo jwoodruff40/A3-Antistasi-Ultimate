@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_groupZombies", "_zombieType", "_pos"];
 
 private _zombie = [_groupZombies, _zombieType, [0,0,0], [], 0, "NONE"] call FUNCMAIN(createUnit);

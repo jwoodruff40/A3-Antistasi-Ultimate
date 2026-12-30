@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _groupX = _this;
 
 private _LeaderX = leader _groupX;

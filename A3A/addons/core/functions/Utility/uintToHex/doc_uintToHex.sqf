@@ -1,3 +1,5 @@
+#include "..\..\..\script_component.hpp"
+
 /*
 Maintainer: Caleb Serafin
     Formats a scalar as the specified length hexadecimal string.

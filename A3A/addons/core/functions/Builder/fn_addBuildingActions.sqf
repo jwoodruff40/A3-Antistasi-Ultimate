@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Description:
     Client-side function to add actions for building and cancelling construction

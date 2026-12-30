@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
 Maintainer: Socrates
    Returns all near friendly AI capable units. 

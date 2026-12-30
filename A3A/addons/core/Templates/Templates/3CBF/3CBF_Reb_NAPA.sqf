@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_fnc_saveNames","_fnc_createLoadoutData","_fnc_copyLoadoutData","_fnc_generateAndSaveUnitsToTemplate","_fnc_saveToTemplate"]
 
 private _hasLawsOfWar = "orange" in A3A_enabledDLC;

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /**
 	Logs to the Arma log file.
 

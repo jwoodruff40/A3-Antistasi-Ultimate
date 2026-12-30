@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [["_fnc_filter", {true}]];
 
 

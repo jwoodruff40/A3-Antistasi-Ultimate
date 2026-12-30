@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*  Adds a random amount of the given one to the attack counter (Why tho?)
 
     Execution on: Server

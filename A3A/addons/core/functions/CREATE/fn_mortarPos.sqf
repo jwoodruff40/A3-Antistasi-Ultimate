@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_pos"];
 
 _pos = _pos findEmptyPosition [1,30,"I_G_Mortar_01_F"];

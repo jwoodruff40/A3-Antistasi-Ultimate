@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // Adds (or subtracts, if negative) personal Antistasi money.
 // Must run on the machine where the player is local.
 // Uses the official Antistasi function when available.

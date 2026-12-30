@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Killerswin2,
     trys to carry an object to a place

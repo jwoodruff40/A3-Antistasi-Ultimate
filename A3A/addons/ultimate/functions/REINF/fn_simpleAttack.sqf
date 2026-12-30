@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [
     ["_target", ""],
     ["_vehCount", 5],

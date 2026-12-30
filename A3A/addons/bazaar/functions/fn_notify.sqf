@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // Client: feedback to the player. [_msg, _header]
 // Inside Antistasi it goes through Antistasi's own notification queue
 // (A3A_fnc_customHint). A plain hint is NOT reliable there: Antistasi

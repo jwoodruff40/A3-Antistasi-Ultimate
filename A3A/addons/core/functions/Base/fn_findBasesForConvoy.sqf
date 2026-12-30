@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_mrkDest", ["_possibleBases", airportsX + outposts + milbases]];
 
 private _posDest = getMarkerPos _mrkDest;

@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 isRallyPointPlaced = false;
 publicVariable "isRallyPointPlaced";
 

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Maintainer: Wurzel0701
     Checks if the HQ can currently be moved

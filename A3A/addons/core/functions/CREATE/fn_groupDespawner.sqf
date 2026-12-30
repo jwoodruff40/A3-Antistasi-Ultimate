@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_thisScript"]
 params ["_group", ["_checkNonRebel", false]];
 

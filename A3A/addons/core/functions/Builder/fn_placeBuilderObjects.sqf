@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     Create plank objects from array in the format, ["_className", "_repairObj", "_position", "_direction", "_holdTime", "_price"]
     Add actions to clients for construct & cancel.

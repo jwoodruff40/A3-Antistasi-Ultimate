@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_marker"];
 
 if (isNil "A3A_markerNavPoints") then {

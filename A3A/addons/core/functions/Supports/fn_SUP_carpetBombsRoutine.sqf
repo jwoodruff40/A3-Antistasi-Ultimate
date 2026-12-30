@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*  Carpet bomb target area
 
 Environment: Server, must be spawned

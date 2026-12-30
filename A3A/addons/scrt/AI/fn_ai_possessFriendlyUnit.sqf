@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
 Maintainer: Socrates
    Posesses nearest AI unit with the ability to help player by his own hands (helps when AI got stuck somewhere). 

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _truckX = vehicle player;
 private _objectsX = [];
 private _todo = [];

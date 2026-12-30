@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_pod", "_groupX", "_positionX", "_posOrigin"/* , "_crew" */];
 
 ///TODO

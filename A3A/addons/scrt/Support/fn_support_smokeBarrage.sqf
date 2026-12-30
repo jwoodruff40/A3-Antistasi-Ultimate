@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _positionOrigin = getMarkerPos [supportMarkerOrigin, true];
 private _smokeCount = round random [3,4,5];
 private _soundPool = ["A3\Sounds_f\weapons\smokeshell\smoke_1.wss", "A3\Sounds_f\weapons\smokeshell\smoke_2.wss", "A3\Sounds_f\weapons\smokeshell\smoke_3.wss"];

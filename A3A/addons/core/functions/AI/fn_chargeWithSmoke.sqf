@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_helped", "_enemy"];
 
 if !(_unit call FUNCMAIN(canFight)) exitWith {false};

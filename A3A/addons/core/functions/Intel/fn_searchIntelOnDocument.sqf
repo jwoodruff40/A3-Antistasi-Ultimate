@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_intel"];
 
 /*  Handles the retrieving of medium intel

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Håkon
     Registers/unregisters system that wants to disable the information string at the top of the screen.

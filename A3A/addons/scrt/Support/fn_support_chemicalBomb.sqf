@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_position", "_direction", "_pitchBank", "_side"];
 if (!isServer) exitWith {};
 if (isNil "_position") exitWith {};

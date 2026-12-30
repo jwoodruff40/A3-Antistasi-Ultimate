@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _membersText = "";
 
 if (membershipEnabled) then {

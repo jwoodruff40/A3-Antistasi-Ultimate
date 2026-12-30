@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (!isServer) exitWith {};
 if (count hcArray == 0) exitWith {
 	[petros,"hint",localize "STR_A3A_Base_AI_Load_Information_no_hc",localize "STR_A3A_Base_AI_Load_Information"] remoteExec [QFUNCMAIN(commsMP),remoteExecutedOwner]

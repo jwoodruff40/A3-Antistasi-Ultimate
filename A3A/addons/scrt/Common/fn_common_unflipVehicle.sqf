@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _vehicle = cursorTarget;
 
 if(isNil "_vehicle" || {isNull _vehicle}) exitWith {};

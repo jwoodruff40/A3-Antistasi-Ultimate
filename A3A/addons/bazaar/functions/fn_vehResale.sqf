@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: the most Antistasi pays back for this class - the larger of
 //   - selling it at HQ (a mirror of A3A_fnc_sellVehicle's price table), and
 //   - selling it from the HQ garage (A3A_fnc_getVehicleSellPrice =

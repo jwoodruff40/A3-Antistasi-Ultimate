@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Maintainer: Wurzel0701
     Determines if two positions or markers are connected by roads

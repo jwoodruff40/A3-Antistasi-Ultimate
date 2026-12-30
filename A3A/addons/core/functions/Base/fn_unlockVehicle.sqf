@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _veh = cursorObject;
 
 if (isNull _veh) exitWith {

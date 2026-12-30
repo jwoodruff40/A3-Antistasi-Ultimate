@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Caleb Serafin
     Exactly the same as nesting getVariables to find final object to set variable on.

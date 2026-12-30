@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #define TESTING_INTERVAL        300
 
 /*  Starts the timer used by Wurzel to determine testing quantity
@@ -18,7 +20,6 @@ if !(canSuspend) exitWith
 {
     [] spawn FUNCMAIN(startTestingTimer);
 };
-#include "..\..\script_component.hpp"
 
 Debug("Starting testing timer now");
 

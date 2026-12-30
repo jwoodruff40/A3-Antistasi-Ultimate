@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: [A3A Team]
     Enemy near searches

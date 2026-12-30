@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: Antistasi's stamp of its most recent save - the real-world time
 // it was made ("saveTime", written by every Antistasi save) - as a string.
 // "" when there is none yet, or no Antistasi save system. Cheap (one

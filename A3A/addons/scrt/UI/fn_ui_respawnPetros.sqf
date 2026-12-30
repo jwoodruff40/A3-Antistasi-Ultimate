@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // Prevent respawning Petros if he's currently picked up
 if !(isNull attachedTo petros) exitWith
 {

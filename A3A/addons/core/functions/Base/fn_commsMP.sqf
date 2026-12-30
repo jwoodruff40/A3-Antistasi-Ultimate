@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (!hasInterface) exitWith {};
 if (isNil "teamPlayer") exitWith {};
 if (!(side player in [teamPlayer,civilian])) exitWith {};

@@ -1,3 +1,5 @@
+#include "..\..\..\script_component.hpp"
+
 /*
 Maintainer: Caleb Serafin
     Creates a formatted hexadecimal string of a provided ShortID.

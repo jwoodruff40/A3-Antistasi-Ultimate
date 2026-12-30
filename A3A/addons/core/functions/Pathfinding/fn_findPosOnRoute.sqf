@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_findPosOnRoute
     Find exact spawn position and direction given a navigation route and a specified distance.

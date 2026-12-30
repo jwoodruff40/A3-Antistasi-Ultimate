@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_structureType", "_posASL", "_dir"];
 
 private _positionX = ASLToATL _posASL;

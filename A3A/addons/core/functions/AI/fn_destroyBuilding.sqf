@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_engineerX", "_nearX", "_building"];
 
 _engineerX setVariable ["maneuvering",true];

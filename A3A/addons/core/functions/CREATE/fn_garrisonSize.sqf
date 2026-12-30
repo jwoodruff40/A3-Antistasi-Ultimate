@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_markerX", ["_ignoreFrontier", false]];
 
 if ("carrier" in _markerX) exitWith { 0 };

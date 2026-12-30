@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_markerX"];
 
 private _positionX = getMarkerPos _markerX;

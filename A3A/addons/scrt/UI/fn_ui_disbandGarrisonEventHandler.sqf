@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_mode"];
 
 if(_mode == "ADD") then {

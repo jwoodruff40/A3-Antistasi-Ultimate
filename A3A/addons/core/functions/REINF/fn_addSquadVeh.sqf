@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private ["_veh","_esStatic","_groupX","_maxCargo"];
 
 if (count hcSelected player != 1) exitWith {[localize "STR_A3A_reinf_addSquadVeh_header", localize "STR_A3A_reinf_addSquadVeh_select_1hc"] call FUNCMAIN(customHint);};

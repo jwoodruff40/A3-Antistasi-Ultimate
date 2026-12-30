@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _soldiers = _this;
 
 waitUntil {sleep 10;{([_x] call FUNCMAIN(canFight)) and {isNull objectParent _x}} count _soldiers == {[_x] call FUNCMAIN(canFight)} count _soldiers};

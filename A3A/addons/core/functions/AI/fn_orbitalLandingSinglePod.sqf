@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_podX", "_pod", "_dist", "_x", "_positionX", "_posOrigin"];
 
 _podX allowDamage false;

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_typeUnit"];
 
 if !(player call FUNCMAIN(isMember)) exitWith {[localize "STR_A3A_reinf_reinfPlayer_header", localize "STR_A3A_reinf_reinfPlayer_only_members"] call FUNCMAIN(customHint);};

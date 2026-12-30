@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 if (isNil "rallyProps" || {rallyProps isEqualTo []}) exitWith {
     [localize "STR_A3AP_rally_header", localize "STR_A3AP_rally_does_not_exists"] call SCRT_fnc_misc_deniedHint;
 };

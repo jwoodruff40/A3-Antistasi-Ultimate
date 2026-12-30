@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_findNavDistance
     Find shortest road distance between two positions or nav indices using simple A*

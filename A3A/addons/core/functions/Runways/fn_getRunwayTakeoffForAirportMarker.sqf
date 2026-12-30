@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 //Gets the runway associated with a marker, if it exists.
 
 params ["_marker"];

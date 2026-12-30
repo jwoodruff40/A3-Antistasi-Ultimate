@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [["_hours", 6]];
 
 if (player != theBoss) exitWith {

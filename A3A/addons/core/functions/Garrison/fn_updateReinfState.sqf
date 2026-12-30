@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_marker", ["_sides", []]];
 
 /*  Updates the reinf state if the marker, decides whether it can reinforce others and/or needs reinforcement

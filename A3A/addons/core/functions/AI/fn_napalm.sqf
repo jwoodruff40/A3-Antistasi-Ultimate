@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Caleb Serafin
     Spawns napalm fire and damage at target location.

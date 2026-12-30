@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 #include "..\UILayouts\ids.inc"
 #include "\a3\ui_f\hpp\defineresincldesign.inc"
 

@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _moneyCost = minefieldCost select 0;
 private _hrCost = minefieldCost select 1;
 

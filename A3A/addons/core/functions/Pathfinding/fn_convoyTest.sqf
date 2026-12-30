@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if(!canSuspend) exitWith
 {
   [] spawn FUNCMAIN(convoyDebug);

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /**
     Gets the targets (ground/air) a launcher can lock on to, as well as which magazines can lock which targets.
 

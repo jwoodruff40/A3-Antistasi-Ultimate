@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #define AMOUNT 250
 
 private ["_resourcesPlayer","_pointsXJ","_target"];

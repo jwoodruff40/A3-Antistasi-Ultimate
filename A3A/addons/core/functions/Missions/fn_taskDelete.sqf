@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_taskDelete
     Worker function to remove A3A and BIS tasks after a random delay

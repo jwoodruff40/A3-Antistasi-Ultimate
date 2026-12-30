@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 // HandleDamage event handler for enemy (gov/inv) AIs
 
 params ["_unit","_part","_damage","_injurer","_projectile","_hitIndex","_instigator","_hitPoint"];

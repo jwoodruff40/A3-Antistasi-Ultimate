@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: does the faction war chest pay (and get paid) right now?
 // The same test fn_serverCharge and fn_serverPay use: "Purchases paid from"
 // is Faction money and Antistasi's war chest is readable.

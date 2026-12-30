@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_thisEventHandler"]
 params ["_artillery"];
 

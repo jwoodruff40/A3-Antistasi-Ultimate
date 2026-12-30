@@ -1,3 +1,5 @@
+#include "..\..\..\script_component.hpp"
+
 /*
  * File: fn_loadout_itemLoad.sqf
  * Author: Spoffy

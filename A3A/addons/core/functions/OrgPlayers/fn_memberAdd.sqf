@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_action"];
 
 if (!(serverCommandAvailable "#logout") and {!isServer}) exitWith {

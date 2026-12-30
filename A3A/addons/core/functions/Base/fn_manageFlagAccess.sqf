@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 // Local
 params ["_flag","_access"];
 

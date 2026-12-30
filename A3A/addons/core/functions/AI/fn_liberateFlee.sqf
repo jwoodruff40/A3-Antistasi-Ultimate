@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_playerX"];
 
 if (!alive _unit) exitWith {

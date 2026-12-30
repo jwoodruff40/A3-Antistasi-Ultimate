@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: pays a player, into whichever pot "Purchases paid from" uses -
 // the mirror image of fn_serverCharge. Exactly ONE pot is paid: the war
 // chest in faction mode (when Antistasi's war chest is readable), otherwise

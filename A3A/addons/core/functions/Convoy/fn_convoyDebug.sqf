@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*  Shows the convoy markers on the maps, if this is either singleplayer or you are admin
 *   Params:
 *       None

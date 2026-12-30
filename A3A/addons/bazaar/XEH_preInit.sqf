@@ -1,3 +1,5 @@
+#include "script_component.hpp"
+
 // Antistasi Bazaar - preInit
 // Runs on every machine before mission init.
 #include "dialogues\ids.inc"

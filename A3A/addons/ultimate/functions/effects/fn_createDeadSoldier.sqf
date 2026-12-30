@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unitType", "_position", "_faction"];
 
 private _tempGroup = createGroup civilian;

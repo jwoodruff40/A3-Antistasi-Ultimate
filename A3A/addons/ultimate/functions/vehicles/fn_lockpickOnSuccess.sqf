@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_target"];
 
 [_target, true] call A3U_fnc_lockpickCleanup;

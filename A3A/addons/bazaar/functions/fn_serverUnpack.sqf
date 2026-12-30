@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: "Unpack Crate Into Arsenal" on one sealed crate at HQ - on the
 // ground or still loaded in a vehicle (v1.1.0: no more "unload it first";
 // it comes out of the vehicle properly - fn_crateRemove).

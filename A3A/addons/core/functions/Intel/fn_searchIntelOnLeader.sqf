@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_squadLeader", "_caller", "_searchAction"];
 
 /*  Searches a squadleader for small intel

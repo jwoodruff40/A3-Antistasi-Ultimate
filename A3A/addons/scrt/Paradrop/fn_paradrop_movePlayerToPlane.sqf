@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 #define KEY_ESCAPE 1
 #define TIME_WINDOW 5
 

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Description:
     Server-side function to cleanup unbuilt buildings when they exceed timeout

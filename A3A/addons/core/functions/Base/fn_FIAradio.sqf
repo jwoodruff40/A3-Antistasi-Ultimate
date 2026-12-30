@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _chance = tierWar*3;
 
 {

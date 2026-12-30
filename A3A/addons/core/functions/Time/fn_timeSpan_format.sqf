@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Maintainer: Caleb Serafin
     Prints the given timeSpan as human readable text (Requires UTF-8 compliance).

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (hcSelected player isEqualTo []) exitWith {
 	[localize "STR_A3A_reinf_vehStat_header", localize "STR_A3A_reinf_vehStat_one_group"] call FUNCMAIN(customHint);};
 

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Maintainer: John Jordan
     Generates list of outposts, milbases and airports within land support distance of nav index. Cached.

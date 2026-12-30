@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 //Function is not Obsolete yet due to Modsets without Loadouts
 {
 private _item = _x select 0;

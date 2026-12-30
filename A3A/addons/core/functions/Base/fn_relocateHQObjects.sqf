@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_newPosition", "_isNewGame"];
 
 // Update cur/old HQ knowledge. Shouldn't be interrupted

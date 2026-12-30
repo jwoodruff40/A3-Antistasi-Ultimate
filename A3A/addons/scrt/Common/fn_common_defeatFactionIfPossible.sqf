@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_sideX"];
 
 if (areInvadersDefeated && {_sideX == Invaders}) exitWith {};

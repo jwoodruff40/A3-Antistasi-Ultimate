@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 ["emergence"] call A3U_fnc_setInvaderState;
 
 private _attackCount = 0;

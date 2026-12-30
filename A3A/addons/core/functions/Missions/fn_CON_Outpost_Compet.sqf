@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_markerX"];
 //Mission: Conquer the outpost, before other faction will do it.
 if (!isServer and hasInterface) exitWith{};

@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 #include "..\defineCommon.inc"
 
 //items that need to be removed from arsenal

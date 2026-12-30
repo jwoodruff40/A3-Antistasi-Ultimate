@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _filename = "fn_salvageRope.sqf";
 
 //Deploy action

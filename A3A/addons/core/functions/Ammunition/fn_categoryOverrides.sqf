@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 
 //asval, Mk17 and SCAR-H arguable
 

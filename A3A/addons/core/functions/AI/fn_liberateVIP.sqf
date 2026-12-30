@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_playerX"];
 
 if ((side _playerX) isEqualTo civilian) exitWith {

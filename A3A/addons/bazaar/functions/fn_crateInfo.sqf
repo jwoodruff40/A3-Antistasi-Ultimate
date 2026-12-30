@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // Client: "Inspect Bazaar Crate" - what's in it and what to do with it.
 // A smuggling-run crate (v1.1.0) says whose it is and where it's going.
 params [["_c", objNull, [objNull]]];

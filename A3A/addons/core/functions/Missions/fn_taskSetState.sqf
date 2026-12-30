@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_taskSetState
     Worker function to set fail & success states for A3A and BIS tasks

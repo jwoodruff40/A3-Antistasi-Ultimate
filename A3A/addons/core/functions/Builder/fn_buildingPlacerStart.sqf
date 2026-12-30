@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Description:
     Setup function for building placer. Needs to run scheduled to handle box locking.

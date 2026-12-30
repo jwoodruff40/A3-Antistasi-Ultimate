@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _moneyCost = outpostCost select 0;
 private _hrCost = outpostCost select 1;
 

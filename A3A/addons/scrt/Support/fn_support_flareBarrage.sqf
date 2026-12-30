@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _positionOrigin = getMarkerPos [supportMarkerOrigin, true];
 private _flareCount = round random [2,3,5];
 

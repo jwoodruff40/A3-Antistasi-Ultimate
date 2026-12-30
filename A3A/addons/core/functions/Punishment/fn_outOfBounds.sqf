@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 * Author: Håkon
 * Last Modified: [Håkon - 26.aug - 2020]

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_truckX"];
 
 if ((isPlayer _unit) or (player != leader group player)) exitWith {};

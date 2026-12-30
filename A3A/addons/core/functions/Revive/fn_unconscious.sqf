@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_injurer"];
 
 private _bleedOut = time + 450;

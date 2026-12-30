@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (!isServer and hasInterface) exitWith{};
 
 private ["_pos","_side","_newPos","_road"];

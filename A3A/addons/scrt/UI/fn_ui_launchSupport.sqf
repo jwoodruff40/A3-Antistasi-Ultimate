@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 if(!isNil "supportCooldown" && {supportCooldown}) exitWith {
     [
 		localize "STR_notifiers_fail_type",

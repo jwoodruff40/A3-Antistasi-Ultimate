@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _positionOrigin = getMarkerPos supportMarkerOrigin;
 private _positionDestination = getMarkerPos supportMarkerDestination;
 private _angle = [_positionOrigin, _positionDestination] call BIS_fnc_dirTo;

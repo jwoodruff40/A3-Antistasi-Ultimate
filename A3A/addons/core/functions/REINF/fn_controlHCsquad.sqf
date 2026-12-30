@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_groups"];
 
 if (player != theBoss) exitWith {[localize "STR_A3A_reinf_control_squad", localize "STR_A3A_reinf_control_squad_only_commander"] call FUNCMAIN(customHint);};

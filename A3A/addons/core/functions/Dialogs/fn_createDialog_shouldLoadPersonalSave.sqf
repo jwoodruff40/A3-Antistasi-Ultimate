@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _saveString = [
     localize "STR_A3A_Dialogs_create_dialog_save_personal_save_1",
     localize "STR_A3A_Dialogs_create_dialog_save_personal_save_2"

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*  Persistent loop to check whether player is idle and pass that information to the server
 
 Scope: Client

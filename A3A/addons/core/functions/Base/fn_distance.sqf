@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Barbolani, Bob-Murphy, Wurzel0701, Triada
 

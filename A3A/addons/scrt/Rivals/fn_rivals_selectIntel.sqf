@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
 Maintainer: Socrates
     Randomly selects an intel, executes code tied to it, then returns message about corresponding intel.

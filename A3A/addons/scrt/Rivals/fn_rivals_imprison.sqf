@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_unit", "_caller", "_actionId", "_recruiting"];
 
 [_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unitsX", "_nearX"];
 
 private _LeaderX = leader (_unitsX select 0);

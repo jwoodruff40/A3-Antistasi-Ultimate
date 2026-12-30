@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (isDedicated) exitWith {};
 private ["_LeaderX"];
 if (count _this == 0) then

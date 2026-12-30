@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params[["_truckX", nil, [objNull]]];
 
 if !(isNil "_truckX") then {

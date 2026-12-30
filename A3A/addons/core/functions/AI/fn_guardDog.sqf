@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_dog"];
 
 private _groupX = group _dog;

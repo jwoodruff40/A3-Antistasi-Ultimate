@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_markerX"];
 
 if !([_unit] call FUNCMAIN(canFight)) exitWith {false};

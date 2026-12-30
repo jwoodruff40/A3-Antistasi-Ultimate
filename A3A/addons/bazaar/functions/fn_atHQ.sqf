@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // Is this position (or object) "at base" for unpacking a crate?
 // Antistasi: within 60m of the HQ marker or 30m of the arsenal box.
 // Outside Antistasi there is no base, so anywhere counts.

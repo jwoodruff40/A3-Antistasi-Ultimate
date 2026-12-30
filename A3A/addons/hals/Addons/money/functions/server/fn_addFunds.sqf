@@ -1,3 +1,5 @@
+#include "..\..\..\..\script_component.hpp"
+
 /*
 	Function: HALs_money_fnc_addFunds
 	Author: HallyG

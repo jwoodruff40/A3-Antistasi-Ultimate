@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Caleb Serafin
     Recursively deletes nested child objects.

@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_sourceObject"];
 
 private _affectedEntities = ["Car","Truck","CAManBase","Air", "StaticWeapon"];

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_moneyToAdd", "_player", ["_isSilent", false]];
 
 if (!isPlayer _player || {!(side _player in [teamPlayer, civilian])}) exitWith {};

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_vehicleClass", ["_position", [0,0,0]], ["_side", teamPlayer]];
 
 private _crashedVehicle = ([_position, (random 360), _vehicleClass, grpNull] call FUNCMAIN(spawnVehicle)) select 0;

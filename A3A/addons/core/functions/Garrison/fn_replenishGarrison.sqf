@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_marker"];
 
 //This is the worst way to do this, find a better one

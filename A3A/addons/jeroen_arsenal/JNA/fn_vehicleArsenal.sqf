@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
     By: Jeroen Notenbomer
 
@@ -45,8 +47,6 @@
 	IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC\
 
 #define IDCS	[IDCS_LEFT,IDCS_RIGHT]
-
-#define ERROR if !(_item in _disabledItems) then {_disabledItems set [count _disabledItems,_item];};
 
 disableSerialization;
 

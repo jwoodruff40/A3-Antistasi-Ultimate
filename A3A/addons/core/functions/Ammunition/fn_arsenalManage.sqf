@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (!isServer) exitWith {};
 #include "\a3\ui_f\hpp\defineresincldesign.inc"
 

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 
 params ["_medic", "_target", "_dragPos"];
 
