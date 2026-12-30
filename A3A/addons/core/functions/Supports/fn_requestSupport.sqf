@@ -141,8 +141,8 @@ private _availParams = [_target, _side, _maxSpend, keys _supportTypesHM];
     if (_proxWeight <= 0) then { continue };                // support class overused or useless against target
 
     // call the availability function for each support type
-    private _availFunc = format ["SUP_%1Available", _x];
-    private _targWeight = _availParams call FUNCMAIN(_availFunc);
+    private _availFunc = missionNamespace getVariable QGVARMAIN(format [ARR_2(QQUOTE(SUP_%1Available),_x)]);
+    private _targWeight = _availParams call _availFunc;
     if (_targWeight <= 0) then { continue };         // support type unavailable
 
     // Check for friendlies and civilian houses within blast radius

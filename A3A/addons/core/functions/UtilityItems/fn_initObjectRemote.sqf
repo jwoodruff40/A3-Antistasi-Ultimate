@@ -38,8 +38,8 @@ if ("move" in _flags) then {
         localize "STR_A3A_carryObject",
         FUNCMAIN(carryItem),
         _object, 1.5, true, true, "",
-        "!(call FUNCMAIN(isCarrying)) and (isNull objectParent _this)
-            and (isNull attachedTo _originalTarget)", 8
+        QUOTE(!(call FUNCMAIN(isCarrying)) and (isNull objectParent _this)
+            and (isNull attachedTo _originalTarget)), 8
     ];
 };
 
@@ -48,8 +48,8 @@ if ("rotate" in _flags) then {
         localize "STR_A3A_rotateObject",
         { [_this#3] call FUNCMAIN(rotateItem) },
         _object, 1.5, true, true, "",
-        "!(_originalTarget getVariable ['A3A_rotatingObject',false])
-            and (isNull attachedTo _originalTarget)", 8
+        QUOTE(!(_originalTarget getVariable [ARR_2('A3A_rotatingObject',false)]) and (isNull attachedTo _originalTarget)),
+        8
     ];
 };
 

@@ -119,7 +119,7 @@ if (_players isEqualTo []) then {
 
 	_wp setWaypointStatements [
 		"true", 
-		"private _heli = vehicle this; private _heliPos = position _heli; private _bombType = selectRandomWeighted ['HE', 1.5, 'CLUSTER', 1.25, 'CHEMICAL', 1]; private _bombParams = [_heli, _bombType, 1, 200, true]; _bombParams spawn FUNCMAIN(airbomb);"
+		QUOTE(private _heli = vehicle this; private _heliPos = position _heli; private _bombType = selectRandomWeighted [ARR_6('HE',1.5,'CLUSTER',1.25,'CHEMICAL',1)]; private _bombParams = [ARR_5(_heli,_bombType,1,200,true)]; _bombParams spawn FUNCMAIN(airbomb);)
 	];
 
 	[_originPosition, _vehicles, _timeOut] spawn _fnc_notifyPlayers;
@@ -175,7 +175,7 @@ _wp2 setWaypointSpeed "FULL";
 _wp2 setWaypointTimeout [4, 5, 6];
 _wp2 setWaypointStatements [
 	"true", 
-	"private _heli = vehicle this; private _groupHeli = group (crew _heli select 1); [_heli] spawn FUNCMAIN(vehDespawner); [_groupHeli] spawn FUNCMAIN(groupDespawner);"
+	QUOTE(private _heli = vehicle this; private _groupHeli = group (crew _heli select 1); [_heli] spawn FUNCMAIN(vehDespawner); [_groupHeli] spawn FUNCMAIN(groupDespawner);)
 ];
 
 waitUntil { sleep 5; 

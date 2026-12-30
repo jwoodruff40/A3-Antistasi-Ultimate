@@ -59,8 +59,8 @@ private _availParams = [_target, _side, 200, keys _supportTypesHM];
     if (_class != "AREA") then { continue };            // only care about area-effect for requestArtillery
 
     // call the availability function for each support type
-    private _availFunc = format ["SUP_%1Available", _x];
-    private _targWeight = _availParams call FUNCMAIN(_availFunc);
+    private _availFunc = missionNamespace getVariable QGVARMAIN(format [ARR_2(QQUOTE(SUP_%1Available),_x)]);
+    private _targWeight = _availParams call _availFunc;
     if (_targWeight <= 0) then { continue };         // support type unavailable
 
     private _finalWeight = _typeWeight * _targWeight;

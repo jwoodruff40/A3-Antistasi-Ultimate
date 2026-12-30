@@ -228,7 +228,7 @@ for "_i" from 0 to _uavQuantity - 1 do {
 	_wp2 setWaypointTimeout [4, 5, 6];
 	_wp2 setWaypointStatements [
 		"true", 
-		"private _uav = vehicle this; private _groupUav = group (crew _uav select 1); [_uav] spawn FUNCMAIN(vehDespawner); [_groupUav] spawn FUNCMAIN(groupDespawner); _uav removeEventHandler ['Hit', (_uav getVariable ['ehId', 0])];"
+		QUOTE(private _uav = vehicle this; private _groupUav = group (crew _uav select 1); [_uav] spawn FUNCMAIN(vehDespawner); [_groupUav] spawn FUNCMAIN(groupDespawner); _uav removeEventHandler [ARR_2('Hit',(_uav getVariable [ARR_2('ehId',0)]))];)
 	];
 };
 

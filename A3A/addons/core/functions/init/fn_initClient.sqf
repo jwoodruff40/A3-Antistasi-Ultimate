@@ -579,7 +579,7 @@ mapX addAction [localize "STR_antistasi_actions_ai_load_info", { [] remoteExec [
 
 {
     _x addAction [localize "STR_antistasi_actions_move_this_asset", FUNCMAIN(carryItem), 
-        nil,0,false,true,"", "(_this == theBoss) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))", 4];
+        nil,0,false,true,"", QUOTE((_this == theBoss) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))), 4];
 } forEach [boxX, flagX, vehicleBox, mapX];
 
 [] call FUNCMAIN(unitTraits);

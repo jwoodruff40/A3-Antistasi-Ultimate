@@ -53,7 +53,7 @@ _plankObject addAction [
     true,
     true,
     "",
-    "isNull objectParent player && {player call FUNCMAIN(isEngineer) && {(player distance _target < 8)}}",
+    QUOTE(isNull objectParent player && {player call FUNCMAIN(isEngineer) && {(player distance _target < 8)}}),
     8,
     false
 ];
@@ -69,6 +69,6 @@ _plankObject addAction [
     true,
     true,
     "",
-    "player call FUNCMAIN(isEngineer)",
+    QUOTE(player call FUNCMAIN(isEngineer)),
     8
 ];

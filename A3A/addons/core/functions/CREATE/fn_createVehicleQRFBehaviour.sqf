@@ -175,7 +175,7 @@ else            // ground vehicle
         //Turn final waypoint into disembark. Should still be behaviour SAFE...
         private _dismountWP = [_cargoGroup, count waypoints _cargoGroup - 1];
         //_dismountWP setWaypointType "GETOUT";         // better to leave it as move? GETOUT is pretty busted
-        _dismountWP setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI)"];
+        _dismountWP setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI))];
 
         private _attackWP = _cargoGroup addWaypoint [_posDestination, 0];
         _attackWP setWaypointBehaviour "AWARE";
@@ -196,12 +196,12 @@ else            // ground vehicle
         private _vehWP0 = [_crewGroup, count waypoints _crewGroup - 1];
         _vehWP0 setWaypointType "TR UNLOAD";
         _vehWP0 setWaypointBehaviour "AWARE";
-        _vehWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; [group this] spawn FUNCMAIN(enemyReturnToBase)"];
+        _vehWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; [group this] spawn FUNCMAIN(enemyReturnToBase))];
 
         //Set the waypoints for cargoGroup
         private _cargoWP0 = _cargoGroup addWaypoint [_landpos, 0];
         //_cargoWP0 setWaypointType "GETOUT";
-        _cargoWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI)"];
+        _cargoWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI))];
         private _cargoWP1 = _cargoGroup addWaypoint [_posDestination, 0];
         _cargoWP1 setWaypointBehaviour "AWARE";
         //Link the dismount waypoints
@@ -225,7 +225,7 @@ else            // ground vehicle
         private _vehWP0 = [_crewGroup, count waypoints _crewGroup - 1];
         _vehWP0 setWaypointType "TR UNLOAD";
         _vehWP0 setWaypointBehaviour "AWARE";
-        // _vehWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; [vehicle this] call FUNCMAIN(smokeCoverAuto)"];
+        // _vehWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; [vehicle this] call FUNCMAIN(smokeCoverAuto))"];
         private _vehWP1 = _crewGroup addWaypoint [_posDestination, 0];
         _vehWP1 setWaypointType "SAD";
         _vehWP1 setWaypointBehaviour "COMBAT";
@@ -233,7 +233,7 @@ else            // ground vehicle
         //Set the waypoints for cargoGroup
         private _cargoWP0 = _cargoGroup addWaypoint [_landpos, 0];
         //_cargoWP0 setWaypointType "GETOUT";
-        _cargoWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI)"];
+        _cargoWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI))];
         private _cargoWP1 = _cargoGroup addWaypoint [_posDestination, 0];
         _cargoWP1 setWaypointBehaviour "AWARE";
         //Link the dismount waypoints

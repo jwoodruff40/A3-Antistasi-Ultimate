@@ -53,10 +53,10 @@ switch _typeX do
                     createDialog "missionMenu";
                 #endif
             },
-            nil,0,false,true,"","([_this] call FUNCMAIN(isMember) or _this == theBoss) and (petros == leader group petros)",4
+            nil,0,false,true,"",QUOTE(([_this] call FUNCMAIN(isMember) or _this == theBoss) and (petros == leader group petros)),4
         ];
-        petros addAction [localize "STR_antistasi_actions_move_this_asset", FUNCMAIN(carryItem),nil,0,false,true,"","(_this == theBoss) and (petros == leader group petros) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying))"];
-        petros addAction [format ["<img image='a3\ui_f\data\igui\cfg\actions\takeflag_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_build_hq"], FUNCMAIN(buildHQ),nil,0,false,true,"","(_this == theBoss) and (petros != leader group petros)",4];
+        petros addAction [localize "STR_antistasi_actions_move_this_asset", FUNCMAIN(carryItem),nil,0,false,true,"",QUOTE((_this == theBoss) and (petros == leader group petros) and (isNull objectParent _this) and !(call FUNCMAIN(isCarrying)))];
+        petros addAction [format ["<img image='a3\ui_f\data\igui\cfg\actions\takeflag_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_build_hq"], FUNCMAIN(buildHQ),nil,0,false,true,"",QUOTE((_this == theBoss) and (petros != leader group petros)),4];
     };
     case "truckX":
     {
@@ -113,7 +113,7 @@ switch _typeX do
             _actionX = _flag addAction [
                 format [(format ["<img size='1.8' <img image='\a3\ui_f\data\igui\cfg\actions\take_ca.paa' /> <t>%1</t>", localize "STR_antistasi_actions_carry"]),name _flag], 
                 FUNCMAIN(carry),nil,5,true,false,"",
-                "(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (isNull attachedTo _target) and !(_this getVariable [""helping"",false]) and !(call FUNCMAIN(isCarrying));",4
+                QUOTE((isPlayer _this) and (_this == _this getVariable [ARR_2('owner',objNull)]) and (isNull attachedTo _target) and !(_this getVariable [ARR_2('helping',false)]) and !(call FUNCMAIN(isCarrying));),4
             ];
             _flag setUserActionText [_actionX,format [localize "STR_antistasi_actions_carry", name _flag],"<t size='2'><img image='\a3\ui_f\data\igui\cfg\actions\take_ca.paa'/></t>"];
             if (reviveKitsEnabled) then {
@@ -265,7 +265,7 @@ switch _typeX do
             true,
             false,
             "",
-            "!([_target] call FUNCMAIN(canFight)) && !(_target getVariable ['intelSearchDone', false]) && isPlayer _this",
+            QUOTE(!([_target] call FUNCMAIN(canFight)) && !(_target getVariable [ARR_2('intelSearchDone',false)]) && isPlayer _this),
             4
         ];
     };
