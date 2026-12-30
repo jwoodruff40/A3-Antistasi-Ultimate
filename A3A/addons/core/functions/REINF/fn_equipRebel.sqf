@@ -20,7 +20,7 @@
         Scheduled, any machine
     
     Usage:
-        [_unit, 0] call A3A_fnc_equipRebel;
+        [_unit, 0] call FUNCMAIN(equipRebel);
     
     Return:
         Nothing
@@ -36,7 +36,7 @@ assigned items = [map, gps/uav term, radio, compass, watch, nvg]
 
 params ["_unit", "_recruitType", ["_forceClass", ""]];
 
-call A3A_fnc_fetchRebelGear;        // Send current version of rebelGear from server if we're out of date
+call FUNCMAIN(fetchRebelGear);        // Send current version of rebelGear from server if we're out of date
 
 // TODO: add types unitAA and unitAT(name?) when UI is ready
 private _unitType = if (_forceClass != "") then {_forceClass} else {_unit getVariable "unitType"};
@@ -148,7 +148,7 @@ private _fnc_addPrimary = {
     
     if (isNil "_weaponType" || {_weaponType isEqualTo []}) exitWith {};
     private _hasMags = !(_weaponType in A3A_rebelGear) && {[_unit, _weaponType] call _fnc_hasMags};
-    [_unit, _weaponType, [_totalMagWeight, 0] select (_hasMags)] call A3A_fnc_randomWeapon;
+    [_unit, _weaponType, [_totalMagWeight, 0] select (_hasMags)] call FUNCMAIN(randomWeapon);
 };
 
 private _fnc_addSecondary = {
@@ -177,7 +177,7 @@ private _fnc_addSecondary = {
 
     if (isNil "_weapon" || {_weapon isEqualTo []}) exitWith {};
     private _hasMags = [_unit, _weapon] call _fnc_hasMags;
-    [_unit, _weapon, [100, 0] select (_hasMags)] call A3A_fnc_randomWeapon;
+    [_unit, _weapon, [100, 0] select (_hasMags)] call FUNCMAIN(randomWeapon);
 };
 
 private _fnc_addHandgun = {
@@ -187,7 +187,7 @@ private _fnc_addHandgun = {
     
     if (isNil "_weaponType" || {_weaponType isEqualTo []}) exitWith {};
     private _hasMags = !(_weaponType in A3A_rebelGear) && {[_unit, _weaponType] call _fnc_hasMags};
-    [_unit, _weaponType, [10, 0] select (_hasMags)] call A3A_fnc_randomWeapon;
+    [_unit, _weaponType, [10, 0] select (_hasMags)] call FUNCMAIN(randomWeapon);
 };
 
 private _fnc_addBinoculars = {
@@ -196,7 +196,7 @@ private _fnc_addBinoculars = {
     if (isNil "_overrideClass" && (_typeTag isNotEqualTo "SquadLeader")) exitWith {};
     private _binoType = if !(isNil "_overrideClass") then { _overrideClass } else { "Binocular" };
     if (_binoType isEqualTo []) exitWith {};
-    [_unit, _binoType, 5] call A3A_fnc_randomWeapon;
+    [_unit, _binoType, 5] call FUNCMAIN(randomWeapon);
 };
 
 private _fnc_addAssignedItems = {
@@ -251,7 +251,7 @@ private _fnc_addMedItems = {
         };
     };
     
-    [_unit, [_level, independent] call A3A_fnc_itemset_medicalSupplies] call _fnc_addItemSet;
+    [_unit, [_level, independent] call FUNCMAIN(itemset_medicalSupplies)] call _fnc_addItemSet;
 };
 
 private _fnc_addClassEquip = {
@@ -303,7 +303,7 @@ private _fnc_addClassEquip = {
         };
     };
 
-    [_unit, [] call A3A_fnc_itemset_miscEssentials] call _fnc_addItemSet;
+    [_unit, [] call FUNCMAIN(itemset_miscEssentials)] call _fnc_addItemSet;
     [_unit] call _fnc_addMedItems;
 };
 

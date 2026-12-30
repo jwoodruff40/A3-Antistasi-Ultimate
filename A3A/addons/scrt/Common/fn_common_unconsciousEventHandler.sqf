@@ -6,15 +6,15 @@ params ["_displayOrControl", "_key", "_shift", "_ctrl", "_alt"];
 private _handled = false;
 
 if (_key == 35) then {
-	if (A3A_selfReviveMethods isEqualTo true) then { [] spawn A3A_fnc_selfRevive };
-	//if (A3A_selfReviveMethods == 2) then { [] spawn A3A_fnc_transferToAI };		// different keys later?
+	if (A3A_selfReviveMethods isEqualTo true) then { [] spawn FUNCMAIN(selfRevive) };
+	//if (A3A_selfReviveMethods == 2) then { [] spawn FUNCMAIN(transferToAI) };		// different keys later?
 };
 
 if (reviveKitsEnabled) then {
 	switch (_key) do {
 		case DIK_R: {
 			(findDisplay 46) displayRemoveEventHandler ["KeyDown", respawnMenu];
-			player spawn A3A_fnc_respawn;
+			player spawn FUNCMAIN(respawn);
 		};
 		case DIK_T: {
 			private _nearFriendlyUnits = [] call SCRT_fnc_ai_getNearFriendlyUnits;
@@ -46,7 +46,7 @@ if (reviveKitsEnabled) then {
 	switch (_key) do {
 		case DIK_R: {
 			(findDisplay 46) displayRemoveEventHandler ["KeyDown", respawnMenu];
-			player spawn A3A_fnc_respawn;
+			player spawn FUNCMAIN(respawn);
 		};
 		case DIK_T: {
 			private _nearFriendlyUnits = [] call SCRT_fnc_ai_getNearFriendlyUnits;

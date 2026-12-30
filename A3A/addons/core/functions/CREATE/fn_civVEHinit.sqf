@@ -7,7 +7,7 @@ if (_veh isKindOf "Car") then {
 	_veh addEventHandler ["HandleDamage",{if (((_this select 1) find "wheel" != -1) and (_this select 4=="") and (!isPlayer driver (_this select 0))) then {0} else {(_this select 2)};}];
 };
 
-[_veh] spawn A3A_fnc_cleanserVeh;
+[_veh] spawn FUNCMAIN(cleanserVeh);
 [_veh] call FUNCMAIN(preparePostMortem);
 
 if (_vehCrew isEqualTo []) then { //and {("vanilla" in A3A_factionEquipFlags)}
@@ -16,7 +16,7 @@ if (_vehCrew isEqualTo []) then { //and {("vanilla" in A3A_factionEquipFlags)}
 	_veh addEventHandler ["GetIn", { //ToDo: we should clean up the sim eh after as its a one of thing
 		params["_veh"];
 		if (!simulationEnabled _veh) then {[_veh,true] remoteExec ["enableSimulationGlobal",2]};
-		[_veh] spawn A3A_fnc_VEHdespawner;
+		[_veh] spawn FUNCMAIN(VEHdespawner);
 	}];
 	_veh addEventHandler ["HandleDamage", {
 		params["_veh"];

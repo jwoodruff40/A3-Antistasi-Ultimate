@@ -22,7 +22,7 @@ Dependencies:
     <ARRAY> aggressionStackInvaders
 
 Example:
-[Occupants, 50, 15] call A3A_fnc_addAggression;
+[Occupants, 50, 15] call FUNCMAIN(addAggression);
 */
 #include "..\..\script_component.hpp"
 
@@ -65,5 +65,5 @@ if(gameMode != 3 && (_side == Invaders)) then
     aggressionStackInvaders pushBack [_aggroChange, _decayRate];
 };
 
-[] call A3A_fnc_calculateAggression;
+[] call FUNCMAIN(calculateAggression);
 prestigeIsChanging = false;

@@ -26,7 +26,7 @@ if (_vehType in vehFastRope) then {
     } forEach (nearestTerrainObjects [_landPos, [], (sizeOf _vehType)]);
 };
 if (_forceFastrope) exitWith {
-    private _functionName = ["A3A_fnc_fastrope", "A3A_fnc_fastropeVTOL"] select (_vehType in FactionGet(all,"vehiclesPlanesTransport"));
+    private _functionName = [QFUNCMAIN(fastrope), QFUNCMAIN(fastropeVTOL)] select (_vehType in FactionGet(all,"vehiclesPlanesTransport"));
     private _function = missionNamespace getVariable [_functionName, {}];
     
     Warning_1("A3A_fnc_combatLanding called, but position has tall terrain objects - spawning %1 instead.",_functionName);
@@ -55,11 +55,11 @@ _vehWP0 setWaypointBehaviour "CARELESS";// maybe split driver and gunners, so gu
 private _midHeight = [50, 70] select (A3A_climate isEqualTo "tropical");
 _helicopter flyInHeight _midHeight;
 
-[_helicopter, _landPos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call A3A_fnc_approachSpeedControl;
+[_helicopter, _landPos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call FUNCMAIN(approachSpeedControl);
 
 waitUntil {sleep 1; (_helicopter distance2D _landPos) < 800};
 while {_helicopter distance2D _landPos > 675} do {
-    [_helicopter, 0.3] call A3A_fnc_fireCMFlare;
+    [_helicopter, 0.3] call FUNCMAIN(fireCMFlare);
 };
 
 _helicopter limitSpeed ((0.4 * (getNumber(configOf _helicopter >> "maxSpeed"))) min 150);         // to slow down vehicle even more x2
@@ -153,7 +153,7 @@ while {_interval < 0.9999} do
 sleep 0.1;
 
 _helicopter engineOn true; ///keep the engine running
-[_helicopter, "open"] spawn A3A_fnc_HeliDoors;
+[_helicopter, "open"] spawn FUNCMAIN(HeliDoors);
 sleep 1.2;
 
 _cargoGroup leaveVehicle _helicopter;
@@ -181,7 +181,7 @@ if ((units _cargoGroup select {alive _x}) isNotEqualTo []) then {
     private _cargoWP2 = _cargoGroup addWaypoint [_posDestination, 50];
     _cargoWP2 setWaypointType "SAD";
     _cargoWP2 setWaypointBehaviour "COMBAT";
-    _cargoGroup spawn A3A_fnc_attackDrillAI;
+    _cargoGroup spawn FUNCMAIN(attackDrillAI);
 };
 
 if(!alive _helicopter || {!canMove _helicopter || {!alive _driver}}) exitWith {};
@@ -194,7 +194,7 @@ _helicopter limitSpeed (2 * getNumber(configOf _helicopter >> "maxSpeed"));	// r
 
     sleep 8;
     if(canMove _helicopter || alive _driver) then {
-        [_helicopter, "close"] spawn A3A_fnc_HeliDoors;
+        [_helicopter, "close"] spawn FUNCMAIN(HeliDoors);
     };
     _helicopter action ["LandGearUp", _helicopter];
 };
@@ -205,11 +205,11 @@ _helicopter limitSpeed (2 * getNumber(configOf _helicopter >> "maxSpeed"));	// r
     waitUntil {sleep 1; (_helicopter distance2D _landPos) > 165};
     for '_i' from 1 to (5 + (round random 2)) do
     {
-        [_helicopter, 1] call A3A_fnc_fireCMFlare;
+        [_helicopter, 1] call FUNCMAIN(fireCMFlare);
     };
 };
 
-if ([_helicopter, _crewGroup, _posDestination] call A3A_fnc_checkAndSpawnAttack) exitWith {};
+if ([_helicopter, _crewGroup, _posDestination] call FUNCMAIN(checkAndSpawnAttack)) exitWith {};
 
 // Heli RTB
 private _vehWP1 = _crewGroup addWaypoint [_originPos, 0];

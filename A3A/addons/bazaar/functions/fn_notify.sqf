@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // Client: feedback to the player. [_msg, _header]
 // Inside Antistasi it goes through Antistasi's own notification queue
 // (A3A_fnc_customHint). A plain hint is NOT reliable there: Antistasi
@@ -8,7 +10,7 @@
 params [["_msg", "", [""]], ["_header", "Bazaar", [""]]];
 if (_msg == "" || {!hasInterface}) exitWith {};
 
-if (!isNil "A3A_fnc_customHint") then {
+if (!isNil QFUNCMAIN(customHint)) then {
 	// our messages use the two-character sequence \n for line breaks
 	private _body = _msg;
 	private _i = _body find "\n";
@@ -24,7 +26,7 @@ if (!isNil "A3A_fnc_customHint") then {
 		private _old = A3A_customHint_MSGs findIf { (_x param [0, ""]) isEqualTo _header };
 		if (_old > -1) then { A3A_customHint_MSGs deleteAt _old };
 	};
-	[_header, _body, true] call A3A_fnc_customHint;
+	[_header, _body, true] call FUNCMAIN(customHint);
 } else {
 	hintSilent _msg;
 };

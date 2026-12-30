@@ -19,8 +19,8 @@ Returns:
 	<BOOLEAN> true if it hasn't crashed; false if invalid params; nil if it has crashed.
 
 Examples:
-	[_UID,"add"] call ["A3A_fnc_punishment_oceanGulag",2,false];
-	[_UID,"remove"] call ["A3A_fnc_punishment_oceanGulag",2,false];
+	[_UID,"add"] call [QFUNCMAIN(punishment_oceanGulag),2,false];
+	[_UID,"remove"] call [QFUNCMAIN(punishment_oceanGulag),2,false];
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -33,7 +33,7 @@ if (!isServer) exitWith {
 	false;
 };
 
-private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call A3A_fnc_getNestedObject;
+private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call FUNCMAIN(getNestedObject);
 private _platform = _varspace getVariable ["platform",objNull];
 private _initialPosASL = _varspace getVariable ["initialPosASL",[0,0,0]];
 private _detainee = _varspace getVariable ["player",objNull];
@@ -55,7 +55,7 @@ switch (toLower _operation) do {
 			publicVariable "A3A_FFPun_Jailed";  // This is only modified on the server within an UNSCHEDULED function, so there should not be a race condition.
 		};
 		if (_initialPosASL isEqualTo [0,0,0]) then {
-			[missionNamespace,"A3A_FFPun",_UID,"initialPosASL",_playerPos] call A3A_fnc_setNestedObject;
+			[missionNamespace,"A3A_FFPun",_UID,"initialPosASL",_playerPos] call FUNCMAIN(setNestedObject);
 		};
 		if (!isNull _platform) then {
 			deleteVehicle _platform;
@@ -67,7 +67,7 @@ switch (toLower _operation) do {
 		_platform enableSimulation false;
 		_platform allowDamage false;
 
-		[missionNamespace,"A3A_FFPun",_UID,"platform",_platform] call A3A_fnc_setNestedObject;
+		[missionNamespace,"A3A_FFPun",_UID,"platform",_platform] call FUNCMAIN(setNestedObject);
 
 		_platform setPos [_pos2D #0, _pos2D #1, -0.25];
 
@@ -80,7 +80,7 @@ switch (toLower _operation) do {
 	};
 	case ("remove"): {
 		if (isPlayer _detainee && {_playerPos inArea [ [50,50], 100, 100 ,0, true, -1]}) then { // Slightly bigger, player can't swim 50m in 5 sec.
-			private _initialPosASL = [missionNamespace,"A3A_FFPun",_UID,"initialPosASL",[0,0,0]] call A3A_fnc_getNestedObject;
+			private _initialPosASL = [missionNamespace,"A3A_FFPun",_UID,"initialPosASL",[0,0,0]] call FUNCMAIN(getNestedObject);
 			if !(isNull objectParent _detainee) then { moveOut _detainee };
 			detach _detainee;
 			_detainee switchMove "";
@@ -94,7 +94,7 @@ switch (toLower _operation) do {
 		if !(isNil {A3A_FFPun_Jailed deleteAt (A3A_FFPun_Jailed find _UID)}) then {
 			publicVariable "A3A_FFPun_Jailed";  // This is only modified on the server within an UNSCHEDULED function, so there should not be a race condition.
 		};
-		private _varspace = [missionNamespace,"A3A_FFPun",_UID,"platform",nil] call A3A_fnc_setNestedObject;
+		private _varspace = [missionNamespace,"A3A_FFPun",_UID,"platform",nil] call FUNCMAIN(setNestedObject);
 		_varspace setVariable ["initialPosASL",nil];
 		true;
 	};

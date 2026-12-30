@@ -42,7 +42,7 @@ while {_count > 0} do
 {
     if (_helicopterTypes isEqualTo []) exitWith {}; //no helis to pick from
     _typeVehX = selectRandom _helicopterTypes;
-    private _spawnParameter = [_markerX, "Heli"] call A3A_fnc_findSpawnPosition;
+    private _spawnParameter = [_markerX, "Heli"] call FUNCMAIN(findSpawnPosition);
     if !(_spawnParameter isEqualType []) exitWith {};       // out of spawn places
     _spawnsUsed pushBack _spawnParameter#2;
     _veh = createVehicle [_typeVehX, (_spawnParameter select 0), [],0, "CAN_COLLIDE"];
@@ -57,9 +57,9 @@ private _fnc_spawnStatic = {
     params ["_type", "_pos", "_dir"];
     private _veh = createVehicle [_type, _pos, [], 0, "CAN_COLLIDE"];
     if (!isNil "_dir") then { _veh setDir _dir };
-    private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+    private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
     _unit moveInGunner _veh;
-    [_unit,_markerX] call A3A_fnc_NATOinit;
+    [_unit,_markerX] call FUNCMAIN(NATOinit);
     _soldiers pushBack _unit;
     _vehiclesX pushBack _veh;
     _veh;
@@ -67,11 +67,11 @@ private _fnc_spawnStatic = {
 
 private _fnc_spawnStaticUnit = {
     params ["_type", "_pos", "_dir"];
-	private _unit = [_groupX, _type, _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
+	private _unit = [_groupX, _type, _pos, [], 0, "NONE"] call FUNCMAIN(createUnit);
     if (!isNil "_dir") then { _unit setDir _dir };
     _unit disableAI "PATH"; //block moving
     _unit setUnitPos "UP"; //force standing
-    [_unit,_markerX] call A3A_fnc_NATOinit;
+    [_unit,_markerX] call FUNCMAIN(NATOinit);
     _unit setPosATL _pos;
     _soldiers pushBack _unit;
     _unit;

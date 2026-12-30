@@ -7,7 +7,7 @@ Info("InitGarrisons started");
 private _fnc_initGarrison =
 {
     params ["_marker", "_occGroups", "_invGroups"];
-    private _garrNum = [_marker] call A3A_fnc_garrisonSize;
+    private _garrNum = [_marker] call FUNCMAIN(garrisonSize);
     private _side = sidesX getVariable _marker;
     private _groupsRandom = [_occGroups, _invGroups] select (_side == Invaders);
 

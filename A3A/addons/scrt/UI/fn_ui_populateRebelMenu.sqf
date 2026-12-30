@@ -56,7 +56,7 @@ private _gameInfoText = format [
     QUOTE(VERSION_FULL),
     minWeaps,
     (getArray (configFile >> "A3A" >> "Params" >> "limitedFT" >> "texts")) select limitedFT,
-	([[serverTime-A3A_lastGarbageCleanTime] call A3A_fnc_secondsToTimeSpan,1,0,false,2,false,true] call A3A_fnc_timeSpan_format)
+	([[serverTime-A3A_lastGarbageCleanTime] call FUNCMAIN(secondsToTimeSpan),1,0,false,2,false,true] call FUNCMAIN(timeSpan_format))
 ];
 
 ctrlSetText [A3A_IDC_REBEL_MENU_GAME_INFO_DESCRIPTION_TEXT, _gameInfoText];

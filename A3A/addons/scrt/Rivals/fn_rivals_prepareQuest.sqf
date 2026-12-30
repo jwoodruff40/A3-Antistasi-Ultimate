@@ -20,4 +20,4 @@ Info_1("Using %1 as rivals site",_missionSite);
 isRivalsDiscoveryQuestAssigned = true;
 publicVariable "isRivalsDiscoveryQuestAssigned";
 
-[[_missionSite],"A3A_fnc_RIV_ENC_Rivals"] remoteExec ["A3A_fnc_scheduler",2];
+[[_missionSite],QFUNCMAIN(RIV_ENC_Rivals)] remoteExec [QFUNCMAIN(scheduler),2];

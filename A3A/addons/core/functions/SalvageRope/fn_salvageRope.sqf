@@ -1,10 +1,12 @@
+#include "..\..\script_component.hpp"
+
 private _filename = "fn_salvageRope.sqf";
 
 //Deploy action
 A3A_SR_canDeployWinch = { //can deploy winch if player is not in a vehicle, is within 10m, theres no rope deployed yet and the vehicle can load cargo
     private _vehicle = cursorTarget;
     if (_vehicle isKindOf "Ship") then {
-        isNull objectParent player && player distance _vehicle < 10 && isNil {_vehicle getVariable "WinchRope"} && ([_vehicle, boxX] call A3A_Logistics_fnc_canLoad isNotEqualTo -7);
+        isNull objectParent player && player distance _vehicle < 10 && isNil {_vehicle getVariable "WinchRope"} && ([_vehicle, boxX] call EFUNC(Logistics,canLoad) isNotEqualTo -7);
     } else {
         false;
     };
@@ -79,13 +81,13 @@ A3A_SR_stowRope = {
 A3A_SR_LoadSalvage = {
     params ["_vehicle", "_cargo"];
     [(localize "STR_antistasi_schat_loading_cargo")] remoteExec ["systemChat"];
-    private _return = [_vehicle, _cargo] call A3A_Logistics_fnc_canLoad;
+    private _return = [_vehicle, _cargo] call EFUNC(Logistics,canLoad);
     if (_return isEqualType 0) exitWith {
         private _cargoName = getText (configOf _object >> "displayName");
         private _vehicleName = getText (configOf _vehicle >> "displayName");
-        [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_not_enough_space", _vehicleName, _cargoName]] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner];
+        [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_not_enough_space", _vehicleName, _cargoName]] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner];
     };
-    _return spawn A3A_Logistics_fnc_load;
+    _return spawn EFUNC(Logistics,load);
 };
 
 //Attach action
@@ -126,7 +128,7 @@ A3A_SR_attachRope = {
     //load cargo onto boat
     ropeDestroy _rope;
     [[_vehicle, _cargo], A3A_SR_LoadSalvage] remoteExecCall ["call", 2];
-    [_cargo] call A3A_Logistics_fnc_addLoadAction;
+    [_cargo] call EFUNC(Logistics,addLoadAction);
 
     _vehicle setVariable ["WinchRope",nil,true];
 };

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _veh = cursorObject;
 
 if (isNull _veh) exitWith {
@@ -17,10 +19,10 @@ if (_ownerX != getPlayerUID player) exitWith {[localize "STR_A3A_Base_unlockVehi
 
 if (isNil { _veh getVariable "A3A_locked"} ) then {
     _veh setVariable ["A3A_locked",true,true];
-    [localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_lock_success"] call A3A_fnc_customHint;
+    [localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_lock_success"] call FUNCMAIN(customHint);
 } else {
     _veh setVariable ["A3A_locked",nil,true];
-    [localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_unlock_success"] call A3A_fnc_customHint;	
+    [localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_unlock_success"] call FUNCMAIN(customHint);	
 };
 
 playSound "A3AP_UiSuccess";

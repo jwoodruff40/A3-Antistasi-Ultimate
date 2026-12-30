@@ -15,8 +15,8 @@ if (isNil "_units") exitWith {Error("No units given!")};
 
 private [];
 
-private _garrison = [_marker] call A3A_fnc_getGarrison;
-private _requested = [_marker] call A3A_fnc_getRequested;
+private _garrison = [_marker] call FUNCMAIN(getGarrison);
+private _requested = [_marker] call FUNCMAIN(getRequested);
 private _nonReinfUnits = [["", [], []]];
 
 //_random = random 1000;
@@ -182,4 +182,4 @@ garrison setVariable [format ["%1_requested", _marker], _requested];
 //Debug_2("%1: After alive is %2", _random, _garrison);
 //Debug_2("%1: After dead is %2", _random, _requested);
 
-[_marker] call A3A_fnc_updateReinfState;
+[_marker] call FUNCMAIN(updateReinfState);

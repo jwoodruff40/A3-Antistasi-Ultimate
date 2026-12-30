@@ -83,11 +83,11 @@ private _fn_sendSupport =
     ServerDebug_2("Vehicle %1 violated airspace of marker %2",typeOf _vehicle,_marker);
 
     // Add threat to vehicle on server side. Hopefully faster than the requestSupport call
-    [_markerSide, false, _threat, _vehicle] remoteExecCall ["A3A_fnc_addRecentDamage", 2];
+    [_markerSide, false, _threat, _vehicle] remoteExecCall [QFUNCMAIN(addRecentDamage), 2];
 
     // Let support system decide whether it's worth reacting to
-    private _revealValue = [getMarkerPos _marker, _markerSide] call A3A_fnc_calculateSupportCallReveal;
-    [_markerSide, _vehicle, markerPos _marker, 4, _revealValue] remoteExec ["A3A_fnc_requestSupport", 2];
+    private _revealValue = [getMarkerPos _marker, _markerSide] call FUNCMAIN(calculateSupportCallReveal);
+    [_markerSide, _vehicle, markerPos _marker, 4, _revealValue] remoteExec [QFUNCMAIN(requestSupport), 2];
 
     _supportCallAt = time + 30;
 };
@@ -167,8 +167,8 @@ while {!(isNull _vehicle) && {alive _vehicle && {(crew _vehicle) isNotEqualTo []
 
         {
             //Assuming you only get a single one each second, need to split it otherwise
-            private _warningText = format [localize "STR_A3A_base_airspace_control_warning", [_x] call A3A_fnc_localizar];
-            [localize "STR_info_bar_undercover_break_title", _warningText] remoteExec ["A3A_fnc_customHint", (crew _vehicle)];
+            private _warningText = format [localize "STR_A3A_base_airspace_control_warning", [_x] call FUNCMAIN(localizar)];
+            [localize "STR_info_bar_undercover_break_title", _warningText] remoteExec [QFUNCMAIN(customHint), (crew _vehicle)];
         } forEach (_newAirports + _newOutposts + _newMilbases);
 
         //Check if the aircraft got to close to any airport in which warning zone it already is

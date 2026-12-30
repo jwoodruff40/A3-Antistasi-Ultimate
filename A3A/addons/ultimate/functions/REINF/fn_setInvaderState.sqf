@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [
     ["_state", ""]
 ];
@@ -32,4 +34,4 @@ switch (_state) do
 
 publicVariable "areInvadersDefeated";
 
-[petros, "announce", _text] remoteExec ["A3A_fnc_commsMP", 0];
+[petros, "announce", _text] remoteExec [QFUNCMAIN(commsMP), 0];

@@ -19,7 +19,7 @@
     Public: No
 
     Example: 
-        [_group, _nextWaypointPos, "SAD", _waypointName, -1, 50] call A3A_fnc_patrolCreateWaypoint;
+        [_group, _nextWaypointPos, "SAD", _waypointName, -1, 50] call FUNCMAIN(patrolCreateWaypoint);
 
     License: MIT License
 */

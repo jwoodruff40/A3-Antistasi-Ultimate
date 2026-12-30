@@ -27,7 +27,7 @@ License: MIT License
 
 if ((serverTime - (boxX getVariable ["lastUsed", -30])) < 30) exitWith {
     if (hasInterface) then {
-        [localize "STR_A3A_base_vehicleBoxRestore_restoration_title", localize "STR_A3A_base_vehicleBoxRestore_usedRecently"] call A3A_fnc_customHint;
+        [localize "STR_A3A_base_vehicleBoxRestore_restoration_title", localize "STR_A3A_base_vehicleBoxRestore_usedRecently"] call FUNCMAIN(customHint);
     };
 };
 boxX setVariable ["lastUsed", serverTime, true];
@@ -54,7 +54,7 @@ private _rebelPlayers = allUnits select {side _x in [teamPlayer, civilian] && {_
     _x setVariable ["compromised", 0, true];
     _x setVariable ["carryUndercoverBreak", false, true];
     if !(A3A_hasACEMedical) then {
-        [true] remoteExecCall ["A3A_fnc_selfReviveReset", 0];
+        [true] remoteExecCall [QFUNCMAIN(selfReviveReset), 0];
     };
 } forEach _rebelPlayers;
 
@@ -110,7 +110,7 @@ private _finalStringVariant = [
 private _finalString = format [_finalStringVariant, _finalAdditiveString];
 
 [CBA_EVENT_CLIENT_VEHICLE_BOX_RESTORE, [_posHQ]] call FUNCMAIN(triggerLocalEvent);
-[localize "STR_A3A_base_vehicleBoxRestore_restoration_title", _finalString] call A3A_fnc_customHint;
+[localize "STR_A3A_base_vehicleBoxRestore_restoration_title", _finalString] call FUNCMAIN(customHint);
 
 [] remoteExec ["SCRT_fnc_common_updateArsenal", 2];
 

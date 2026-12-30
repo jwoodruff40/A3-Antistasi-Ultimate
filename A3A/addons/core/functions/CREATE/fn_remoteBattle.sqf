@@ -1,8 +1,10 @@
+#include "..\..\script_component.hpp"
+
 private _soldiers = _this;
 
-waitUntil {sleep 10;{([_x] call A3A_fnc_canFight) and {isNull objectParent _x}} count _soldiers == {[_x] call A3A_fnc_canFight} count _soldiers};
+waitUntil {sleep 10;{([_x] call FUNCMAIN(canFight)) and {isNull objectParent _x}} count _soldiers == {[_x] call FUNCMAIN(canFight)} count _soldiers};
 
-if ({[_x] call A3A_fnc_canFight} count _soldiers == 0) exitWith {};
+if ({[_x] call FUNCMAIN(canFight)} count _soldiers == 0) exitWith {};
 private _sideX = side (group (_soldiers select 0));
 private _eny = [teamPlayer];
 if (_sideX == Occupants) then {_eny pushBack Invaders} else {_eny pushBack Occupants};
@@ -10,7 +12,7 @@ if (_sideX == Occupants) then {_eny pushBack Invaders} else {_eny pushBack Occup
 while {true} do
 	{
 	sleep 10;//poner 10
-	_soldiers = _soldiers select {[_x] call A3A_fnc_canFight};
+	_soldiers = _soldiers select {[_x] call FUNCMAIN(canFight)};
 	if (_soldiers isEqualTo []) exitWith {};
 	private _exit = false;
 	private _enemiesX = [];
@@ -23,7 +25,7 @@ while {true} do
 		}
 	else
 		{
-		if ((_x distance _soldierX < (distanceSPWN/2)) and {[_x] call A3A_fnc_canFight} and {side group _x in _eny} and {isNull objectParent _x}) then
+		if ((_x distance _soldierX < (distanceSPWN/2)) and {[_x] call FUNCMAIN(canFight)} and {side group _x in _eny} and {isNull objectParent _x}) then
 			{
 			_enemiesX pushBackUnique _x;
 			};

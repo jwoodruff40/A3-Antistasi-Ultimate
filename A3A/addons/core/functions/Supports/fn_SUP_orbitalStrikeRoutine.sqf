@@ -20,9 +20,9 @@ params ["_supportName", "_side", "_delay", "_impactPosition", "_reveal"];
 sleep _delay;
 
 //["_reveal", "_position", "_side", "_supportType", "_markerType", "_markerLifeTime"]
-[_reveal, _impactPosition, _side, "ORBITALSTRIKE", 300, 120] spawn A3A_fnc_showInterceptedSupportCall;
+[_reveal, _impactPosition, _side, "ORBITALSTRIKE", 300, 120] spawn FUNCMAIN(showInterceptedSupportCall);
 
-//[_side, format ["%1_coverage", _supportName]] spawn A3A_fnc_clearTargetArea;
+//[_side, format ["%1_coverage", _supportName]] spawn FUNCMAIN(clearTargetArea);
 
 private _startPos = +_impactPosition;
 _startPos set [2, (_startPos select 2) + 1000];
@@ -36,7 +36,7 @@ publicVariable "beamImpactDone";
 
 private _players = allPlayers select {(_x distance2D _impactPosition) < 3000};
 
-[_strikeObject] remoteExec ["A3A_fnc_SUP_orbitalStrikeBeamEffects", _players];
+[_strikeObject] remoteExec [QFUNCMAIN(SUP_orbitalStrikeBeamEffects), _players];
 
 private _beamLight = "#lightpoint" createVehicle (getPos _strikeObject);
 _beamLight setLightBrightness 150;
@@ -47,7 +47,7 @@ _beamLight lightAttachObject [_strikeObject, [0,0,0]];
 waitUntil {sleep 0.1; (getPosATL _strikeObject) select 2 < 10};
 _strikeObject enableSimulation false;
 
-[_strikeObject, _impactPosition] remoteExec ["A3A_fnc_SUP_orbitalStrikeImpactEffects", _players];
+[_strikeObject, _impactPosition] remoteExec [QFUNCMAIN(SUP_orbitalStrikeImpactEffects), _players];
 
 //Impact effects
 private _nearObjects = (ASLToAGL _impactPosition) nearObjects ["Static", 200];
@@ -122,7 +122,7 @@ private _bulkMarkerUpdate = [];
 
 private _citiesInRange = (citiesX - destroyedSites) select {((getMarkerPos _x) distance2D _impactPosition) < 200};
 {
-    ["TaskFailed", ["", format [localize "STR_notifiers_orbitalStrike_destruct", [_x] call A3A_fnc_localizar]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
+    ["TaskFailed", ["", format [localize "STR_notifiers_orbitalStrike_destruct", [_x] call FUNCMAIN(localizar)]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
     destroyedSites pushBackUnique _x;
 	publicVariable "destroyedSites";
     sidesX setVariable [_x, Invaders, true];

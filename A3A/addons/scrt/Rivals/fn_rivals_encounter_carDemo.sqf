@@ -69,7 +69,7 @@ if (_vehicleClass == "" || {_vehicleClass == "not_supported"}) exitWith {
 private _chargedVehicle = createVehicle [_vehicleClass, [_roadPosition select 0, _roadPosition select 1, 0.9], [], 0, "CAN_COLLIDE"];
 _chargedVehicle setDir _dirveh;
 
-[_chargedVehicle, civilian] call A3A_fnc_AIVEHinit;
+[_chargedVehicle, civilian] call FUNCMAIN(AIVEHinit);
 [_chargedVehicle, _proximityChance] call SCRT_fnc_rivals_plantCarDemoCharge;
 
 private _vehiclePosition = position _chargedVehicle;
@@ -86,7 +86,7 @@ _chargedVehicle setPos [(_vehiclePosition select 0) - 1, (_vehiclePosition selec
 private _timeOut = time + 1800;
 waitUntil { sleep 5; (time > _timeOut) || isNull _chargedVehicle || {_allPlayers findIf {_x distance2D (position _chargedVehicle) < distanceSPWN} == -1}};
 
-[_chargedVehicle] spawn A3A_fnc_vehDespawner;
+[_chargedVehicle] spawn FUNCMAIN(vehDespawner);
 
 isRivalEventInProgress = false;
 publicVariableServer "isRivalEventInProgress";

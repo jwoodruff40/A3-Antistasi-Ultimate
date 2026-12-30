@@ -16,7 +16,7 @@ params ["_className", "_itemType"];
 private _categories = A3A_categoryOverrides getVariable [_className, []];
 if (_categories isNotEqualTo []) exitWith { _categories };
 
-if (isNil "_itemType") then { _itemType = _className call A3A_fnc_itemType };
+if (isNil "_itemType") then { _itemType = _className call FUNCMAIN(itemType) };
 
 private _baseCategory = switch (_itemType select 1) do
     {

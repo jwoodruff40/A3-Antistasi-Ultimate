@@ -28,7 +28,7 @@ if ((isNil "_firstName" || {_firstName isEqualTo ""}) || (isNil "_lastName" || {
     private _lastNames = configProperties [_nameConfig >> "LastNames"] apply { getText(_x) };
 
     private _type = _unit getVariable ["unitType", ""]; // Why do some units *not* have this set? I will never know!
-    private _identity = [Faction(side _unit), _type] call A3A_fnc_createRandomIdentity;
+    private _identity = [Faction(side _unit), _type] call FUNCMAIN(createRandomIdentity);
 
     // Choose appropriate faction identity if possible, fallback to default names if unavailable
     _firstName = ([_identity getOrDefault ["firstName", ""], selectRandom _firstNames] select {_x != ""}) # 0;
@@ -39,8 +39,8 @@ _identity set ["firstName", _firstName];
 _identity set ["lastName", _lastName];
 
 private _JIPID = "identity_" + netId _unit;
-[_JIPID, _unit, _identity] remoteExec ["A3A_fnc_setIdentityLocal", 0, _JIPID];
-// ([_JIPID] + _this) remoteExec ["A3A_fnc_setIdentityLocal", 0, _JIPID];
+[_JIPID, _unit, _identity] remoteExec [QFUNCMAIN(setIdentityLocal), 0, _JIPID];
+// ([_JIPID] + _this) remoteExec [QFUNCMAIN(setIdentityLocal), 0, _JIPID];
 
 // This won't be 100% reliable because it's only installed locally, but it'll avoid remoteExec spam on connection
 _unit addEventHandler ["Deleted", {

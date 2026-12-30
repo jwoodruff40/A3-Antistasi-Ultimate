@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     Create plank objects from array in the format, ["_className", "_repairObj", "_position", "_direction", "_holdTime", "_price"]
     Add actions to clients for construct & cancel.
@@ -72,7 +74,7 @@ private _constructionObjects = [
 
     // Should be the only actions on this object, so we can just JIP on the object
     private _holdTime = (A3A_builderBuildTime / 10) * sqrt _price;
-    [_planks, _holdTime] remoteExecCall ["A3A_fnc_addBuildingActions", 0, _planks];
+    [_planks, _holdTime] remoteExecCall [QFUNCMAIN(addBuildingActions), 0, _planks];
 
     // TODO: could trigger on unbuiltObjects change instead
 

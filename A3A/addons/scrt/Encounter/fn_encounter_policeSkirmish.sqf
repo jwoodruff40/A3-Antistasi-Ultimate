@@ -21,7 +21,7 @@ if (_cities isEqualTo []) exitWith {
     [POLICE_SKIRMISH] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
 };
 
-private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call A3A_fnc_isFrontlineNoFIA && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
+private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call FUNCMAIN(isFrontlineNoFIA) && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
 
 if (_frontLine isEqualTo []) exitWith {
     Error("Position is not near frontline, need to select appropriate event.");
@@ -64,13 +64,13 @@ private _fnc_spawnPoliceForces = {
 		
 		// Proper spawnVehicle call
 		private _vehicleType = selectRandom _vehicleTypes;
-        private _vehData = [_spawnPos, random 360, _vehicleType, _side] call A3A_fnc_spawnVehicle;
+        private _vehData = [_spawnPos, random 360, _vehicleType, _side] call FUNCMAIN(spawnVehicle);
         private _vehicle = _vehData select 0;
 		private _crewGroup = _vehData select 2;
-		[_vehicle, _side] call A3A_fnc_AIVEHinit;
+		[_vehicle, _side] call FUNCMAIN(AIVEHinit);
 		[_vehicle, ["BeaconsStart", 1]] remoteExecCall ["animate", 0, _vehicle];
-		private _typeCargoGroup = [_vehicleType, Occupants] call A3A_fnc_cargoSeats;
-		private _cargoGroup = [_spawnPos, Occupants, _typeCargoGroup, true,false] call A3A_fnc_spawnGroup;
+		private _typeCargoGroup = [_vehicleType, Occupants] call FUNCMAIN(cargoSeats);
+		private _cargoGroup = [_spawnPos, Occupants, _typeCargoGroup, true,false] call FUNCMAIN(spawnGroup);
 
 		(units _crewGroup) join _cargoGroup;
 		_groups pushBack _cargoGroup;
@@ -120,11 +120,11 @@ private _fnc_spawnForces = {
         
         // Proper spawnVehicle call
 		private _vehicleType = selectRandom _vehicleTypes;
-        private _vehData = [_spawnPos, random 360, _vehicleType, _side] call A3A_fnc_spawnVehicle;
+        private _vehData = [_spawnPos, random 360, _vehicleType, _side] call FUNCMAIN(spawnVehicle);
         private _vehicle = _vehData select 0;
 		private _crewGroup = _vehData select 2;
-		[_vehicle, _side] call A3A_fnc_AIVEHinit;
-		private _group = [_spawnPos, _side, _unitGroupType, true] call A3A_fnc_spawnGroup;
+		[_vehicle, _side] call FUNCMAIN(AIVEHinit);
+		private _group = [_spawnPos, _side, _unitGroupType, true] call FUNCMAIN(spawnGroup);
 
 		(units _crewGroup) join _group;
 		_groups pushBack _group;
@@ -157,8 +157,8 @@ waitUntil {
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D _cityPos < 1400} == -1}
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

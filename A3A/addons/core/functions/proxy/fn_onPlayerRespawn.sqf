@@ -24,14 +24,14 @@ removeAllActions _oldUnit;
 _oldUnit setVariable ["incapacitated",false,true];
 _newUnit setVariable ["incapacitated",false,true];
 
-[true] call A3A_fnc_selfReviveReset;
+[true] call FUNCMAIN(selfReviveReset);
 
 if (side group _newUnit == teamPlayer) then
 {
 	private _owner = _oldUnit getVariable ["owner",_oldUnit];
 
 	if (_owner != _oldUnit) exitWith {
-		[localize "STR_A3A_proxy_remoteai_header", localize "STR_A3A_proxy_remoteai_desc"] call A3A_fnc_customHint; 
+		[localize "STR_A3A_proxy_remoteai_header", localize "STR_A3A_proxy_remoteai_desc"] call FUNCMAIN(customHint); 
 		selectPlayer _owner; 
 		disableUserInput false; 
 		deleteVehicle _newUnit
@@ -77,28 +77,28 @@ if (side group _newUnit == teamPlayer) then
 		//no HR loss on death
 		case 0:
 		{
-			call A3A_fnc_checkLossCondition;
+			call FUNCMAIN(checkLossCondition);
 		};
 		
 		//no chat msg on player death
 		case 1:
         {
-			call A3A_fnc_checkLossCondition;
+			call FUNCMAIN(checkLossCondition);
 
 			if(tierWar >= 2) exitWith
 			{
-				[-1,0] remoteExec ["A3A_fnc_resourcesFIA",2];
+				[-1,0] remoteExec [QFUNCMAIN(resourcesFIA),2];
 			};
         };
 
 		//chat msg on player death
 		case 2:
         {
-			call A3A_fnc_checkLossCondition;
+			call FUNCMAIN(checkLossCondition);
 
 			if(tierWar >= 2) exitWith
 			{
-				[-1,0] remoteExec ["A3A_fnc_resourcesFIA",2];
+				[-1,0] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 				_deathPenaltyNum = "-1";
 
@@ -122,7 +122,7 @@ if (side group _newUnit == teamPlayer) then
 	disableUserInput false;
 	if (_oldUnit == theBoss) then
 	{
-		[_newUnit, true] remoteExec ["A3A_fnc_theBossTransfer", 2];
+		[_newUnit, true] remoteExec [QFUNCMAIN(theBossTransfer), 2];
 	};
 	//Give them a map, in case they're commander and need to replace petros.
 	_newUnit setUnitLoadout [[],[],[],[selectRandom ((A3A_faction_civ get "uniforms") + (A3A_faction_reb get "uniforms")), []],[],[],[],"",[],
@@ -141,7 +141,7 @@ if (side group _newUnit == teamPlayer) then
 			else
 			{
 				private _city = [citiesX,_player] call BIS_fnc_nearestPosition;
-				private _size = [_city] call A3A_fnc_sizeMarker;
+				private _size = [_city] call FUNCMAIN(sizeMarker);
 				private _dataX = A3A_townData get _city;
 				if (random 100 < _dataX select 2) then
 				{
@@ -178,7 +178,7 @@ if (side group _newUnit == teamPlayer) then
 				else
 				{
 					private _city = [citiesX,_playerX] call BIS_fnc_nearestPosition;
-					private _size = [_city] call A3A_fnc_sizeMarker;
+					private _size = [_city] call FUNCMAIN(sizeMarker);
 					private _dataX = A3A_townData get _city;
 					if (random 100 < _dataX select 2) then
 					{
@@ -195,8 +195,8 @@ if (side group _newUnit == teamPlayer) then
 	}];
 
 	if (hasInterface) then {
-		[_newUnit] call A3A_fnc_punishment_FF_addEH;
-		[] spawn A3A_fnc_outOfBounds;
+		[_newUnit] call FUNCMAIN(punishment_FF_addEH);
+		[] spawn FUNCMAIN(outOfBounds);
 	};
 	_newUnit addEventHandler ["HandleHeal",
 	{
@@ -211,7 +211,7 @@ if (side group _newUnit == teamPlayer) then
 			else
 			{
 				private _city = [citiesX,_player] call BIS_fnc_nearestPosition;
-				private _size = [_city] call A3A_fnc_sizeMarker;
+				private _size = [_city] call FUNCMAIN(sizeMarker);
 				private _dataX = A3A_townData get _city;
 				if (random 100 < _dataX select 2) then
 				{
@@ -227,13 +227,13 @@ if (side group _newUnit == teamPlayer) then
 	_newUnit addEventHandler ["WeaponAssembled",
 	{
 		params["","_veh"];
-		[_veh, teamPlayer] call A3A_fnc_AIVEHinit;		// will flip/capture if already initialized
+		[_veh, teamPlayer] call FUNCMAIN(AIVEHinit);		// will flip/capture if already initialized
 		if (_veh isKindOf "StaticWeapon") then {
-	        [_veh] call A3A_fnc_addToStaticsToSave;
+	        [_veh] call FUNCMAIN(addToStaticsToSave);
 			private _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
 			private _pos = position _veh;
 			if (_markersX findIf {_pos inArea _x} != -1) then {
-				[(localize "STR_antistasi_actions_move_assets_static_deployed_header"), (localize "STR_antistasi_actions_move_assets_static_deployed_hint")] call A3A_fnc_customHint;
+				[(localize "STR_antistasi_actions_move_assets_static_deployed_header"), (localize "STR_antistasi_actions_move_assets_static_deployed_hint")] call FUNCMAIN(customHint);
 			};
 		};
 	}];
@@ -252,13 +252,13 @@ if (side group _newUnit == teamPlayer) then
 		}];
 	};
 
-	[] call A3A_fnc_unitTraits;
-	[] spawn A3A_fnc_statistics;
+	[] call FUNCMAIN(unitTraits);
+	[] spawn FUNCMAIN(statistics);
 } else {
 	_oldUnit setVariable ["spawner",nil,true];
 	_newUnit setVariable ["spawner",true,true];
-	[_newUnit] call A3A_fnc_dress;
-	if (A3A_hasACE) then {[] call A3A_fnc_ACEpvpReDress};
+	[_newUnit] call FUNCMAIN(dress);
+	if (A3A_hasACE) then {[] call FUNCMAIN(ACEpvpReDress)};
 };
 
 if (fatigueEnabled isEqualTo false) then { 

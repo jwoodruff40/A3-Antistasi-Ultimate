@@ -20,7 +20,7 @@ Dependencies:
     NONE
 
 Example:
-[_myPlane, _ODSTgroup, _targetPos, "CSAT_Carrier"] call A3A_fnc_initSupportCooldowns;
+[_myPlane, _ODSTgroup, _targetPos, "CSAT_Carrier"] call FUNCMAIN(initSupportCooldowns);
 */
 #include "..\..\script_component.hpp"
 params
@@ -81,17 +81,17 @@ private _wp1 = _groupPilot addWaypoint [_exitPos, 0];
 _wp1 setWaypointType "MOVE";
 _wp1 setWaypointSpeed "NORMAL";
 
-[_vehicle, _dropPos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call A3A_fnc_approachSpeedControl;
+[_vehicle, _dropPos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call FUNCMAIN(approachSpeedControl);
 
 [_vehicle, _dropPos] spawn {
     params ["_vehicle", "_dropPos"];
     waitUntil {!(alive _vehicle) || {sleep 1; (_vehicle distance2D _dropPos) < 800}};
     while {(alive _vehicle) && {_vehicle distance2D _dropPos > 675}} do {
-        [_vehicle, 0.3] call A3A_fnc_fireCMFlare;
+        [_vehicle, 0.3] call FUNCMAIN(fireCMFlare);
     };
 };
 
-[_vehicle, "open"] spawn A3A_fnc_HeliDoors;
+[_vehicle, "open"] spawn FUNCMAIN(HeliDoors);
 sleep 0.25;
 
 waitUntil {sleep 1; (currentWaypoint _groupPilot > 0) || (!alive _vehicle) || (!canMove _vehicle)};
@@ -148,12 +148,12 @@ if(currentWaypoint _groupPilot > 0) then
         sleep 2;
         private _timeout = 0;
         while {_timeout < 1.5 && alive _vehicle && canMove _vehicle} do {
-            [_vehicle, 0.3] call A3A_fnc_fireCMFlare;
+            [_vehicle, 0.3] call FUNCMAIN(fireCMFlare);
             _timeout = _timeout + 0.3;
             sleep 0.3;
         };
         if(canMove _vehicle || alive (driver _vehicle)) then {
-            [_vehicle, "close"] spawn A3A_fnc_HeliDoors;
+            [_vehicle, "close"] spawn FUNCMAIN(HeliDoors);
         };
     };
 };
@@ -163,7 +163,7 @@ while {waypoints _groupJumper isNotEqualTo []} do { deleteWaypoint [_groupJumper
 _vehicle limitSpeed (2 * getNumber(configOf _vehicle >> "maxSpeed"));	// remove the limit
 
 if !(_isReinforcement) then {
-    if ([_vehicle, group driver _vehicle, _targetPosition] call A3A_fnc_checkAndSpawnAttack) exitWith {
+    if ([_vehicle, group driver _vehicle, _targetPosition] call FUNCMAIN(checkAndSpawnAttack)) exitWith {
         // Waiting here because Arma likes to randomly delete paratrooper waypoints on landing
         waitUntil { sleep 1; isTouchingGround leader _groupJumper };
 
@@ -176,7 +176,7 @@ if !(_isReinforcement) then {
 
         private _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
         _wpClear setWaypointType "SAD";
-        _groupJumper spawn A3A_fnc_attackDrillAI;
+        _groupJumper spawn FUNCMAIN(attackDrillAI);
     };
 };
 
@@ -199,5 +199,5 @@ if !(_isReinforcement) then
 {
     private _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
     _wpClear setWaypointType "SAD";
-    _groupJumper spawn A3A_fnc_attackDrillAI;
+    _groupJumper spawn FUNCMAIN(attackDrillAI);
 };

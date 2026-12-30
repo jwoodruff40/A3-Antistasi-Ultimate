@@ -18,7 +18,7 @@
     Public: No
 
     Example: 
-        [getPosATL _instigator, (random 150), "HE", 6, _unit] call A3A_fnc_artilleryFireMission;
+        [getPosATL _instigator, (random 150), "HE", 6, _unit] call FUNCMAIN(artilleryFireMission);
 
     License: MIT License
 */
@@ -48,24 +48,24 @@ private _side = side _callerGroup;
 
 if (_batteryArray isEqualTo []) exitWith {
     if (PATCOM_DEBUG) then {
-        [leader _callerGroup, "NO SUPPORT AVAILABLE", 5, "Red"] call A3A_fnc_debugText3D;
+        [leader _callerGroup, "NO SUPPORT AVAILABLE", 5, "Red"] call FUNCMAIN(debugText3D);
     };
 };
 
 private _selectedBattery = selectRandom _batteryArray;
 private _group = group (gunner _selectedBattery);
 private _batteryClass = (typeOf _selectedBattery);
-private _dayState = [] call A3A_fnc_getDayState;
-private _reloadTime = [_selectedBattery] call A3A_fnc_getReloadTime;
+private _dayState = [] call FUNCMAIN(getDayState);
+private _reloadTime = [_selectedBattery] call FUNCMAIN(getReloadTime);
 private _shellType = "";
 
 // Set Artillery to busy
 _group setVariable ["PATCOM_ArtilleryBusy", true, true];
 
 /////// CHECK IF UNITS ARE IN DANGER CLOSE PROXIMITY \\\\\\\
-if ([_targetPos, _area, _side] call A3A_fnc_artilleryDangerClose) then {
+if ([_targetPos, _area, _side] call FUNCMAIN(artilleryDangerClose)) then {
     if (PATCOM_DEBUG) then {
-        [leader _group, "DANGER CLOSE", 5, "Yellow"] call A3A_fnc_debugText3D;
+        [leader _group, "DANGER CLOSE", 5, "Yellow"] call FUNCMAIN(debugText3D);
     };
 
     if (_dayState == "EVENING" || {_dayState == "NIGHT"}) then {
@@ -108,7 +108,7 @@ if (_shellType == "") exitWith {
 /////// FINAL ARTILLERY RANGE CHECK \\\\\\\
 if !(_targetPos inRangeOfArtillery [[_selectedBattery], _shellType]) exitWith {
     if (PATCOM_DEBUG) then {
-        [leader _group, "OUT OF RANGE", 5, "Red"] call A3A_fnc_debugText3D;
+        [leader _group, "OUT OF RANGE", 5, "Red"] call FUNCMAIN(debugText3D);
     };
     _group setVariable ["PATCOM_ArtilleryBusy", false, true];
 };
@@ -118,10 +118,10 @@ if !(_targetPos inRangeOfArtillery [[_selectedBattery], _shellType]) exitWith {
     params ["_group", "_targetPos", "_area", "_selectedBattery", "_shellType", "_rounds", "_reloadTime"];
 
     for "_i" from 1 to _rounds do {
-        private _finalTargetPos = [_targetPos, (random 50), _area, 0, 1, -1, 0] call A3A_fnc_getSafePos;
+        private _finalTargetPos = [_targetPos, (random 50), _area, 0, 1, -1, 0] call FUNCMAIN(getSafePos);
         _selectedBattery doArtilleryFire [_finalTargetPos, _shellType, 1];
         if (PATCOM_DEBUG) then {
-            [leader _group, "ROUND AWAY", 1, "Green"] call A3A_fnc_debugText3D;
+            [leader _group, "ROUND AWAY", 1, "Green"] call FUNCMAIN(debugText3D);
         };
         sleep (_reloadTime + (2 + (random 4)));
     };

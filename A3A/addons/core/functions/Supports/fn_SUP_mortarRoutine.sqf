@@ -125,7 +125,7 @@ while {time < _timeout} do
     private _volleyTime = 0;
     { _volleyTime = _volleyTime + (_x#1) } forEach _subTargets;
     _timeout = _timeout max (time + _volleyTime);                // don't cleanup until the volley is done
-    [_reveal, _targetPos, _side, _suppType, 150, _volleyTime] spawn A3A_fnc_showInterceptedSupportCall;
+    [_reveal, _targetPos, _side, _suppType, 150, _volleyTime] spawn FUNCMAIN(showInterceptedSupportCall);
 
 
     // Start shooting
@@ -135,9 +135,9 @@ while {time < _timeout} do
     _maxVolleys = _maxVolleys - 1;
 
     //Makes sure that all units escape before attacking
-    // [_side, _targetMarker] spawn A3A_fnc_clearTargetArea;
+    // [_side, _targetMarker] spawn FUNCMAIN(clearTargetArea);
 
-    [_reveal, _targetPos, _side, _suppType, 150, 5*60] spawn A3A_fnc_showInterceptedSupportCall;
+    [_reveal, _targetPos, _side, _suppType, 150, 5*60] spawn FUNCMAIN(showInterceptedSupportCall);
 };
 
 _mortar removeAllEventHandlers "Fired";
@@ -145,5 +145,5 @@ _suppData set [4, 0];           // Set radius to zero to signal completion
 
 { unassignVehicle _x } forEach units _crewGroup;
 
-[_crewGroup] spawn A3A_fnc_groupDespawner;
-[_mortar] spawn A3A_fnc_VEHdespawner;
+[_crewGroup] spawn FUNCMAIN(groupDespawner);
+[_mortar] spawn FUNCMAIN(VEHdespawner);

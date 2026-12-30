@@ -17,9 +17,9 @@ private _spawnsUsed = [];
 
 private _positionX = getMarkerPos (_markerX);
 
-private _size = [_markerX] call A3A_fnc_sizeMarker;
+private _size = [_markerX] call FUNCMAIN(sizeMarker);
 
-private _frontierX = [_markerX] call A3A_fnc_isFrontline;
+private _frontierX = [_markerX] call FUNCMAIN(isFrontline);
 private _busy = false;	//if (dateToNumber date > server getVariable _markerX) then {false} else {true};
 private _nVeh = round (_size/60);
 
@@ -29,7 +29,7 @@ private _faction = Faction(_sideX);
 /////////////////////////////
 // SPAWNING SAM SITE	  //
 ////////////////////////////
-([_markerX, _sideX, 900] call A3A_fnc_createZoneSamSite) params ["_samGroups", "_samSoldiers", "_samVehicles", "_samSpawns"];
+([_markerX, _sideX, 900] call FUNCMAIN(createZoneSamSite)) params ["_samGroups", "_samSoldiers", "_samVehicles", "_samSpawns"];
 _groups append _samGroups;
 _soldiers append _samSoldiers;
 _vehiclesX append _samVehicles;
@@ -49,10 +49,10 @@ if (_frontierX) then {
 			_veh setPos _positionX;
 			_veh setDir _dirVeh + 180;
 			private _typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
-			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
 			_unit moveInGunner _veh;
-			[_unit,_markerX] call A3A_fnc_NATOinit;
-			[_veh, _sideX] call A3A_fnc_AIVEHinit;
+			[_unit,_markerX] call FUNCMAIN(NATOinit);
+			[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 			_soldiers pushBack _unit;
 		} else {
 			private _bunker = (_faction get "sandbag") createVehicle _positionX;
@@ -65,10 +65,10 @@ if (_frontierX) then {
 			_veh setPos _positionX;
 			_veh setDir _dirVeh + 180;
 			private _typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
-			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
 			_unit moveInGunner _veh;
-			[_unit,_markerX] call A3A_fnc_NATOinit;
-			[_veh, _sideX] call A3A_fnc_AIVEHinit;
+			[_unit,_markerX] call FUNCMAIN(NATOinit);
+			[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 			_soldiers pushBack _unit;
 		};
 	};
@@ -89,29 +89,29 @@ private _additionalGarrison = [_sideX, _markerX] call SCRT_fnc_garrison_rollOver
 if (_additionalGarrison isNotEqualTo []) then {
 	for "_i" from 0 to (count _additionalGarrison) - 1 do {
 		private _groupTypes = _additionalGarrison select _i;
-		private _group = [_positionX, _sideX, _groupTypes, false, true] call A3A_fnc_spawnGroup;
+		private _group = [_positionX, _sideX, _groupTypes, false, true] call FUNCMAIN(spawnGroup);
 		if !(isNull _group) then {
-			[_group, "Patrol_Defend", 0, 200, -1, true, _positionX, false] call A3A_fnc_patrolLoop;
+			[_group, "Patrol_Defend", 0, 200, -1, true, _positionX, false] call FUNCMAIN(patrolLoop);
 			_groups pushBack _group;
-			{[_x] call A3A_fnc_NATOinit; _soldiers pushBack _x} forEach units _group;
+			{[_x] call FUNCMAIN(NATOinit); _soldiers pushBack _x} forEach units _group;
 		};
 	};
 };
 
 private _garrison = garrison getVariable [_markerX,[]];
-_garrison = _garrison call A3A_fnc_garrisonReorg;
+_garrison = _garrison call FUNCMAIN(garrisonReorg);
 
 private _radiusX = count _garrison;
 private _patrol = true;
 
-if (_radiusX < ([_markerX] call A3A_fnc_garrisonSize)) then {
+if (_radiusX < ([_markerX] call FUNCMAIN(garrisonSize))) then {
 	_patrol = false;
 } else {
 	//No patrol if patrol area overlaps with an enemy site
 	_patrol = ((markersX findIf {(getMarkerPos _x inArea _mrk) && {sidesX getVariable [_x, sideUnknown] != _sideX}}) == -1);
 };
 
-([_markerX, _sideX, _garrison, _size] call A3A_fnc_createZoneGarrison) params ["_garrisonGroups", "_garrisonSoldiers"];
+([_markerX, _sideX, _garrison, _size] call FUNCMAIN(createZoneGarrison)) params ["_garrisonGroups", "_garrisonSoldiers"];
 _groups append _garrisonGroups;
 _soldiers append _garrisonSoldiers;
 
@@ -120,34 +120,34 @@ if (_patrol) then {
 };
 private _countX = 0;
 
-([_markerX, _sideX] call A3A_fnc_createZoneMortars) params ["_mortarGroups", "_mortarSoldiers", "_mortarVehicles", "_mortarProps", "_mortarSpawns"];
+([_markerX, _sideX] call FUNCMAIN(createZoneMortars)) params ["_mortarGroups", "_mortarSoldiers", "_mortarVehicles", "_mortarProps", "_mortarSpawns"];
 _groups append _mortarGroups;
 _soldiers append _mortarSoldiers;
 _vehiclesX append _mortarVehicles;
 _props append _mortarProps;
 _spawnsUsed append _mortarSpawns;
 
-private _ret = [_markerX,_size,_sideX,_frontierX] call A3A_fnc_milBuildings;
+private _ret = [_markerX,_size,_sideX,_frontierX] call FUNCMAIN(milBuildings);
 
 _groups pushBack (_ret select 0);
 _vehiclesX append (_ret select 1);
 _soldiers append (_ret select 2);
 _spawnsUsed append (_ret select 3);
 
-{[_x, _sideX] call A3A_fnc_AIVEHinit} forEach (_ret select 1);
+{[_x, _sideX] call FUNCMAIN(AIVEHinit)} forEach (_ret select 1);
 
 if(random 100 < (50 + tierWar * 3)) then {
 	private _large = (random 100 < (40 + tierWar * 2));
-	[_markerX, _large] spawn A3A_fnc_placeIntel;
+	[_markerX, _large] spawn FUNCMAIN(placeIntel);
 };
 
-([_markerX] call A3A_fnc_createZoneFlag) params ["_flagX", "_flagSpawn"];
+([_markerX] call FUNCMAIN(createZoneFlag)) params ["_flagX", "_flagSpawn"];
 _vehiclesX pushBack _flagX;
 if (!isNil "_flagSpawn") then { _spawnsUsed pushBack _flagSpawn };
 
-([_markerX] call A3A_fnc_createZoneAmmoBox) params ["_ammobox1", "_ammoBoxSpawn"];
+([_markerX] call FUNCMAIN(createZoneAmmoBox)) params ["_ammobox1", "_ammoBoxSpawn"];
 if (!isNil "_ammoBoxSpawn") then { _spawnsUsed pushBack _ammoBoxSpawn };
-([_markerX] call A3A_fnc_createZoneAmmoBox) params ["_ammobox2", "_ammoBoxSpawn"];
+([_markerX] call FUNCMAIN(createZoneAmmoBox)) params ["_ammobox2", "_ammoBoxSpawn"];
 if (!isNil "_ammoBoxSpawn") then { _spawnsUsed pushBack _ammoBoxSpawn };
 
 if (!_busy) then
@@ -178,7 +178,7 @@ if (!_busy) then
 	} forEach _vehTypes;
 	for "_i" from 1 to (round (random 2)) do
 	{
-		private _spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
+		private _spawnParameter = [_markerX, "Vehicle"] call FUNCMAIN(findSpawnPosition);
 		if (_spawnParameter isEqualType []) then
 		{
 			private _veh = nil;
@@ -188,7 +188,7 @@ if (!_busy) then
 				_veh setDir (_spawnParameter select 1);
 			};
 			_vehiclesX pushBack _veh;
-			[_veh, _sideX] call A3A_fnc_AIVEHinit;
+			[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 			_nVeh = _nVeh -1;
 		};
 	};
@@ -229,7 +229,7 @@ private _vehTypeWeights = [
 
 while {_countX < _nVeh && {_countX < 3}} do {
 	private _typeVehX = selectRandomWeighted _groundPool;
-	private _spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
+	private _spawnParameter = [_markerX, "Vehicle"] call FUNCMAIN(findSpawnPosition);
 	if(_spawnParameter isEqualType []) then
 	{
 		_spawnsUsed pushBack _spawnParameter#2;
@@ -239,7 +239,7 @@ while {_countX < _nVeh && {_countX < 3}} do {
 			_veh setDir (_spawnParameter select 1);
 		};
 		_vehiclesX pushBack _veh;
-		[_veh, _sideX] call A3A_fnc_AIVEHinit;
+		[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 		_countX = _countX + 1;
 	}
 	else
@@ -258,7 +258,7 @@ while {_countX < _nVeh && {_countX < 3}} do {
 if (random 10 < (tierWar + difficultyCoef)) then {
 	private _max = [1, 2] select (_frontierX);
 	for "_i" from 1 to _max do {
-		private _spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
+		private _spawnParameter = [_markerX, "Vehicle"] call FUNCMAIN(findSpawnPosition);
 		
 		if !(_spawnParameter isEqualType []) exitWith {};
 		_spawnsUsed pushBack _spawnParameter#2;
@@ -269,12 +269,12 @@ if (random 10 < (tierWar + difficultyCoef)) then {
 			_veh setDir (_spawnParameter select 1);
 		};
 
-		private _groupVeh = [_sideX, _veh] call A3A_fnc_createVehicleCrew;
-		{[_x,_markerX] call A3A_fnc_NATOinit} forEach units _groupVeh;
-		[_veh, _sideX] call A3A_fnc_AIVEHinit;
+		private _groupVeh = [_sideX, _veh] call FUNCMAIN(createVehicleCrew);
+		{[_x,_markerX] call FUNCMAIN(NATOinit)} forEach units _groupVeh;
+		[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 		_soldiers append units _groupVeh;
 		_groups pushBack _groupVeh;
-		[_groupVeh, "Patrol_Area", 25, 100, 250, true, _positionX, false] call A3A_fnc_patrolLoop;
+		[_groupVeh, "Patrol_Area", 25, 100, 250, true, _positionX, false] call FUNCMAIN(patrolLoop);
 		_vehiclesX pushBack _veh;
 
 		[gunner _veh] spawn SCRT_fnc_common_scanHorizon;
@@ -292,14 +292,14 @@ private _boatType = selectRandom (_faction get "vehiclesGunBoats");
 private _mrkMar = seaSpawn select {getMarkerPos _x inArea _markerX};
 if (_mrkMar isNotEqualTo []) then {
 	private _pos = (getMarkerPos (_mrkMar select 0)) findEmptyPosition [0,20,_boatType];
-	private _vehicle=[_pos, 0,_boatType, _sideX] call A3A_fnc_spawnVehicle;
+	private _vehicle=[_pos, 0,_boatType, _sideX] call FUNCMAIN(spawnVehicle);
 	private _veh = _vehicle select 0;
-	[_veh, _sideX] call A3A_fnc_AIVEHinit;
+	[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 	private _vehCrew = _vehicle select 1;
-	{[_x,_markerX] call A3A_fnc_NATOinit} forEach _vehCrew;
+	{[_x,_markerX] call FUNCMAIN(NATOinit)} forEach _vehCrew;
 	private _groupVeh = _vehicle select 2;
 	_soldiers append _vehCrew;
-	[_groupVeh, "Patrol_Water", 25, 200, -1, true, _pos] call A3A_fnc_patrolLoop;
+	[_groupVeh, "Patrol_Water", 25, 200, -1, true, _pos] call FUNCMAIN(patrolLoop);
 	_groups pushBack _groupVeh;
 	_vehiclesX pushBack _veh;
 	_veh setVariable ["originalPos", getPosATL _veh];
@@ -313,27 +313,27 @@ if (random 100 < (30 + tierWar * 6)) then {
 	private _heavyVehPool =  (_faction get "vehiclesTanks") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesLightAPCs") + (_faction get "vehiclesIFVs") + (_faction get "vehiclesLightTanks");
 	private _type = selectRandom _heavyVehPool;
 
-	private _road = [_positionX] call A3A_fnc_findNearestGoodRoad;
+	private _road = [_positionX] call FUNCMAIN(findNearestGoodRoad);
 	if (_road distance2D _positionX > 800) exitWith {};
 
-	private _heavyVehicle = [_type, (position _road), 15, 10] call A3A_fnc_safeVehicleSpawn;
+	private _heavyVehicle = [_type, (position _road), 15, 10] call FUNCMAIN(safeVehicleSpawn);
 	if (isNull _heavyVehicle) exitWith {};
 
-	private _crewType = [_sideX, _heavyVehicle] call A3A_fnc_crewTypeForVehicle;
+	private _crewType = [_sideX, _heavyVehicle] call FUNCMAIN(crewTypeForVehicle);
 	private _group = createGroup _sideX;
 
-	_group = [_group, _heavyVehicle, _crewType] call A3A_fnc_createVehicleCrew;
+	_group = [_group, _heavyVehicle, _crewType] call FUNCMAIN(createVehicleCrew);
 
-	[_heavyVehicle, _sideX] call A3A_fnc_AIVEHinit;
-	{[_x,_markerX] call A3A_fnc_NATOinit} forEach (units _group);
+	[_heavyVehicle, _sideX] call FUNCMAIN(AIVEHinit);
+	{[_x,_markerX] call FUNCMAIN(NATOinit)} forEach (units _group);
 
 	if (_type in ((_faction get "vehiclesAPCs") + (_faction get "vehiclesIFVs") + (_faction get "vehiclesLightAPCs"))) then {
-		private _troopGroup = [(position _road), _sideX, (selectRandom ([_faction, "groupsTierMedium"] call SCRT_fnc_unit_flattenTier))] call A3A_fnc_spawnGroup;
-		{_x assignAsCargo _heavyVehicle;_x moveInCargo _heavyVehicle; _soldiers pushBack _x; [_x] joinSilent _group; [_x,"",false] call A3A_fnc_NATOinit} forEach units _troopGroup;
+		private _troopGroup = [(position _road), _sideX, (selectRandom ([_faction, "groupsTierMedium"] call SCRT_fnc_unit_flattenTier))] call FUNCMAIN(spawnGroup);
+		{_x assignAsCargo _heavyVehicle;_x moveInCargo _heavyVehicle; _soldiers pushBack _x; [_x] joinSilent _group; [_x,"",false] call FUNCMAIN(NATOinit)} forEach units _troopGroup;
 		deleteGroup _troopGroup;
 	};
 
-	[_group, "Patrol_Area", 25, 100, 250, true, _positionX, false] call A3A_fnc_patrolLoop;
+	[_group, "Patrol_Area", 25, 100, 250, true, _positionX, false] call FUNCMAIN(patrolLoop);
 	
 	_soldiers append (units _group);
 	_groups pushBack _group;
@@ -346,13 +346,13 @@ if (random 100 < (30 + tierWar * 6)) then {
 
 waitUntil {sleep 1; (spawner getVariable _markerX == 2)};
 
-_spawnsUsed call A3A_fnc_freeSpawnPositions;
+_spawnsUsed call FUNCMAIN(freeSpawnPositions);
 
 {
 	// delete all vehicles that haven't been stolen
 	if (_x getVariable ["ownerSide", _sideX] == _sideX) then {
 		if (_x distance2D (_x getVariable "originalPos") < 100) then { deleteVehicle _x }
-		else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn A3A_fnc_VEHdespawner } };
+		else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn FUNCMAIN(VEHdespawner) } };
 	};
 } forEach _vehiclesX;
 
@@ -362,19 +362,19 @@ deleteVehicle _dogs;
 { deleteGroup _x } forEach _groups;
 deleteVehicle _props;
 
-_spawnsUsed call A3A_fnc_freeSpawnPositions;
+_spawnsUsed call FUNCMAIN(freeSpawnPositions);
 
 // If loot crate was stolen, set the cooldown
 if (!isNil "_ammoBox1") then {
 	if ((alive _ammoBox1) and (_ammoBox1 distance2D _positionX < 100)) exitWith { deleteVehicle _ammoBox1 };
-	if (alive _ammoBox1) then { [_ammoBox1] spawn A3A_fnc_VEHdespawner };
-	private _lootCD = 120*16 / ([_markerX] call A3A_fnc_garrisonSize);
+	if (alive _ammoBox1) then { [_ammoBox1] spawn FUNCMAIN(VEHdespawner) };
+	private _lootCD = 120*16 / ([_markerX] call FUNCMAIN(garrisonSize));
 	garrison setVariable [_markerX + "_lootCD", _lootCD, true];
 };
 if (!isNil "_ammoBox2") then {
 	if ((alive _ammoBox2) and (_ammoBox2 distance2D _positionX < 100)) exitWith { deleteVehicle _ammoBox2 };
-	if (alive _ammoBox2) then { [_ammoBox2] spawn A3A_fnc_VEHdespawner };
-	private _lootCD = 120*16 / ([_markerX] call A3A_fnc_garrisonSize);
+	if (alive _ammoBox2) then { [_ammoBox2] spawn FUNCMAIN(VEHdespawner) };
+	private _lootCD = 120*16 / ([_markerX] call FUNCMAIN(garrisonSize));
 	garrison setVariable [_markerX + "_lootCD", _lootCD, true];
 };
 

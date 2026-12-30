@@ -22,7 +22,7 @@ _friendlyInfantry = [
     getPos _unit, 
     side _unit, 
     100
-] call A3A_fnc_getNearFriendly;
+] call FUNCMAIN(getNearFriendly);
 
 // Get all nearby friendly units including vehicle crews
 _allFriendlyUnits = [
@@ -30,7 +30,7 @@ _allFriendlyUnits = [
     west, 
     200, 
     false
-] call A3A_fnc_getNearFriendly;
+] call FUNCMAIN(getNearFriendly);
 */
 
 params [

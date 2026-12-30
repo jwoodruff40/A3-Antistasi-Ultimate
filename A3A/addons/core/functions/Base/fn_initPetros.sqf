@@ -48,7 +48,7 @@ if (_uniform isNotEqualTo "") then {
 // Primary
 private _primary = A3A_faction_reb getOrDefault ["petrosPrimary", []];
 if (_primary isEqualTo []) then {
-    [petros, "Rifles"] call A3A_fnc_randomWeapon;
+    [petros, "Rifles"] call FUNCMAIN(randomWeapon);
 } else {
     _primary params ["_primaryClassName", "_magCount"];
     [petros, _primaryClassName, _magCount] call BIS_fnc_addWeapon;
@@ -57,7 +57,7 @@ if (_primary isEqualTo []) then {
 // Hand Gun
 private _handgun = A3A_faction_reb getOrDefault ["petrosHandgun", []];
 if (_handgun isEqualTo []) then {
-    [petros, "Handguns", 10] call A3A_fnc_randomWeapon;
+    [petros, "Handguns", 10] call FUNCMAIN(randomWeapon);
 } else {
     _handgun params ["_handgunClassName", "_magCount"];
     [petros, _handgunClassName, _magCount] call BIS_fnc_addWeapon;
@@ -74,9 +74,9 @@ if (petros == leader group petros) then {
 };
 
 // Install both moving and static actions
-[petros,"petros"] remoteExec ["A3A_fnc_flagaction", 0, petros];
+[petros,"petros"] remoteExec [QFUNCMAIN(flagaction), 0, petros];
 
-[petros,true] call A3A_fnc_punishment_FF_addEH;
+[petros,true] call FUNCMAIN(punishment_FF_addEH);
 
 petros addEventHandler
 [
@@ -96,7 +96,7 @@ petros addEventHandler
                 {
                     petros setVariable ["incapacitated",true,true];
                     _damage = 0.9;
-                    if (!isNull _injurer) then {[petros,side _injurer] spawn A3A_fnc_unconscious} else {[petros,sideUnknown] spawn A3A_fnc_unconscious};
+                    if (!isNull _injurer) then {[petros,side _injurer] spawn FUNCMAIN(unconscious)} else {[petros,sideUnknown] spawn FUNCMAIN(unconscious)};
                 }
                 else
                 {
@@ -129,17 +129,17 @@ petros addMPEventHandler ["MPKilled",
         garrison setVariable ["Synd_HQ", [], true];
         private _hr = server getVariable ["hr", 0];
         private _res = server getVariable ["resourcesFIA", 0];
-        [-1*(round(_hr*0.9)), -1*(round(_res*0.9))] spawn A3A_fnc_resourcesFIA;
-        [] spawn A3A_fnc_petrosDeathMonitor;
+        [-1*(round(_hr*0.9)), -1*(round(_res*0.9))] spawn FUNCMAIN(resourcesFIA);
+        [] spawn FUNCMAIN(petrosDeathMonitor);
     }
     else
     {
-        [] call A3A_fnc_createPetros;
+        [] call FUNCMAIN(createPetros);
     };
 }];
 
 [] spawn {sleep 120; petros allowDamage true;};
-[petros] call A3A_fnc_unitAmbient; // adds ambient sounds and animations to petros
+[petros] call FUNCMAIN(unitAmbient); // adds ambient sounds and animations to petros
 
 private _marker = "respawn_guerrila";
 _marker setMarkerType "A3AU_RebelHQ_mrk";

@@ -3,22 +3,22 @@ params ["_typeGroup", ["_withBackpck", ""]];
 
 if (player != theBoss) exitWith {[localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_generic_commander_only"] call SCRT_fnc_misc_deniedHint;};
 if (markerAlpha respawnTeamPlayer == 0) exitWith {[localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_moveHq"] call SCRT_fnc_misc_deniedHint;};
-if (!([player] call A3A_fnc_hasRadio)) exitWith {[localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_radio"] call SCRT_fnc_misc_deniedHint;};
-if ([getPosATL petros] call A3A_fnc_enemyNearCheck) exitWith {[localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_enemynear"] call SCRT_fnc_misc_deniedHint;};
+if (!([player] call FUNCMAIN(hasRadio))) exitWith {[localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_radio"] call SCRT_fnc_misc_deniedHint;};
+if ([getPosATL petros] call FUNCMAIN(enemyNearCheck)) exitWith {[localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_enemynear"] call SCRT_fnc_misc_deniedHint;};
 
-if (count hcAllGroups player >= ([6,10] select (player call A3A_fnc_isMember))) exitWith {
-    [localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_too_many_hc"] call A3A_fnc_customHint;
+if (count hcAllGroups player >= ([6,10] select (player call FUNCMAIN(isMember)))) exitWith {
+    [localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_too_many_hc"] call FUNCMAIN(customHint);
 };
 
 if ([] call FUNCMAIN(isTeardownEnabled)) exitWith {
     playSound "A3AP_UiFailure";
-    [localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_Dialogs_teardownActivePleaseDisable_text"] call A3A_fnc_customHint;
+    [localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_Dialogs_teardownActivePleaseDisable_text"] call FUNCMAIN(customHint);
 };
 
 private _exit = false;
 if (_typeGroup isEqualType "" && {_typeGroup isEqualTo ""}) then {
 	_exit = true; 
-    [localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_not_supported"] call A3A_fnc_customHint;
+    [localize "STR_A3A_reinf_addFIASquadHC_header", localize "STR_A3A_reinf_addFIASquadHC_error_not_supported"] call FUNCMAIN(customHint);
 };
 if (_exit) exitWith {};
 
@@ -52,14 +52,14 @@ if (_typeGroup isEqualType []) then {
     _formatX = _typeGroup;
 	{ _costs = _costs + (server getVariable _x); _costHR = _costHR +1 } forEach _typeGroup;
 
-	if (_withBackpck == "MG") then {_costs = _costs + ([(FactionGet(reb,"staticMGs")) # 0] call A3A_fnc_vehiclePrice)};
-	if (_withBackpck == "Mortar") then {_costs = _costs + ([(FactionGet(reb,"staticMortars")) # 0] call A3A_fnc_vehiclePrice)};
+	if (_withBackpck == "MG") then {_costs = _costs + ([(FactionGet(reb,"staticMGs")) # 0] call FUNCMAIN(vehiclePrice))};
+	if (_withBackpck == "Mortar") then {_costs = _costs + ([(FactionGet(reb,"staticMortars")) # 0] call FUNCMAIN(vehiclePrice))};
 	_isInfantry = true;
 
 } else {
     private _typeCrew = FactionGet(reb,"unitCrew");
-	_costs = 2*(server getVariable _typeCrew) + ([_typeGroup] call A3A_fnc_vehiclePrice);
-	if (_typeGroup in FactionGet(reb,"staticAA")) then { _costs = _costs + ([(FactionGet(reb,"vehiclesTruck")) # 0] call A3A_fnc_vehiclePrice) };
+	_costs = 2*(server getVariable _typeCrew) + ([_typeGroup] call FUNCMAIN(vehiclePrice));
+	if (_typeGroup in FactionGet(reb,"staticAA")) then { _costs = _costs + ([(FactionGet(reb,"vehiclesTruck")) # 0] call FUNCMAIN(vehiclePrice)) };
     _formatX = [_typeCrew, _typeCrew];
 	_costHR = 2;
 
@@ -115,7 +115,7 @@ private _fnc_placeCheck = {
 };
 private _fnc_placed = {
     params ["_vehicle", "_formatX", "_idFormat", "_special"];
-    [_formatX, _idFormat, _special, _vehicle] spawn A3A_fnc_spawnHCGroup;
+    [_formatX, _idFormat, _special, _vehicle] spawn FUNCMAIN(spawnHCGroup);
 };
 
 private _vehiclePlacementMethod = if (getMarkerPos respawnTeamPlayer distance player < 50) then {
@@ -135,22 +135,22 @@ private _vehiclePlacementMethod = if (getMarkerPos respawnTeamPlayer distance pl
 
         if (_mounts isNotEqualTo []) then {
             private _static = (FactionGet(reb,"staticAA")) # 0 createVehicle _spawnPos;
-            private _nodes = [_vehicle, _static] call A3A_Logistics_fnc_canLoad;
+            private _nodes = [_vehicle, _static] call EFUNC(Logistics,canLoad);
             if (_nodes isEqualType 0) exitWith {};
-            (_nodes + [true]) remoteExecCall["A3A_Logistics_fnc_load", 2];
+            (_nodes + [true]) remoteExecCall[QEFUNC(Logistics,load), 2];
             _static call HR_GRG_fnc_vehInit;
         };
 
-        [_formatX, _idFormat, _special, _vehicle] spawn A3A_fnc_spawnHCGroup;
+        [_formatX, _idFormat, _special, _vehicle] spawn FUNCMAIN(spawnHCGroup);
     }
 };
 
 if (!_isInfantry) exitWith { [_vehType, _fnc_placed, _fnc_placeCheck, [_formatX, _idFormat, _special], _mounts] call _vehiclePlacementMethod };
 
-private _vehCost = [_vehType] call A3A_fnc_vehiclePrice;
+private _vehCost = [_vehType] call FUNCMAIN(vehiclePrice);
 if (_isInfantry and (_costs + _vehCost) > server getVariable "resourcesFIA") exitWith {
-    [localize "STR_A3A_reinf_addFIASquadHC_header", format [localize "STR_A3A_reinf_addFIASquadHC_error_not_enough_money_barefoot",_vehCost, A3A_faction_civ get "currencySymbol"]] call A3A_fnc_customHint;
-    [_formatX, _idFormat, _special, objNull] spawn A3A_fnc_spawnHCGroup;
+    [localize "STR_A3A_reinf_addFIASquadHC_header", format [localize "STR_A3A_reinf_addFIASquadHC_error_not_enough_money_barefoot",_vehCost, A3A_faction_civ get "currencySymbol"]] call FUNCMAIN(customHint);
+    [_formatX, _idFormat, _special, objNull] spawn FUNCMAIN(spawnHCGroup);
 };
 
 #ifdef UseDoomGUI
@@ -171,7 +171,7 @@ if !(isNull _display) then {
 };
 
 waitUntil {(!dialog) or (!isNil "vehQuery")};
-if ((!dialog) and (isNil "vehQuery")) exitWith { [_formatX, _idFormat, _special, objNull] spawn A3A_fnc_spawnHCGroup }; //spawn group call here
+if ((!dialog) and (isNil "vehQuery")) exitWith { [_formatX, _idFormat, _special, objNull] spawn FUNCMAIN(spawnHCGroup) }; //spawn group call here
 
 vehQuery = nil;
 [_vehType, _fnc_placed, _fnc_placeCheck, [_formatX, _idFormat, _special], _mounts] call _vehiclePlacementMethod;

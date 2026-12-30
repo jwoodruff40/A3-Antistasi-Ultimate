@@ -27,7 +27,7 @@ A3A_hasIFA = false;
 //IFA Detection
 if (isClass (configFile >> "CfgPatches" >> "LIB_core")) then {
     A3A_hasIFA = true;
-    [2,"Iront Front Detected.",_fnc_scriptName] call A3A_fnc_log;
+    [2,"Iront Front Detected.",_fnc_scriptName] call FUNCMAIN(log);
 };
 
 _isControl = isOnRoad _positionX;
@@ -45,7 +45,7 @@ if (_isControl) then
     if (!_spawnRoadblock) exitWith {};
     if (_sideX == Occupants) then
     {
-        if (!([_markerX] call A3A_fnc_isFrontline)) then {
+        if (!([_markerX] call FUNCMAIN(isFrontline))) then {
             _useVehicle = true;
         }
     };
@@ -94,7 +94,7 @@ if (_isControl) then
 
             _groupE = createGroup _sideX;
             private _typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
-            _unit = [_groupE, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+            _unit = [_groupE, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
             _unit moveInGunner _veh;
             _soldiers pushBack _unit;
             _pos = [getPos (_roads select 0), 7, _dirveh + 90] call BIS_Fnc_relPos;
@@ -110,7 +110,7 @@ if (_isControl) then
                 _veh setDir _dirVeh + 180;
 
                 private _typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
-                _unit = [_groupE, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+                _unit = [_groupE, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
                 _unit moveInGunner _veh;
                 _soldiers pushBack _unit;
             } else {
@@ -126,13 +126,13 @@ if (_isControl) then
             if (flagTexture _veh != (_faction get "flagTexture")) then {[_veh,(_faction get "flagTexture")] remoteExec ["setFlagTexture",_veh]};
             _veh setPosATL _pos;
             _veh setDir _dirVeh;
-            _unit = [_groupE, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+            _unit = [_groupE, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
             _unit moveInGunner _veh;
             _soldiers pushBack _unit;
-            { [_x, _sideX] call A3A_fnc_AIVEHinit } forEach _vehiclesX;
+            { [_x, _sideX] call FUNCMAIN(AIVEHinit) } forEach _vehiclesX;
         };
         private _typeGroup = selectRandom (_faction get "groupsMilitiaMedium");
-        _groupX = [_positionX,_sideX, _typeGroup, true] call A3A_fnc_spawnGroup;
+        _groupX = [_positionX,_sideX, _typeGroup, true] call FUNCMAIN(spawnGroup);
         if !(isNull _groupX) then
         {
             if !(A3A_hasIFA) then
@@ -142,16 +142,16 @@ if (_isControl) then
             };
             if (random 10 < 2.5) then
             {
-                _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
+                _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call FUNCMAIN(createUnit);
                 _dogs pushBack _dog;
-                [_dog,_groupX] spawn A3A_fnc_guardDog;
+                [_dog,_groupX] spawn FUNCMAIN(guardDog);
             };
 
-            [_groupX, "Patrol_Defend", 0, 50, -1, true, _positionX, false] call A3A_fnc_patrolLoop;
+            [_groupX, "Patrol_Defend", 0, 50, -1, true, _positionX, false] call FUNCMAIN(patrolLoop);
             _groups pushBack _groupX;
 
             // Forced non-spawner as they're very static.
-            {[_x,"",false] call A3A_fnc_NATOinit; _soldiers pushBack _x} forEach units _groupX;
+            {[_x,"",false] call FUNCMAIN(NATOinit); _soldiers pushBack _x} forEach units _groupX;
         };
     }
     else
@@ -182,7 +182,7 @@ if (_isControl) then
 
         _veh = _typeVehX createVehicle getPos (_roads select 0);
         _veh setDir _dirveh + 90;
-        [_veh, _sideX] call A3A_fnc_AIVEHinit;
+        [_veh, _sideX] call FUNCMAIN(AIVEHinit);
         _vehiclesX pushBack _veh;
         private _unitType = if (_vehicleCategory isEqualTo "vehiclesPolice") then {_faction get "unitPoliceOfficer"} else {
             [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
@@ -190,12 +190,12 @@ if (_isControl) then
         private _typeGroup = if (_vehicleCategory isEqualTo "vehiclesPolice") then {_faction get "groupPoliceOfficers"} else {
             [_faction get "groupTierFireteam"] call SCRT_fnc_unit_getTiered;
         };
-        _groupX = [_positionX, _sideX, _typeGroup, true] call A3A_fnc_spawnGroup;
+        _groupX = [_positionX, _sideX, _typeGroup, true] call FUNCMAIN(spawnGroup);
         if !(isNull _groupX) then
         {
-            _unit = [_groupX, _unitType, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+            _unit = [_groupX, _unitType, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
             _unit moveInGunner _veh;
-            {_soldiers pushBack _x; [_x,"", false] call A3A_fnc_NATOinit} forEach units _groupX;
+            {_soldiers pushBack _x; [_x,"", false] call FUNCMAIN(NATOinit)} forEach units _groupX;
         };
     };
 }
@@ -211,7 +211,7 @@ else
         {
             _sideX = Occupants;
         };
-        _size = [_markerX] call A3A_fnc_sizeMarker;
+        _size = [_markerX] call FUNCMAIN(sizeMarker);
         if (allMines findIf { _x inArea _markerX } == -1) then
         {
             Debug_1("Creating a Minefield at %1",_markerX);
@@ -221,9 +221,9 @@ else
                 _sideX revealMine _mineX;
             };
         };
-        _groupX = [_positionX,_sideX, _cfg] call A3A_fnc_spawnGroup;
+        _groupX = [_positionX,_sideX, _cfg] call FUNCMAIN(spawnGroup);
 
-        [_groupX, "Patrol_Area", 25, 150, 300, false, [], false] call A3A_fnc_patrolLoop;
+        [_groupX, "Patrol_Area", 25, 150, 300, false, [], false] call FUNCMAIN(patrolLoop);
         _groups pushBack _groupX;
 
         _typeVehX = selectRandom (_faction get "uavsPortable");
@@ -231,13 +231,13 @@ else
         {
             {_soldiers pushBack _x} forEach units _groupX;
             _uav = createVehicle [_typeVehX, _positionX, [], 0, "FLY"];
-            [_sideX, _uav] call A3A_fnc_createVehicleCrew;
+            [_sideX, _uav] call FUNCMAIN(createVehicleCrew);
             _vehiclesX pushBack _uav;
             _groupUAV = group (crew _uav select 1);
             {[_x] joinSilent _groupX; _pilots pushBack _x} forEach units _groupUAV;
             deleteGroup _groupUAV;
         };
-        {[_x, "", false] call A3A_fnc_NATOinit} forEach units _groupX;
+        {[_x, "", false] call FUNCMAIN(NATOinit)} forEach units _groupX;
     }
     else
     {
@@ -246,11 +246,11 @@ else
             _leave = true;
         } else {	
             private _sniperPair = [_faction get "groupTierPatrolSniper"] call SCRT_fnc_unit_getTiered;
-            private _groupX = [_positionX,_sideX, _sniperPair] call A3A_fnc_spawnGroup;
+            private _groupX = [_positionX,_sideX, _sniperPair] call FUNCMAIN(spawnGroup);
 
-            [_groupX, "Patrol_Area", 25, 150, 300, false, [], false] call A3A_fnc_patrolLoop;
+            [_groupX, "Patrol_Area", 25, 150, 300, false, [], false] call FUNCMAIN(patrolLoop);
             _groups pushBack _groupX;
-            {[_x, "", false] call A3A_fnc_NATOinit} forEach units _groupX;
+            {[_x, "", false] call FUNCMAIN(NATOinit)} forEach units _groupX;
         };
     };
 };
@@ -259,7 +259,7 @@ if (_leave) exitWith {};
 { _x setVariable ["originalPos", getPos _x] } forEach _vehiclesX;
 
 private _spawnStatus = 0;
-while {(spawner getVariable _markerX != 2) and ({[_x,_markerX] call A3A_fnc_canConquer} count _soldiers > 0)} do
+while {(spawner getVariable _markerX != 2) and ({[_x,_markerX] call FUNCMAIN(canConquer)} count _soldiers > 0)} do
 {
     if ((spawner getVariable _markerX == 1) and (_spawnStatus != spawner getVariable _markerX)) then
     {
@@ -293,7 +293,7 @@ while {(spawner getVariable _markerX != 2) and ({[_x,_markerX] call A3A_fnc_canC
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "Control", true]] call FUNCMAIN(triggerLocalEvent);
 
-waitUntil {sleep 1;((spawner getVariable _markerX == 2))  or ({[_x,_markerX] call A3A_fnc_canConquer} count _soldiers == 0)};
+waitUntil {sleep 1;((spawner getVariable _markerX == 2))  or ({[_x,_markerX] call FUNCMAIN(canConquer)} count _soldiers == 0)};
 
 _conquered = false;
 _winner = Occupants;
@@ -314,7 +314,7 @@ if (spawner getVariable _markerX != 2) then
     {
         if (_winner == Invaders) then
         {
-            [-5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [-5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
             sidesX setVariable [_markerX,Invaders,true];
         }
         else
@@ -328,12 +328,12 @@ if (spawner getVariable _markerX != 2) then
         if (_winner == Occupants) then
         {
             sidesX setVariable [_markerX,Occupants,true];
-            [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
         }
         else
         {
             sidesX setVariable [_markerX,teamPlayer,true];
-            [0,5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [0,5,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
         };
     };
 };
@@ -350,7 +350,7 @@ deleteVehicle _dogs;
     // delete all vehicles that haven't been captured
     if (_x getVariable ["ownerSide", _sideX] == _sideX) then {
         if (_x distance2D (_x getVariable "originalPos") < 100) then { deleteVehicle _x }
-        else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn A3A_fnc_VEHdespawner } };
+        else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn FUNCMAIN(VEHdespawner) } };
     };
 } forEach _vehiclesX;
 
@@ -381,7 +381,7 @@ if (_conquered) then
     {
         if ((!_isControl) and (_winner == teamPlayer)) then
             {
-            _size = [_markerX] call A3A_fnc_sizeMarker;
+            _size = [_markerX] call FUNCMAIN(sizeMarker);
             for "_i" from 1 to 60 do
                 {
                     private _mines = selectRandom (Faction(_loser) getOrDefault ["minefieldAPERS", ["APERSMine"]]);

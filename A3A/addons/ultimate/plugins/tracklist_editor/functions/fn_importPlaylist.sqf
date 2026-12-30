@@ -100,7 +100,7 @@ try {
     [
         localize LSTRING(RscA3USPCMTracklistEditorDialog_ImportError),
         _exception
-    ] call A3A_fnc_customHint;
+    ] call FUNCMAIN(customHint);
     playSound "A3AP_UiFailure";
 };
 

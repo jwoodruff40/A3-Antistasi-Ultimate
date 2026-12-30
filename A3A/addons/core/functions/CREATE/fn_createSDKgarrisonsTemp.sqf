@@ -19,21 +19,21 @@ if (_typeX isEqualType "") then {
         _groups select 0;
     };
 
-    private _unit = [_groupX, _typeX, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
-    [_unit,_markerX] call A3A_fnc_FIAinitBases;
-    if (_typeX isEqualTo FactionGet(reb,"unitRifle")) then { [_markerX] remoteExec ["A3A_fnc_updateRebelStatics", 2] };
+    private _unit = [_groupX, _typeX, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
+    [_unit,_markerX] call FUNCMAIN(FIAinitBases);
+    if (_typeX isEqualTo FactionGet(reb,"unitRifle")) then { [_markerX] remoteExec [QFUNCMAIN(updateRebelStatics), 2] };
 
     if (_typeX == FactionGet(reb,"unitCrew")) then {
         private _veh = (FactionGet(reb,"staticMortars")) # 0 createVehicle _positionX;
-        [_veh] call A3A_fnc_artilleryAdd;
+        [_veh] call FUNCMAIN(artilleryAdd);
 
         _unit assignAsGunner _veh;
         _unit moveInGunner _veh;
-        [_veh, teamPlayer] call A3A_fnc_AIVEHinit;
+        [_veh, teamPlayer] call FUNCMAIN(AIVEHinit);
     };
 
     if (_groups isEqualTo []) then {
-        [_groupX, "Patrol_Defend", 10, 150, -1, true, _positionX, true] call A3A_fnc_patrolLoop;
+        [_groupX, "Patrol_Defend", 10, 150, -1, true, _positionX, true] call FUNCMAIN(patrolLoop);
     };
 
     [_unit,_markerX] spawn {

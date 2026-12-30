@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     File: fn_createVehicleCrew.sqf
     Author: Spoffy
@@ -17,7 +19,7 @@
 		_group - Group with crew members [GROUP]
 
     Example(s):
-		[west, _myVehicle, FactionGet(occ,"crew")] call A3A_fnc_createVehicleCrew;
+		[west, _myVehicle, FactionGet(occ,"crew")] call FUNCMAIN(createVehicleCrew);
 */
 
 params ["_group", "_vehicle", "_unitType"];
@@ -37,13 +39,13 @@ if (unitIsUAV _vehicle) then {
 };
 
 if (isNil "_unitType") then {
-	_unitType = [side _group, _vehicle] call A3A_fnc_crewTypeForVehicle;
+	_unitType = [side _group, _vehicle] call FUNCMAIN(crewTypeForVehicle);
 };
 
 private _type = typeOf _vehicle;
 private _config = configFile >> "CfgVehicles" >> _type;
 if (getNumber (_config >> "hasDriver") > 0 && isNull driver _vehicle) then {
-	private _driver = [_group, _unitType, getPos _vehicle, [], 10] call A3A_fnc_createUnit;
+	private _driver = [_group, _unitType, getPos _vehicle, [], 10] call FUNCMAIN(createUnit);
 	_driver assignAsDriver _vehicle;
 	_driver moveInDriver _vehicle;
 };
@@ -60,7 +62,7 @@ private _fnc_addCrewToTurrets = {
 		if (getNumber (_turretConfig >> "hasGunner") == 0 || getNumber (_turretConfig >> "dontCreateAI") != 0) then { continue };
 		if (!_isHeli && {getNumber (_turretConfig >> "showAsCargo") > 0}) then { continue };
 		if (isNull (_vehicle turretUnit _turretPath)) then {
-			private _gunner = [_group, _unitType, getPos _vehicle, [], 10] call A3A_fnc_createUnit;
+			private _gunner = [_group, _unitType, getPos _vehicle, [], 10] call FUNCMAIN(createUnit);
 			_gunner assignAsTurret [_vehicle, _turretPath];
 			_gunner moveInTurret [_vehicle, _turretPath];
 		};

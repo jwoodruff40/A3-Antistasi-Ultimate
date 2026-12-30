@@ -30,7 +30,7 @@ private _aggrString = nil;
 switch (gameMode) do {
 	case 3: {
 		if (!areOccupantsDefeated) then {
-			_aggrString = format [localize "STR_info_bar_aggr", A3A_faction_occ get "name", [aggressionLevelOccupants] call A3A_fnc_getAggroLevelString];
+			_aggrString = format [localize "STR_info_bar_aggr", A3A_faction_occ get "name", [aggressionLevelOccupants] call FUNCMAIN(getAggroLevelString)];
 		} else {
 			_aggrString = "";
 		};
@@ -38,13 +38,13 @@ switch (gameMode) do {
 	default {
 		switch (true) do {
 			case (!areOccupantsDefeated && {!areInvadersDefeated}): {
-				_aggrString = format [localize "STR_info_bar_aggr_double", A3A_faction_occ get "name", [aggressionLevelOccupants] call A3A_fnc_getAggroLevelString,  A3A_faction_inv get "name", [aggressionLevelInvaders] call A3A_fnc_getAggroLevelString];
+				_aggrString = format [localize "STR_info_bar_aggr_double", A3A_faction_occ get "name", [aggressionLevelOccupants] call FUNCMAIN(getAggroLevelString),  A3A_faction_inv get "name", [aggressionLevelInvaders] call FUNCMAIN(getAggroLevelString)];
 			};
 			case (!areOccupantsDefeated && {areInvadersDefeated}): {
-				_aggrString = format [localize "STR_info_bar_aggr", A3A_faction_occ get "name", [aggressionLevelOccupants] call A3A_fnc_getAggroLevelString];
+				_aggrString = format [localize "STR_info_bar_aggr", A3A_faction_occ get "name", [aggressionLevelOccupants] call FUNCMAIN(getAggroLevelString)];
 			};
 			case (!areInvadersDefeated && {areOccupantsDefeated}): {
-				_aggrString = format [localize "STR_info_bar_aggr", A3A_faction_inv get "name", [aggressionLevelInvaders] call A3A_fnc_getAggroLevelString];
+				_aggrString = format [localize "STR_info_bar_aggr", A3A_faction_inv get "name", [aggressionLevelInvaders] call FUNCMAIN(getAggroLevelString)];
 			};
 			case (areOccupantsDefeated && {areInvadersDefeated}): {
 				_aggrString = "";

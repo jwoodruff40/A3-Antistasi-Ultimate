@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
 Maintainer: Socrates
     Defeats rivals and turn offs their activites.
@@ -30,7 +32,7 @@ publicVariable "areRivalsDefeated";
 areRivalsDiscovered = false;
 publicVariable "areRivalsDiscovered";
 
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 
 private _text = format [
     localize "STR_rivals_destroyed_finale", 
@@ -38,4 +40,4 @@ private _text = format [
     ([] call SCRT_fnc_misc_getWorldName),
     A3A_faction_reb get "name"
 ];
-[petros, "announce", _text] remoteExec ["A3A_fnc_commsMP", 0];
+[petros, "announce", _text] remoteExec [QFUNCMAIN(commsMP), 0];

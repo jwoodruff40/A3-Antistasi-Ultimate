@@ -4,7 +4,7 @@ params [["_isInit", false]];
 private _citiesX = [];
 private _citiesXData = [];
 
-private _mapInfo = call A3A_fnc_getMapInfo;
+private _mapInfo = call FUNCMAIN(getMapInfo);
 private _townPopulations = getArray (_mapInfo/"population");
 private _disabledTowns = getArray (_mapInfo/"disabledTowns");
 {server setVariable [_x select 0,_x select 1]} forEach _townPopulations;
@@ -56,7 +56,7 @@ _cityConfigs apply {
 	server setVariable [_nameX, _info, true];
 
     if (_isInit) then {
-        [_nameX, _pos, _size] call A3A_fnc_initCities;
+        [_nameX, _pos, _size] call FUNCMAIN(initCities);
     };
 };
 

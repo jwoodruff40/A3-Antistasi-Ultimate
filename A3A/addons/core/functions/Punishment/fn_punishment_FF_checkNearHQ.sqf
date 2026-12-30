@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Function:
 	A3A_fnc_punishment_FF_checkNearHQ
@@ -22,14 +24,14 @@ Returns:
 Examples Vanilla:
 	private _EH_fired = {
 		params ["_unit", "_weapon", "_muzzle", "_mode", "_ammo", "_magazine", "_projectile", "_gunner"];
-		[_unit,_weapon,_projectile] call A3A_fnc_punishment_FF_checkNearHQ;
+		[_unit,_weapon,_projectile] call FUNCMAIN(punishment_FF_checkNearHQ);
 	};
 	player addEventHandler ["Fired", _EH_fired];
 
 Examples ACE:
 	private _EH_ace_explosives_place = {
 		params ["_explosive","_dir","_pitch","_unit"];
-		[_unit,"Put",_explosive] call A3A_fnc_punishment_FF_checkNearHQ;
+		[_unit,"Put",_explosive] call FUNCMAIN(punishment_FF_checkNearHQ);
 	};
 	["ace_explosives_place", _EH_ace_explosives_place] call CBA_fnc_addEventHandler;
 
@@ -44,5 +46,5 @@ if (_distancePetros > 75) exitWith {false};
 if (HQAttackInProgress) exitWith {false}; // Don't punish during HQ attack
 
 deleteVehicle _projectile;
-[_unit, 60, 0.4, objNull, localize "STR_A3A_punishment_no_grenades"] remoteExec ["A3A_fnc_punishment_evaluateEvent",2,false];
+[_unit, 60, 0.4, objNull, localize "STR_A3A_punishment_no_grenades"] remoteExec [QFUNCMAIN(punishment_evaluateEvent),2,false];
 true;

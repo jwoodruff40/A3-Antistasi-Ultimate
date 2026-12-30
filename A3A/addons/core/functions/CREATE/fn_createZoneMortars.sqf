@@ -24,7 +24,7 @@
 		Scheduled
 	
 	Usage:
-		([_markerX, _sideX] call A3A_fnc_createZoneMortars) params ["_groups", "_soldiers", "_vehicles", "_props", "_spawnsUsed"];
+		([_markerX, _sideX] call FUNCMAIN(createZoneMortars)) params ["_groups", "_soldiers", "_vehicles", "_props", "_spawnsUsed"];
 	
 	Return:
 		[_groups, _soldiers, _vehicles, _props, _spawnsUsed] <ARRAY>
@@ -50,7 +50,7 @@ while {true} do {
 	if (A3U_disableMortars) exitWith {
 		Debug("Exiting mortar creation; Param was set to disabled.");
 	};
-	private _spawnParameter = [_markerX, "Mortar"] call A3A_fnc_findSpawnPosition;
+	private _spawnParameter = [_markerX, "Mortar"] call FUNCMAIN(findSpawnPosition);
 	if !(_spawnParameter isEqualType []) exitWith {}; // exit the loop when we run out of valid spawn positions
 
 	_spawnsUsed pushBack _spawnParameter#2;
@@ -58,11 +58,11 @@ while {true} do {
 	private _typeVehX = selectRandom (_faction get "staticMortars");
 	private _veh = _typeVehX createVehicle (_spawnParameter select 0);
 	_veh setDir (_spawnParameter select 1);
-	private _unit = [_groupX, _typeUnit, _positionX, [], 0, "CAN_COLLIDE"] call A3A_fnc_createUnit;
+	private _unit = [_groupX, _typeUnit, _positionX, [], 0, "CAN_COLLIDE"] call FUNCMAIN(createUnit);
 	_unit moveInGunner _veh;
-	[_unit, _markerX] call A3A_fnc_NATOinit;
-	[_veh, _sideX] call A3A_fnc_AIVEHinit;
-	[_groupX] call A3A_fnc_artilleryAdd;
+	[_unit, _markerX] call FUNCMAIN(NATOinit);
+	[_veh, _sideX] call FUNCMAIN(AIVEHinit);
+	[_groupX] call FUNCMAIN(artilleryAdd);
 	_soldiers pushBack _unit;
 	_vehicles pushBack _veh;
 

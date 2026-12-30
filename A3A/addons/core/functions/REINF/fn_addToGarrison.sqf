@@ -8,7 +8,7 @@ positionTel = [];
 showCommandingMenu "";
 onMapSingleClick "positionTel = _pos; true";
 
-[localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_select_zone"] call A3A_fnc_customHint;
+[localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_select_zone"] call FUNCMAIN(customHint);
 
 waitUntil {sleep 0.5; positionTel isNotEqualTo [] or {!visibleMap}};
 onMapSingleClick "";
@@ -77,7 +77,7 @@ if (_earlyEscape) exitWith {
     [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_fail_no_specific_units"] call SCRT_fnc_misc_deniedHint;
 };
 
-private _limit = [_nearX] call A3A_fnc_getGarrisonLimit;
+private _limit = [_nearX] call FUNCMAIN(getGarrisonLimit);
 private _oldGarrison = garrison getVariable [_nearX, []];
 
 if (_limit != -1) then {
@@ -85,7 +85,7 @@ if (_limit != -1) then {
 
     switch (true) do {
         case (count _oldGarrison == _limit): {
-            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_full_limit"] call A3A_fnc_customHint;
+            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_full_limit"] call FUNCMAIN(customHint);
             _earlyEscape = true;
         };
         case (_newGarrisonCount >= _limit): {
@@ -100,8 +100,8 @@ if (_limit != -1) then {
                 deleteVehicle _x;
             } forEach _unitsToRefund;
 
-            [count _unitsToRefund,_refundMoney] remoteExec ["A3A_fnc_resourcesFIA",2];
-            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_exceed_limit"] call A3A_fnc_customHint;
+            [count _unitsToRefund,_refundMoney] remoteExec [QFUNCMAIN(resourcesFIA),2];
+            [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_exceed_limit"] call FUNCMAIN(customHint);
         };
         default {
             //proceed as usual
@@ -113,15 +113,15 @@ if (_earlyEscape) exitWith {};
 if (isNull _groupX) then {
     _groupX = createGroup teamPlayer;
     _unitsX joinSilent _groupX;
-    [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_adding_to_garrison"] call A3A_fnc_customHint;
+    [localize "STR_A3A_garrison_header", localize "STR_A3A_garrison_adding_to_garrison"] call FUNCMAIN(customHint);
 } else {
-    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_adding_to_garrison_hc", groupId _groupX]] call A3A_fnc_customHint;
+    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_adding_to_garrison_hc", groupId _groupX]] call FUNCMAIN(customHint);
     theBoss hcRemoveGroup _groupX;
 };
 
 // Send types, because the units may be deleted before the remoteExec hits
 private _unitTypes = _unitsX apply { _x getVariable "unitType" };
-[_unitTypes,teamPlayer,_nearX,0] remoteExec ["A3A_fnc_garrisonUpdate",2];
+[_unitTypes,teamPlayer,_nearX,0] remoteExec [QFUNCMAIN(garrisonUpdate),2];
 private _noDeletion = false;
 
 if (spawner getVariable _nearX != 2) then {
@@ -137,7 +137,7 @@ if (spawner getVariable _nearX != 2) then {
             private _markerX = _victim getVariable "markerX";
             if (!isNil "_markerX") then {
                 if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
-                    [_victim getVariable "unitType",teamPlayer,_markerX,-1] remoteExec ["A3A_fnc_garrisonUpdate",2];
+                    [_victim getVariable "unitType",teamPlayer,_markerX,-1] remoteExec [QFUNCMAIN(garrisonUpdate),2];
                     _victim setVariable [_markerX,nil,true];
                 };
             };
@@ -152,7 +152,7 @@ if (spawner getVariable _nearX != 2) then {
             isNull leader _group or { leader _group distance getMarkerPos _marker < 20 }
         };
         sleep 10;			// give units some time to get onto marker
-        if !(isNull leader _group) then { [_marker] remoteExec ["A3A_fnc_updateRebelStatics", 2] };
+        if !(isNull leader _group) then { [_marker] remoteExec [QFUNCMAIN(updateRebelStatics), 2] };
     };
 
     waitUntil {sleep 1; spawner getVariable _nearX == 2 or {(sidesX getVariable [_nearX,sideUnknown] != teamPlayer)}};
@@ -172,20 +172,20 @@ if (!_noDeletion) then {
             call FUNCMAIN(postmortem);
             if ((isPlayer _killer) and (side _killer == teamPlayer)) then {
                 if (!isMultiplayer) then {
-                    [0,20] remoteExec ["A3A_fnc_resourcesFIA",2];
+                    [0,20] remoteExec [QFUNCMAIN(resourcesFIA),2];
                     _killer addRating 1000;
                 };
             } else {
                 if (side _killer == Occupants) then {
-                    [0.25,0,getPos _victim] remoteExec ["A3A_fnc_citySupportChange",2];
-                    [Occupants, -1, 30] remoteExec ["A3A_fnc_addAggression",2];
+                    [0.25,0,getPos _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
+                    [Occupants, -1, 30] remoteExec [QFUNCMAIN(addAggression),2];
                 } else {
-                    if (side _killer == Invaders) then {[Invaders, -1, 30] remoteExec ["A3A_fnc_addAggression",2]};
+                    if (side _killer == Invaders) then {[Invaders, -1, 30] remoteExec [QFUNCMAIN(addAggression),2]};
                 };
             };
             _victim setVariable ["spawner",nil,true];
         }];
     } forEach (_unitsX select {alive _x});
     theBoss hcSetGroup [_groupX];
-    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_fail_zone_lost", groupId _groupX]] call A3A_fnc_customHint;
+    [localize "STR_A3A_garrison_header", format [localize "STR_A3A_garrison_fail_zone_lost", groupId _groupX]] call FUNCMAIN(customHint);
 };

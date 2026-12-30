@@ -19,7 +19,7 @@ for "_i" from (tierPreference + 1) to tierWar do
   {
     private _preference = garrison getVariable ["Airport_preference", []];
     //Update vehicle types
-    [_preference] call A3A_fnc_updateVehicles;
+    [_preference] call FUNCMAIN(updateVehicles);
 
     //Add new vehicles
     private _index = airportUpdateTiers findIf {_x == _i};
@@ -47,7 +47,7 @@ for "_i" from (tierPreference + 1) to tierWar do
   {
     private _preference = garrison getVariable ["MilitaryBase_preference", []];
     //Update vehicle types
-    [_preference] call A3A_fnc_updateVehicles;
+    [_preference] call FUNCMAIN(updateVehicles);
 
     //Add new vehicles
     private _index = milbaseUpdateTiers findIf {_x == _i};
@@ -75,7 +75,7 @@ for "_i" from (tierPreference + 1) to tierWar do
   {
     private _preference = garrison getVariable ["Outpost_preference", []];
     //Update vehicle types
-    [_preference] call A3A_fnc_updateVehicles;
+    [_preference] call FUNCMAIN(updateVehicles);
 
     //Add new vehicles
     private _index = outpostUpdateTiers findIf {_x == _i};
@@ -119,7 +119,7 @@ for "_i" from (tierPreference + 1) to tierWar do
     //Update preferences of other sites
     private _preference = garrison getVariable ["Other_preference", []];
     //Update vehicle types
-    [_preference] call A3A_fnc_updateVehicles;
+    [_preference] call FUNCMAIN(updateVehicles);
 
     _preference pushBack ["EMPTY", 0, "SQUAD"];
 

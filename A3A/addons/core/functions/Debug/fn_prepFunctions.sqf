@@ -15,7 +15,7 @@ Environment: Any
 Public: Yes
 Dependencies:
 
-Example: call A3A_fnc_prepFunctions;
+Example: call FUNCMAIN(prepFunctions);
 
 License: MIT License
 */

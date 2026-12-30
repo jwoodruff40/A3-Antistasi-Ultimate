@@ -16,7 +16,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [] call A3A_fnc_unitTraits;
+    [] call FUNCMAIN(unitTraits);
 */
 
 #include "..\..\script_component.hpp"
@@ -85,7 +85,7 @@ if (isDiscordRichPresenceActive) then {
 private _enableInitMessages = profileNamespace getVariable ["A3U_setting_enableInitMessages", true];
 if (_enableInitMessages && {_text isNotEqualTo ""}) then {
 	[{
-		[localize "STR_role_unit_traits", _this] call A3A_fnc_customHint;
+		[localize "STR_role_unit_traits", _this] call FUNCMAIN(customHint);
 	}, _text, 5] call CBA_fnc_waitAndExecute;
 };
 

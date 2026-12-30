@@ -13,7 +13,7 @@ if(isNil "_marker") exitWith {Error("No marker given!")};
 
 private ["_ratio", "_result"];
 
-_ratio = ["_marker"] call A3A_fnc_getGarrisonRatio;
+_ratio = ["_marker"] call FUNCMAIN(getGarrisonRatio);
 
 _result = "Decimated";
 if(_ratio > 0.9) then

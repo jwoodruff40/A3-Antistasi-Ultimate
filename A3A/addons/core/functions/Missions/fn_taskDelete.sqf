@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_taskDelete
     Worker function to remove A3A and BIS tasks after a random delay
@@ -15,6 +17,6 @@ params ["_taskID", "_taskType", "_delay", ["_isTwin", false]];
 
 if (_delay > 0) then {sleep ((_delay/2) + random _delay)};
 
-[_taskID, _taskType, "DELETED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskID, _taskType, "DELETED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 [_taskID] call BIS_fnc_deleteTask;
 if (_isTwin) then { [_taskID+"B"] call BIS_fnc_deleteTask };

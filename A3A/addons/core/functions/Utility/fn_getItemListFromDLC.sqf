@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Function:
     A3A_fnc_getItemListFromDLC
@@ -15,7 +17,7 @@ Returns:
     <Array<Array<String,<Array<Strings>>>> 
 
 Examples:
-    "GM" call A3A_fnc_getItemListFromDLC;
+    "GM" call FUNCMAIN(getItemListFromDLC);
 
 Author: martin
 */
@@ -28,12 +30,12 @@ private _items = [];
 	private _itemList = ( 
 			("true" configClasses ( configFile >>  _cfg )) select {
 				private _name = configName _x;
-				private _modOfItem = [configFile >> _cfg >> _name] call A3A_fnc_getModOfConfigClass;
+				private _modOfItem = [configFile >> _cfg >> _name] call FUNCMAIN(getModOfConfigClass);
 				_modOfItem == _mod
 			}
 		) apply { 
 			private _CfgName = configName _x;
-			[_CfgName, _CfgName call A3A_fnc_equipmentClassToCategories]
+			[_CfgName, _CfgName call FUNCMAIN(equipmentClassToCategories)]
 		}; 
 	_items append _itemList;
 } forEach ["CfgWeapons", "CfgGlasses", "CfgMagazines"];

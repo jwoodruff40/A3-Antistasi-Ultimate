@@ -18,11 +18,11 @@ Dependencies:
 
 Example:
 // From a button control:
-action = "if (player == theBoss) then {closeDialog 0; nul = [player,cursorObject] remoteExecCall [""A3A_fnc_moveOutCrew"",2]} else {["localize "STR_A3A_Base_moveOutCrew_header"", ""Only the Commander can move out vehicle crew.""] call A3A_fnc_customHint;};";
+action = "if (player == theBoss) then {closeDialog 0; nul = [player,cursorObject] remoteExecCall ["QFUNCMAIN(moveOutCrew)",2]} else {["localize "STR_A3A_Base_moveOutCrew_header"", ""Only the Commander can move out vehicle crew.""] call FUNCMAIN(customHint);};";
 
 // Testing spam:
 for "_i" from 1 to 1000 do {
-    [player,cursorObject] remoteExecCall ["A3A_fnc_moveOutCrew",2];
+    [player,cursorObject] remoteExecCall [QFUNCMAIN(moveOutCrew),2];
 };
 
 */
@@ -71,6 +71,6 @@ if (unitIsUAV _vehicle) then {
 } forEach _crewgroup;
 
 
-[localize "STR_A3A_Base_moveOutCrew_header", localize "STR_A3A_Base_moveOutCrew_success"] remoteExecCall ["A3A_fnc_customHint",_player];
+[localize "STR_A3A_Base_moveOutCrew_header", localize "STR_A3A_Base_moveOutCrew_success"] remoteExecCall [QFUNCMAIN(customHint),_player];
 
 nil;

@@ -7,7 +7,7 @@ if (!isServer and hasInterface) exitWith {};
 
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
 if !(_civNonHuman) exitWith {
-	["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+	["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
     Info("Current civ faction is not non-human. Rerolling");
 };
 
@@ -20,7 +20,7 @@ if (_sideX isNotEqualTo teamPlayer) exitWith {
 	private _citiesPlayer = citiesX select {sidesX getVariable [_x, sideUnknown] == teamPlayer};
 
 	if (_citiesPlayer isEqualTo []) then {
-		["AS"] remoteExec ["A3A_fnc_missionRequest",2];
+		["AS"] remoteExec [QFUNCMAIN(missionRequest),2];
 		Info("No suitable city was found. Rerolling");
 	} else {
 		_markerX = selectRandom _citiesPlayer;
@@ -36,8 +36,8 @@ private _limit = if (_difficultX) then {
 	60 call SCRT_fnc_misc_getTimeLimit
 }; _limit params ["_dateLimitNum", "_displayTime"];
 
-private _radiusX = [_markerX] call A3A_fnc_sizeMarker;
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _radiusX = [_markerX] call FUNCMAIN(sizeMarker);
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 
 private _posTask = _positionX getPos [random 100, random 360];
 private _taskId = "AS" + str A3A_taskCount;
@@ -56,7 +56,7 @@ private _taskId = "AS" + str A3A_taskCount;
 	"Kill",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 // Wait until players are close enough to the city to trigger mission
 waitUntil {
@@ -65,7 +65,7 @@ waitUntil {
 };
 
 if (dateToNumber date > _dateLimitNum) exitWith {
-	[_taskId, "AS", "FAILED", true] call A3A_fnc_taskSetState;
+	[_taskId, "AS", "FAILED", true] call FUNCMAIN(taskSetState);
 };
 
 private _groupZombies = createGroup Invaders;
@@ -79,37 +79,37 @@ waitUntil {
 };
 
 if (dateToNumber date > _dateLimitNum) then {
-	[_taskId, "AS", "FAILED", true] call A3A_fnc_taskSetState;
+	[_taskId, "AS", "FAILED", true] call FUNCMAIN(taskSetState);
 
     destroyedSites pushBackUnique _markerX;
     publicVariable "destroyedSites";
 
-    [_markerX] call A3A_fnc_destroyCity;
+    [_markerX] call FUNCMAIN(destroyCity);
     sidesX setVariable [_markerX, Invaders, true];
     garrison setVariable [_markerX, [], true];
-    [_markerX] call A3A_fnc_mrkUpdate;
+    [_markerX] call FUNCMAIN(mrkUpdate);
 } else {
-	[_taskId, "AS", "SUCCEEDED", true] call A3A_fnc_taskSetState;
+	[_taskId, "AS", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 
 	if (_difficultX) then {
-		[0, 2000] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0, 20, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0, 2000] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0, 20, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
 		{ 
-			[20, _x] call A3A_fnc_addScorePlayer;
-			[500, _x] call A3A_fnc_addMoneyPlayer;
+			[20, _x] call FUNCMAIN(addScorePlayer);
+			[500, _x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 	} else {
-		[0, 1000] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0, 10, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0, 1000] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0, 10, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
 		{ 
-			[10, _x] call A3A_fnc_addScorePlayer;
-			[250, _x] call A3A_fnc_addMoneyPlayer;
+			[10, _x] call FUNCMAIN(addScorePlayer);
+			[250, _x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 	};
 };
 
-[_taskId, "AS", 1200, true] spawn A3A_fnc_taskDelete;
+[_taskId, "AS", 1200, true] spawn FUNCMAIN(taskDelete);
 
-[_groupZombies] spawn A3A_fnc_groupDespawner;
+[_groupZombies] spawn FUNCMAIN(groupDespawner);

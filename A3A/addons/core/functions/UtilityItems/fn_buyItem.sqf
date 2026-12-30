@@ -11,7 +11,7 @@ Public: yes
 Dependencies:
 
 Example:
-    [player, _fuelDrum # 0] call A3A_fnc_buyItem
+    [player, _fuelDrum # 0] call FUNCMAIN(buyItem)
 */
 #include "..\..\script_component.hpp"
 
@@ -26,18 +26,18 @@ private _fnc_placed = {
     if (isNull _item) exitWith {};          // placement cancelled
 
     if ((_unit == theBoss && server getVariable ["resourcesFIA", 0] < _price) || (_unit != theBoss && _unit getVariable ["moneyX", 0] < _price)) exitWith {
-        [localize "STR_A3A_Utility_Items_Purchase_Title", localize "STR_A3A_Utility_Items_Insufficient_Funds"] call A3A_fnc_customHint;
+        [localize "STR_A3A_Utility_Items_Purchase_Title", localize "STR_A3A_Utility_Items_Insufficient_Funds"] call FUNCMAIN(customHint);
         deleteVehicle _item;
     };
 
     if (_price > 0) then {
-        if (_unit == theBoss) exitWith { [0, -_price] remoteExec ["A3A_fnc_resourcesFIA", 2] };
-        [-_price] call A3A_fnc_resourcesPlayer;     // uh, we're just assuming _unit == player here
+        if (_unit == theBoss) exitWith { [0, -_price] remoteExec [QFUNCMAIN(resourcesFIA), 2] };
+        [-_price] call FUNCMAIN(resourcesPlayer);     // uh, we're just assuming _unit == player here
     };
 
     _unit setVariable ["A3A_spawnItem_cooldown", time + 15];
 
-    _item call A3A_fnc_initObject;
+    _item call FUNCMAIN(initObject);
 };
 
 
@@ -45,15 +45,15 @@ private _fnc_placed = {
 
 private _lastItemPurchase = _unit getVariable ["A3A_spawnItem_cooldown", 0];
 if (_lastItemPurchase > time) exitWith {
-    [localize "STR_A3A_Utility_Items_Purchase_Title", format [localize "STR_A3A_Utility_Items_Last_Time_Purchase", ceil (_lastItemPurchase - time)]] call A3A_fnc_customHint;
+    [localize "STR_A3A_Utility_Items_Purchase_Title", format [localize "STR_A3A_Utility_Items_Last_Time_Purchase", ceil (_lastItemPurchase - time)]] call FUNCMAIN(customHint);
 };
 
 if (("cmmdr" in _flags) && player isNotEqualTo theBoss) exitWith {
-    [localize "STR_antistasi_dialogs_buy_item_custom_hint_header", localize "STR_antistasi_dialogs_buy_item_custom_hint_commander_only"] call A3A_fnc_customHint;
+    [localize "STR_antistasi_dialogs_buy_item_custom_hint_header", localize "STR_antistasi_dialogs_buy_item_custom_hint_commander_only"] call FUNCMAIN(customHint);
 };
 
 if ((_unit == theBoss && server getVariable ["resourcesFIA", 0] < _price) || (_unit != theBoss && _unit getVariable ["moneyX", 0] < _price)) exitWith {
-    [localize "STR_A3A_Utility_Items_Purchase_Title", localize "STR_A3A_Utility_Items_Insufficient_Funds"] call A3A_fnc_customHint;
+    [localize "STR_A3A_Utility_Items_Purchase_Title", localize "STR_A3A_Utility_Items_Insufficient_Funds"] call FUNCMAIN(customHint);
 };
 
 // Simple random placement

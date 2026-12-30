@@ -21,7 +21,7 @@
     Public: No
 
     Example: 
-        [_groupX, "Patrol_Area", 25, 150, 150, false, _positionX, true] call A3A_fnc_patrolLoop;
+        [_groupX, "Patrol_Area", 25, 150, 150, false, _positionX, true] call FUNCMAIN(patrolLoop);
 
     License: MIT License
 
@@ -58,15 +58,15 @@ params [
     };
 
     // Will not run unless PATCOM_Controlled is set to false.
-    [_group] call A3A_fnc_patrolGroupVariables;
+    [_group] call FUNCMAIN(patrolGroupVariables);
 
     while {true} do {
         if ((isNull _group) || (({alive _x} count units _group) < 1)) exitWith {};
 
         if ((side leader _group) == civilian) then {
-            [_group] call A3A_fnc_patrolCivilianCommander;
+            [_group] call FUNCMAIN(patrolCivilianCommander);
         } else {
-            [_group] call A3A_fnc_patrolCommander;
+            [_group] call FUNCMAIN(patrolCommander);
         };
 
         sleep (round (((count allUnits) / 2) * 1.2));

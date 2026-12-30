@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Maintainer: Caleb Serafin
     Prints the given timeSpan as human readable text (Requires UTF-8 compliance).
@@ -26,46 +28,46 @@ Public: Yes
 Example:
     // Negatives.
     DEV_timeSpan = [true,0,0,21,0,0,69,420];
-    [DEV_timeSpan]                      call A3A_fnc_timeSpan_format;  // "(-) 21 Minutes 69 Microseconds 420 Nanoseconds"
-    [DEV_timeSpan,1]                    call A3A_fnc_timeSpan_format;  // "(-) 21m 69µs 420ns"
-    [DEV_timeSpan,2,2]                  call A3A_fnc_timeSpan_format;  // "-0:0:21:0–0:69:420"
+    [DEV_timeSpan]                      call FUNCMAIN(timeSpan_format);  // "(-) 21 Minutes 69 Microseconds 420 Nanoseconds"
+    [DEV_timeSpan,1]                    call FUNCMAIN(timeSpan_format);  // "(-) 21m 69µs 420ns"
+    [DEV_timeSpan,2,2]                  call FUNCMAIN(timeSpan_format);  // "-0:0:21:0–0:69:420"
 
     // Zeros. Note the negative marker in DEV_timeSpan.
     DEV_timeSpan = [true];
-    [DEV_timeSpan]                      call A3A_fnc_timeSpan_format;  // "(Now)"
-    [DEV_timeSpan,0,0,true]             call A3A_fnc_timeSpan_format;  // "(+) (Now)"
-    [DEV_timeSpan,1]                    call A3A_fnc_timeSpan_format;  // "0"
-    [DEV_timeSpan,1,0,true]             call A3A_fnc_timeSpan_format;  // "(+) 0"
-    [DEV_timeSpan,0,2,false]            call A3A_fnc_timeSpan_format;  // "0 Days 0 Hours 0 Minutes 0 Seconds 0 Milliseconds 0 Microseconds 0 Nanoseconds"
-    [DEV_timeSpan,0,2,false,nil,true]   call A3A_fnc_timeSpan_format;  // "00 Days 00 Hours 00 Minutes 00 Seconds 000 Milliseconds 000 Microseconds 000 Nanoseconds"
-    [DEV_timeSpan,1,2,false]            call A3A_fnc_timeSpan_format;  // "0d 0h 0m 0s 0ms 0µs 0ns"
-    [DEV_timeSpan,2,2,false]            call A3A_fnc_timeSpan_format;  // "0:0:0:0–0:0:0"
-    [DEV_timeSpan,2,2,true,nil,true]    call A3A_fnc_timeSpan_format;  // "+00:00:00:00–000:000:000"
+    [DEV_timeSpan]                      call FUNCMAIN(timeSpan_format);  // "(Now)"
+    [DEV_timeSpan,0,0,true]             call FUNCMAIN(timeSpan_format);  // "(+) (Now)"
+    [DEV_timeSpan,1]                    call FUNCMAIN(timeSpan_format);  // "0"
+    [DEV_timeSpan,1,0,true]             call FUNCMAIN(timeSpan_format);  // "(+) 0"
+    [DEV_timeSpan,0,2,false]            call FUNCMAIN(timeSpan_format);  // "0 Days 0 Hours 0 Minutes 0 Seconds 0 Milliseconds 0 Microseconds 0 Nanoseconds"
+    [DEV_timeSpan,0,2,false,nil,true]   call FUNCMAIN(timeSpan_format);  // "00 Days 00 Hours 00 Minutes 00 Seconds 000 Milliseconds 000 Microseconds 000 Nanoseconds"
+    [DEV_timeSpan,1,2,false]            call FUNCMAIN(timeSpan_format);  // "0d 0h 0m 0s 0ms 0µs 0ns"
+    [DEV_timeSpan,2,2,false]            call FUNCMAIN(timeSpan_format);  // "0:0:0:0–0:0:0"
+    [DEV_timeSpan,2,2,true,nil,true]    call FUNCMAIN(timeSpan_format);  // "+00:00:00:00–000:000:000"
 
     // Field visibility.
     DEV_timeSpan = [false,0,3,54,0,152,0];
-    [DEV_timeSpan,0]                    call A3A_fnc_timeSpan_format;  // "3 Hours 54 Minutes 152 Milliseconds"
-    [DEV_timeSpan,0,1]                  call A3A_fnc_timeSpan_format;  // "3 Hours 54 Minutes 0 Seconds 152 Milliseconds"
-    [DEV_timeSpan,0,2]                  call A3A_fnc_timeSpan_format;  // "0 Days 3 Hours 54 Minutes 0 Seconds 152 Milliseconds 0 Microseconds 0 Nanoseconds"
-    [DEV_timeSpan,0,2,true]             call A3A_fnc_timeSpan_format;  // "(+) 0 Days 3 Hours 54 Minutes 0 Seconds 152 Milliseconds 0 Microseconds 0 Nanoseconds"
+    [DEV_timeSpan,0]                    call FUNCMAIN(timeSpan_format);  // "3 Hours 54 Minutes 152 Milliseconds"
+    [DEV_timeSpan,0,1]                  call FUNCMAIN(timeSpan_format);  // "3 Hours 54 Minutes 0 Seconds 152 Milliseconds"
+    [DEV_timeSpan,0,2]                  call FUNCMAIN(timeSpan_format);  // "0 Days 3 Hours 54 Minutes 0 Seconds 152 Milliseconds 0 Microseconds 0 Nanoseconds"
+    [DEV_timeSpan,0,2,true]             call FUNCMAIN(timeSpan_format);  // "(+) 0 Days 3 Hours 54 Minutes 0 Seconds 152 Milliseconds 0 Microseconds 0 Nanoseconds"
 
     // Slicing.
     DEV_timeSpan = [false,0,3,54,0,152,0];
-    [DEV_timeSpan,0,1,false,2]          call A3A_fnc_timeSpan_format;  // "3 Hours 54 Minutes"
-    [DEV_timeSpan,0,2,false,[1,1e7]]    call A3A_fnc_timeSpan_format;  // "3 Hours 54 Minutes 0 Seconds 152 Milliseconds 0 Microseconds 0 Nanoseconds"
-    [DEV_timeSpan,0,2,false,[0,4]]      call A3A_fnc_timeSpan_format;  // "0 Days 3 Hours 54 Minutes 0 Seconds"
-    [DEV_timeSpan,0,2,false,[1,4]]      call A3A_fnc_timeSpan_format;  // "3 Hours 54 Minutes 0 Seconds"
+    [DEV_timeSpan,0,1,false,2]          call FUNCMAIN(timeSpan_format);  // "3 Hours 54 Minutes"
+    [DEV_timeSpan,0,2,false,[1,1e7]]    call FUNCMAIN(timeSpan_format);  // "3 Hours 54 Minutes 0 Seconds 152 Milliseconds 0 Microseconds 0 Nanoseconds"
+    [DEV_timeSpan,0,2,false,[0,4]]      call FUNCMAIN(timeSpan_format);  // "0 Days 3 Hours 54 Minutes 0 Seconds"
+    [DEV_timeSpan,0,2,false,[1,4]]      call FUNCMAIN(timeSpan_format);  // "3 Hours 54 Minutes 0 Seconds"
 
     // Slicing to get digital time.
     DEV_timeSpan = [false,0,3,54,0,152,0];
-    [DEV_timeSpan,2,2,false,[1,4]]      call A3A_fnc_timeSpan_format;  // "3:54:0"
-    [DEV_timeSpan,2,2,false,[1,4],true] call A3A_fnc_timeSpan_format;  // "03:54:00"
+    [DEV_timeSpan,2,2,false,[1,4]]      call FUNCMAIN(timeSpan_format);  // "3:54:0"
+    [DEV_timeSpan,2,2,false,[1,4],true] call FUNCMAIN(timeSpan_format);  // "03:54:00"
 
     // Localised all places on machine
     DEV_timeSpan = [false,1,2,3,4,5,6,7];
-    [nil,0,0,false,nil,false,true]          call A3A_fnc_timeSpan_format;  // "(Now)"
-    [DEV_timeSpan,0,2,false,nil,false,true] call A3A_fnc_timeSpan_format;  // "1 Days 2 Hours 3 Minutes 4 Seconds 5 Milliseconds 6 Microseconds 7 Nanoseconds"
-    [DEV_timeSpan,1,2,false,nil,false,true] call A3A_fnc_timeSpan_format;  // "1d 2h 3m 4s 5ms 6µs 7ns"
+    [nil,0,0,false,nil,false,true]          call FUNCMAIN(timeSpan_format);  // "(Now)"
+    [DEV_timeSpan,0,2,false,nil,false,true] call FUNCMAIN(timeSpan_format);  // "1 Days 2 Hours 3 Minutes 4 Seconds 5 Milliseconds 6 Microseconds 7 Nanoseconds"
+    [DEV_timeSpan,1,2,false,nil,false,true] call FUNCMAIN(timeSpan_format);  // "1d 2h 3m 4s 5ms 6µs 7ns"
 */
 
 // A3A_fnc_timeSpan_format = {
@@ -135,9 +137,9 @@ private _foundNonZero = false;
         private _amount = _x toFixed 0;
         if (_pad) then {
             if (_forEachIndex < 4) then {
-                _amount = _amount call A3A_fnc_pad_2Digits;
+                _amount = _amount call FUNCMAIN(pad_2Digits);
             } else {
-                _amount = _amount call A3A_fnc_pad_3Digits;
+                _amount = _amount call FUNCMAIN(pad_3Digits);
             };
         };
         _formattedText = _formattedText + (_amount + (_sizeFieldList #_forEachIndex));

@@ -15,7 +15,7 @@ Public: Yes
 Dependencies:
 Performance: 0.0109 - 0.0203ms
 
-Example: [_unit] call A3A_fnc_getRadio
+Example: [_unit] call FUNCMAIN(getRadio)
 
 License: MIT License
 */

@@ -1,6 +1,8 @@
+#include "..\..\script_component.hpp"
+
 if (!isServer) exitWith {};
 if (count hcArray == 0) exitWith {
-	[petros,"hint",localize "STR_A3A_Base_AI_Load_Information_no_hc",localize "STR_A3A_Base_AI_Load_Information"] remoteExec ["A3A_fnc_commsMP",remoteExecutedOwner]
+	[petros,"hint",localize "STR_A3A_Base_AI_Load_Information_no_hc",localize "STR_A3A_Base_AI_Load_Information"] remoteExec [QFUNCMAIN(commsMP),remoteExecutedOwner]
 };
 
 private _textX = "";
@@ -29,4 +31,4 @@ for "_i" from 0 to (count hcArray) - 1 do {
 	_textX = format [localize "STR_A3A_Base_AI_Info_String",_textX,_indep,_west,_east,_civ,_total];
 };
 
-[petros, "hint", _textX, localize "STR_A3A_Base_AI_Load_Information"] remoteExec ["A3A_fnc_commsMP",remoteExecutedOwner];
+[petros, "hint", _textX, localize "STR_A3A_Base_AI_Load_Information"] remoteExec [QFUNCMAIN(commsMP),remoteExecutedOwner];

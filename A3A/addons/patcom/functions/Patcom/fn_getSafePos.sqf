@@ -30,7 +30,7 @@
     Public: No
 
     Example: 
-        [_markPos, 0, 20, 20, 2, 0, 0] call A3A_fnc_getSafePos;
+        [_markPos, 0, 20, 20, 2, 0, 0] call FUNCMAIN(getSafePos);
 
     License: MIT License
 */

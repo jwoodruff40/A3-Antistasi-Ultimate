@@ -111,10 +111,10 @@ _loadoutData set ["glasses", ["G_LIB_Dienst_Brille", "G_LIB_Dienst_Brille2"]];
 _loadoutData set ["goggles", ["G_LIB_Dust_Goggles"]];
 _loadoutData set ["facemask", ["G_LIB_Headwrap", "G_LIB_Scarf2_B", "G_LIB_Scarf2_G", "G_LIB_Scarf_B", "G_LIB_Scarf_G"]];
 
-_loadoutData set ["items_medical_basic", ["BASIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_standard", ["STANDARD"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_medic", ["MEDIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_miscEssentials", [] call A3A_fnc_itemset_miscEssentials];
+_loadoutData set ["items_medical_basic", ["BASIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_standard", ["STANDARD"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_medic", ["MEDIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_miscEssentials", [] call FUNCMAIN(itemset_miscEssentials)];
 
 ////////////////////////
 //  Rebel Unit Types  //

@@ -18,7 +18,7 @@ Dependencies:
     <SIDE> Occupants
 
 Example:
-    [Occupants, _myTargetMarker] call A3A_fnc_clearTargetArea
+    [Occupants, _myTargetMarker] call FUNCMAIN(clearTargetArea)
 */
 
 params

@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [{ hint "Server init done." }] call A3A_fnc_onServerInitDone;
+    [{ hint "Server init done." }] call FUNCMAIN(onServerInitDone);
     (end example)
 
 Returns:

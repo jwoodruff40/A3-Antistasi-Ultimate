@@ -15,7 +15,7 @@
     Environment: Any
     Public: Yes
 
-    Example: [typeOf _vehicle] call A3A_fnc_classNameToModel
+    Example: [typeOf _vehicle] call FUNCMAIN(classNameToModel)
 
     License: MIT License
 */

@@ -48,7 +48,7 @@ if (_vehicle isKindOf "Air" || _vehType in FactionGet(all,"vehiclesDropPod")) th
             } forEach _landPosBlacklist;
 
             if (_vehType in FactionGet(all,"vehiclesDropPod")) exitWith {
-                [_vehicle, _cargoGroup, _posDestination, _posOrigin] spawn A3A_fnc_OrbitalLanding;
+                [_vehicle, _cargoGroup, _posDestination, _posOrigin] spawn FUNCMAIN(OrbitalLanding);
             };
 
             if (_landPos isNotEqualTo [0,0,0]) then {
@@ -57,26 +57,26 @@ if (_vehicle isKindOf "Air" || _vehType in FactionGet(all,"vehiclesDropPod")) th
 
                 if (_vtol) then {
                     call selectRandomWeighted [
-                        {[_vehicle, _crewGroup, _cargoGroup, _posDestination, _posOrigin, _landPos] spawn A3A_fnc_combatLanding}, 60,
-                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn A3A_fnc_fastropeVTOL}, 25,
-                        {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn A3A_fnc_paradrop}, 15
+                        {[_vehicle, _crewGroup, _cargoGroup, _posDestination, _posOrigin, _landPos] spawn FUNCMAIN(combatLanding)}, 60,
+                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn FUNCMAIN(fastropeVTOL)}, 25,
+                        {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn FUNCMAIN(paradrop)}, 15
                     ];
                 } else {
                     call selectRandomWeighted [
-                        {[_vehicle, _crewGroup, _cargoGroup, _posDestination, _posOrigin, _landPos] spawn A3A_fnc_combatLanding}, 90,
-                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn A3A_fnc_fastrope}, 10
+                        {[_vehicle, _crewGroup, _cargoGroup, _posDestination, _posOrigin, _landPos] spawn FUNCMAIN(combatLanding)}, 90,
+                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn FUNCMAIN(fastrope)}, 10
                     ];
                 };
             } else {
                 if (_vtol) then {
                     call selectRandomWeighted [
-                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn A3A_fnc_fastropeVTOL}, 75,
-                        {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn A3A_fnc_paradrop}, 25
+                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn FUNCMAIN(fastropeVTOL)}, 75,
+                        {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn FUNCMAIN(paradrop)}, 25
                     ];
                 } else {
                     call selectRandomWeighted [
-                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn A3A_fnc_fastrope}, 75,
-                        {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn A3A_fnc_paradrop}, 25
+                        {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn FUNCMAIN(fastrope)}, 75,
+                        {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn FUNCMAIN(paradrop)}, 25
                     ];
                 };
             };
@@ -97,15 +97,15 @@ if (_vehicle isKindOf "Air" || _vehType in FactionGet(all,"vehiclesDropPod")) th
             {
                 _landPosAttackheli set [2, 0];
                 _landPosBlacklist pushBack _landPosAttackheli;
-                [_vehicle, _crewGroup, _cargoGroup, _posDestination, _posOrigin, _landPosAttackheli] spawn A3A_fnc_combatLanding;
+                [_vehicle, _crewGroup, _cargoGroup, _posDestination, _posOrigin, _landPosAttackheli] spawn FUNCMAIN(combatLanding);
             } else {
                 call selectRandomWeighted [
-                    {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn A3A_fnc_fastrope}, 80,
-                    {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn A3A_fnc_paradrop}, 20
+                    {[_vehicle, _cargoGroup, _posDestination, _posOrigin, _crewGroup] spawn FUNCMAIN(fastrope)}, 80,
+                    {[_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn FUNCMAIN(paradrop)}, 20
                 ];
             };
         } else {
-            [_vehicle, _crewGroup, _posDestination] spawn A3A_fnc_attackHeli;
+            [_vehicle, _crewGroup, _posDestination] spawn FUNCMAIN(attackHeli);
         };
     };
     if (_vehType in FactionGet(all,"vehiclesTransportAir") && {!(_vehicle isKindOf "Helicopter") && {_isAirdrop}}) exitWith 
@@ -116,7 +116,7 @@ if (_vehicle isKindOf "Air" || _vehType in FactionGet(all,"vehiclesDropPod")) th
     if (_vehType in FactionGet(all,"vehiclesTransportAir")) exitWith
     {
         //Dropship with para units
-        [_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn A3A_fnc_paradrop;
+        [_vehicle, _cargoGroup, _posDestination, _markerOrigin, false] spawn FUNCMAIN(paradrop);
     };
 
     Error_1("Obsolete/unidentified vehicle type %1",_vehType);
@@ -150,14 +150,14 @@ else            // ground vehicle
         _vehicle allowCrewInImmobile true;
 
         //Adding the waypoints
-        [getPosATL _vehicle, _posDestination, _crewGroup] call A3A_fnc_WPCreate;
+        [getPosATL _vehicle, _posDestination, _crewGroup] call FUNCMAIN(WPCreate);
 
         // Turn final waypoint into SAD
         private _attackWP = [_crewGroup, count waypoints _crewGroup - 1];
         _attackWP setWaypointType "SAD";
         _attackWP setWaypointBehaviour "COMBAT";
 
-        [_vehicle, _typeName] spawn A3A_fnc_inmuneConvoy;
+        [_vehicle, _typeName] spawn FUNCMAIN(inmuneConvoy);
     };
 
     if (isNull gunner _vehicle and count units _cargoGroup < 4) exitWith
@@ -168,19 +168,19 @@ else            // ground vehicle
         _cargoGroup selectLeader driver _vehicle;
 
         //Create the path waypoints
-        private _landPos = [_posDestination, getPosATL _vehicle, false, _landPosBlacklist] call A3A_fnc_findSafeRoadToUnload;
+        private _landPos = [_posDestination, getPosATL _vehicle, false, _landPosBlacklist] call FUNCMAIN(findSafeRoadToUnload);
         _landPosBlacklist pushBack _landPos;
-        [getPosATL _vehicle, _landPos, _cargoGroup] call A3A_fnc_WPCreate;
+        [getPosATL _vehicle, _landPos, _cargoGroup] call FUNCMAIN(WPCreate);
 
         //Turn final waypoint into disembark. Should still be behaviour SAFE...
         private _dismountWP = [_cargoGroup, count waypoints _cargoGroup - 1];
         //_dismountWP setWaypointType "GETOUT";         // better to leave it as move? GETOUT is pretty busted
-        _dismountWP setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn A3A_fnc_attackDrillAI"];
+        _dismountWP setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI))];
 
         private _attackWP = _cargoGroup addWaypoint [_posDestination, 0];
         _attackWP setWaypointBehaviour "AWARE";
 
-        [_vehicle, _typeName] spawn A3A_fnc_inmuneConvoy;
+        [_vehicle, _typeName] spawn FUNCMAIN(inmuneConvoy);
     };
 
     if (count units _crewGroup == 1) exitWith
@@ -188,26 +188,26 @@ else            // ground vehicle
         // driver + large cargo. Unload and RTB
 
         //Set up vehicle waypoints
-        private _landPos = [_posDestination, getPosATL _vehicle, false, _landPosBlacklist] call A3A_fnc_findSafeRoadToUnload;
+        private _landPos = [_posDestination, getPosATL _vehicle, false, _landPosBlacklist] call FUNCMAIN(findSafeRoadToUnload);
         _landPosBlacklist pushBack _landPos;
-        [getPosATL _vehicle, _landPos, _crewGroup] call A3A_fnc_WPCreate;
+        [getPosATL _vehicle, _landPos, _crewGroup] call FUNCMAIN(WPCreate);
 
         //Turn final waypoint into disembark. Should still be behaviour SAFE...
         private _vehWP0 = [_crewGroup, count waypoints _crewGroup - 1];
         _vehWP0 setWaypointType "TR UNLOAD";
         _vehWP0 setWaypointBehaviour "AWARE";
-        _vehWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; [group this] spawn A3A_fnc_enemyReturnToBase"];
+        _vehWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; [group this] spawn FUNCMAIN(enemyReturnToBase))];
 
         //Set the waypoints for cargoGroup
         private _cargoWP0 = _cargoGroup addWaypoint [_landpos, 0];
         //_cargoWP0 setWaypointType "GETOUT";
-        _cargoWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn A3A_fnc_attackDrillAI"];
+        _cargoWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI))];
         private _cargoWP1 = _cargoGroup addWaypoint [_posDestination, 0];
         _cargoWP1 setWaypointBehaviour "AWARE";
         //Link the dismount waypoints
         _vehWP0 synchronizeWaypoint [_cargoWP0];
 
-        [_vehicle, _typeName] spawn A3A_fnc_inmuneConvoy;
+        [_vehicle, _typeName] spawn FUNCMAIN(inmuneConvoy);
     };
 
     if (true) exitWith
@@ -217,15 +217,15 @@ else            // ground vehicle
         if (_vehType in FactionGet(all,"vehiclesArmor")) then { _vehicle allowCrewInImmobile true };
 
         //Set up vehicle waypoints
-        private _landPos = [_posDestination, getPosATL _vehicle, false, _landPosBlacklist] call A3A_fnc_findSafeRoadToUnload;
+        private _landPos = [_posDestination, getPosATL _vehicle, false, _landPosBlacklist] call FUNCMAIN(findSafeRoadToUnload);
         _landPosBlacklist pushBack _landPos;
-        [getPosATL _vehicle, _landPos, _crewGroup] call A3A_fnc_WPCreate;
+        [getPosATL _vehicle, _landPos, _crewGroup] call FUNCMAIN(WPCreate);
 
         //Turn final waypoint into disembark. Should still be behaviour SAFE...
         private _vehWP0 = [_crewGroup, count waypoints _crewGroup - 1];
         _vehWP0 setWaypointType "TR UNLOAD";
         _vehWP0 setWaypointBehaviour "AWARE";
-        // _vehWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; [vehicle this] call A3A_fnc_smokeCoverAuto"];
+        // _vehWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; [vehicle this] call FUNCMAIN(smokeCoverAuto))"];
         private _vehWP1 = _crewGroup addWaypoint [_posDestination, 0];
         _vehWP1 setWaypointType "SAD";
         _vehWP1 setWaypointBehaviour "COMBAT";
@@ -233,13 +233,13 @@ else            // ground vehicle
         //Set the waypoints for cargoGroup
         private _cargoWP0 = _cargoGroup addWaypoint [_landpos, 0];
         //_cargoWP0 setWaypointType "GETOUT";
-        _cargoWP0 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn A3A_fnc_attackDrillAI"];
+        _cargoWP0 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this); (group this) spawn FUNCMAIN(attackDrillAI))];
         private _cargoWP1 = _cargoGroup addWaypoint [_posDestination, 0];
         _cargoWP1 setWaypointBehaviour "AWARE";
         //Link the dismount waypoints
         _vehWP0 synchronizeWaypoint [_cargoWP0];
 
-        [_vehicle, _typeName] spawn A3A_fnc_inmuneConvoy;
+        [_vehicle, _typeName] spawn FUNCMAIN(inmuneConvoy);
     };
 };
 

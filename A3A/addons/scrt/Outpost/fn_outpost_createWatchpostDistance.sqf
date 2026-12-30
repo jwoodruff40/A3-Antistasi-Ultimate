@@ -9,11 +9,11 @@ private _typeGroup = A3A_faction_reb get "groupSniper";
 
 private _props = [];
 
-private _groupX = [_positionX, teamPlayer, _typeGroup] call A3A_fnc_spawnGroup;
+private _groupX = [_positionX, teamPlayer, _typeGroup] call FUNCMAIN(spawnGroup);
 _groupX setBehaviour "STEALTH";
 _groupX setCombatMode "GREEN";
 {
-	[_x,_markerX] spawn A3A_fnc_FIAinitBases;
+	[_x,_markerX] spawn FUNCMAIN(FIAinitBases);
 } forEach units _groupX;
 
 private _campfire = createVehicle ["Land_Campfire_F", _positionX];
@@ -40,7 +40,7 @@ if (units _groupX findIf {alive _x} == -1) then {
 	watchpostsFIA = watchpostsFIA - [_markerX]; publicVariable "watchpostsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_watchpost_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };

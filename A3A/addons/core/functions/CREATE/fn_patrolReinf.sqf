@@ -12,8 +12,8 @@ private _groupType = if (_numTroops == 4) then {
 };
 
 private _isLand = if (_lowAir) then { true } else {						// land markers guaranteed by reinforcementsAI for low air
-	private _targNavIndex = _mrkDest call A3A_fnc_getMarkerNavPoint;
-	private _suppMarkers = [_targNavIndex, _lowAir] call A3A_fnc_findLandSupportMarkers apply { _x#0 };
+	private _targNavIndex = _mrkDest call FUNCMAIN(getMarkerNavPoint);
+	private _suppMarkers = [_targNavIndex, _lowAir] call FUNCMAIN(findLandSupportMarkers) apply { _x#0 };
 	_mrkOrigin in _suppMarkers;
 };
 
@@ -32,31 +32,31 @@ private _vehicleType = if (_isLand) then {
 	selectRandomWeighted _transportsWeighted;
 };
 
-private _vehicle = [_mrkOrigin, _vehicleType] call A3A_fnc_spawnVehicleAtMarker;
+private _vehicle = [_mrkOrigin, _vehicleType] call FUNCMAIN(spawnVehicleAtMarker);
 if (isNull _vehicle) exitWith {
 	Error_2("Failed to spawn vehicle type %1 at %2",_vehicleType,_mrkOrigin);
 };
-private _crewGroup = [_side, _vehicle] call A3A_fnc_createVehicleCrew;
-{ [_x, nil, false, "legacy"] call A3A_fnc_NATOinit } forEach (units _crewGroup);
-[_vehicle, _side, "legacy"] call A3A_fnc_AIVEHinit;				// don't pay up-front for reinf vehicles/crew, assumed to return
+private _crewGroup = [_side, _vehicle] call FUNCMAIN(createVehicleCrew);
+{ [_x, nil, false, "legacy"] call FUNCMAIN(NATOinit) } forEach (units _crewGroup);
+[_vehicle, _side, "legacy"] call FUNCMAIN(AIVEHinit);				// don't pay up-front for reinf vehicles/crew, assumed to return
 
 
 private _expectedCargo = ([_vehicleType, true] call BIS_fnc_crewCount) - ([_vehicleType, false] call BIS_fnc_crewCount);
 if (_expectedCargo < count _groupType) then { _groupType resize _expectedCargo };           // trim to cargo seat count
-private _cargoGroup = [_posOrigin, _side, _groupType, true, false] call A3A_fnc_spawnGroup;         // force spawn, should be pre-checked
+private _cargoGroup = [_posOrigin, _side, _groupType, true, false] call FUNCMAIN(spawnGroup);         // force spawn, should be pre-checked
 {
     _x assignAsCargo _vehicle;			// unnecessary, done by moveInXXX anyway?
 	if (_vehicleType == "uns_an2_transport") then { _x moveInAny _vehicle} else { _x moveInCargo _vehicle };				// moveInCargo busted for unsung an2?
-	[_x, nil, false, "defence"] call A3A_fnc_NATOinit;
+	[_x, nil, false, "defence"] call FUNCMAIN(NATOinit);
 } forEach units _cargoGroup;
 
-[-10*count units _cargoGroup, _side, "defence"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+[-10*count units _cargoGroup, _side, "defence"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
 private _landPad = objNull;
 if (_isLand) then {
-	private _landPos = [_posDest, getPosATL _vehicle, true, []] call A3A_fnc_findSafeRoadToUnload;		// should actually be safe...
+	private _landPos = [_posDest, getPosATL _vehicle, true, []] call FUNCMAIN(findSafeRoadToUnload);		// should actually be safe...
 	Debug_1("Landpos veh = %1",_landPos);
-	[getPosATL _vehicle, _landPos, _crewGroup] call A3A_fnc_WPCreate;
+	[getPosATL _vehicle, _landPos, _crewGroup] call FUNCMAIN(WPCreate);
 
 	//Turn final waypoint into disembark. Should still be behaviour SAFE...
 	private _dismountWP = [_crewGroup, count waypoints _crewGroup - 1];
@@ -71,7 +71,7 @@ if (_isLand) then {
 	_vehicle spawn {
 		sleep 60;
 		if (isNull _this) exitWith {};
-		[_this getVariable "spawnPlace"] call A3A_fnc_freeSpawnPositions;
+		[_this getVariable "spawnPlace"] call FUNCMAIN(freeSpawnPositions);
 		_this setVariable ["spawnPlace", nil];
 	};
 }
@@ -100,11 +100,11 @@ else
 	{
 		if (_vehicleType in vehFastRope) then
 		{
-			[_vehicle, _cargoGroup, _posDest, _posOrigin, _crewGroup, [], true] spawn A3A_fnc_fastrope;
+			[_vehicle, _cargoGroup, _posDest, _posOrigin, _crewGroup, [], true] spawn FUNCMAIN(fastrope);
 		}
 		else
 		{
-			[_vehicle, _cargoGroup, _posDest, _mrkOrigin, true] spawn A3A_fnc_paradrop;
+			[_vehicle, _cargoGroup, _posDest, _mrkOrigin, true] spawn FUNCMAIN(paradrop);
 		};
 	};
 };
@@ -114,7 +114,7 @@ ServerInfo_2("Spawn performed: Vehicle type %1 with %2 troops",_vehicleType,coun
 
 // Allow the convoy a generous time to arrive
 private _timeout = if (_isLand) then {
-	time + ([_mrkDest, _mrkOrigin] call A3A_fnc_findNavDistance) / 6 + 300;
+	time + ([_mrkDest, _mrkOrigin] call FUNCMAIN(findNavDistance)) / 6 + 300;
 } else {
 	time + (_posOrigin distance2D _posDest) / 30 + 600;
 };
@@ -132,8 +132,8 @@ waitUntil {
 
 // Clean up this stuff regardless of success
 if !(isNull _landpad) then { deleteVehicle _landpad };
-[_vehicle] spawn A3A_fnc_VEHdespawner;
-[_crewGroup] spawn A3A_fnc_enemyReturnToBase;
+[_vehicle] spawn FUNCMAIN(VEHdespawner);
+[_crewGroup] spawn FUNCMAIN(enemyReturnToBase);
 
 
 private _units = (units _cargoGroup) select { alive _x };
@@ -142,7 +142,7 @@ if (_units isEqualTo [] || time > _timeout || _side != (sidesX getVariable _mrkD
 	Debug_2("patrolReinf failure: time %1, units %2",_timeout - time,count _units);
 
 	// Failure case, RTB and add to killzones
-	[_cargoGroup] spawn A3A_fnc_enemyReturnToBase;
+	[_cargoGroup] spawn FUNCMAIN(enemyReturnToBase);
 
 	// TODO: Only care about actual pathfinding (timeout) for killzones maybe?
 	if (_isLand and {_side == (sidesX getVariable _mrkOrigin)}) then {
@@ -156,4 +156,4 @@ if (_units isEqualTo [] || time > _timeout || _side != (sidesX getVariable _mrkD
 
 ServerInfo_2("Reinf on %1 successful, adding %2 units",_mrkDest,count units _cargoGroup);
 
-[_cargoGroup, _mrkDest] call A3A_fnc_enemyGarrison;
+[_cargoGroup, _mrkDest] call FUNCMAIN(enemyGarrison);

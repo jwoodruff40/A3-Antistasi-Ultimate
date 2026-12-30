@@ -96,7 +96,7 @@ private _straddlePoints = [];
     _newNode#3 pushBack [_nearData#1, _roadType, _n2dist];
 
     NavGrid pushBack _newNode;
-    _newIndex call A3A_fnc_addToNavCells;
+    _newIndex call FUNCMAIN(addToNavCells);
 
 } forEach (airportsX + milbases + resourcesX + factories + outposts + seaports + citiesX);
 

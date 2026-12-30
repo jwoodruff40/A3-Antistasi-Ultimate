@@ -6,7 +6,7 @@ params ["_side", "_airport", "_supportName", "_plane", "_supportObj", "_resPool"
 //150 is more likely to be in the actual viewcone of a player
 private _spawnPos = (getMarkerPos _airport);
 private _strikePlane = createVehicle [_plane, _spawnPos, [], 0, "FLY"];
-[_strikePlane, _side] call A3A_fnc_AIVEHInit; ///maybe a bad idea, if something breaks delete it
+[_strikePlane, _side] call FUNCMAIN(AIVEHInit); ///maybe a bad idea, if something breaks delete it
 private _startDir = _spawnPos getDir _supportPos;
 _strikePlane setDir _startDir;
 
@@ -35,7 +35,7 @@ _strikePlane spawn {
 #endif
 
 private _strikeGroup = createGroup _side;
-private _pilot = [_strikeGroup, _pilotType, getPos _strikePlane] call A3A_fnc_createUnit;
+private _pilot = [_strikeGroup, _pilotType, getPos _strikePlane] call FUNCMAIN(createUnit);
 _pilot moveInDriver _strikePlane;
 
 _strikePlane disableAI "AUTOTARGET";
@@ -55,11 +55,11 @@ _strikePlane addEventHandler ["IncomingMissile", {
     if !(_vehicle isKindOf "Man") then {
         //Vehicle fired a missile against the plane, add to target list if ground, no warning for players as this is an internal decision of the pilot
         if(_vehicle isKindOf "Air") then {
-            [group driver _plane, ["ASF", "SAM"], _vehicle] spawn A3A_fnc_callForSupport;
+            [group driver _plane, ["ASF", "SAM"], _vehicle] spawn FUNCMAIN(callForSupport);
             _plane setVariable ["Retreat", true, true];
         } else {
             private _supportName = _plane getVariable "supportName";
-            [_supportName, [_vehicle, 3], 0] spawn A3A_fnc_addSupportTarget;
+            [_supportName, [_vehicle, 3], 0] spawn FUNCMAIN(addSupportTarget);
         };
     };
 }];
@@ -75,15 +75,15 @@ _strikePlane addEventHandler ["HandleDamage", {
             private _vehicle = if(_vehicle isKindOf "AllVehicles") then {_vehicle} else {objectParent _vehicle};
             if(_vehicle isKindOf "Air") then {
                 //Vehicle is a plane or attack heli (or a lucky chopper), retreat, as no AA weapons on board
-                [group driver _plane, ["ASF", "SAM"], _vehicle] spawn A3A_fnc_callForSupport;
+                [group driver _plane, ["ASF", "SAM"], _vehicle] spawn FUNCMAIN(callForSupport);
                 _plane setVariable ["Retreat", true];
             } else {
                 if((getPos _vehicle) inArea (format ["%1_coverage", _supportName])) then {
                     //Vehicle is a ground based AA, add to attack list
-                    [_supportName, [_vehicle, 3], 0] spawn A3A_fnc_addSupportTarget;
+                    [_supportName, [_vehicle, 3], 0] spawn FUNCMAIN(addSupportTarget);
                 } else {
                     //Vehicle is outside of radius, call in other support
-                    [group driver _plane, ["CAS", "CASDIVE", "CRUISEMISSILE", "CANNON", "CARPETBOMB", "MORTAR", "HOWITZER"], _vehicle] spawn A3A_fnc_callForSupport;
+                    [group driver _plane, ["CAS", "CASDIVE", "CRUISEMISSILE", "CANNON", "CARPETBOMB", "MORTAR", "HOWITZER"], _vehicle] spawn FUNCMAIN(callForSupport);
                 };
             };
         };

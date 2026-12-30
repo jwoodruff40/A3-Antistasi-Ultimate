@@ -2,7 +2,7 @@
 
 params ["_site", "_position"];
 
-private _nameDest = [_site] call A3A_fnc_localizar;
+private _nameDest = [_site] call FUNCMAIN(localizar);
 
 // Prevent spamming multiple rebuild missions for the same site using a popup
 if (missionNamespace getVariable [format ["A3U_rebuilding_%1", _site], false]) exitWith {
@@ -79,7 +79,7 @@ if (_factionMoney < _cost) exitWith {
 };
 
 // Deduct funds upfront to prevent purchasing other things while the mission is active
-[0, -_cost] remoteExec ["A3A_fnc_resourcesFIA", 2];
+[0, -_cost] remoteExec [QFUNCMAIN(resourcesFIA), 2];
 missionNamespace setVariable [format ["A3U_rebuilding_%1", _site], true, true];
 
 
@@ -104,7 +104,7 @@ private _taskId = "REBUILD_" + _site + str(round(random 10000));
     true
 ] call BIS_fnc_taskCreate;
 
-[_taskId, "REBUILD", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "REBUILD", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 // Spawn the construction materials box at HQ
 private _pos = (getMarkerPos respawnTeamPlayer) findEmptyPosition [1, 50, "C_IDAP_supplyCrate_F"];
@@ -119,9 +119,9 @@ clearBackpackCargoGlobal _box;
 // Configure logistics properties
 _box enableRopeAttach true;
 _box allowDamage false;
-[_box] call A3A_Logistics_fnc_addLoadAction;
-[_box, teamPlayer] call A3A_fnc_AIVEHinit;
-[_box, localize "STR_marker_supply_box"] spawn A3A_fnc_inmuneConvoy;
+[_box] call EFUNC(Logistics,addLoadAction);
+[_box, teamPlayer] call FUNCMAIN(AIVEHinit);
+[_box, localize "STR_marker_supply_box"] spawn FUNCMAIN(inmuneConvoy);
 
 // -----------------------------------------------------------------------------
 // QRF TRIGGER LOGIC
@@ -139,9 +139,9 @@ if (random 100 <= 75) then {
         private _maxSpend = A3A_balanceVehicleCost * (2 + round (tierWar / 3));
         
         if (random 100 <= 75) then {
-            [_suppName, _qrfSide, "attack", _maxSpend, false, _position, 1, -1] spawn A3A_fnc_SUP_QRFLand;
+            [_suppName, _qrfSide, "attack", _maxSpend, false, _position, 1, -1] spawn FUNCMAIN(SUP_QRFLand);
         } else {
-            [_suppName, _qrfSide, "attack", _maxSpend, false, _position, 1, -1] spawn A3A_fnc_SUP_QRFAir;
+            [_suppName, _qrfSide, "attack", _maxSpend, false, _position, 1, -1] spawn FUNCMAIN(SUP_QRFAir);
         };
     };
 };
@@ -158,9 +158,9 @@ if (random 100 <= 75) then {
     };
 
     if (!alive _box) exitWith {
-        [_taskId, "REBUILD", "FAILED"] call A3A_fnc_taskSetState;
+        [_taskId, "REBUILD", "FAILED"] call FUNCMAIN(taskSetState);
         missionNamespace setVariable [format ["A3U_rebuilding_%1", _site], false, true];
-        [0, _cost] remoteExec ["A3A_fnc_resourcesFIA", 2];
+        [0, _cost] remoteExec [QFUNCMAIN(resourcesFIA), 2];
         
         [
             localize "STR_notifiers_fail_type",
@@ -169,24 +169,24 @@ if (random 100 <= 75) then {
             30
         ] spawn SCRT_fnc_ui_showMessage;
         
-        [_taskId, "REBUILD", 1200] spawn A3A_fnc_taskDelete;
+        [_taskId, "REBUILD", 1200] spawn FUNCMAIN(taskDelete);
     };
 
     private _timer = round (60 + random 120);
-    [localize "STR_notifiers_rebuild_assets_header", localize "STR_A3U_rebuild_timer_started", false] remoteExec ["A3A_fnc_customHint", [teamPlayer, civilian]];
+    [localize "STR_notifiers_rebuild_assets_header", localize "STR_A3U_rebuild_timer_started", false] remoteExec [QFUNCMAIN(customHint), [teamPlayer, civilian]];
 
     while {_timer > 0 && alive _box} do {
         if ((_box distance _position >= 50) || (!isNull attachedTo _box) || (!isNull ropeAttachedTo _box)) then {
             
-            [true] remoteExec ["A3A_fnc_customHintDismiss", [teamPlayer, civilian]];
-            [localize "STR_notifiers_rebuild_assets_header", localize "STR_A3U_rebuild_moved_away", false] remoteExec ["A3A_fnc_customHint", [teamPlayer, civilian]];
+            [true] remoteExec [QFUNCMAIN(customHintDismiss), [teamPlayer, civilian]];
+            [localize "STR_notifiers_rebuild_assets_header", localize "STR_A3U_rebuild_moved_away", false] remoteExec [QFUNCMAIN(customHint), [teamPlayer, civilian]];
             
         	waitUntil {
                 sleep 1;
                 (!alive _box) || {(_box distance _position < 50) && (isNull attachedTo _box) && (isNull ropeAttachedTo _box)}
             };
             if (alive _box) then {
-                [localize "STR_notifiers_rebuild_assets_header", localize "STR_A3U_rebuild_timer_started", false] remoteExec ["A3A_fnc_customHint", [teamPlayer, civilian]];
+                [localize "STR_notifiers_rebuild_assets_header", localize "STR_A3U_rebuild_timer_started", false] remoteExec [QFUNCMAIN(customHint), [teamPlayer, civilian]];
             };
         } else {
             
@@ -203,7 +203,7 @@ if (random 100 <= 75) then {
                         (A3A_customHint_MSGs select _topIndex) set [1, parseText _text];
                         A3A_customHint_UpdateTime = serverTime;
                     } else {
-                        [_header, _text, true] call A3A_fnc_customHint;
+                        [_header, _text, true] call FUNCMAIN(customHint);
                     };
                 }
             ] remoteExec ["call", [teamPlayer, civilian]];
@@ -213,12 +213,12 @@ if (random 100 <= 75) then {
         };
     };
 
-    [true] remoteExec ["A3A_fnc_customHintDismiss", [teamPlayer, civilian]];
+    [true] remoteExec [QFUNCMAIN(customHintDismiss), [teamPlayer, civilian]];
 
     if (!alive _box) exitWith {
-        [_taskId, "REBUILD", "FAILED"] call A3A_fnc_taskSetState;
+        [_taskId, "REBUILD", "FAILED"] call FUNCMAIN(taskSetState);
         missionNamespace setVariable [format ["A3U_rebuilding_%1", _site], false, true];
-        [0, _cost] remoteExec ["A3A_fnc_resourcesFIA", 2];
+        [0, _cost] remoteExec [QFUNCMAIN(resourcesFIA), 2];
         
         [
             localize "STR_notifiers_fail_type",
@@ -227,13 +227,13 @@ if (random 100 <= 75) then {
             30
         ] spawn SCRT_fnc_ui_showMessage;
         
-        [_taskId, "REBUILD", 1200] spawn A3A_fnc_taskDelete;
+        [_taskId, "REBUILD", 1200] spawn FUNCMAIN(taskDelete);
     };
 
     // -----------------------------------------------------------------------------
     // SUCCESS EXECUTION (Original Rebuild Logic)
     // -----------------------------------------------------------------------------
-    [_taskId, "REBUILD", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "REBUILD", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     missionNamespace setVariable [format ["A3U_rebuilding_%1", _site], false, true];
     
     deleteVehicle _box;
@@ -263,14 +263,14 @@ if (random 100 <= 75) then {
     private _destroyedLocalBuildings = (nearestObjects [_position, ["House", "Building"], 500, true]) select {_x in destroyedBuildings};
     
     {
-        [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2];
+        [_x] remoteExec [QFUNCMAIN(repairRuinedBuilding), 2];
     } forEach _destroyedLocalBuildings;
 
     switch (true) do {
         case (_site in citiesX): {
-            [0, 10, _position] remoteExec ["A3A_fnc_citySupportChange",2];
-            [Occupants, 10, 30] remoteExec ["A3A_fnc_addAggression",2];
-            [Invaders, 10, 30] remoteExec ["A3A_fnc_addAggression",2];
+            [0, 10, _position] remoteExec [QFUNCMAIN(citySupportChange),2];
+            [Occupants, 10, 30] remoteExec [QFUNCMAIN(addAggression),2];
+            [Invaders, 10, 30] remoteExec [QFUNCMAIN(addAggression),2];
 
             private _destroyedSite = destroyedSites find _site;
             if (_destroyedSite != -1) then {
@@ -281,19 +281,19 @@ if (random 100 <= 75) then {
             // If the city wasn't destroyed and there were no buildings to repair, refund failsafe
             if (_destroyedSite == -1 && _destroyedLocalBuildings isEqualTo []) exitWith {
                 ["STR_notifiers_rebuild_assets_nothing_to_rebuild", _nameDest] call _rebuildFail;
-                [0, _cost] remoteExec ["A3A_fnc_resourcesFIA", 2];
+                [0, _cost] remoteExec [QFUNCMAIN(resourcesFIA), 2];
             };
 
             ["STR_notifiers_rebuild_assets_success"] call _rebuildSuccess;
         };
         
         case (_economyDead != ""): {
-            [_economyDead] remoteExec ["A3A_fnc_rebuildEconomicAssets", 2];
+            [_economyDead] remoteExec [QFUNCMAIN(rebuildEconomicAssets), 2];
             ["STR_notifiers_rebuild_assets_success"] call _rebuildSuccess;
         };
 
         case (!isNull _antennaDead): {
-            [_antennaDead] remoteExec ["A3A_fnc_rebuildRadioTower", 2];
+            [_antennaDead] remoteExec [QFUNCMAIN(rebuildRadioTower), 2];
             ["STR_notifiers_rebuild_assets_radiotower_success"] call _rebuildSuccess;
         };
 
@@ -301,7 +301,7 @@ if (random 100 <= 75) then {
             // Kept as a failsafe just in case a server admin manually repairs the buildings while the truck is driving
             if (_destroyedLocalBuildings isEqualTo []) exitWith {
                 ["STR_notifiers_rebuild_assets_nothing_to_rebuild", _nameDest] call _rebuildFail;
-                [0, _cost] remoteExec ["A3A_fnc_resourcesFIA", 2];
+                [0, _cost] remoteExec [QFUNCMAIN(resourcesFIA), 2];
             };
             
             ["STR_notifiers_rebuild_assets_success", _nameDest] call _rebuildSuccess;
@@ -309,5 +309,5 @@ if (random 100 <= 75) then {
         };
     };
 
-    [_taskId, "REBUILD", 1200] spawn A3A_fnc_taskDelete;
+    [_taskId, "REBUILD", 1200] spawn FUNCMAIN(taskDelete);
 };

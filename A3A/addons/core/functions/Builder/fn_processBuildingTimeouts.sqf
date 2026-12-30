@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Description:
     Server-side function to cleanup unbuilt buildings when they exceed timeout
@@ -18,7 +20,7 @@ isNil {
 
         // refund? Arguable
         private _price = _object getVariable ["A3A_build_price", 0];
-        if (_price >= 0) then { [0, _price] spawn A3A_fnc_resourcesFIA; };
+        if (_price >= 0) then { [0, _price] spawn FUNCMAIN(resourcesFIA); };
 
         // remove the object from the list
         A3A_unbuiltObjects deleteAt _forEachIndex;

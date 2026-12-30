@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 	Author:
 		MaxxLite, Silence
@@ -11,8 +13,8 @@
 		_moneyPercent <float> <Default: 0>
 	
 	Usage:
-		[player, cursorTarget, 1] call A3A_fnc_donateMoneyPercentage; - sends money to a player _unit is looking at
-		[player, ObjNull, 0.25] call A3A_fnc_donateMoneyPercentage; - sends money to faction
+		[player, cursorTarget, 1] call FUNCMAIN(donateMoneyPercentage); - sends money to a player _unit is looking at
+		[player, ObjNull, 0.25] call FUNCMAIN(donateMoneyPercentage); - sends money to faction
 	
 	Return:
 		_return <true> (if does not return true the script has failed)
@@ -40,22 +42,22 @@ if (_resourcesPlayer <= 0) exitWith {
 };
 
 if (_target isEqualTo objNull && {_donateToPlayer isEqualTo false}) exitWith {
-    [0, _amount] remoteExec ["A3A_fnc_resourcesFIA",2];
+    [0, _amount] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
     _pointsXJC = round (_resourcesPlayer / 250);
     _pointsXJ = (_unit getVariable "score") + _pointsXJC;
 
     _unit setVariable ["score", _pointsXJ, true];
 
-    [-_amount] call A3A_fnc_resourcesPlayer;
-    [localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_success", _amount, A3A_faction_civ get "currencySymbol"]] call A3A_fnc_customHint;
+    [-_amount] call FUNCMAIN(resourcesPlayer);
+    [localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_success", _amount, A3A_faction_civ get "currencySymbol"]] call FUNCMAIN(customHint);
 };
 
 if ((!isPlayer _target || _target isEqualTo objNull) && {_donateToPlayer}) exitWith {
     [localize "STR_A3A_OrgPlayers_donateMoney_header",localize "STR_A3A_OrgPlayers_donateMoney_no_player"] call SCRT_fnc_misc_deniedHint;
 };
 
-[-_amount] call A3A_fnc_resourcesPlayer;
-[_amount] remoteExec ["A3A_fnc_resourcesPlayer", _target];
+[-_amount] call FUNCMAIN(resourcesPlayer);
+[_amount] remoteExec [QFUNCMAIN(resourcesPlayer), _target];
 
-[localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_player", name _target, A3A_faction_civ get "currencySymbol",_amount]] call A3A_fnc_customHint;
+[localize "STR_A3A_OrgPlayers_donateMoney_header", format [localize "STR_A3A_OrgPlayers_donateMoney_player", name _target, A3A_faction_civ get "currencySymbol",_amount]] call FUNCMAIN(customHint);

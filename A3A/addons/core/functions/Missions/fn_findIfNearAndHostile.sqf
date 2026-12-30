@@ -13,7 +13,7 @@
         _createList <Bool> <Default: true>
     
     Usage:
-        [_markers, _unit, true] call A3A_fnc_findIfNearAndHostile;
+        [_markers, _unit, true] call FUNCMAIN(findIfNearAndHostile);
     
     Return:
         The closest enemy controlled marker/s depends if true or false

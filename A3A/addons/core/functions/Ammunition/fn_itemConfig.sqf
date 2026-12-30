@@ -8,7 +8,7 @@
  * Returns:
  *    Config of the item, or configNull if not found.
  * Example Usage:
- *   ("mySpecialMagazine") call A3A_fnc_itemConfig;
+ *   ("mySpecialMagazine") call FUNCMAIN(itemConfig);
  */
 
 

@@ -54,10 +54,10 @@ private _landCount = round (_landRatio * _vehCount);
 
 if (_landCount > 0) then
 {
-    private _landBase = [_side, _targPos] call A3A_fnc_availableBasesLand;
+    private _landBase = [_side, _targPos] call FUNCMAIN(availableBasesLand);
     if (_delay >= 0 and !isNil "_landBase") then {
-        private _navIndex = _landBase call A3A_fnc_getMarkerNavPoint;
-        private _landTime = ([_targPos, _navIndex] call A3A_fnc_findNavDistance) / 15;
+        private _navIndex = _landBase call FUNCMAIN(getMarkerNavPoint);
+        private _landTime = ([_targPos, _navIndex] call FUNCMAIN(findNavDistance)) / 15;
         ServerDebug_2("Minimum delay %1 and land travel time %2",_delay,_landTime);
         if (_landTime < _delay) then { sleep (_delay - _landTime) };
         _delay = _landTime;
@@ -67,7 +67,7 @@ if (_landCount > 0) then
 
     while { !isNil "_landBase" } do
     {
-        [_landBase, 1] call A3A_fnc_addTimeForIdle;
+        [_landBase, 1] call FUNCMAIN(addTimeForIdle);
         private _attackCount = round (_landCount * (0.25 + random 0.2));
         private _troops = ["Normal", "SpecOps"] select ("specops" in _modifiers and random 1 > 0.5);
         private _hasChosenForce = false; // lazy way to do it
@@ -75,16 +75,16 @@ if (_landCount > 0) then
 
         if ("militia" in _modifiers && {!_hasChosenForce}) then {
             _hasChosenForce = true;
-            _data = [_side, _landBase, _targPos, _resPool, _landCount, _attackCount, _tier] call A3A_fnc_createAttackForceLandMilitia;
+            _data = [_side, _landBase, _targPos, _resPool, _landCount, _attackCount, _tier] call FUNCMAIN(createAttackForceLandMilitia);
         };
 
         if (_isPolice && {!_hasChosenForce}) then {
             _hasChosenForce = true;
-            _data = [_side, _landBase, _targPos, _resPool, (_landCount + _attackCount), _tier] call A3A_fnc_createAttackForcePolice;
+            _data = [_side, _landBase, _targPos, _resPool, (_landCount + _attackCount), _tier] call FUNCMAIN(createAttackForcePolice);
         };
 
         if (!_hasChosenForce) then {
-            _data = [_side, _landBase, _targPos, _resPool, _landCount, _attackCount, _tier, _troops] call A3A_fnc_createAttackForceLand;
+            _data = [_side, _landBase, _targPos, _resPool, _landCount, _attackCount, _tier, _troops] call FUNCMAIN(createAttackForceLand);
         };
         if (_data#1 isEqualTo []) exitWith { Error_1("Land base %1 passed checks but failed vehicle spawning",_landBase) };
         _resourcesSpent = _resourcesSpent + _data#0;
@@ -92,20 +92,20 @@ if (_landCount > 0) then
         _crewGroups append _data#2;
         _cargoGroups append _data#3;
 
-        [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_2("Spawn performed: Ground vehicles %1 from %2",_data#1 apply {typeOf _x},_landBase);
 
         // If we didn't manage to spawn enough land vehicles, try another base
         _landCount = _landCount - count (_data#1);
         if (_landCount <= 0) exitWith {};    
-        _landBase = [_side, _targPos] call A3A_fnc_availableBasesLand;
+        _landBase = [_side, _targPos] call FUNCMAIN(availableBasesLand);
     };
 };
 
 // Show setup call now that we know the delay time
 if (!isNil "_attackType") then {
-    [_reveal, _side, _attackType, _targPos, _delay] remoteExec ["A3A_fnc_showInterceptedSetupCall", 2];
+    [_reveal, _side, _attackType, _targPos, _delay] remoteExec [QFUNCMAIN(showInterceptedSetupCall), 2];
 };
 
 // Now we delay to synchronize with ground vehicle arrival
@@ -134,21 +134,21 @@ if (_airBase != "" && !(_isPolice)) then
     ServerDebug_3("Attempting to spawn %1 air vehicles including %2 attack from %3",_airCount,_attackCount,_airbase);
     private _roll = round (random 100);
     if (allowFuturisticUnfairSupports && _roll <= 25 && {(Faction(_side) get "vehiclesDropPod") isNotEqualTo []}) then {
-        private _data = [_side, _airBase, _targPos, _resPool, _airCount, _attackCount, _tier, _troops] call A3A_fnc_createAttackForceOrbital;
+        private _data = [_side, _airBase, _targPos, _resPool, _airCount, _attackCount, _tier, _troops] call FUNCMAIN(createAttackForceOrbital);
         _resourcesSpent = _resourcesSpent + _data#0;
         _vehicles append _data#1;
         _crewGroups append _data#2;
         _cargoGroups append _data#3;
-        [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_1("Spawn performed: Orbital vehicles %1",_data#1 apply {typeOf _x});
     } else {
-        private _data = [_side, _airBase, _targPos, _resPool, _airCount, _attackCount, _tier, _troops] call A3A_fnc_createAttackForceAir;
+        private _data = [_side, _airBase, _targPos, _resPool, _airCount, _attackCount, _tier, _troops] call FUNCMAIN(createAttackForceAir);
         _resourcesSpent = _resourcesSpent + _data#0;
         _vehicles append _data#1;
         _crewGroups append _data#2;
         _cargoGroups append _data#3;
-        [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_1("Spawn performed: Air vehicles %1",_data#1 apply {typeOf _x});
     };

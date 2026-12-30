@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_sourceObject"];
 
 private _affectedEntities = ["Car","Truck","CAManBase","Air", "StaticWeapon"];
@@ -32,7 +34,7 @@ private _affectMan = {
     private _dam = damage _man + _distMult;
     if ((_dam >= 1) && {isPlayer _man}) then {
         _man setDamage 0;
-        _man spawn A3A_fnc_respawn;
+        _man spawn FUNCMAIN(respawn);
     }
     else {
         _man setDamage _dam;

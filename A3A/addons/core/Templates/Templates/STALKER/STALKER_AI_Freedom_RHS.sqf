@@ -169,10 +169,10 @@ _loadoutData set ["slHat", ["rhsgref_helmet_pasgt_flecktarn"]];
 _loadoutData set ["sniHats", ["armst_Hood_full_freedom1"]];
 
 //Item *set* definitions. These are added in their entirety to unit loadouts. No randomisation is applied.
-_loadoutData set ["items_medical_basic", ["BASIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_standard", ["STANDARD"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_medic", ["MEDIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_miscEssentials", [] call A3A_fnc_itemset_miscEssentials];
+_loadoutData set ["items_medical_basic", ["BASIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_standard", ["STANDARD"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_medic", ["MEDIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_miscEssentials", [] call FUNCMAIN(itemset_miscEssentials)];
 
 //Unit type specific item sets. Add or remove these, depending on the unit types in use.
 private _slItems = ["Laserbatteries", "Laserbatteries", "Laserbatteries"];

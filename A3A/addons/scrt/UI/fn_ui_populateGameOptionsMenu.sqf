@@ -33,11 +33,11 @@ private _gameInfoText = format [
     QUOTE(VERSION_FULL), 
     minWeaps,
     [localize "STR_antistasi_dialogs_generic_button_no_text", localize "STR_antistasi_dialogs_generic_button_yes_text"] select limitedFT,
-	([[serverTime-A3A_lastGarbageCleanTime] call A3A_fnc_secondsToTimeSpan,1,0,false,2,false,true] call A3A_fnc_timeSpan_format)
+	([[serverTime-A3A_lastGarbageCleanTime] call FUNCMAIN(secondsToTimeSpan),1,0,false,2,false,true] call FUNCMAIN(timeSpan_format))
 ];
 
 ctrlSetText [A3A_IDC_COMMANDER_MENU_GAME_INFO_DESCRIPTION_TEXT, _gameInfoText];
-ctrlSetText [A3A_IDC_COMMANDER_MENU_GAME_INFO_SERVER_MEMBERS_TEXT, ([] call A3A_fnc_membersList)];
+ctrlSetText [A3A_IDC_COMMANDER_MENU_GAME_INFO_SERVER_MEMBERS_TEXT, ([] call FUNCMAIN(membersList))];
 
 
 private _fiaTrainingText = format [localize "STR_commander_menu_skill_level_title", A3A_faction_reb get "name", skillFIA, 40];

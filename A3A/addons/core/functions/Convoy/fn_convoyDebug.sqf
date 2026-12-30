@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*  Shows the convoy markers on the maps, if this is either singleplayer or you are admin
 *   Params:
 *       None
@@ -8,12 +10,12 @@
 //Fixes users are not able to follow instructions
 if(!canSuspend) exitWith
 {
-  [] spawn A3A_fnc_convoyDebug;
+  [] spawn FUNCMAIN(convoyDebug);
 };
 
 if(isDedicated) exitWith {};
 
-if(!isServer && {(call BIS_fnc_admin <= 0)}) exitWith {["Convoy Debug", "Only server admins can execute the convoy debug!"] call A3A_fnc_customHint;};
+if(!isServer && {(call BIS_fnc_admin <= 0)}) exitWith {["Convoy Debug", "Only server admins can execute the convoy debug!"] call FUNCMAIN(customHint);};
 
 player setVariable ["convoyDebug", true];
 sleep 1;

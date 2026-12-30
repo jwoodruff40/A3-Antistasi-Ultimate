@@ -9,7 +9,7 @@ _suppData params ["_supportName", "_side", "_suppType", "_suppCenter", "_suppRad
     if((spawner getVariable _airport) != 2) exitWith {};
 }; */
 
-private _gunshipData = [_side, _airport, _supportName, _vehType, _suppTarget, _resPool, _suppCenter, _faction get "unitPilot"] call A3A_fnc_SUP_gunshipSpawn;
+private _gunshipData = [_side, _airport, _supportName, _vehType, _suppTarget, _resPool, _suppCenter, _faction get "unitPilot"] call FUNCMAIN(SUP_gunshipSpawn);
 _gunshipData params ["_gunship", "_strikeGroup"];
 
 /* {
@@ -17,7 +17,7 @@ _gunshipData params ["_gunship", "_strikeGroup"];
 } forEach ["PylonRack_19Rnd_Rocket_Skyfire","PylonRack_19Rnd_Rocket_Skyfire","PylonRack_19Rnd_Rocket_Skyfire","PylonRack_19Rnd_Rocket_Skyfire"]; */
 
 //Prepare crew units and spawn them in
-private _mainGunner = [_strikeGroup, _faction get "unitPilot", getPos _gunship] call A3A_fnc_createUnit;
+private _mainGunner = [_strikeGroup, _faction get "unitPilot", getPos _gunship] call FUNCMAIN(createUnit);
 _mainGunner moveInAny _gunship;
 
 _gunship addEventHandler
@@ -69,9 +69,9 @@ _textMarker setMarkerType "mil_dot";
 _textMarker setMarkerText "Gunship";
 _textMarker setMarkerColor colorOccupants;
 _textMarker setMarkerAlpha 0;
-//[_reveal, _suppCenter, Invaders, "GUNSHIP", format ["%1_coverage", _supportName], _textMarker] spawn A3A_fnc_showInterceptedSupportCall;
+//[_reveal, _suppCenter, Invaders, "GUNSHIP", format ["%1_coverage", _supportName], _textMarker] spawn FUNCMAIN(showInterceptedSupportCall);
 if (_delay < 0) then { _delay = (0.5 + random 1) * (450 - 15*tierWar - 1*_aggro) };
-[_reveal, _side, "GUNSHIP", _suppCenter, _delay] spawn A3A_fnc_showInterceptedSetupCall; */
+[_reveal, _side, "GUNSHIP", _suppCenter, _delay] spawn FUNCMAIN(showInterceptedSetupCall); */
 
 waitUntil
 {
@@ -85,7 +85,7 @@ if !(_gunship getVariable ["InArea", false]) exitWith
 {
     Debug_1("%1 has been destroyed before reaching the area",_supportName);
     //Gunship destroyed before reaching the area
-    [_gunship] spawn A3A_fnc_vehDespawner;
+    [_gunship] spawn FUNCMAIN(vehDespawner);
 };
 
 _gunship setVariable ["IsActive", true];
@@ -178,7 +178,7 @@ private _mainGunnerList = [];
                 if
                 (
                     ((_target distance2D (getMarkerPos _supportMarker)) < 350) &&
-                    {(_target isKindOf "Man" && {[_target] call A3A_fnc_canFight}) ||
+                    {(_target isKindOf "Man" && {[_target] call FUNCMAIN(canFight)}) ||
                     {(_target isKindOf "AllVehicles") && (alive _target)}}
                 ) then
                 {
@@ -215,7 +215,7 @@ private _mainGunnerList = [];
                     _targetParams params ["_target", "_gunshots", "_belt", "_rocketShots"];
                     if
                     (
-                        (_target isKindOf "Man" && {[_target] call A3A_fnc_canFight}) ||
+                        (_target isKindOf "Man" && {[_target] call FUNCMAIN(canFight)}) ||
                         {_target isKindOf "AllVehicles" && (alive _target)}
                     ) then
                     {
@@ -252,7 +252,7 @@ while {_lifeTime > 0} do
         {
             if(_x isKindOf "Man") then
             {
-                ((side group _x) in [teamPlayer, _oppositeSide]) && {[_x] call A3A_fnc_canFight}
+                ((side group _x) in [teamPlayer, _oppositeSide]) && {[_x] call FUNCMAIN(canFight)}
             }
             else
             {
@@ -310,7 +310,7 @@ while {_lifeTime > 0} do
                             else
                             {
                                 //Infantry, if crowded use rockets too
-                                private _nearUnits = _targets select {(_x isKindOf "Man") && ([_x] call A3A_fnc_canFight) && {(_x distanceSqr _target) < 100}};
+                                private _nearUnits = _targets select {(_x isKindOf "Man") && ([_x] call FUNCMAIN(canFight)) && {(_x distanceSqr _target) < 100}};
                                 private _rockets = 0;
                                 if(count _nearUnits > 2) then {_rockets = 4};
                                 _mainGunnerList pushBack [_target, 6, _antiInfBelt, _rockets];
@@ -364,6 +364,6 @@ if (alive _gunship) then
     waitUntil {!(alive _gunship) || ((getMarkerPos _airport) distance2D _gunship) < 100};
     if(alive _gunship) then
     {
-       [_gunship] spawn A3A_fnc_vehDespawner;
+       [_gunship] spawn FUNCMAIN(vehDespawner);
     };
 };

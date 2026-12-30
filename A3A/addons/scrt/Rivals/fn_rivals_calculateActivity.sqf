@@ -56,10 +56,10 @@ if (_newValue < (_levelBounds select 0)) then {
 
 if(_levelsChanged) then {
     //Updating HUDs of players
-    [] remoteExec ["A3A_fnc_statistics", [teamPlayer, civilian]];
+    [] remoteExec [QFUNCMAIN(statistics), [teamPlayer, civilian]];
     if(!_silent) then {
         //If not load progress, show message for everyone
         _notificationText = format [localize "STR_comms_riv_activity_change", _notificationText];
-        [petros, "income", _notificationText] remoteExec ["A3A_fnc_commsMP", [teamPlayer, civilian]];
+        [petros, "income", _notificationText] remoteExec [QFUNCMAIN(commsMP), [teamPlayer, civilian]];
     };
 };

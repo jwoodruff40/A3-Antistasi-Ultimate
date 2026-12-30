@@ -10,7 +10,7 @@ Environment: Any
 Public: No
 
 Example:
-    call A3A_fnc_shortID_init;
+    call FUNCMAIN(shortID_init);
 */
 A3A_shortID_counter1Modulo = 2^24;
 

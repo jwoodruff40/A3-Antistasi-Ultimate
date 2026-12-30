@@ -20,7 +20,7 @@ Returns:
 
 params ["_supportName", "_side", "_resPool", "_maxSpend", "_target", "_targPos", "_reveal", "_delay"];
 
-private _airport = [_side, _targPos] call A3A_fnc_availableBasesAir;
+private _airport = [_side, _targPos] call FUNCMAIN(availableBasesAir);
 if (isNil "_airport") exitWith { Debug_1("No airport found for %1 support",_supportName); -1; };
 
 private _faction = Faction(_side);
@@ -39,9 +39,9 @@ if (_target isEqualType objNull and {!isNull _target}) then {
 private _suppData = [_supportName, _side, "ASF", _targPos, 10000, _targArray];       // should radius be larger?
 A3A_activeSupports pushBack _suppData;
 
-[_suppData, _resPool, _airport, _vehType, _delay, _reveal] spawn A3A_fnc_SUP_ASFRoutine;
+[_suppData, _resPool, _airport, _vehType, _delay, _reveal] spawn FUNCMAIN(SUP_ASFRoutine);
 
-[_reveal, _side, "ASF", _targPos, _delay] spawn A3A_fnc_showInterceptedSetupCall;
+[_reveal, _side, "ASF", _targPos, _delay] spawn FUNCMAIN(showInterceptedSetupCall);
 
 // Vehicle cost + extra support cost for balance
 (A3A_vehicleResourceCosts get _vehType) + 0;

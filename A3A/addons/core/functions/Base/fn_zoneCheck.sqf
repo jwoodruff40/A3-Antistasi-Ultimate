@@ -18,7 +18,7 @@ if !assert(params[
 ]) exitWith {};
 
 // Just in case this function is invoked via `remoteExecCall`
-if (!canSuspend) exitWith { _this spawn A3A_fnc_zoneCheck };
+if (!canSuspend) exitWith { _this spawn FUNCMAIN(zoneCheck) };
 
 // If marker is a different side than the unit which died on it, we don't care
 if(_side != sidesX getVariable [_marker, sideUnknown]) exitWith {};
@@ -40,7 +40,7 @@ zoneChecksMutex deleteAt _key;
 
 Debug_2("ZoneCheck at %1 for side %2 executing",_marker,_side);
 
-private _counts = [_marker, A3A_diameterExtendedCaptureArea] call A3A_fnc_zoneCountUnits;
+private _counts = [_marker, A3A_diameterExtendedCaptureArea] call FUNCMAIN(zoneCountUnits);
 private _defenderUnitCount = _counts deleteAt _side;
 _counts deleteAt civilian; // Remove civilian count, we don't care about them
 
@@ -64,5 +64,5 @@ if (_enemy1UnitCount > 3 * _defenderUnitCount || {_enemy2UnitCount > 3 * _defend
 {
     private _winner = [_enemy2, _enemy1] select (_enemy1UnitCount > _enemy2UnitCount);
     if (_winner isEqualTo teamPlayer) exitWith {Debug_2("Rebel auto capture of %1 was blocked, %1 remains side %2",_marker,_side)};
-    [_winner,_marker] remoteExec ["A3A_fnc_markerChange",2];
+    [_winner,_marker] remoteExec [QFUNCMAIN(markerChange),2];
 };

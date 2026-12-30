@@ -12,7 +12,7 @@
     Public: Yes
     Dependencies:
 
-    Example: [] spawn A3A_fnc_darkMapFix;
+    Example: [] spawn FUNCMAIN(darkMapFix);
 
     License: MIT License
 */

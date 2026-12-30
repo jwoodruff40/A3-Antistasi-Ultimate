@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [_x] call A3A_fnc_patrolBuildingEnterable
+        [_x] call FUNCMAIN(patrolBuildingEnterable)
 
     License: MIT License
 */

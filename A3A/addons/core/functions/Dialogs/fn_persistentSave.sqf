@@ -4,7 +4,7 @@
 // theBoss are saved.
 if (player isEqualTo theBoss) exitWith { 
 	Debug("Calling save loop on server.");
-	[] remoteExecCall ["A3A_fnc_saveLoop", 2];
+	[] remoteExecCall [QFUNCMAIN(saveLoop), 2];
 };
 
 // If we're not the boss, fetch plugins data, tell the server to store it.
@@ -19,7 +19,7 @@ private _pluginsData = createHashMap;
 Trace_1(QFUNC(onPlayerSaveData),_pluginsData);
 Info_1("Sending save player request for UID %1",getPlayerUID player);
 
-[getPlayerUID player, player, nil, _pluginsData] remoteExecCall ["A3A_fnc_savePlayer", 2];
+[getPlayerUID player, player, nil, _pluginsData] remoteExecCall [QFUNCMAIN(savePlayer), 2];
 
 closeDialog 0;
 hintC (localize "STR_hints_personal_save_success");

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_fnc_saveNames","_fnc_createLoadoutData","_fnc_copyLoadoutData","_fnc_generateAndSaveUnitsToTemplate","_fnc_saveToTemplate"]
 
 ////////////////////////////
@@ -108,10 +110,10 @@ _loadoutData set ["helmets", ["PRACS_ACH_QSB", "PRACS_ACH_QSB_camo"]];
 _loadoutData set ["heavyHelmets", ["PRACS_QSB_opscore"]];
 
 //Item *set* definitions. These are added in their entirety to unit loadouts. No randomisation is applied.
-_loadoutData set ["items_medical_basic", ["BASIC"] call A3A_fnc_itemset_medicalSupplies]; //this line defines the basic medical loadout for vanilla
-_loadoutData set ["items_medical_standard", ["STANDARD"] call A3A_fnc_itemset_medicalSupplies]; //this line defines the standard medical loadout for vanilla
-_loadoutData set ["items_medical_medic", ["MEDIC"] call A3A_fnc_itemset_medicalSupplies]; //this line defines the medic medical loadout for vanilla
-_loadoutData set ["items_miscEssentials", [] call A3A_fnc_itemset_miscEssentials];
+_loadoutData set ["items_medical_basic", ["BASIC"] call FUNCMAIN(itemset_medicalSupplies)]; //this line defines the basic medical loadout for vanilla
+_loadoutData set ["items_medical_standard", ["STANDARD"] call FUNCMAIN(itemset_medicalSupplies)]; //this line defines the standard medical loadout for vanilla
+_loadoutData set ["items_medical_medic", ["MEDIC"] call FUNCMAIN(itemset_medicalSupplies)]; //this line defines the medic medical loadout for vanilla
+_loadoutData set ["items_miscEssentials", [] call FUNCMAIN(itemset_miscEssentials)];
 
 private _slItems = ["Laserbatteries", "Laserbatteries", "Laserbatteries"];
 private _eeItems = ["ToolKit", "MineDetector"];

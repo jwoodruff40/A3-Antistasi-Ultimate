@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
     Author: [Håkon]
     [Description]
@@ -34,7 +36,7 @@ private _actionID = _vehicle addAction [
         if (attachedTo _static isNotEqualTo _vehicle) exitWith {[_vehicle, _id] remoteExecCall ["removeAction", 0]};// incase of code break in unloading static
         if (!alive gunner _static) then {
             _caller moveInGunner _static;
-        } else {[localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_addWeaponAction_staticoccupied"] call A3A_fnc_customHint};
+        } else {[localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_addWeaponAction_staticoccupied"] call FUNCMAIN(customHint)};
     },
     _cargo,
     5.5,
@@ -59,7 +61,7 @@ _cargo setVariable ["getInAction", _actionID];
 private _KilledEH = _cargo addEventHandler ["Killed", {
     params ["_cargo"];
     private _vehicle = attachedTo _cargo;
-    [_vehicle, _cargo] remoteExecCall ["A3A_Logistics_fnc_removeWeaponAction",0]
+    [_vehicle, _cargo] remoteExecCall [QFUNC(removeWeaponAction),0]
 }];
 _cargo setVariable ["KilledEH", _KilledEH];
 _cargo enableWeaponDisassembly false;
@@ -84,4 +86,4 @@ private _undercoverBreak = _vehicle addEventHandler ["GetIn", {
 _vehicle setVariable ["undercoverBreak", _undercoverBreak];
 
 //init unneccesary but nice features
-[_cargo] call A3A_Logistics_fnc_initMountedWeapon;
+[_cargo] call FUNC(initMountedWeapon);

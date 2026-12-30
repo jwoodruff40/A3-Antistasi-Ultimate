@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 // HandleDamage event handler for rebels and PvPers
 
 params ["_unit","_part","_damage","_injurer","_projectile","_hitIndex","_instigator","_hitPoint"];
@@ -26,7 +28,7 @@ if (_part == "" && _damage > 0.1) then
 	// this will not work the same with ACE, as damage isn't accumulated
 	if (!isPlayer (leader group _unit) && dam < 1.0) then
 	{
-		if (_damage > 0.6) then {[_unit,_injurer] spawn A3A_fnc_unitGetToCover};
+		if (_damage > 0.6) then {[_unit,_injurer] spawn FUNCMAIN(unitGetToCover)};
 	};
 
 	// Contact report generation for rebels
@@ -40,7 +42,7 @@ if (_part == "" && _damage > 0.1) then
 			private _lastAttackTime = garrison getVariable [_marker + "_lastAttack", -30];
 			if (_lastAttackTime + 30 < serverTime) then {
 				garrison setVariable [_marker + "_lastAttack", serverTime, true];
-				[_marker, side group _injurer, side group _unit, false, (_injurer getVariable ["isRival", false])] remoteExec ["A3A_fnc_underAttack", 2];
+				[_marker, side group _injurer, side group _unit, false, (_injurer getVariable ["isRival", false])] remoteExec [QFUNCMAIN(underAttack), 2];
 			};
 		};
 	};
@@ -77,7 +79,7 @@ private _makeUnconscious =
 	};
 	if (isPlayer _unit) then {_unit allowDamage false};
 	private _fromside = if (!isNull _injurer) then {side group _injurer} else {sideUnknown};
-	[_unit,_fromside] spawn A3A_fnc_unconscious;
+	[_unit,_fromside] spawn FUNCMAIN(unconscious);
 };
 
 if (_part == "") then
@@ -105,7 +107,7 @@ if (_part == "") then
 					if (isPlayer _unit) then
 					{
 						_damage = 0;
-						[_unit] spawn A3A_fnc_respawn;
+						[_unit] spawn FUNCMAIN(respawn);
 					}
 					else
 					{
@@ -131,7 +133,7 @@ if (_part == "") then
 			if (isPlayer (leader group _unit)) then
 			{
 				if (!isNull (_unit getVariable ["helped",objNull])) exitWith {};
-				[_unit] call A3A_fnc_askHelp;
+				[_unit] call FUNCMAIN(askHelp);
 			};
 		};
 	};

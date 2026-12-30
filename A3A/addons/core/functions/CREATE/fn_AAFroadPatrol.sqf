@@ -10,7 +10,7 @@ private _bases = (seaports + airportsX + outposts + milbases) select {
 		private _side = sidesX getVariable [_x, sideUnknown];
 		if (_side == teamPlayer) exitWith {false};
 		if (_x in seaports and Faction(_side) get "vehiclesGunBoats" isEqualTo []) exitWith {false};
-		if (_x call A3A_fnc_getMarkerNavPoint == -1) exitWith {false};
+		if (_x call FUNCMAIN(getMarkerNavPoint) == -1) exitWith {false};
 		true;
 	};
 };
@@ -83,7 +83,7 @@ switch (_typePatrol) do {
 	};
 	default {
 		_arrayDestinations = markersX select {sidesX getVariable [_x,sideUnknown] == _sideX};
-		_arrayDestinations = [_arrayDestinations,_posBase] call A3A_fnc_patrolDestinations;
+		_arrayDestinations = [_arrayDestinations,_posBase] call FUNCMAIN(patrolDestinations);
 		_distanceX = 50;
 	};
 };
@@ -102,21 +102,21 @@ switch (true) do {
 			private _spawnPoint = server getVariable [format ["spawn_%1", _base], _base];
 			_posBase = getMarkerPos _spawnPoint;
 		} else {
-			_posbase = position ([_posbase] call A3A_fnc_findNearestGoodRoad);
+			_posbase = position ([_posbase] call FUNCMAIN(findNearestGoodRoad));
 		};
 	};
 };
 
-private _vehicle = [_posBase, 0,_typeCar, _sideX] call A3A_fnc_spawnVehicle;
+private _vehicle = [_posBase, 0,_typeCar, _sideX] call FUNCMAIN(spawnVehicle);
 private _veh = _vehicle select 0;
 
-[_veh, _sideX] call A3A_fnc_AIVEHinit;
-[_veh,"Patrol"] spawn A3A_fnc_inmuneConvoy;
+[_veh, _sideX] call FUNCMAIN(AIVEHinit);
+[_veh,"Patrol"] spawn FUNCMAIN(inmuneConvoy);
 
 private _vehCrew = _vehicle select 1;
 
 // Forced non-spawner for performance reasons. They can travel a lot through rebel territory.
-{[_x,"",false] call A3A_fnc_NATOinit} forEach _vehCrew;
+{[_x,"",false] call FUNCMAIN(NATOinit)} forEach _vehCrew;
 
 private _groupVeh = _vehicle select 2;
 _soldiers append _vehCrew;
@@ -126,20 +126,20 @@ _vehiclesX pushBack _veh;
 switch (true) do {
 	case (_typeCar in (_faction get "vehiclesLightUnarmed")): {
 		sleep 1;
-		private _groupX = [_posbase, _sideX, (selectRandom ([_faction, "groupsTierSmall"] call SCRT_fnc_unit_flattenTier))] call A3A_fnc_spawnGroup;
-		{_x assignAsCargo _veh;_x moveInCargo _veh; _soldiers pushBack _x; [_x] joinSilent _groupVeh; [_x,"",false] call A3A_fnc_NATOinit} forEach units _groupX;
+		private _groupX = [_posbase, _sideX, (selectRandom ([_faction, "groupsTierSmall"] call SCRT_fnc_unit_flattenTier))] call FUNCMAIN(spawnGroup);
+		{_x assignAsCargo _veh;_x moveInCargo _veh; _soldiers pushBack _x; [_x] joinSilent _groupVeh; [_x,"",false] call FUNCMAIN(NATOinit)} forEach units _groupX;
 		deleteGroup _groupX;
 	};
 	case (_typeCar in (_faction get "vehiclesLightAPCs")): {
 		sleep 1;
-		private _groupX = [_posbase, _sideX, (selectRandom ([_faction, "groupsTierMedium"] call SCRT_fnc_unit_flattenTier))] call A3A_fnc_spawnGroup;
-		{_x assignAsCargo _veh;_x moveInCargo _veh; _soldiers pushBack _x; [_x] joinSilent _groupVeh; [_x,"",false] call A3A_fnc_NATOinit} forEach units _groupX;
+		private _groupX = [_posbase, _sideX, (selectRandom ([_faction, "groupsTierMedium"] call SCRT_fnc_unit_flattenTier))] call FUNCMAIN(spawnGroup);
+		{_x assignAsCargo _veh;_x moveInCargo _veh; _soldiers pushBack _x; [_x] joinSilent _groupVeh; [_x,"",false] call FUNCMAIN(NATOinit)} forEach units _groupX;
 		deleteGroup _groupX;
 	};
 	case (_typeCar in ((_faction get "vehiclesAPCs") + (_faction get "vehiclesIFVs"))): {
 		sleep 1;
-		private _groupX = [_posbase, _sideX, (selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier))] call A3A_fnc_spawnGroup;
-		{_x assignAsCargo _veh;_x moveInCargo _veh; _soldiers pushBack _x; [_x] joinSilent _groupVeh; [_x,"",false] call A3A_fnc_NATOinit} forEach units _groupX;
+		private _groupX = [_posbase, _sideX, (selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier))] call FUNCMAIN(spawnGroup);
+		{_x assignAsCargo _veh;_x moveInCargo _veh; _soldiers pushBack _x; [_x] joinSilent _groupVeh; [_x,"",false] call FUNCMAIN(NATOinit)} forEach units _groupX;
 		deleteGroup _groupX;
 	};
 };
@@ -149,7 +149,7 @@ while {alive _veh} do {
 	private _destinationX = selectRandom _arrayDestinations;
 	private _posDestination = getMarkerPos _destinationX;
 	if (_typePatrol == "LAND") then {
-		private _road = [_posDestination] call A3A_fnc_findNearestGoodRoad;
+		private _road = [_posDestination] call FUNCMAIN(findNearestGoodRoad);
 		_posDestination = position _road;
 	};
 	private _Vwp0 = _groupVeh addWaypoint [_posDestination, 0];
@@ -159,7 +159,7 @@ while {alive _veh} do {
 	_veh setFuel 1;
 
 	private _timeout = time + (_veh distance2D _posDestination) / 6 + 300;			// stuck detection
-	waitUntil {sleep 60; _veh distance _posDestination < _distanceX or {time > _timeout or {{[_x] call A3A_fnc_canFight} count _soldiers == 0 or {!canMove _veh}}}};
+	waitUntil {sleep 60; _veh distance _posDestination < _distanceX or {time > _timeout or {{[_x] call FUNCMAIN(canFight)} count _soldiers == 0 or {!canMove _veh}}}};
 	if (_veh distance _posDestination >= _distanceX) exitWith {};
 
 	switch (_typePatrol) do {
@@ -171,12 +171,12 @@ while {alive _veh} do {
 		};
 		default {
 			_arrayDestinations = markersX select {sidesX getVariable [_x,sideUnknown] == _sideX};
-			_arrayDestinations = [_arrayDestinations,position _veh] call A3A_fnc_patrolDestinations;
+			_arrayDestinations = [_arrayDestinations,position _veh] call FUNCMAIN(patrolDestinations);
 		};
 	};
 };
 
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _vehiclesX;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach _groups;
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehiclesX;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach _groups;
 
 AAFpatrols = AAFpatrols - 1;

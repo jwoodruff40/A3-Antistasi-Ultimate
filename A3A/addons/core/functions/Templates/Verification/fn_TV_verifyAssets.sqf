@@ -28,7 +28,7 @@
         NONE
 
     Example:
-        [_faction, _side, _file] call A3A_fnc_TV_verifyAssets;
+        [_faction, _side, _file] call FUNCMAIN(TV_verifyAssets);
 
     License: 
         MIT License

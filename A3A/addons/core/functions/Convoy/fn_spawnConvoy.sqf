@@ -50,7 +50,7 @@ VerboseArray("Convoy Units",_units);
 
 for "_i" from 0 to ((count _units) - 1) do
 {
-	private _lineData = [_units select _i, _convoySide, _pos, _dir] call A3A_fnc_spawnConvoyLine;
+	private _lineData = [_units select _i, _convoySide, _pos, _dir] call FUNCMAIN(spawnConvoyLine);
 
 	//Pushback the spawned objects
 	private _unitObjects = _lineData select 0;
@@ -110,7 +110,7 @@ while {true} do
             Debug_2("Vehicle FSM result %1, rem units %2",_result,count _createdUnits);
 		}
 		else {
-			if ([distanceSPWN*1.2, 1, getPos _veh, teamPlayer] call A3A_fnc_distanceUnits) then { _despawn = false };
+			if ([distanceSPWN*1.2, 1, getPos _veh, teamPlayer] call FUNCMAIN(distanceUnits)) then { _despawn = false };
 		};
 	};
 
@@ -144,6 +144,6 @@ while {true} do
 	// all convoy vehicles out of spawn distance, switch back to simulation
 	if (_despawn) exitWith {
 		deleteMarker _convoyMarker;			// because we're using createConvoy rather than convoyMovement to restart sim
-		[_convoyID, _createdUnits, _convoyPos, _targetPos, _markers, _convoyType, _convoySide] call A3A_fnc_despawnConvoy;
+		[_convoyID, _createdUnits, _convoyPos, _targetPos, _markers, _convoyType, _convoySide] call FUNCMAIN(despawnConvoy);
 	};
 };

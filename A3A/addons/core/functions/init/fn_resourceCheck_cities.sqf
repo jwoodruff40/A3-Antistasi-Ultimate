@@ -21,12 +21,12 @@ private _hrAdd = 0;
     _cityData params [["_numCiv",0], ["_numVeh",0], ["_supportGov",0], ["_supportReb",0]];
 
     private _citySide = sidesX getVariable [_city,sideUnknown];
-    private _radioTowerSide = [_city] call A3A_fnc_getSideRadioTowerInfluence;
+    private _radioTowerSide = [_city] call FUNCMAIN(getSideRadioTowerInfluence);
     switch (_radioTowerSide) do
     {
-        case teamPlayer: {[0,_suppBoost,_city,false,true] spawn A3A_fnc_citySupportChange};
-        case Occupants: {[0,-1,_city,false,true] spawn A3A_fnc_citySupportChange};
-        case Invaders: {[-1,-1,_city,false,true] spawn A3A_fnc_citySupportChange};
+        case teamPlayer: {[0,_suppBoost,_city,false,true] spawn FUNCMAIN(citySupportChange)};
+        case Occupants: {[0,-1,_city,false,true] spawn FUNCMAIN(citySupportChange)};
+        case Invaders: {[-1,-1,_city,false,true] spawn FUNCMAIN(citySupportChange)};
     };
 
     _resAddCity = (_numCiv * (_supportReb / 100)) / 3;
@@ -79,22 +79,22 @@ private _hrAdd = 0;
             private _possibleOrigins = outposts select {sidesX getVariable [_x, sideUnknown] == _citySide};
             private _finalOrigin = selectRandom (_possibleOrigins select { (getMarkerPos _x) distance2D (getMarkerPos _city) < 3000 });
             if (isNil "_finalOrigin") then { _finalOrigin = selectRandom _possibleOrigins };
-            if (isNil "_finalOrigin") exitWith { [_city, true] call A3A_fnc_cityChangeSide }; // Worst case scenario, no outposts available
-            [_citySide, _city, _finalOrigin] spawn A3A_fnc_townBattle;
+            if (isNil "_finalOrigin") exitWith { [_city, true] call FUNCMAIN(cityChangeSide) }; // Worst case scenario, no outposts available
+            [_citySide, _city, _finalOrigin] spawn FUNCMAIN(townBattle);
             uiSleep 1;
         } else {
-            [_city, true] call A3A_fnc_cityChangeSide;
+            [_city, true] call FUNCMAIN(cityChangeSide);
         };
     };
 
     if (_canFlipEnemy) then {
-        [_city, false] call A3A_fnc_cityChangeSide;
+        [_city, false] call FUNCMAIN(cityChangeSide);
     };
 } forEach citiesX;
 
-call A3A_fnc_checkWinCondition;
+call FUNCMAIN(checkWinCondition);
 if (lossCondition isNotEqualTo 1) then {
-    call A3A_fnc_checkLossCondition;
+    call FUNCMAIN(checkLossCondition);
 };
 
 [_resAdd, _hrAdd];

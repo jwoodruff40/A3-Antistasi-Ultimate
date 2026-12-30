@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_injurer"];
 
 private _bleedOut = time + 450;
@@ -31,7 +33,7 @@ private _fnc_selfReviveCountdownStart = {
 						[(([0] call BIS_fnc_countdown) / 60) + .01, "HH:MM"] call BIS_fnc_timetostring
 					],
 					true
-				] call A3A_fnc_customHint
+				] call FUNCMAIN(customHint)
 			}
 		];
 	}
@@ -46,7 +48,7 @@ private _fnc_selfReviveCountdownStart = {
 						localize "STR_antistasi_actions_unconscious_self_withstand_ready"
 					],
 					true
-				] call A3A_fnc_customHint
+				] call FUNCMAIN(customHint)
 			}
 		];
 	};
@@ -88,7 +90,7 @@ else {
 	if (units group _unit findIf {isPlayer _x} != -1) then {_inPlayerGroup = true};
 	_unit stop true;
 	if (_inPlayerGroup) then {
-		[_unit,"heal1"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+		[_unit,"heal1"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 
 		if (_injurer != Invaders) then {
 			_unit setCaptive true
@@ -97,7 +99,7 @@ else {
 	else {
 		if (allPlayers findIf { _x distance _unit < distanceSPWN2 } != -1) then {
 				_playersX = true;
-				[_unit,"heal"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+				[_unit,"heal"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 			if (_unit != petros && {_injurer != Invaders}) then {
 			    _unit setCaptive true
 			};
@@ -114,12 +116,12 @@ _unit setFatigue 1;
 sleep 2;
 if (_isPlayer) then {
 	group _unit setCombatMode "YELLOW";
-	[_unit,"heal1"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+	[_unit,"heal1"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 
 	if (isDiscordRichPresenceActive) then {
 		private _possibleMarkers = outposts + airportsX + resourcesX + factories + seaports + milbases + ["NATO_carrier", "CSAT_carrier"];
 		private _nearestMarker = [_possibleMarkers, player] call BIS_fnc_nearestPosition;
-		private _locationName = [_nearestMarker] call A3A_fnc_localizar;
+		private _locationName = [_nearestMarker] call FUNCMAIN(localizar);
 
 		if(player distance2D (getMarkerPos _nearestMarker) < 300) then {
 			[["UpdateState", format ["Lying incapacitated at the %1", _locationName]]] call SCRT_fnc_misc_updateRichPresence;
@@ -142,7 +144,7 @@ while {time < _bleedOut && _unit getVariable ["incapacitated",false] && alive _u
 	_helper = _unit getVariable ["helped", objNull];
 
 	if (isNull _helper and _nextRequest < time) then {
-		_helper = [_unit] call A3A_fnc_askHelp;
+		_helper = [_unit] call FUNCMAIN(askHelp);
 		private _requestGap = (2 + (_unit getVariable ["helpFailed", 0]))^2;
 		_nextRequest = if (isPlayer _unit) then { time + _requestGap/2 } else { time + _requestGap };
 	};
@@ -205,13 +207,13 @@ if (_isPlayer) then {
 
 if (_isPlayer) then {
 	(findDisplay 46) displayRemoveEventHandler ["KeyDown", respawnMenu];
-	[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+	[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 	[] call _fnc_selfReviveCountdownStop;
 }
 else {
 	_unit stop false;
 	if (_inPlayerGroup or _playersX) then {
-		[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+		[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 	};
 };
 
@@ -221,7 +223,7 @@ if (_isPlayer and (_unit getVariable ["respawn",false])) exitWith {};
 
 if (time > _bleedOut) exitWith {
 	if (_isPlayer) then {
-		_unit call A3A_fnc_respawn;
+		_unit call FUNCMAIN(respawn);
 		[] call _fnc_selfReviveCountdownStop;
 	}
 	else {

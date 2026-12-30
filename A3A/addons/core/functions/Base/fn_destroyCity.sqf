@@ -1,7 +1,9 @@
+#include "..\..\script_component.hpp"
+
 params ["_markerX"];
 
 private _positionX = getMarkerPos _markerX;
-private _size = [_markerX] call A3A_fnc_sizeMarker;
+private _size = [_markerX] call FUNCMAIN(sizeMarker);
 private _buildings = _positionX nearObjects ["house",_size];
 
 {
@@ -14,4 +16,4 @@ private _buildings = _positionX nearObjects ["house",_size];
     } forEach (_hitpoints # 1 select { _x find "dam" == 0 });
 } forEach _buildings;
 
-[_markerX,false] spawn A3A_fnc_blackout;
+[_markerX,false] spawn FUNCMAIN(blackout);

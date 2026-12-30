@@ -35,7 +35,7 @@ private _groups = [];
 private _soldiers = [];
 private _POWs = [];
 
-private _isDifficult = [_marker] call A3A_fnc_isFrontline || {random 10 < tierWar + aggressionOccupants/10};
+private _isDifficult = [_marker] call FUNCMAIN(isFrontline) || {random 10 < tierWar + aggressionOccupants/10};
 private _faction = Faction(_side);
 
 private _leader = "";
@@ -75,9 +75,9 @@ private _patrolPosition = [
 	[_milAdministrationPos, _milAdministrationPos]
 ] call BIS_fnc_findSafePos;
 
-private _patrolGroup = [_patrolPosition, _side, _patrolGroupRoster] call A3A_fnc_spawnGroup;
+private _patrolGroup = [_patrolPosition, _side, _patrolGroupRoster] call FUNCMAIN(spawnGroup);
 {
-	[_x] call A3A_fnc_NATOinit;
+	[_x] call FUNCMAIN(NATOinit);
 	_soldiers pushBack _x;
 } forEach units _patrolGroup;
 [_patrolGroup, _milAdministrationPos, 250] call bis_fnc_taskPatrol;
@@ -112,11 +112,11 @@ for "_i" from 0 to _soldierCount do {
 	if (isNil "_buildingPosition") then {
 		continue;
 	};
-	private _soldier = [_garrisonGroup, (selectRandom _unitPool), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+	private _soldier = [_garrisonGroup, (selectRandom _unitPool), _buildingPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
 	_soldier allowDamage false;
 	_soldier setUnitPos "UP";
 	_soldier disableAI "PATH";
-	[_soldier] call A3A_fnc_NATOinit;
+	[_soldier] call FUNCMAIN(NATOinit);
 	_soldiers pushBack _soldier;
 	_protectedSoldiers pushBack _soldier;
 };
@@ -142,7 +142,7 @@ if (_powCd == 0) then {
 		private _buildingPosIndex = selectRandom _powPositions;
 		private _buildingPosition = _buildingPositions select _buildingPosIndex;
 
-		private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+		private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
 		_unit allowDamage false;
 		[_unit,true] remoteExec ["setCaptive",0,_unit];
 		_unit setCaptive true;
@@ -155,8 +155,8 @@ if (_powCd == 0) then {
 		removeAllWeapons _unit;
 		removeAllAssignedItems _unit;
 		_POWS pushBack _unit;
-		[_unit,"prisonerFlee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
-		[_unit] call A3A_fnc_reDress;
+		[_unit,"prisonerFlee"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
+		[_unit] call FUNCMAIN(reDress);
 	};
 
 	{
@@ -194,7 +194,7 @@ if (isNil "_spawnPos") then {
 
 private _parkedVehicle = createVehicle [_vehClass, _spawnPos, [], 0, "NONE"];
 _parkedVehicle setDir _dirveh + 45;
-[_parkedVehicle, _side] call A3A_fnc_AIVEHinit;
+[_parkedVehicle, _side] call FUNCMAIN(AIVEHinit);
 
 if (!_isDifficult) then {
 	[_parkedVehicle, ["BeaconsStart", 1]] remoteExecCall ["animate", 0, _parkedVehicle];
@@ -212,11 +212,11 @@ private _groupCollaborant = createGroup _side;
 private _buildingPosIndex = selectRandom _leaderPositions;
 private _buildingPosition = _buildingPositions select _buildingPosIndex;
 
-private _collaborant = [_groupCollaborant, (_faction get "unitOfficial"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+private _collaborant = [_groupCollaborant, (_faction get "unitOfficial"), _buildingPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
 _collaborant setPosATL _buildingPosition;
 _collaborant setUnitPos "UP";
 _collaborant disableAI "PATH";
-[_collaborant] call A3A_fnc_NATOinit;
+[_collaborant] call FUNCMAIN(NATOinit);
 
 _soldiers pushBack _collaborant;
 _groups pushBack _groupCollaborant;
@@ -244,8 +244,8 @@ private _ammoBox = if (garrison getVariable [_marker + "_lootCD", 0] == 0) then 
 		[_ammoBox, 4, _playerCount, 0, 0, 1, (round random [6,8,9]), 1, 1, 0, 0, 0, 0, 1, 0, 0, _playerCount, 0, 0]
 	];
 
-	_crateContents call A3A_fnc_fillLootCrate;
-	[_ammoBox, nil, true] call A3A_Logistics_fnc_addLoadAction;
+	_crateContents call FUNCMAIN(fillLootCrate);
+	[_ammoBox, nil, true] call EFUNC(Logistics,addLoadAction);
 	[_ammoBox] remoteExec ["SCRT_fnc_common_addActionMove", [teamPlayer, civilian], _ammoBox];
 
 	[_ammoBox] spawn {
@@ -266,7 +266,7 @@ switch (true) do {
         Info_1("Military Administration %1 was captured - collaborant has been killed.",_marker);
         [_milAdministration, "CAPTURE"] call SCRT_fnc_location_removeMilAdmin;
         sleep 1;
-        [_marker] call A3A_fnc_mrkUpdate;
+        [_marker] call FUNCMAIN(mrkUpdate);
     };
     case (!alive _milAdministration): {
         Info_1("Military Administration %1 was destroyed.",_marker);
@@ -274,7 +274,7 @@ switch (true) do {
         destroyedSites pushBackUnique _marker;
         publicVariable "destroyedSites";
         sleep 1;
-        [_marker] call A3A_fnc_mrkUpdate;
+        [_marker] call FUNCMAIN(mrkUpdate);
     };
 };
 
@@ -287,25 +287,25 @@ deleteVehicle(_soldiers select {alive _x});
 	// delete all vehicles that haven't been stolen
 	if (_x getVariable ["ownerSide", _side] == _side) then {
 		if (_x distance2D (_x getVariable "originalPos") < 100) then { deleteVehicle _x }
-		else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn A3A_fnc_VEHdespawner } };
+		else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn FUNCMAIN(VEHdespawner) } };
 	};
 } forEach _vehicles;
 
 // If loot crate was stolen, set the cooldown
 if (!isNil "_ammoBox") then {
 	if ((alive _ammoBox) and (_ammoBox distance2D _milAdministrationPos < 100)) exitWith { deleteVehicle _ammoBox };
-	if (alive _ammoBox) then { [_ammoBox] spawn A3A_fnc_VEHdespawner };
-	private _lootCD = 120*16 / ([_marker] call A3A_fnc_garrisonSize);
+	if (alive _ammoBox) then { [_ammoBox] spawn FUNCMAIN(VEHdespawner) };
+	private _lootCD = 120*16 / ([_marker] call FUNCMAIN(garrisonSize));
 	garrison setVariable [_marker + "_lootCD", _lootCD, true];
 };
 
 if (count (units _grpPOW) != count _POWs) then {
-	private _powCD = 120*16 / ([_marker] call A3A_fnc_garrisonSize);
+	private _powCD = 120*16 / ([_marker] call FUNCMAIN(garrisonSize));
 	garrison setVariable [_marker + "_powCD", time + 3600, true];
 };
 
 if (!isNil "_grpPOW") then {
-	[_grpPOW] spawn A3A_fnc_groupDespawner;
+	[_grpPOW] spawn FUNCMAIN(groupDespawner);
 };
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_marker, "MilAdmin", false]] call FUNCMAIN(triggerLocalEvent);

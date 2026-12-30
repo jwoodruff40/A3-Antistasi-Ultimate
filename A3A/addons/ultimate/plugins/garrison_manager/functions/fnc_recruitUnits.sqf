@@ -37,7 +37,7 @@ private _completionKey = param[2, nil, [""]];
 private _moneyDelta = 0;
 private _hrDelta = 0;
 private _garrison = garrison getVariable _location;
-private _garrisonLimit = [_location] call A3A_fnc_getGarrisonLimit;
+private _garrisonLimit = [_location] call FUNCMAIN(getGarrisonLimit);
 
 try {
     if !assert(!isNil "_garrison") throw "No garrison for location";
@@ -92,10 +92,10 @@ try {
 
     if (_messages isNotEqualTo []) throw format["Recruitment failed: %1", _messages joinString ", "];
 
-    [-_hrDelta, -_moneyDelta] call A3A_fnc_resourcesFIA;
+    [-_hrDelta, -_moneyDelta] call FUNCMAIN(resourcesFIA);
     garrison setVariable[_location, _garrison, true];
 
-    [_location] call A3A_fnc_mrkUpdate;
+    [_location] call FUNCMAIN(mrkUpdate);
 
     // Despawn if active garrison, then automatically respawn
 	if (spawner getVariable _location isNotEqualTo 2) then {

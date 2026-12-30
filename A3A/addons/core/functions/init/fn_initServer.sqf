@@ -12,7 +12,7 @@ Info_1("Server version: %1",QUOTE(VERSION_FULL));
 // ********************** Pre-setup init ****************************************************
 
 if (isClass (missionConfigFile/"CfgFunctions"/"A3A")) exitWith {};          // Pre-mod mission will break. Messaging handled in initPreJIP
-if (call A3A_fnc_modBlacklist) exitWith {};
+if (call FUNCMAIN(modBlacklist)) exitWith {};
 
 // Init despawn queue very early
 GVAR(despawnQueue) = [];
@@ -38,8 +38,8 @@ if (isClass (configFile/"CfgVehicles"/"vn_module_dynamicradiomusic_disable")) th
 */
 
 // Shouldn't be anything with dependencies in here
-[] call A3A_fnc_initVarCommon;
-[] call A3A_fnc_initZones;					// needed here because new-game setup needs to know where the markers are
+[] call FUNCMAIN(initVarCommon);
+[] call FUNCMAIN(initZones);					// needed here because new-game setup needs to know where the markers are
 
 // Start up the monitor to handle the setup UI
 execFSM QPATHTOF(FSMs\initSetupMonitor.fsm);
@@ -55,8 +55,8 @@ Info("Background init started");
 [] execVM QPATHTOFOLDER(Scripts\fn_advancedTowingInit.sqf);
 
 // Nav stuff, should have no parameter/save dependence at all
-call A3A_fnc_loadNavGrid;
-call A3A_fnc_addNodesNearMarkers;		// Needs data from both the above
+call FUNCMAIN(loadNavGrid);
+call FUNCMAIN(addNodesNearMarkers);		// Needs data from both the above
 
 // JNA preload, does some item type caching, no param dependence
 Info("Server JNA preload started");
@@ -66,7 +66,7 @@ Info("Background init completed");
 A3A_backgroundInitDone = true;
 
 Info("Server Initialising PATCOM Variables");
-[] call A3A_fnc_patrolInit;
+[] call FUNCMAIN(patrolInit);
 
 // **************** Starting game, param-dependent init *******************************
 
@@ -83,13 +83,13 @@ private _savedParams = A3A_saveData get "params";
 [CBA_EVENT_SERVER_STARTUP, []] call FUNCMAIN(triggerLocalEvent);
 
 // Might have params dependency at some point
-if (A3A_hasACEMedical) then { call A3A_fnc_initACEUnconsciousHandler };
+if (A3A_hasACEMedical) then { call FUNCMAIN(initACEUnconsciousHandler) };
 
 // Need to run this before game load or initial unlocks. Params dependency.
 boxX call jn_fnc_arsenal_init;
 
 // This does the actual template loading in the middle somewhere
-[A3A_saveData] call A3A_fnc_initVarServer;
+[A3A_saveData] call FUNCMAIN(initVarServer);
 
 // Parameter-dependent vars. Could be moved to initVarServer...
 switch (gameMode) do {
@@ -119,19 +119,19 @@ if (_startType != "new") then
     // * we generate a new campaign ID for the new save format and store the old one so we can delete old data,
     // * after ensuring existing data is saved to the new format
     if (isNil "A3A_saveDataHM") then {
-        private _newID = [] call A3A_fnc_generateSaveID;
+        private _newID = [] call FUNCMAIN(generateSaveID);
         A3A_saveTarget = [_serverID, _newID, worldName, _campaignID];
     };
 
     Info_1("Loading campaign with ID %1",_campaignID);
 
     // Do the actual game loading
-    call A3A_fnc_loadServer;
+    call FUNCMAIN(loadServer);
 }
 else
 {
     // Fill out garrisons, set sides/names as appropriate
-    call A3A_fnc_initGarrisons;
+    call FUNCMAIN(initGarrisons);
 
     // Do initial arsenal filling
     private _categoriesToPublish = createHashMap;
@@ -146,7 +146,7 @@ else
         jna_dataList#_arsenalTab pushBack [_class, _count];         // direct add to avoid O(N^2) issue
 
         if (_count == -1 || {(minWeaps != -1) && _count >= minWeaps}) then {
-            private _categories = _class call A3A_fnc_equipmentClassToCategories;
+            private _categories = _class call FUNCMAIN(equipmentClassToCategories);
             { (missionNamespace getVariable ("unlocked" + _x)) pushBack _class } forEach _categories;
             _categoriesToPublish insert [true, _categories, []];
         };
@@ -179,7 +179,7 @@ else
     { publicVariable ("unlocked" + _x) } forEach keys _categoriesToPublish;
 
     Info("Initial arsenal unlocks completed");
-    call A3A_fnc_checkRadiosUnlocked;
+    call FUNCMAIN(checkRadiosUnlocked);
 
     // HQ placement setup
     private _posHQ = A3A_saveData get "startPos";
@@ -190,7 +190,7 @@ else
         };
     } forEach controlsX;
     petros setPos _posHQ;
-    [_posHQ, true] call A3A_fnc_relocateHQObjects;         // sets all the other vars
+    [_posHQ, true] call FUNCMAIN(relocateHQObjects);         // sets all the other vars
 };
 
 if (_startType != "load") then {
@@ -198,7 +198,7 @@ if (_startType != "load") then {
     private _serverID = profileNamespace getVariable ["ss_serverID", ""];
     _serverID = [_serverID, false] select (A3A_saveData get "useNewNamespace");
 
-    private _newID = [] call A3A_fnc_generateSaveID;
+    private _newID = [] call FUNCMAIN(generateSaveID);
 
     Info_1("Creating new campaign with ID %1",_newID);
 
@@ -251,27 +251,27 @@ publicVariable "membersX";
 
 
 // Needs params + factions. Might depend on saved data in the future
-call A3A_fnc_initSupports;
+call FUNCMAIN(initSupports);
 
 // Needs saved arsenal data
-call A3A_fnc_generateRebelGear;
+call FUNCMAIN(generateRebelGear);
 
 // Needs A3A_rebelGear for equipping
-call A3A_fnc_createPetros;
+call FUNCMAIN(createPetros);
 
 // Some of these may already be unhidden but we make sure
 { _x hideObjectGlobal false } forEach [boxX, flagX, vehicleBox, mapX, petros];
 
 
 //HandleDisconnect doesn't get 'owner' param, so we can't use it to handle headless client disconnects.
-addMissionEventHandler ["HandleDisconnect",{_this call A3A_fnc_onPlayerDisconnect;false}];
+addMissionEventHandler ["HandleDisconnect",{_this call FUNCMAIN(onPlayerDisconnect);false}];
 //PlayerDisconnected doesn't get access to the unit, so we shouldn't use it to handle saving.
 addMissionEventHandler ["PlayerDisconnected",{
     // Remove player from arsenal in case they disconnected while in it
     private _temp = server getVariable ["jna_playersInArsenal",[]];
     _temp = _temp - [param [4]];
     server setVariable ["jna_playersInArsenal",_temp,true];
-    _this call A3A_fnc_onHeadlessClientDisconnect;
+    _this call FUNCMAIN(onHeadlessClientDisconnect);
     false;
 }];
 
@@ -302,7 +302,7 @@ addMissionEventHandler ["EntityKilled", {
 
     if !(isNil {_victim getVariable "ownerSide"}) then {
         // Antistasi-created vehicle
-        [_victim, _killerSide, false, _killer] call A3A_fnc_vehKilledOrCaptured;
+        [_victim, _killerSide, false, _killer] call FUNCMAIN(vehKilledOrCaptured);
         call FUNCMAIN(postmortem);
     };
 }];
@@ -318,11 +318,11 @@ A3A_startupState = "completed"; publicVariable "A3A_startupState";
 
 // ********************* Initialize loops *******************************************
 
-[] spawn A3A_fnc_distance;                          // Marker spawn loop
-[] spawn A3A_fnc_resourcecheck;                     // 10-minute loop
-[] spawn A3A_fnc_aggressionUpdateLoop;              // 1-minute loop
-[] spawn A3A_fnc_garbageCleanerTracker;             // 5-minute loop
-[] spawn A3A_fnc_despawnQueueProcessor;
+[] spawn FUNCMAIN(distance);                          // Marker spawn loop
+[] spawn FUNCMAIN(resourcecheck);                     // 10-minute loop
+[] spawn FUNCMAIN(aggressionUpdateLoop);              // 1-minute loop
+[] spawn FUNCMAIN(garbageCleanerTracker);             // 5-minute loop
+[] spawn FUNCMAIN(despawnQueueProcessor);
 [] spawn SCRT_fnc_rivals_activityUpdateLoop;
 [] spawn SCRT_fnc_rivals_eventLoop;
 if (areRandomEventsEnabled) then {
@@ -333,20 +333,20 @@ savingServer = false;           // enable saving
 
 // Autosave loop. Save if there were any players on the server since the last save.
 [] spawn {
-    private _lastPlayerCount = count (call A3A_fnc_playableUnits);
+    private _lastPlayerCount = count (call FUNCMAIN(playableUnits));
     while {true} do
     {
         autoSaveTime = time + autoSaveInterval;
         waitUntil { sleep 60; time > autoSaveTime; };
-        private _playerCount = count (call A3A_fnc_playableUnits);
+        private _playerCount = count (call FUNCMAIN(playableUnits));
         if (autoSave && (_playerCount > 0 || _lastPlayerCount > 0)) then {
-            [] remoteExecCall ["A3A_fnc_saveLoop", 2];
+            [] remoteExecCall [QFUNCMAIN(saveLoop), 2];
         };
         _lastPlayerCount = _playerCount;
     };
 };
 
-[] spawn A3A_fnc_spawnDebuggingLoop;
+[] spawn FUNCMAIN(spawnDebuggingLoop);
 
 //Enable performance logging
 [] spawn {
@@ -359,7 +359,7 @@ savingServer = false;           // enable saving
             waitUntil {sleep 10; ((allPlayers - (entities "HeadlessClient_F")) isNotEqualTo [])};
         };
 
-        [] call A3A_fnc_logPerformance;
+        [] call FUNCMAIN(logPerformance);
         sleep _logPeriod;
     };
 };
@@ -386,7 +386,7 @@ if(A3A_hasZen) then
             waitUntil {sleep 1; !isNull getAssignedCuratorLogic _unit};
 
             //now add the logging to the module
-            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall [QFUNCMAIN(initZeusLogging),0];
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;
@@ -402,7 +402,7 @@ if(A3A_hasACE) then
             waitUntil {sleep 1; !isNull getAssignedCuratorLogic _unit};
 
             //now add the logging to the module
-            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall [QFUNCMAIN(initZeusLogging),0];
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;

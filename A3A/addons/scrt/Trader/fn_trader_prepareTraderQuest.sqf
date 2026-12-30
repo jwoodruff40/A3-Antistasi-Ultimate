@@ -31,4 +31,4 @@ if (count _potentials < 1) then {
     _potentials pushBack _defaultSite;
 };
 
-[[(selectRandom _potentials)],"A3A_fnc_ENC_Trader"] remoteExec ["A3A_fnc_scheduler",2];
+[[(selectRandom _potentials)],QFUNCMAIN(ENC_Trader)] remoteExec [QFUNCMAIN(scheduler),2];

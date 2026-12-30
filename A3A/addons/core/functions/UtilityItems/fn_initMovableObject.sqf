@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Killerswin2
     add actions for the to light the player
@@ -14,7 +16,7 @@ Public: No
 Dependencies: 
 
 Example:
-    [_object, ] call A3A_fnc_initMovableObject; 
+    [_object, ] call FUNCMAIN(initMovableObject); 
 */
 
 params [["_object", objNull, [objNull]]];
@@ -22,24 +24,21 @@ params [["_object", objNull, [objNull]]];
 _object addAction [
     localize "STR_A3A_carryObject",
     {
-        [_this#3, true] call A3A_fnc_carryItem;
+        [_this#3, true] call FUNCMAIN(carryItem);
     },
     _object,
     1.5,
     true,
     true,
     "",
-    "(
-        (([_this] call A3A_fnc_countAttachedObjects) isEqualTo 0)
-        and (attachedTo _target isEqualTo objNull)
-    )", 
+    QUOTE((([_this] call FUNCMAIN(countAttachedObjects)) isEqualTo 0) and (attachedTo _target isEqualTo objNull)), 
     8
 ];
 
 _object addAction [
     localize "STR_A3A_rotateObject",
     {
-        [_this#3] call A3A_fnc_rotateItem;
+        [_this#3] call FUNCMAIN(rotateItem);
     },
     _object,
     1.5,

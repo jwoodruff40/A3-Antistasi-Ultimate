@@ -21,7 +21,7 @@
         Unscheduled for all other modes unless specified
     
     Usage:
-        ["onLoad", []] call A3A_fnc_setupImportExportDialog;
+        ["onLoad", []] call FUNCMAIN(setupImportExportDialog);
     
     Return:
         None
@@ -160,21 +160,21 @@ switch (_mode) do
         
         private _saveData = ctrlText _saveDataBox;
         if (_saveData isEqualTo "") exitWith {
-            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_empty"] call A3A_fnc_customHint;
+            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_empty"] call FUNCMAIN(customHint);
         };
 
-        private _saveDataHM = ["jsonToHashmap", [_saveData]] call A3A_fnc_setupImportExportDialog;
+        private _saveDataHM = ["jsonToHashmap", [_saveData]] call FUNCMAIN(setupImportExportDialog);
         if (isNil "_saveDataHM" || {!(_saveDataHM isEqualType createHashMap)}) exitWith {
-            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_invalid"] call A3A_fnc_customHint;
+            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_invalid"] call FUNCMAIN(customHint);
         };
 
-        (["validateSaveData", [_saveDataHM]] call A3A_fnc_setupImportExportDialog) params ["_invalid", "_errors"];
+        (["validateSaveData", [_saveDataHM]] call FUNCMAIN(setupImportExportDialog)) params ["_invalid", "_errors"];
         if (_invalid) exitWith {
             { Error_1(format [localize "STR_antistasi_dialogs_setup_ie_import_error",_x]) } forEach _errors;
-            [localize "STR_antistasi_dialogs_setup_import_export", format [localize "STR_antistasi_dialogs_setup_ie_import_malformed", _errors joinString "<br/>"]] call A3A_fnc_customHint;
+            [localize "STR_antistasi_dialogs_setup_import_export", format [localize "STR_antistasi_dialogs_setup_ie_import_malformed", _errors joinString "<br/>"]] call FUNCMAIN(customHint);
         };
 
-        ["registerSaveData", [_saveDataHM]] remoteExec ["A3A_fnc_setupImportExportDialog", 2];
+        ["registerSaveData", [_saveDataHM]] remoteExec [QFUNCMAIN(setupImportExportDialog), 2];
     };
 
     case ("validateSaveData"):
@@ -285,7 +285,7 @@ switch (_mode) do
     {
         // must run on server so data gets saved in server profile (duh),
         // and in the appropriate namespace, depending on server os (which can be (re: probably is) different from the client)
-        if (!isServer) exitWith { _this remoteExecCall ["A3A_fnc_setupImportExportDialog", 2] };
+        if (!isServer) exitWith { _this remoteExecCall [QFUNCMAIN(setupImportExportDialog), 2] };
 
         _params params ["_saveDataHM"];
         
@@ -293,7 +293,7 @@ switch (_mode) do
         private _serverID = _saveDataHM get "serverID";
         private _name = _saveDataHM get "name";
         private _worldName = _saveDataHM get "map";
-        private _newID = [] call A3A_fnc_generateSaveID;
+        private _newID = [] call FUNCMAIN(generateSaveID);
         _saveDataHM set ["campaignID", _newID];
         Info_3("Registering new save: Old campaignID: %1 | New campaignID: %2 | Name: %3",_campaignID,_newID,_name);
 
@@ -308,24 +308,24 @@ switch (_mode) do
         if (_serverID isEqualTo false) then { saveMissionProfileNamespace } else { saveProfileNamespace };
 
         // Rebuild the save list and push it to the setup player so the loadgame tab updates immediately
-        private _newSaveList = call A3A_fnc_collectSaveData;
-        ["refreshSaves", [_newSaveList]] remoteExec ["A3A_fnc_setupDialog", A3A_setupPlayer];
+        private _newSaveList = call FUNCMAIN(collectSaveData);
+        ["refreshSaves", [_newSaveList]] remoteExec [QFUNCMAIN(setupDialog), A3A_setupPlayer];
 
         // Show success message
-        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_success"] remoteExec ["A3A_fnc_customHint", A3A_setupPlayer];
+        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_success"] remoteExec [QFUNCMAIN(customHint), A3A_setupPlayer];
     };
 
     case ("exportData"):
     {
         copyToClipboard ctrlText _saveDataBox;
-        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_copied"] call A3A_fnc_customHint;
+        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_copied"] call FUNCMAIN(customHint);
     };
 
     case ("clearData"):
     {
         _saveDataBox ctrlSetText "";
         _saveListBox lbSetCurSel -1;
-        ["fitText"] call A3A_fnc_setupImportExportDialog;
+        ["fitText"] call FUNCMAIN(setupImportExportDialog);
     };
 
     case ("toggleEdit"):
@@ -333,7 +333,7 @@ switch (_mode) do
         _saveDataBox ctrlEnable !(ctrlEnabled _saveDataBox);
         
         // editing disabled so let's assume user added / removed text and we need to resize the edit box
-        if (!(ctrlEnabled _saveDataBox)) then { ["fitText"] call A3A_fnc_setupImportExportDialog };
+        if (!(ctrlEnabled _saveDataBox)) then { ["fitText"] call FUNCMAIN(setupImportExportDialog) };
     };
 
     case ("getSavesFromServer"):
@@ -342,7 +342,7 @@ switch (_mode) do
         private _allPNSaves = (allVariables profileNamespace) select { (_x find "a3a_savedata_") isNotEqualTo -1 } apply { profileNamespace getVariable _x };
         private _allSaves = _allMPNSaves + _allPNSaves;
 
-        ["saveLBPopulate", [_allSaves]] remoteExec ["A3A_fnc_setupImportExportDialog", A3A_setupPlayer];
+        ["saveLBPopulate", [_allSaves]] remoteExec [QFUNCMAIN(setupImportExportDialog), A3A_setupPlayer];
     };
 
     case ("saveLBPopulate"):
@@ -352,10 +352,10 @@ switch (_mode) do
         {
             private _index = _saveListBox lbAdd (_x get "name");
             _saveListBox lbSetTooltip [_index, _x get "gameID"];
-            _saveListBox lbSetData [_index, ["hashmapToJson", [_x]] call A3A_fnc_setupImportExportDialog];
+            _saveListBox lbSetData [_index, ["hashmapToJson", [_x]] call FUNCMAIN(setupImportExportDialog)];
         } forEach _allSaves;
 
-        ["fitLB", [_saveListBox]] call A3A_fnc_setupImportExportDialog;
+        ["fitLB", [_saveListBox]] call FUNCMAIN(setupImportExportDialog);
     };
 
     case ("formatJson"):
@@ -433,13 +433,13 @@ switch (_mode) do
 
         if (_lbCurSel isEqualTo -1) exitWith {};
 
-        private _saveDataLoadingHandle = ["showLoadingAnimation", [localize "STR_antistasi_dialogs_setup_ie_savedata_loading"]] call A3A_fnc_setupImportExportDialog;
+        private _saveDataLoadingHandle = ["showLoadingAnimation", [localize "STR_antistasi_dialogs_setup_ie_savedata_loading"]] call FUNCMAIN(setupImportExportDialog);
         
         private _saveDataJson = _control lbData _lbCurSel;
-        private _formattedJson = ["formatJson", [_saveDataJson]] call A3A_fnc_setupImportExportDialog;
+        private _formattedJson = ["formatJson", [_saveDataJson]] call FUNCMAIN(setupImportExportDialog);
         terminate _saveDataLoadingHandle;
         _saveDataBox ctrlSetText _formattedJson;
-        ["fitText"] call A3A_fnc_setupImportExportDialog;
+        ["fitText"] call FUNCMAIN(setupImportExportDialog);
         _saveDataBoxGroup ctrlSetScrollValues [0, -1];
     };
 
@@ -455,7 +455,7 @@ switch (_mode) do
             _control lbSetData [_index, toJSON  [_presetName, _paramDataHM]];
         } forEach _allPresets;
 
-        ["fitLB", [_control]] call A3A_fnc_setupImportExportDialog;
+        ["fitLB", [_control]] call FUNCMAIN(setupImportExportDialog);
     };
 
     case ("paramLBSelChanged"):
@@ -464,13 +464,13 @@ switch (_mode) do
 
         if (_lbCurSel isEqualTo -1) exitWith {};
 
-        private _paramDataLoadingHandle = ["showLoadingAnimation", [localize "STR_antistasi_dialogs_setup_ie_paramdata_loading"]] call A3A_fnc_setupImportExportDialog;
+        private _paramDataLoadingHandle = ["showLoadingAnimation", [localize "STR_antistasi_dialogs_setup_ie_paramdata_loading"]] call FUNCMAIN(setupImportExportDialog);
 
         private _paramDataJson = _control lbData _lbCurSel;
-        private _formattedParamJson = ["formatJson", [_paramDataJson]] call A3A_fnc_setupImportExportDialog;
+        private _formattedParamJson = ["formatJson", [_paramDataJson]] call FUNCMAIN(setupImportExportDialog);
         terminate _paramDataLoadingHandle;
         _saveDataBox ctrlSetText _formattedParamJson;
-        ["fitText"] call A3A_fnc_setupImportExportDialog;
+        ["fitText"] call FUNCMAIN(setupImportExportDialog);
         _saveDataBoxGroup ctrlSetScrollValues [0, -1];
     };
 
@@ -480,27 +480,27 @@ switch (_mode) do
         
         private _paramData = ctrlText _saveDataBox;
         if (_paramData isEqualTo "") exitWith {
-            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_params_empty"] call A3A_fnc_customHint;
+            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_params_empty"] call FUNCMAIN(customHint);
         };
 
         (fromJSON _paramData) params ["_presetName", "_paramDataHM"];
         if (isNil "_paramDataHM" || {!(_paramDataHM isEqualType createHashMap)}) exitWith {
-            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_params_invalid"] call A3A_fnc_customHint;
+            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_params_invalid"] call FUNCMAIN(customHint);
         };
 
         // ! need to close the import / export dialog and wait until we have the param preset controls back so we can use the save preset code tied to those controls
         closeDialog 0;
         [_presetName, _paramDataHM] spawn {
             waitUntil { sleep 0.1; !isNull ((findDisplay A3A_IDD_SETUPDIALOG) displayCtrl A3A_IDC_SETUP_PARAMSPRESETS_CSTM) };
-            ["savePreset", _this] call A3A_fnc_setupParamsTab;
-            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_param_success"] call A3A_fnc_customHint;
+            ["savePreset", _this] call FUNCMAIN(setupParamsTab);
+            [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_import_param_success"] call FUNCMAIN(customHint);
         };
     };
 
     case ("exportParamData"):
     {
         copyToClipboard ctrlText _saveDataBox;
-        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_params_copied"] call A3A_fnc_customHint;
+        [localize "STR_antistasi_dialogs_setup_import_export", localize "STR_antistasi_dialogs_setup_ie_params_copied"] call FUNCMAIN(customHint);
     };
 
     case ("showLoadingAnimation"):

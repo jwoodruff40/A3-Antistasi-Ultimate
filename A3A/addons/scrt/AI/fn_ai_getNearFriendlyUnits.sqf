@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
 Maintainer: Socrates
    Returns all near friendly AI capable units. 
@@ -21,7 +23,7 @@ private _units = (units player) select {
     && _x isNotEqualTo petros
     && {_x inArea [player, 200, 200, 0, false]
     && {!((animationState _x) in (medicAnims apply {toLowerANSI _x})) //already being healed, player shouldn't be able to interrupt the process
-    && {[_x] call A3A_fnc_canFight
+    && {[_x] call FUNCMAIN(canFight)
     //players might find FAKs anywhere on battlefield to heal their unconscious original body?
     // && {(([_x, "FirstAidKit"] call BIS_fnc_hasItem) || ([_x, "Medikit"] call BIS_fnc_hasItem))
 }}}};

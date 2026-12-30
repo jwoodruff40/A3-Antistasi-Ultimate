@@ -11,7 +11,7 @@ sleep random 5;
 if (time < _unit getVariable ["smokeUsed",time - 1]) exitWith {};
 if (!isNull objectParent _unit) exitWith {};
 if (!isNull _enemy && {_enemy distance _unit > 450}) exitWith {};
-if (!(_unit call A3A_fnc_canFight)) exitWith {};
+if (!(_unit call FUNCMAIN(canFight))) exitWith {};
 
 private _flares = _unit getVariable ["remainingFlares", round random [1,2,3]];
 if (_flares <= 0) exitWith {};

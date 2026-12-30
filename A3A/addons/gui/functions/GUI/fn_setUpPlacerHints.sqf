@@ -10,7 +10,7 @@ Environment: scheduled
 Public: 
 no
 Example:
-["onLoad"] spawn A3A_fnc_teamLeaderRTSPlacerDialog
+["onLoad"] spawn FUNCMAIN(teamLeaderRTSPlacerDialog)
 */
 
 

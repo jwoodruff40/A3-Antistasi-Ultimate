@@ -15,7 +15,7 @@ petros setBehaviour "SAFE";
 // Put petros back on the server, otherwise might cause issues on disconnect
 [group petros, 2] remoteExec ["setGroupOwner", 2];
 
-[getPos petros, false] remoteExec ["A3A_fnc_relocateHQObjects", 2];
+[getPos petros, false] remoteExec [QFUNCMAIN(relocateHQObjects), 2];
 
 [{
 	[CBA_EVENT_CLIENT_HQ_PLACED, [getPos petros, player]] call FUNCMAIN(triggerGlobalEvent);

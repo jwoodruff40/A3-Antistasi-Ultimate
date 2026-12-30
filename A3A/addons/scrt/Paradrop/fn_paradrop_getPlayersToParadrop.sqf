@@ -10,7 +10,7 @@ if (count paradropAttendants == 0) exitWith {
 };
 
 private _readyPlayers = paradropAttendants apply {_x call BIS_fnc_getUnitByUID};
-_readyPlayers = _readyPlayers select {_x distance2D (getMarkerPos "Synd_HQ") < 50 && {isNull objectParent _x && {[_x] call A3A_fnc_canFight}} };
+_readyPlayers = _readyPlayers select {_x distance2D (getMarkerPos "Synd_HQ") < 50 && {isNull objectParent _x && {[_x] call FUNCMAIN(canFight)}} };
 
 if (isNil "_readyPlayers" || {_readyPlayers isEqualTo []}) then {
     [

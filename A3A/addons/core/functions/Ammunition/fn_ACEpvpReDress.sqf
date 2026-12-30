@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 //Function is not Obsolete yet due to Modsets without Loadouts
 {
 private _item = _x select 0;
@@ -11,7 +13,7 @@ if (A3A_hasACEMedical) then
 	{
 	player removeItems "FirstAidKit";
 	player removeItem "Medikit";
-	if !([player] call A3A_fnc_isMedic) then
+	if !([player] call FUNCMAIN(isMedic)) then
 		{
 		{
 		private _item = _x select 0;

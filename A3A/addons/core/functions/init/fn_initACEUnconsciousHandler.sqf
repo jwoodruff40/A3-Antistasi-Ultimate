@@ -28,7 +28,7 @@ Info("initACEUnconsciousHandler started");
 			// Pass group lead if unit is the leader
 			if (_unit == _groupLeader) then
 			{
-				private _allUnits = (units _group) select {_x call A3A_fnc_canFight};
+				private _allUnits = (units _group) select {_x call FUNCMAIN(canFight)};
 
 				// Ensure there are any units available to select
 				if (_allUnits isNotEqualTo []) then {
@@ -55,7 +55,7 @@ Info("initACEUnconsciousHandler started");
 		};
 
 		if (_unitIsLocal && { _realSide in [Occupants, Invaders] }) then {
-			[_unit, _group, _unit getVariable ["ace_medical_lastDamageSource", objNull]] spawn A3A_fnc_AIReactOnKill;
+			[_unit, _group, _unit getVariable ["ace_medical_lastDamageSource", objNull]] spawn FUNCMAIN(AIReactOnKill);
 		};
 	};
 
@@ -83,20 +83,20 @@ Info("initACEUnconsciousHandler started");
 		if (_unit getVariable ["surrendered", false]) exitWith {};		// don't surrender twice
 
 		// surrender if we don't have a primary weapon
-		if (primaryWeapon _unit == "") exitWith { [_unit] spawn A3A_fnc_surrenderAction };
+		if (primaryWeapon _unit == "") exitWith { [_unit] spawn FUNCMAIN(surrenderAction) };
 
 		// find closest fighting unit within 50m
 		private _nearestUnit = objNull;
 		private _minDist = 999;
 		{
 			private _dist = _x distance _unit;
-			if (side _x != civilian && _x != _unit && _dist < _minDist && {_x call A3A_fnc_canFight}) then {
+			if (side _x != civilian && _x != _unit && _dist < _minDist && {_x call FUNCMAIN(canFight)}) then {
 				_minDist = _dist;
 				_nearestUnit = _x;
 			};
 		} forEach (_unit nearEntities ["Man", 50]);
 
-		if (side _nearestUnit == teamPlayer) then { [_unit] spawn A3A_fnc_surrenderAction };
+		if (side _nearestUnit == teamPlayer) then { [_unit] spawn FUNCMAIN(surrenderAction) };
 	};
 }] call CBA_fnc_addEventHandler;
 

@@ -362,7 +362,7 @@ SA_Attach_Tow_Ropes = {
 			[_vehicle,_player] call SA_Drop_Tow_Ropes;
 			
 			if (newCarTowing && 
-				{(_cargo call A3A_Logistics_fnc_getCargo) isEqualTo [] && 
+				{(_cargo call EFUNC(Logistics,getCargo)) isEqualTo [] && 
 				{toLowerANSI getText(configOf _cargo >> "simulation") isEqualTo "carx" && 
 				{toLowerANSI getText(configOf _vehicle >> "simulation") in ["carx", "tankx"]}}}
 			) then {
@@ -370,7 +370,7 @@ SA_Attach_Tow_Ropes = {
 				private _driver = driver _cargo;
 				moveOut _driver;
 				if (isPlayer _driver) then {
-					[localize "STR_antistasi_actions_towing_hint_header", localize "STR_antistasi_actions_driver_towing_notification_hint"] remoteExec ["A3A_fnc_customHint", _driver];
+					[localize "STR_antistasi_actions_towing_hint_header", localize "STR_antistasi_actions_driver_towing_notification_hint"] remoteExec [QFUNCMAIN(customHint), _driver];
 				};
 				[_cargo, true] remoteExec ["lockDriver", _cargo];
 				[_cargo, _cargoHitch, [0,0,-1]] ropeAttachTo (_towRopes select 0);
@@ -395,7 +395,7 @@ SA_Attach_Tow_Ropes = {
 
 			// capture empty vehicles when attached
 			if (crew _cargo isEqualTo []) then {
-				[_cargo, side group _player, true] remoteExec ["A3A_fnc_vehKilledOrCaptured", 2];
+				[_cargo, side group _player, true] remoteExec [QFUNCMAIN(vehKilledOrCaptured), 2];
 			};
 		};
 	} else {
@@ -648,7 +648,7 @@ SA_Pickup_Tow_Ropes_Action_Check = {
 };
 
 SA_Can_Pickup_Tow_Ropes = {
-	isNull (player getVariable ["SA_Tow_Ropes_Vehicle", objNull]) && count (missionNamespace getVariable ["SA_Nearby_Tow_Vehicles",[]]) > 0 && isNull objectParent player && !(call A3A_fnc_isCarrying);
+	isNull (player getVariable ["SA_Tow_Ropes_Vehicle", objNull]) && count (missionNamespace getVariable ["SA_Nearby_Tow_Vehicles",[]]) > 0 && isNull objectParent player && !(call FUNCMAIN(isCarrying));
 };
 
 SA_TOW_SUPPORTED_VEHICLES = [
@@ -702,7 +702,7 @@ SA_Is_Supported_Cargo = {
 
 SA_Hint = {
     params ["_msg",["_isSuccess",true]];
-    [(localize "STR_antistasi_actions_towing_hint_header"), _msg] call A3A_fnc_customHint;
+    [(localize "STR_antistasi_actions_towing_hint_header"), _msg] call FUNCMAIN(customHint);
 };
 
 SA_Hide_Object_Global = {

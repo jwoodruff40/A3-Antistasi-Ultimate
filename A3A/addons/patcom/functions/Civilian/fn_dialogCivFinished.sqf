@@ -19,7 +19,7 @@
         Unscheduled
     
     Usage:
-        [_unit, _caller] call A3A_fnc_dialogCivFinished;
+        [_unit, _caller] call FUNCMAIN(dialogCivFinished);
     
     Return:
         true (success) false (failure)
@@ -47,7 +47,7 @@ if (_unit getVariable ["A3U_civDialogHasSpoken", false]) exitWith {
 
 private _city = [citiesX, _unit] call BIS_fnc_nearestPosition; 
 private _citySide = sidesX getVariable [_city, sideUnknown];
-private _possibleMarkers = [citiesX, _unit, true] call A3A_fnc_findIfNearAndHostile;
+private _possibleMarkers = [citiesX, _unit, true] call FUNCMAIN(findIfNearAndHostile);
 
 private _isDialogSuccessful = ((captive _caller || _citySide isEqualTo teamPlayer) && (4 >= random 10) && (_possibleMarkers isNotEqualTo []));
 
@@ -56,15 +56,15 @@ if (_isDialogSuccessful) exitWith {
     private _missionInProgress = missionNamespace getVariable ["A3U_dialogCivMissionInProgress", false];
 
     if (_roll > 50 && {_missionInProgress isEqualTo false}) then {
-        private _civRequestedMissions = ["A3A_fnc_RES_Refugees", "A3A_fnc_RES_Informer", "A3A_fnc_RES_Prisoners"];
-        if (tierWar >= 5) then {_civRequestedMissions pushBack "A3A_fnc_RES_Deserters"};
+        private _civRequestedMissions = [QFUNCMAIN(RES_Refugees), QFUNCMAIN(RES_Informer), QFUNCMAIN(RES_Prisoners)];
+        if (tierWar >= 5) then {_civRequestedMissions pushBack QFUNCMAIN(RES_Deserters)};
         
         private _civResponse = "";
         private _missionMarker = selectRandom _possibleMarkers;
         private _civRequestedMission = selectRandom _civRequestedMissions;
         switch (_civRequestedMission) do
         {
-            case "A3A_fnc_RES_Refugees":
+            case QFUNCMAIN(RES_Refugees):
             {
                 _civResponse = selectRandom [
                     "STR_antistasi_actions_talk_with_civ_success_ref1", 
@@ -72,7 +72,7 @@ if (_isDialogSuccessful) exitWith {
                 ];
             };
 
-            case "A3A_fnc_RES_Informer":
+            case QFUNCMAIN(RES_Informer):
             {
                 _civResponse = selectRandom [
                     "STR_antistasi_actions_talk_with_civ_success_info1", 
@@ -80,7 +80,7 @@ if (_isDialogSuccessful) exitWith {
                 ];
             };
 
-            case "A3A_fnc_RES_Prisoners":
+            case QFUNCMAIN(RES_Prisoners):
             {
                 _civResponse = selectRandom [
                     "STR_antistasi_actions_talk_with_civ_success_prisoners1", 
@@ -88,7 +88,7 @@ if (_isDialogSuccessful) exitWith {
                 ];
             };
             
-            case "A3A_fnc_RES_Deserters":
+            case QFUNCMAIN(RES_Deserters):
             {
                 _civResponse = selectRandom [
                     "STR_antistasi_actions_talk_with_civ_success_Deserters1", 
@@ -98,7 +98,7 @@ if (_isDialogSuccessful) exitWith {
         };
 
         [_unit, (localize _civResponse)] remoteExec ["globalChat", _caller];
-        [[_missionMarker], _civRequestedMission] remoteExec ["A3A_fnc_scheduler",2];
+        [[_missionMarker], _civRequestedMission] remoteExec [QFUNCMAIN(scheduler),2];
         missionNamespace setVariable ["A3U_dialogCivMissionInProgress", true, true];
 
         if (hideEnemyMarkers) then {
@@ -120,7 +120,7 @@ if (_isDialogSuccessful) exitWith {
             };
         };
     } else {
-        private _intel = ["Civilian", Occupants] call A3A_fnc_selectIntel;
+        private _intel = ["Civilian", Occupants] call FUNCMAIN(selectIntel);
         private _intelMessage = "";
 
         switch (_intel) do 

@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_sideX"];
 
 if (areInvadersDefeated && {_sideX == Invaders}) exitWith {};
@@ -17,7 +19,7 @@ if (_remainingBases < 1) then {
             A3A_faction_inv get "name",
             ([] call SCRT_fnc_misc_getWorldName)
         ];
-        [petros, "announce", _text] remoteExec ["A3A_fnc_commsMP", 0];
+        [petros, "announce", _text] remoteExec [QFUNCMAIN(commsMP), 0];
     };
 
     if (_sideX == Occupants) then {
@@ -31,7 +33,7 @@ if (_remainingBases < 1) then {
             A3A_faction_occ get "name",
             ([] call SCRT_fnc_misc_getWorldName)
         ];
-        [petros, "announce", _text] remoteExec ["A3A_fnc_commsMP", 0];
+        [petros, "announce", _text] remoteExec [QFUNCMAIN(commsMP), 0];
 
         {     
             private _milAdministration = [A3A_milAdministrations, _x] call BIS_fnc_nearestPosition;
@@ -39,5 +41,5 @@ if (_remainingBases < 1) then {
         } forEach (milAdministrationsX select {sidesX getVariable [_x, sideUnknown] == Occupants});
     };
 
-    [] remoteExec ["A3A_fnc_statistics", [teamPlayer, civilian]];
+    [] remoteExec [QFUNCMAIN(statistics), [teamPlayer, civilian]];
 };

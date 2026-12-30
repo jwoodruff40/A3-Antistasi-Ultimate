@@ -17,7 +17,7 @@
     Public: No
 
     Example: 
-        [leader _group, "ATTACK", 10, "White"] call A3A_fnc_debugText3D;
+        [leader _group, "ATTACK", 10, "White"] call FUNCMAIN(debugText3D);
 
     License: MIT License
 */

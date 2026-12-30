@@ -1,3 +1,5 @@
+#include "..\..\..\script_component.hpp"
+
 /*
  * File: fn_loadout_addItems.sqf
  * Author: Spoffy
@@ -41,7 +43,7 @@ private _itemBatches = [];
 			[+_x]
 		};
 		//Add load of a single item to the item array
-		_item pushBack ([_item select 0 select 0] call A3A_fnc_loadout_itemLoad);
+		_item pushBack ([_item select 0 select 0] call FUNCMAIN(loadout_itemLoad));
 		//Add total load to the item array
 		_item pushBack ((_item select 0 select 1) * (_item select 1));
 		//Final array format: [[class, count, ammoInMag?], single item load, all items load]
@@ -72,21 +74,21 @@ private _backpackCurrentLoad = 0;
 if (_uniform isNotEqualTo []) then {
 	_uniformMaxLoad = getContainerMaxLoad (_uniform select 0);
 	{
-		_uniformCurrentLoad = _uniformCurrentLoad + ([_x] call A3A_fnc_loadout_itemLoad);
+		_uniformCurrentLoad = _uniformCurrentLoad + ([_x] call FUNCMAIN(loadout_itemLoad));
 	} forEach (_uniform select 1);
 };
 
 if (_vest isNotEqualTo []) then {
 	_vestMaxLoad = getContainerMaxLoad (_vest select 0);
 	{
-		_vestCurrentLoad = _vestCurrentLoad + ([_x] call A3A_fnc_loadout_itemLoad);
+		_vestCurrentLoad = _vestCurrentLoad + ([_x] call FUNCMAIN(loadout_itemLoad));
 	} forEach (_vest select 1);
 };
 
 if (_backpack isNotEqualTo []) then {
 	_backpackMaxLoad = getContainerMaxLoad (_backpack select 0);
 	{
-		_backpackCurrentLoad = _backpackCurrentLoad + ([_x] call A3A_fnc_loadout_itemLoad);
+		_backpackCurrentLoad = _backpackCurrentLoad + ([_x] call FUNCMAIN(loadout_itemLoad));
 	} forEach (_backpack select 1);
 };
 

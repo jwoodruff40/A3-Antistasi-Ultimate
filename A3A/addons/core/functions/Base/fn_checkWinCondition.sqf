@@ -49,10 +49,10 @@ switch (victoryCondition) do
     case 0:
     {
         if ((_popReb > _popGov) && {({sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count (airportsX + milbases)) isEqualTo count (airportsX + milbases)}) then {
-            isNil {["ended", true] call A3A_fnc_writebackSaveVar};
+            isNil {["ended", true] call FUNCMAIN(writebackSaveVar)};
             ["End1",true,true,true,true] remoteExec ["BIS_fnc_endMission"];
         } else {
-            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_normal"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_normal_victory_info", (round _popReb),(round _popGov),_milbasesOwned,_milbasesTotal,_airportsOwned,_airportsTotal], true] call A3A_fnc_customHint };
+            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_normal"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_normal_victory_info", (round _popReb),(round _popGov),_milbasesOwned,_milbasesTotal,_airportsOwned,_airportsTotal], true] call FUNCMAIN(customHint) };
         };
     };
 
@@ -60,10 +60,10 @@ switch (victoryCondition) do
     case 1:
     {
         if ((_popReb > _popGov) && {({sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count (_victoryZones)) isEqualTo count (_victoryZones)}) then {
-            isNil {["ended", true] call A3A_fnc_writebackSaveVar};
+            isNil {["ended", true] call FUNCMAIN(writebackSaveVar)};
             ["totalVictory",true,true,true,true] remoteExec ["BIS_fnc_endMission"];
         } else {
-            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_total"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_total_victory_info", (round _popReb),(round _popGov),_resourcesOwned,_resourcesTotal,_factoriesOwned,_factoriesTotal,_outpostsOwned,_outpostsTotal,_seaportsOwned,_seaportsTotal,_milbasesOwned,_milbasesTotal,_airportsOwned,_airportsTotal], true] call A3A_fnc_customHint };
+            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_total"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_total_victory_info", (round _popReb),(round _popGov),_resourcesOwned,_resourcesTotal,_factoriesOwned,_factoriesTotal,_outpostsOwned,_outpostsTotal,_seaportsOwned,_seaportsTotal,_milbasesOwned,_milbasesTotal,_airportsOwned,_airportsTotal], true] call FUNCMAIN(customHint) };
         };
     };
 
@@ -71,10 +71,10 @@ switch (victoryCondition) do
     case 2:
     {
         if (_factionMoney >= _economicCalculation) then {
-            isNil {["ended", true] call A3A_fnc_writebackSaveVar};
+            isNil {["ended", true] call FUNCMAIN(writebackSaveVar)};
             ["economicVictory",true,true,true,true] remoteExec ["BIS_fnc_endMission"];
         } else {
-            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_economic"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_missing_money", _missingMoney, A3A_faction_civ get "currencySymbol"], true] call A3A_fnc_customHint };
+            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_economic"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_missing_money", _missingMoney, A3A_faction_civ get "currencySymbol"], true] call FUNCMAIN(customHint) };
         };
     };
 
@@ -82,10 +82,10 @@ switch (victoryCondition) do
     case 3:
     {
         if (({sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count (_victoryZonesLogistical) ) isEqualTo count (_victoryZonesLogistical)) then {
-            isNil { ["ended", true] call A3A_fnc_writebackSaveVar };
+            isNil { ["ended", true] call FUNCMAIN(writebackSaveVar) };
             ["logisticalVictory",true,true,true,true] remoteExec ["BIS_fnc_endMission"];
         } else {
-            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_logistical"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_logistical_victory_info",_seaportsOwned,_seaportsTotal,_milbasesOwned,_milbasesTotal,_airportsOwned,_airportsTotal], true] call A3A_fnc_customHint };
+            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_logistical"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_logistical_victory_info",_seaportsOwned,_seaportsTotal,_milbasesOwned,_milbasesTotal,_airportsOwned,_airportsTotal], true] call FUNCMAIN(customHint) };
         };
     };
 
@@ -93,10 +93,10 @@ switch (victoryCondition) do
     case 4:
     { 
         if (_popReb >= _popMajority) then {
-            isNil {["ended", true] call A3A_fnc_writebackSaveVar};
+            isNil {["ended", true] call FUNCMAIN(writebackSaveVar)};
             ["politicalVictory",true,true,true,true] remoteExec ["BIS_fnc_endMission"];
         } else {
-            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_political"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_missing_support",_popTotal,(round _popGov),(round _popReb)], true] call A3A_fnc_customHint };
+            isNil { [format [localize "STR_A3AU_victory_condition_check" + localize "STR_A3AU_victory_type_political"],format [localize "STR_A3AU_victory_condition_not_met" + localize "STR_A3AU_victory_condition_missing_support",_popTotal,(round _popGov),(round _popReb)], true] call FUNCMAIN(customHint) };
         };
     };
 

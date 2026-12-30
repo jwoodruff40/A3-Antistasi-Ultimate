@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    [{ hint "Client init done." }] call A3A_fnc_onClientInitDone;
+    [{ hint "Client init done." }] call FUNCMAIN(onClientInitDone);
     (end example)
 
 Returns:

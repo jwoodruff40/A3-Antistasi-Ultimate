@@ -18,7 +18,7 @@ Optional:
 
 Example:
     (begin example)
-    ["marker_1"] call A3A_fnc_mrkUpdate;
+    ["marker_1"] call FUNCMAIN(mrkUpdate);
     (end example)
 
 Returns:
@@ -170,7 +170,7 @@ private _markerTitle = call {
     if (_originalName in atpostsFIA) exitWith { format [localize "STR_marker_at_empl", _factionName] };
     if (_originalName in hmgpostsFIA) exitWith { format [localize "STR_marker_hmg_empl", _factionName] };
 
-    private _title = [_originalName, true] call A3A_fnc_getLocationName;
+    private _title = [_originalName, true] call FUNCMAIN(getLocationName);
     RETDEF(_title,"");
 };
 
@@ -228,7 +228,7 @@ private _additionalDescription = call {
 
 if (_markerSide == teamPlayer && !(_originalName in milAdministrationsX)) then {
     private _numberOfTroops = count (garrison getVariable [_originalName, []]);
-    private _garrisonLimit = [_originalName] call A3A_fnc_getGarrisonLimit;
+    private _garrisonLimit = [_originalName] call FUNCMAIN(getGarrisonLimit);
     private _limitStr = if (_garrisonLimit != -1) then {format ["/%1", _garrisonLimit]} else {""};
     
     _additionalDescription = _additionalDescription + format [localize "STR_A3U_HOVER_GARRISON", _numberOfTroops, _limitStr];

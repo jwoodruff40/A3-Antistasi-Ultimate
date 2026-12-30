@@ -37,7 +37,7 @@ private _supportIndex = A3A_activeSupports findIf {
 };
 if (_target isEqualType objNull and _supportIndex != -1) exitWith {
     private _activeSupport = A3A_activeSupports # _supportIndex;
-    [_activeSupport, _target, _targPos] call A3A_fnc_addSupportTarget;
+    [_activeSupport, _target, _targPos] call FUNCMAIN(addSupportTarget);
     A3A_supportCallInProgress = nil;
     _activeSupport # 0;             // return support name
 };
@@ -47,10 +47,10 @@ A3A_supportCount = A3A_supportCount + 1;
 private _supportName = format ["%1%2", _type, A3A_supportCount];
 
 // Spend radio key to boost support's reveal value if available
-_reveal = [_side, _targPos, _reveal] call A3A_fnc_useRadioKey;
+_reveal = [_side, _targPos, _reveal] call FUNCMAIN(useRadioKey);
 
 try {
-    private _createFunc = missionNamespace getVariable ("A3A_fnc_SUP_" + _type);
+    private _createFunc = missionNamespace getVariable (QFUNCMAIN(SUP_) + _type);
 
     if (isNil "_createFunc") then { throw format['"A3A_fnc_SUP_%1" not found', _type] };
 
@@ -60,7 +60,7 @@ try {
     if (isNil "_resourceCost") then { throw format['"A3A_fnc_SUP_%1" failed to return a resource cost', _type] };
     if (_resourceCost < 0) then { throw false };
 
-    [-_resourceCost, _side, _resPool] call A3A_fnc_addEnemyResources;
+    [-_resourceCost, _side, _resPool] call FUNCMAIN(addEnemyResources);
 
     // This (and whole callpos business) can be cleaned up a lot with the commander system
     if (_caller isEqualType []) then {

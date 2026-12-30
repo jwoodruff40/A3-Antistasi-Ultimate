@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [cursorTarget] call A3A_fnc_addToStaticsToSave;
+    [cursorTarget] call FUNCMAIN(addToStaticsToSave);
     (end example)
 
 Returns:
@@ -31,7 +31,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _object) exitWith {};
 
-if !(isServer) exitWith { _this remoteExec["A3A_fnc_addToStaticsToSave", 2] };
+if !(isServer) exitWith { _this remoteExec[QFUNCMAIN(addToStaticsToSave), 2] };
 
 if (_object in staticsToSave) exitWith {
     Verbose_1("Object %1 already in staticsToSave array, skipping",_object);

@@ -8,14 +8,14 @@ A3A_tick_time = 600; // 10 minutes
 A3A_tick_continue = true;
 
 // No point re-running this every tick
-private _blackMarketConditions = call A3A_fnc_resourceCheck_initBM;
+private _blackMarketConditions = call FUNCMAIN(resourceCheck_initBM);
 
 while {A3A_tick_continue} do {
 	private _nextTick = time + A3A_tick_time;
 	waitUntil [{time >= _nextTick && {A3A_activePlayerCount > 0}}, -1, 30];
 
 	// Runs in sequence: cities, resources, misc, missions, BM
-	[_blackMarketConditions] call A3A_fnc_resourceCheck_main;
+	[_blackMarketConditions] call FUNCMAIN(resourceCheck_main);
 
 	[CBA_EVENT_SERVER_RESOURCE_CHECK_DONE, []] call FUNCMAIN(triggerLocalEvent);
 };

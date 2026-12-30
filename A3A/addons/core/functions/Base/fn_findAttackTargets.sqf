@@ -16,7 +16,7 @@ Return Value:
 params ["_targetSide", "_side"];
 
 
-private _possibleStartBases = airportsX select {sidesX getVariable [_x, sideUnknown] == _side && [_x] call A3A_fnc_airportCanAttack};
+private _possibleStartBases = airportsX select {sidesX getVariable [_x, sideUnknown] == _side && [_x] call FUNCMAIN(airportCanAttack)};
 _possibleStartBases pushBack (["NATO_carrier", "CSAT_carrier"] select (_side == Invaders));
 private _airportPositions = _possibleStartBases apply { markerPos _x };
 
@@ -74,7 +74,7 @@ private _lowAir = Faction(_side) getOrDefault ["attributeLowAir", false];
 private _landBases = [];
 {
     if (sidesX getVariable [_x, sideUnknown] != _side) then { continue };
-    if ([_x] call A3A_fnc_airportCanAttack) then { _landBases pushBack _x };
+    if ([_x] call FUNCMAIN(airportCanAttack)) then { _landBases pushBack _x };
 } forEach (airportsX + outposts + milbases);
 
 
@@ -105,7 +105,7 @@ private _finalWeights = [];
             if (_x in factories) exitWith { 15 };
             10;     // resources
         };
-        _baseValue + ([_x, true] call A3A_fnc_garrisonSize) / 2;         // Bit of preference for large/defensible targets. Don't use frontline adjustment here
+        _baseValue + ([_x, true] call FUNCMAIN(garrisonSize)) / 2;         // Bit of preference for large/defensible targets. Don't use frontline adjustment here
     };
 
     // calculate local target difficulty
@@ -132,7 +132,7 @@ private _finalWeights = [];
 
     // Supply convoys shortcut
     if (_x in citiesX and _side == Occupants) then {
-        private _landBase = [_x] call A3A_fnc_findBasesForConvoy;
+        private _landBase = [_x] call FUNCMAIN(findBasesForConvoy);
         if (_landBase == "") then { continue };             // no suitable base found 
         _finalTargets pushBack [_target, _landBase, _value, _localThreat, 0, 1];
         _finalWeights pushBack (_value / _localThreat^0.8) ^ 2;
@@ -141,8 +141,8 @@ private _finalWeights = [];
 
     // Count ground attack bases that are usable against the target
     private _countLand = call {
-        private _targNavIndex = _target call A3A_fnc_getMarkerNavPoint;
-        private _suppMarkers = [_targNavIndex, _lowAir] call A3A_fnc_findLandSupportMarkers apply { _x#0 };
+        private _targNavIndex = _target call FUNCMAIN(getMarkerNavPoint);
+        private _suppMarkers = [_targNavIndex, _lowAir] call FUNCMAIN(findLandSupportMarkers) apply { _x#0 };
         count (_suppMarkers arrayIntersect _landBases);
     };
 

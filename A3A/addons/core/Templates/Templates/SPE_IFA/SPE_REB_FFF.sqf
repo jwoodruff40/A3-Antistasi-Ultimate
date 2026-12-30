@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_fnc_saveNames","_fnc_createLoadoutData","_fnc_copyLoadoutData","_fnc_generateAndSaveUnitsToTemplate","_fnc_saveToTemplate"]
 
 ///////////////////////////
@@ -153,10 +155,10 @@ _loadoutData set ["binoculars", ["SPE_Binocular_GER"]];
 _loadoutData set ["uniforms", _rebUniforms];
 _loadoutData set ["facewear", ["G_SPE_Cigar_Moza", "G_SPE_Cigarette_Grundstein", "G_SPE_Dienst_Brille", "G_SPE_Sunglasses_GER_Brown"]];
 
-_loadoutData set ["items_medical_basic", ["BASIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_standard", ["STANDARD"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_medic", ["MEDIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_miscEssentials", [] call A3A_fnc_itemset_miscEssentials];
+_loadoutData set ["items_medical_basic", ["BASIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_standard", ["STANDARD"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_medic", ["MEDIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_miscEssentials", [] call FUNCMAIN(itemset_miscEssentials)];
 
 ////////////////////////
 //  Rebel Unit Types  //

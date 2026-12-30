@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _chance = tierWar*3;
 
 {
@@ -14,7 +16,7 @@ if (random 100 < _chance) then {
 			if (not revealX) then {
 			["TaskSucceeded", ["", (localize "STR_notifiers_comms_intercept")]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
 			revealX = true; publicVariable "revealX";
-			[] remoteExec ["A3A_fnc_revealToPlayer",teamPlayer];
+			[] remoteExec [QFUNCMAIN(revealToPlayer),teamPlayer];
 			};
 		}
 	else

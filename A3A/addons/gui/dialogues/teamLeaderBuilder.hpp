@@ -11,7 +11,7 @@ class A3A_buttonSmallText : A3A_Button
 class A3A_teamLeaderBuilder
 {
     idd = A3A_IDD_TEAMLEADERDIALOG;
-    onLoad = "[""onLoad""] spawn A3A_fnc_teamLeaderRTSPlacerDialog";
+    onLoad = "[""onLoad""] spawn FUNCMAIN(teamLeaderRTSPlacerDialog)";
     movingenable = 1;
 
     class ControlsBackground

@@ -17,7 +17,7 @@ if(_vehicleType != "") then
   {
     _vehicleObj = createVehicle [_vehicleType, _pos, [], 0 , "CAN_COLLIDE"];
     // Hopefully doesn't make vehicles drive backwards unless they'd explode otherwise
-//    _vehicleObj = [_vehicleType, _pos, 10, 3, true] call A3A_fnc_safeVehicleSpawn;
+//    _vehicleObj = [_vehicleType, _pos, 10, 3, true] call FUNCMAIN(safeVehicleSpawn);
   }
   else
   {
@@ -35,7 +35,7 @@ if(_vehicleType != "") then
   _vehicleGroup addVehicle _vehicleObj;
 
   //Init vehicle
-  [_vehicleObj, _side] call A3A_fnc_AIVEHinit;
+  [_vehicleObj, _side] call FUNCMAIN(AIVEHinit);
 };
 
 //Sleep to decrease spawn lag
@@ -47,7 +47,7 @@ private _nextTurretIndex = 0;
 //Spawning in crew
 private _crewObjs = [];
 {
-    private _unit = [_vehicleGroup, _x, _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
+    private _unit = [_vehicleGroup, _x, _pos, [], 0, "NONE"] call FUNCMAIN(createUnit);
     Debug_4("Convoy: Moving %1 into %2 of type %3 with %4 crew turrets",_unit,_vehicleObj,_vehicleType,_turretCount);
     if(!isNull _vehicleObj) then
     {
@@ -68,7 +68,7 @@ private _crewObjs = [];
 	if (isNull objectParent _unit) then {
       _slowConvoy = true;
 	};
-    [_unit] call A3A_fnc_NATOinit;
+    [_unit] call FUNCMAIN(NATOinit);
     _crewObjs pushBack _unit;
     sleep 0.2;
 } forEach _crewData;
@@ -82,7 +82,7 @@ private _cargoObjs = [];
 private _unit = objNull;
 //Spawning in cargo
 {
-    _unit = [_cargoGroup, _x, _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
+    _unit = [_cargoGroup, _x, _pos, [], 0, "NONE"] call FUNCMAIN(createUnit);
     if (!isNull _vehicleObj) then
     {
       _unit assignAsCargo _vehicleObj;
@@ -95,7 +95,7 @@ private _unit = objNull;
       _slowConvoy = true;
     };
 
-    [_unit] call A3A_fnc_NATOinit;
+    [_unit] call FUNCMAIN(NATOinit);
     _cargoObjs pushBack _unit;
     sleep 0.2;
 } forEach _cargoData;

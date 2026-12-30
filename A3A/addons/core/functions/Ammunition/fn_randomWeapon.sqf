@@ -21,7 +21,7 @@
         Scheduled, any machine
     
     Usage:
-        [_unit, "MachineGuns", 150] call A3A_fnc_equipRebel;
+        [_unit, "MachineGuns", 150] call FUNCMAIN(equipRebel);
     
     Return:
         Nothing
@@ -31,12 +31,12 @@
 
 params ["_unit", "_weaponData", ["_totalMagWeight", 50]];
 
-call A3A_fnc_fetchRebelGear;        // Send current version of rebelGear from server if we're out of date
+call FUNCMAIN(fetchRebelGear);        // Send current version of rebelGear from server if we're out of date
 
 private _weapon = if (_weaponData isEqualType []) then { _weaponData select 0} else { _weaponData };
 private ["_weaponType", "_isPrimary"];
 if (isClass (configFile >> "CfgWeapons" >> _weapon)) then {
-    _weaponType = ([_weapon] call A3A_fnc_equipmentClassToCategories) select 0;
+    _weaponType = ([_weapon] call FUNCMAIN(equipmentClassToCategories)) select 0;
     _isPrimary = !(_weaponType in ["Handguns", "RocketLaunchers", "MissileLaunchers"]);
 } else {
     _weaponType = _weapon;
@@ -61,7 +61,7 @@ if (isClass (configFile >> "CfgWeapons" >> _weapon)) then {
 
 if (isNil "_weapon") exitWith {};
 
-private _categories = _weapon call A3A_fnc_equipmentClassToCategories;
+private _categories = _weapon call FUNCMAIN(equipmentClassToCategories);
 if ("GrenadeLaunchers" in _categories && {"Rifles" in _categories} ) then {
     // lookup real underbarrel GL magazine, because not everything is 40mm
     private _config = configFile >> "CfgWeapons" >> _weapon;

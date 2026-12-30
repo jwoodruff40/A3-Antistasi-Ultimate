@@ -15,7 +15,7 @@
     Public: Yes
 
     Example: 
-    _daystate = [] call A3A_fnc_getDayState
+    _daystate = [] call FUNCMAIN(getDayState)
 
     License: MIT License
 */

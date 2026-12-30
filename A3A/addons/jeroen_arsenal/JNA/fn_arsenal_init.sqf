@@ -5,7 +5,7 @@
 ///////////////////////////////////////////////////////////////////////////////////////////
 scriptName "fn_arsenal_init.sqf";
 private _fileName = "fn_arsenal_init.sqf";
-[2,"JNA init started",_fileName] call A3A_fnc_log;
+[2,"JNA init started",_fileName] call FUNCMAIN(log);
 params [["_object",objNull,[objNull]]];
 
 //check if it was already initialised
@@ -110,7 +110,7 @@ if(hasInterface)then{
 				}//return
 			};
 
-            [localize "STR_A3AP_vehArsenal_header", localize "STR_A3AP_vehArsenal_desc"] call A3A_fnc_customHint;
+            [localize "STR_A3AP_vehArsenal_header", localize "STR_A3AP_vehArsenal_desc"] call FUNCMAIN(customHint);
 						
 			[_script,_conditionActive,_conditionColor,_object] call jn_fnc_common_addActionSelect;
 		},
@@ -140,7 +140,7 @@ if(hasInterface)then{
 
             private _array = [_player, true] call jn_fnc_arsenal_cargoToArray;
             _player setUnitLoadout (configFile >> "EmptyLoadout");
-            [_player, 0, _prefix + _loadout] call A3A_fnc_equipRebel;
+            [_player, 0, _prefix + _loadout] call FUNCMAIN(equipRebel);
             _array call jn_fnc_arsenal_addItem;
         },
         [],

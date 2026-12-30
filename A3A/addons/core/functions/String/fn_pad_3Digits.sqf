@@ -15,7 +15,7 @@ Environment: Any
 Public: Yes
 
 Example:
-    str 3 call A3A_fnc_pad_3Digits;  // "002"
+    str 3 call FUNCMAIN(pad_3Digits);  // "002"
 */
 // A3A_fnc_pad_3Digits = {
 switch (count _this) do {

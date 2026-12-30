@@ -13,7 +13,7 @@ Optional:
 
 Example:
     (begin example)
-    ["Synd_HQ"] call A3A_fnc_findAiSpawnPosition;
+    ["Synd_HQ"] call FUNCMAIN(findAiSpawnPosition);
     (end example)
 
 Returns:
@@ -32,7 +32,7 @@ if !assert(params[
 ]) exitWith {};
 
 private _position = getMarkerPos _marker;
-private _size = [_marker] call A3A_fnc_sizeMarker;
+private _size = [_marker] call FUNCMAIN(sizeMarker);
 private _assemblyPositions = nearestObjects[_position, ["Building"], 2 * _size, true]
     select { alive _x && { _x inArea _marker } && { getNumber(configOf _x >> QGVAR(aiBunchUpPriority)) > 0 } }
     apply { [(getPosATL _x) vectorMultiply [1,1,0], getNumber(configOf _x >> QGVAR(aiBunchUpPriority))] };

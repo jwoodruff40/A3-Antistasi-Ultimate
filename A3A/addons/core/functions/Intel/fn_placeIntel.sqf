@@ -113,7 +113,7 @@ private _intelSize = switch (true) do {
 	case (!_isComputer): { "Intel_Encrypted" };
 	default { "Intel_Large" };	// isLarge and isComputer
 };
-[_intel, _intelSize] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_intel];
+[_intel, _intelSize] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_intel];
 
 if (_isLarge && {_isComputer}) then {
 	//Place light on laptop
@@ -137,7 +137,7 @@ if (_isLarge && {_isComputer}) then {
 			localize "STR_antistasi_actions_bomb_disarm",
 			"a3\ui_f\data\igui\cfg\holdactions\holdaction_unbind_ca.paa",
 			"a3\ui_f\data\igui\cfg\holdactions\holdaction_unbind_ca.paa",
-			"(_this distance _target < 3) and (_this call A3A_fnc_isEngineer)",
+			"(_this distance _target < 3) and (_this call FUNCMAIN(isEngineer))",
 			"_caller distance _target < 3",
 			{},
 			{},

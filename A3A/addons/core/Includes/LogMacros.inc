@@ -104,11 +104,11 @@
 }
 
 //Log standard format
-#define _LOG_STANDARD_FORMAT(LEVEL, MESSAGE) ( (systemTimeUTC call A3A_fnc_systemTime_format_S) + " | " + _LOG_prefix + " | "+ LEVEL \
+#define _LOG_STANDARD_FORMAT(LEVEL, MESSAGE) ( (systemTimeUTC call FUNCMAIN(systemTime_format_S)) + " | " + _LOG_prefix + " | "+ LEVEL \
 + " | File: " + ( if (isNil "_fnc_scriptName") then {__FILE__ select [count __FILE__-(reverse __FILE__ find '\'), 1e6]} else {_fnc_scriptName} ) \
 + " | " + MESSAGE + ( if (!isNil "_fnc_scriptNameParent" && {_fnc_scriptNameParent isNotEqualTo _fnc_scriptName}) then { " | Called By: " + _fnc_scriptNameParent} else {""} ) )
 #define _LOG_STANDARD_FORMAT_FILELINE(LEVEL,MESSAGE,LOGFILE,LOGLINE) format['%1 | %2 | %3 | File: %4:%5 | %6', \
-    systemTimeUTC call A3A_fnc_systemTime_format_S, _LOG_prefix, LEVEL, LOGFILE, LOGLINE, MESSAGE]
+    systemTimeUTC call FUNCMAIN(systemTime_format_S), _LOG_prefix, LEVEL, LOGFILE, LOGLINE, MESSAGE]
 
 #define _LOG_Message(LEVEL,MESSAGE) private _LOG_logLine = _LOG_STANDARD_FORMAT(LEVEL,MESSAGE); {diag_log text _x} forEach _LOG_breakUpLogLine(_LOG_logLine);
 #define _LOG_Message_FileLine(LEVEL,MESSAGE,LOGFILE,LOGLINE) if (2 < RETDEF(LogLevel,4)) then { \
@@ -118,7 +118,7 @@
 #define _LOG_ServerMessage(LEVEL,MESSAGE) \
 if (isServer) then { _LOG_Message(LEVEL,MESSAGE) } else { \
 private _LOG_LogLine = _LOG_STANDARD_FORMAT(LEVEL,MESSAGE) + format [" | Client: %1 [%2]", player, clientOwner]; \
-_LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
+_LOG_breakUpLogLine(_LOG_logLine) remoteExec [QFUNCMAIN(localLog), 2]; \
 };
 
 //log macros

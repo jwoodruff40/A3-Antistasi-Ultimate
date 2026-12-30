@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*  Carpet bomb target area
 
 Environment: Server, must be spawned
@@ -16,7 +18,7 @@ params ["_supportName", "_side", "_delay", "_targPos", "_reveal"];
 sleep _delay;
 
 //["_reveal", "_position", "_side", "_supportType", "_markerType", "_markerLifeTime"]
-[_reveal, _targPos, _side, "CarpetBombs", 200, 120] spawn A3A_fnc_showInterceptedSupportCall;
+[_reveal, _targPos, _side, "CarpetBombs", 200, 120] spawn FUNCMAIN(showInterceptedSupportCall);
 
 private _carrierMarker = ["CSAT_carrier", "NATO_carrier"] select (_side == Occupants);
 private _dir = _targPos getDir markerPos _carrierMarker;

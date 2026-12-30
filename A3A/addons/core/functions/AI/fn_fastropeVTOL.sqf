@@ -24,7 +24,7 @@ _wp setWaypointCompletionRadius 3;
 private _midHeight = [50, 70] select (A3A_climate isEqualTo "tropical");
 _veh flyInHeight _midHeight;
 
-[_veh, _landpos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call A3A_fnc_approachSpeedControl;
+[_veh, _landpos, _vehType in FactionGet(all,"vehiclesPlanesTransport")] call FUNCMAIN(approachSpeedControl);
 
 waitUntil {sleep 1; (not alive _veh) or (_veh distance _landpos < 750) or !(canMove _veh)};
 _veh limitSpeed ((0.4 * (getNumber(configOf _veh >> "maxSpeed"))) min 150);         // to slow down vtols even more
@@ -109,7 +109,7 @@ _driver action ["VectoringUp", _veh];
 
 _veh setVelocity [0,0,0];
 if (canMove _veh) then {
-    [_veh, "open"] spawn A3A_fnc_HeliDoors;
+    [_veh, "open"] spawn FUNCMAIN(HeliDoors);
 };
 _driver disableAI "MOVE";
 _driver disableAI "PATH";
@@ -117,7 +117,7 @@ _driver action ["VectoringUp", _veh];
 _driver action ["VectoringUp", _veh];
 if (alive _veh && canMove _veh) then
 {
-    // [_veh] call A3A_fnc_smokeCoverAuto;
+    // [_veh] call FUNCMAIN(smokeCoverAuto);
     
     {
         if (!alive _x) then { continue };
@@ -170,7 +170,7 @@ _driver action ["VTOLVectoringCancel", _veh];
 _driver enableAI "MOVE";
 _driver enableAI "PATH";
 
-waitUntil {sleep 1; (not alive _veh) or ((assignedCargo _veh isEqualTo []) and (([_veh] call A3A_fnc_countAttachedObjects) == 0))};
+waitUntil {sleep 1; (not alive _veh) or ((assignedCargo _veh isEqualTo []) and (([_veh] call FUNCMAIN(countAttachedObjects)) == 0))};
 
 sleep 3;
 
@@ -181,13 +181,13 @@ _veh flyInHeight _midHeight;
 _veh limitSpeed (2 * getNumber(configOf _veh >> "maxSpeed"));	// remove the limit
 
 if (canMove _veh) then {
-    [_veh, "close"] spawn A3A_fnc_HeliDoors;
+    [_veh, "close"] spawn FUNCMAIN(HeliDoors);
 };
 
 if !(_reinf) then {
 	private _wp2 = _groupX addWaypoint [(position (leader _groupX)), 0];
 	_wp2 setWaypointType "MOVE";
-	_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) spawn A3A_fnc_attackDrillAI"];
+	_wp2 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) spawn FUNCMAIN(attackDrillAI))];
 	_wp2 = _groupX addWaypoint [_positionX, 1];
 	_wp2 setWaypointType "MOVE";
 	_wp2 setWaypointStatements ["true","if !(local this) exitWith {}; {if (side _x != side this) then {this reveal [_x,4]}} forEach allUnits"];
@@ -198,7 +198,7 @@ if !(_reinf) then {
 	_wp2 setWaypointType "MOVE";
 };
 
-if ([_veh, _heli, _positionX] call A3A_fnc_checkAndSpawnAttack) exitWith {};
+if ([_veh, _heli, _positionX] call FUNCMAIN(checkAndSpawnAttack)) exitWith {};
 
 private _wp3 = _heli addWaypoint [_posOrigin, 1];
 _wp3 setWaypointType "MOVE";

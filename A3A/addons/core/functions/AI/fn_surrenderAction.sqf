@@ -3,7 +3,7 @@ params ["_unit"];
 
 if !(local _unit) exitWith {
     Error("Function miscalled with non-local unit");
-	[_unit] remoteExec ["A3A_fnc_surrenderAction", _unit];
+	[_unit] remoteExec [QFUNCMAIN(surrenderAction), _unit];
 };
 
 if (_unit getVariable ["surrendered", false]) exitWith {};
@@ -79,7 +79,7 @@ for "_i" from 0 to 2 do {
 private _backpack = backpack _unit;
 if (_backpack != "") then {
 	// because backpacks are often subclasses containing items
-	_backpack = _backpack call A3A_fnc_basicBackpack;
+	_backpack = _backpack call FUNCMAIN(basicBackpack);
 	_boxX addBackpackCargoGlobal [_backpack, 1];
 };
 _unit setUnitLoadout [ [], [], [], [uniform _unit, []], [], [], "", "", [], ["","","","","",""] ];
@@ -91,13 +91,13 @@ _unit setUnitLoadout [ [], [], [], [uniform _unit, []], [], [], "", "", [], ["",
 } forEach nearestObjects [_unit,["WeaponHolderSimulated"],5,true];
 
 if (_unitSide == Occupants) then {
-	[-2, 0, getPos _unit] remoteExec ["A3A_fnc_citySupportChange", 2];
+	[-2, 0, getPos _unit] remoteExec [QFUNCMAIN(citySupportChange), 2];
 } else {
-	[0, 1, getPos _unit] remoteExec ["A3A_fnc_citySupportChange", 2];
+	[0, 1, getPos _unit] remoteExec [QFUNCMAIN(citySupportChange), 2];
 };
 
 private _markerX = _unit getVariable "markerX";
-if (!isNil "_markerX") then { [_markerX, _unitSide] remoteExec ["A3A_fnc_zoneCheck", 2] };
+if (!isNil "_markerX") then { [_markerX, _unitSide] remoteExec [QFUNCMAIN(zoneCheck), 2] };
 
 
 // timed cleanup functions
@@ -110,8 +110,8 @@ private _handlerDamage = _unit addEventHandler ["HandleDamage", {
 	// If unit gets injured after the delay, run away
 	params ["_unit","_part","_damage"];
 	if (_damage < 0.2) exitWith {};
-	[_unit, "remove"] remoteExec ["A3A_fnc_flagaction", [teamPlayer, civilian], _unit];
-	[_unit, side group _unit] spawn A3A_fnc_fleeToSide;
+	[_unit, "remove"] remoteExec [QFUNCMAIN(flagaction), [teamPlayer, civilian], _unit];
+	[_unit, side group _unit] spawn FUNCMAIN(fleeToSide);
 	_unit removeEventHandler ["HandleDamage", _thisEventHandler];
 	nil;
 }];
@@ -119,7 +119,7 @@ private _handlerDamage = _unit addEventHandler ["HandleDamage", {
 _unit setVariable ["A3U_PoW_EH_HandleDamage", _handlerDamage, true];
 
 if (_unit getVariable ["isRival", false]) then {
-	[_unit,"captureRivals"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+	[_unit,"captureRivals"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 } else {
-	[_unit,"captureX"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+	[_unit,"captureX"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 };

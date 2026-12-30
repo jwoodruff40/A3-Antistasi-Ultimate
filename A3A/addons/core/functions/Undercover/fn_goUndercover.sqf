@@ -30,11 +30,11 @@ Dependencies:
     <NUMBER> tierWar
 
 Example:
-    [] call A3A_fnc_goUndercover;
+    [] call FUNCMAIN(goUndercover);
 */
 #include "..\..\script_component.hpp"
 
-private _result = [] call A3A_fnc_canGoUndercover;
+private _result = [] call FUNCMAIN(canGoUndercover);
 
 if(!(_result select 0)) exitWith
 {
@@ -53,19 +53,19 @@ if(!(_result select 0)) exitWith
     };
 };
 
-if (_result select 0 isEqualTo false) exitWith {["Undercover", _result select 1] call A3A_fnc_customHint};
+if (_result select 0 isEqualTo false) exitWith {["Undercover", _result select 1] call FUNCMAIN(customHint)};
 
 private _layer = ["A3A_infoCenter"] call BIS_fnc_rscLayer;
 [(localize "STR_antistasi_dialogs_radio_comm_undercover"), 0, 0, 4, 0, 0, _layer] spawn bis_fnc_dynamicText;
 
 player setCaptive true;
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 if (player == leader group player) then
 {
     {
         if ((!isPlayer _x) && {local _x} && {_x getVariable["owner", _x] == player || {_x isEqualTo petros}}) then
         {
-            [_x] spawn A3A_fnc_undercoverAI;
+            [_x] spawn FUNCMAIN(undercoverAI);
         };
     } forEach units group player;
 };
@@ -234,13 +234,13 @@ if !(isNull (objectParent player)) then
 
 private _layer = ["A3A_infoCenter"] call BIS_fnc_rscLayer;
 [localize "STR_A3A_fn_undercover_goUn_off", 0, 0, 4, 0, 0, _layer] spawn bis_fnc_dynamicText;
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 
 switch (_reason) do
 {
     case "Reported":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_reported"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_reported"] call FUNCMAIN(customHint);
         if (!isNull objectParent player) then
         {
             (objectParent player) setVariable ["A3A_reported", true, true];
@@ -252,51 +252,51 @@ switch (_reason) do
     };
     case "VNoCivil":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_entered_veh1"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_entered_veh1"] call FUNCMAIN(customHint);
     };
     case "VCompromised":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_entered_veh2"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_entered_veh2"] call FUNCMAIN(customHint);
     };
     case "VTowRopes":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_towrope1"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_towrope1"] call FUNCMAIN(customHint);
     };
     case "TowRopes":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_towrope2"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_towrope2"] call FUNCMAIN(customHint);
     };
     case "SpotBombTruck":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_explo"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_explo"] call FUNCMAIN(customHint);
         (objectParent player) setVariable ["A3A_reported", true, true];
     };
     case "Highway":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_distance"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_distance"] call FUNCMAIN(customHint);
         (objectParent player) setVariable ["A3A_reported", true, true];
     };
     case "clothes":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_1"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_1"] call FUNCMAIN(customHint);
     };
     case "clothes2":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_2"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_2"] call FUNCMAIN(customHint);
         player setVariable["compromised", dateToNumber[date select 0, date select 1, date select 2, date select 3, (date select 4) + 30]];
     };
     case "BadMedic":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_3"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_3"] call FUNCMAIN(customHint);
     };
     case "BadMedic2":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_4"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_no_reason_4"] call FUNCMAIN(customHint);
         player setVariable["compromised", dateToNumber[date select 0, date select 1, date select 2, date select 3, (date select 4) + 30]];
     };
     case "Compromised":
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_goUn_leftveh"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_goUn_leftveh"] call FUNCMAIN(customHint);
     };
     case "Airport"; case "Roadblock"; case "Outpost"; case "Seaport"; case "Milbase":
     {
@@ -307,7 +307,7 @@ switch (_reason) do
             case "Seaport": {localize "STR_A3A_fn_undercover_goUn_detect_outp"};
             case "Roadblock": {localize "STR_A3A_fn_undercover_goUn_detect_roadb"};
         };
-        ["Undercover", _text] call A3A_fnc_customHint;
+        ["Undercover", _text] call FUNCMAIN(customHint);
 
         if !(isNull objectParent player) then
         {
@@ -322,14 +322,14 @@ switch (_reason) do
     {
         private _veh = objectParent player;
         private _detectedBy = _veh getVariable "NoFlyZoneDetected";
-        ["Undercover", format [localize "STR_A3A_fn_undercover_goUn_detect_airspace", [_detectedBy] call A3A_fnc_localizar]] call A3A_fnc_customHint;
+        ["Undercover", format [localize "STR_A3A_fn_undercover_goUn_detect_airspace", [_detectedBy] call FUNCMAIN(localizar)]] call FUNCMAIN(customHint);
         _veh setVariable ["A3A_reported", true, true];
         _veh setVariable ["NoFlyZoneDetected", nil, true];
     };
     default
     {
         Error_1("Unknown reason given, was %1",_reason);
-        ["Undercover", "STR_A3A_fn_undercover_goUn_Error"] call A3A_fnc_customHint;
+        ["Undercover", "STR_A3A_fn_undercover_goUn_Error"] call FUNCMAIN(customHint);
     };
 };
 

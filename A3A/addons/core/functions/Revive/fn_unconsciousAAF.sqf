@@ -9,7 +9,7 @@ private _side = side _unit;
 if (allPlayers findIf { _x distance _unit < distanceSPWN2 } != -1) then
 {
 	_playerNear = true;
-	[_unit,"heal"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+	[_unit,"heal"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
 	_unit setCaptive true;
 };
 
@@ -28,7 +28,7 @@ while { (alive _unit) && (time < _bleedOutTime) && (_unit getVariable ["incapaci
     //Ask for help if not already helped
 	private _helped = _unit getVariable ["helped",objNull];
 	if (isNull _helped and _nextRequest < time) then {
-		_helper = [_unit] call A3A_fnc_askHelp;
+		_helper = [_unit] call FUNCMAIN(askHelp);
 		_nextRequest = time + (2 + (_unit getVariable ["helpFailed", 0]))^2;
 	};
 	sleep 3;
@@ -37,13 +37,13 @@ while { (alive _unit) && (time < _bleedOutTime) && (_unit getVariable ["incapaci
 _unit stop false;
 if (_playerNear) then
 {
-	[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",0,_unit];
+	[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),0,_unit];
     if((_unit getVariable "unitType") in FactionGet(all,"SquadLeaders") && {!(_unit getVariable ["canBeInterrogated", false]) && {!(_unit getVariable ["isRival", false])}}) then
     {
         _unit spawn
         {
             sleep 1;
-            [_this, "Intel_Small"] remoteExec ["A3A_fnc_flagaction", [teamPlayer,civilian], _this];
+            [_this, "Intel_Small"] remoteExec [QFUNCMAIN(flagaction), [teamPlayer,civilian], _this];
         };
     };
 };
@@ -55,9 +55,9 @@ if (time >= _bleedOutTime) exitWith
 	{
 		if (isPlayer _injurer) then
 		{
-			[2,_injurer] call A3A_fnc_addScorePlayer;
+			[2,_injurer] call FUNCMAIN(addScorePlayer);
 		};
-		[0,1,getPos _unit] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,1,getPos _unit] remoteExec [QFUNCMAIN(citySupportChange),2];
 	};
     _unit setDamage 1;
 };
@@ -70,7 +70,7 @@ if (alive _unit) then
 
 	if (_unit getVariable ["surrendering", false]) exitWith {
 		_unit setVariable ["surrendering", nil, true];
-		[_unit] spawn A3A_fnc_surrenderAction;
+		[_unit] spawn FUNCMAIN(surrenderAction);
 	};
 
 	if (!(_unit getVariable ["surrendered", false]) and captive _unit) then {

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_unitsX", "_nearX"];
 
 private _LeaderX = leader (_unitsX select 0);
@@ -16,14 +18,14 @@ private _pos2 = _LeaderX getPos [_dist,_ang - 45];
 		private _timeOut = time + 60;
 		while {(_unit getVariable ["maneuvering",true]) and (time < _timeOut)} do {
 			if (_unit distance _pos < 3) then {_unit doMove (position _nearX)};
-			if (!([_nearX] call A3A_fnc_canFight) or !([_unit] call A3A_fnc_canFight)) exitWith {};
+			if (!([_nearX] call FUNCMAIN(canFight)) or !([_unit] call FUNCMAIN(canFight))) exitWith {};
 			sleep 3;
 		};
 	};
 } forEach _unitsX;
 
 waitUntil[{
-    !([_nearX] call A3A_fnc_canFight)
+    !([_nearX] call FUNCMAIN(canFight))
 }, 60, 5];
 
-{_x call A3A_fnc_recallGroup} forEach _unitsX;
+{_x call FUNCMAIN(recallGroup)} forEach _unitsX;

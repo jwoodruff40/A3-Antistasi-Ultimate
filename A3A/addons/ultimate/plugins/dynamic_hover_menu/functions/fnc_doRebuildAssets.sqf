@@ -52,7 +52,7 @@ private _result = [
 ] call BIS_fnc_guiMessage;
 
 if (_result) then {
-    [_marker, markerPos _marker] call A3A_fnc_rebuildAssets;
+    [_marker, markerPos _marker] call FUNCMAIN(rebuildAssets);
 };
 
 nil;

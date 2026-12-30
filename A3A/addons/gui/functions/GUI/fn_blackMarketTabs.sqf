@@ -17,7 +17,7 @@ Dependencies:
     None
 
 Example:
-    ["logistics"] call A3A_fnc_blackMarketTab;
+    ["logistics"] call FUNCMAIN(blackMarketTab);
 */
 
 #include "..\..\dialogues\ids.inc"
@@ -68,7 +68,7 @@ _bmData apply {
         private _configClass = configFile >> "CfgVehicles" >> _className;
         if (!isClass _configClass) then { continue };
 
-        private _crewCount = [_className] call A3A_fnc_getVehicleCrewCount;
+        private _crewCount = [_className] call FUNCMAIN(getVehicleCrewCount);
         private _displayName = getText (_configClass >> "displayName");
         private _editorPreview = getText (_configClass >> "editorPreview");
         private _model = getText (_configClass >> "model");
@@ -158,7 +158,7 @@ _bmData apply {
     _buttonTakeout setVariable ["className", _className];
     _buttonTakeout setVariable ["model", _model];
     _buttonTakeout ctrlAddEventHandler ["ButtonClick", {
-        closeDialog 2; [(_this # 0) getVariable "className", false] spawn A3A_fnc_addBlackMarketVeh;
+        closeDialog 2; [(_this # 0) getVariable "className", false] spawn FUNCMAIN(addBlackMarketVeh);
     }];
     _buttonTakeout ctrlCommit 0;
 
@@ -170,7 +170,7 @@ _bmData apply {
     _buttonDelivery setVariable ["className", _className];
     _buttonDelivery setVariable ["model", _model];
     _buttonDelivery ctrlAddEventHandler ["ButtonClick", {
-        [(_this # 0) getVariable "className", true] spawn A3A_fnc_addBlackMarketVeh;
+        [(_this # 0) getVariable "className", true] spawn FUNCMAIN(addBlackMarketVeh);
     }];
     _buttonDelivery ctrlCommit 0;
 
@@ -289,7 +289,7 @@ _bmData apply {
 };
 
 _vehiclesControlsGroup setVariable ["A3U_BM_items", _searchItems];
-["search", [_group]] call A3A_fnc_blackMarketDialog;
+["search", [_group]] call FUNCMAIN(blackMarketDialog);
 
 uiNamespace setVariable ["A3U_BM_vehicleMetadataCache", _vehicleMetadataCache];
 uiNamespace setVariable ["A3U_BM_dlcMetadataCache", _dlcMetadataCache];

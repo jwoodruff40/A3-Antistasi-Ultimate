@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_pod", "_groupX", "_positionX", "_posOrigin"/* , "_crew" */];
 
 ///TODO
@@ -30,7 +32,7 @@ if (_podseats >= _groupcount) then {
 };
 private _wp2 = _groupX addWaypoint [(position (leader _groupX)), 0];
 _wp2 setWaypointType "MOVE";
-_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) spawn A3A_fnc_attackDrillAI"];
+_wp2 setWaypointStatements ["true", QUOTE(if !(local this) exitWith {}; (group this) spawn FUNCMAIN(attackDrillAI))];
 _wp2 = _groupX addWaypoint [_positionX, 1];
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointStatements ["true","if !(local this) exitWith {}; {if (side _x != side this) then {this reveal [_x,4]}} forEach allUnits"];
@@ -66,9 +68,9 @@ if (_podseats != 1) then {
 	_pod allowDamage true;
 
 	sleep 0.45;
-	[_pod, "open"] spawn A3A_fnc_PodsDoors;
+	[_pod, "open"] spawn FUNCMAIN(PodsDoors);
 
-	// [_pod] call A3A_fnc_smokeCoverAuto;
+	// [_pod] call FUNCMAIN(smokeCoverAuto);
 };
 
 
@@ -93,7 +95,7 @@ if (_podseats < _groupcount) then {
 	if (_podseats == 1) then {
 		{
 			_podX = typeOf _pod createVehicle position _x;
-			[_podX, _pod, _dist, _x, _positionX, _posOrigin] spawn A3A_fnc_orbitalLandingSinglePod;
+			[_podX, _pod, _dist, _x, _positionX, _posOrigin] spawn FUNCMAIN(orbitalLandingSinglePod);
 			sleep 2;
 		} forEach units _groupX;
 	} else {
@@ -108,5 +110,5 @@ if (_podseats == 1) then {
 	deleteVehicle driver _pod;
 	deleteVehicle _pod;
 };
-[_podX] spawn A3A_fnc_VEHDespawner;
-[_pod] spawn A3A_fnc_VEHDespawner;
+[_podX] spawn FUNCMAIN(VEHDespawner);
+[_pod] spawn FUNCMAIN(VEHDespawner);

@@ -55,7 +55,7 @@ skillFIA = skillFIA + 1;
 
 publicVariable "skillFIA";
 server setVariable ["resourcesFIA",_resourcesFIA,true];
-[] spawn A3A_fnc_statistics;
+[] spawn FUNCMAIN(statistics);
 {
     _costs = server getVariable _x;
     _costs = round (_costs + (_costs * (skillFIA/840)));

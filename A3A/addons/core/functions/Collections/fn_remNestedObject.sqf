@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Caleb Serafin
     Recursively deletes nested child objects.
@@ -17,18 +19,18 @@ Environment: Scheduled, Recommended as it recurses over entire sub-tree. Could b
 Public: Yes
 
 Example:
-    [[missionNamespace, "A3A_UIDPlayers", "1234567890123456", "equipment", "weapon", "SMG_02_F"] call A3A_fnc_setNestedObject, "helmet", "H_Hat_grey"] call A3A_fnc_setNestedObject;
+    [[missionNamespace, "A3A_UIDPlayers", "1234567890123456", "equipment", "weapon", "SMG_02_F"] call FUNCMAIN(setNestedObject), "helmet", "H_Hat_grey"] call FUNCMAIN(setNestedObject);
         // missionNamespace > "A3A_UIDPlayers" > "1234567890123456" > "equipment" > [multiple end values]
-    _parent = [missionNamespace, "A3A_UIDPlayers", locationNull] call A3A_fnc_getNestedObject; // returns a <location> that's referenced by "A3A_UIDPlayers" in missionNamespace;
-    [_parent] call A3A_fnc_remNestedObject;
+    _parent = [missionNamespace, "A3A_UIDPlayers", locationNull] call FUNCMAIN(getNestedObject); // returns a <location> that's referenced by "A3A_UIDPlayers" in missionNamespace;
+    [_parent] call FUNCMAIN(remNestedObject);
         // missionNamespace > "A3A_UIDPlayers" will have value locationNull.
 
     // Recursive (NB: There are not many good reasons to have self-referencing trees. However, if you wanted to delete the entire tree by deleting any sub node, this "practice" will achieve that.)
-    _parent = [false] call A3A_fnc_createNamespace;
-    [missionNamespace, "A3A_parent", _parent] call A3A_fnc_setNestedObject;
-    [missionNamespace, "A3A_parent", "recursion", _parent] call A3A_fnc_setNestedObject;
+    _parent = [false] call FUNCMAIN(createNamespace);
+    [missionNamespace, "A3A_parent", _parent] call FUNCMAIN(setNestedObject);
+    [missionNamespace, "A3A_parent", "recursion", _parent] call FUNCMAIN(setNestedObject);
         // missionNamespace > "A3A_parent" > "recursion" > "recursion" > "recursion" > "recursion" > "recursion" > "recursion" > "recursion"...
-    [_parent] call A3A_fnc_remNestedObject;
+    [_parent] call FUNCMAIN(remNestedObject);
         // missionNamespace > "A3A_parent" will have value locationNull
 */
 params [["_parent",locationNull],["_purge",true]];
@@ -51,6 +53,6 @@ _childrenNames = nil;  // clear redundant names-list memory before recursing.
 deleteLocation _parent;  // Deleting the parent before recursing prevents infinite loop from self-referencing trees.
 deleteVehicle _childrenObjects;
 {
-    [_x,_purge] call A3A_fnc_remNestedObject;
+    [_x,_purge] call FUNCMAIN(remNestedObject);
 } forEach _childrenLocations;
 true;

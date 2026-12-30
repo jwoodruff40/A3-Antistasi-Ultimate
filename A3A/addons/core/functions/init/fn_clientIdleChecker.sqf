@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*  Persistent loop to check whether player is idle and pass that information to the server
 
 Scope: Client
@@ -16,7 +18,7 @@ A3A_lastPlayerDir = getDir player;
 addMissionEventHandler ["HCGroupSelectionChanged", {
     if (player getVariable ["isAFK", false]) then {
         player setVariable ["isAFK", nil, [2, clientOwner]];
-        [] spawn A3A_fnc_statistics;
+        [] spawn FUNCMAIN(statistics);
     };
     A3A_lastActiveTime = time;
 }];
@@ -38,16 +40,16 @@ while {true} do {
         A3A_lastActiveTime = time;
         if (player getVariable ["isAFK", false]) then {
             player setVariable ["isAFK", nil, [2, clientOwner]];
-            [] spawn A3A_fnc_statistics;
+            [] spawn FUNCMAIN(statistics);
         };
         continue;
     };
 
     if (time - A3A_lastActiveTime > A3A_idleTimeout and !(player getVariable ["isAFK", false])) then { 
         player setVariable ["isAFK", true, [2, clientOwner]];
-        [] spawn A3A_fnc_statistics;
+        [] spawn FUNCMAIN(statistics);
         if (player == theBoss) then {
-            [localize "STR_A3A_clientIdleChecker_header", localize "STR_A3A_clientIdleChecker_desc"] call A3A_fnc_customHint;
+            [localize "STR_A3A_clientIdleChecker_header", localize "STR_A3A_clientIdleChecker_desc"] call FUNCMAIN(customHint);
         };
     };
 };

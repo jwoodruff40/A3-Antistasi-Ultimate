@@ -15,7 +15,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [_path] call A3A_fnc_trimPath;
+    [_path] call FUNCMAIN(trimPath);
 */
 
 params [ ["_path", [], [[]]]];

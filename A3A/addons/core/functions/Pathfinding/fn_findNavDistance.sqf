@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_findNavDistance
     Find shortest road distance between two positions or nav indices using simple A*
@@ -13,8 +15,8 @@ Returns:
 
 params ["_start", "_end", ["_maxDist", 1e5]];
 
-private _startIndex = if (_start isEqualType 0) then { _start } else { [_start] call A3A_fnc_getNearestNavPoint };
-private _endIndex = if (_end isEqualType 0) then { _end } else { [_end] call A3A_fnc_getNearestNavPoint };
+private _startIndex = if (_start isEqualType 0) then { _start } else { [_start] call FUNCMAIN(getNearestNavPoint) };
+private _endIndex = if (_end isEqualType 0) then { _end } else { [_end] call FUNCMAIN(getNearestNavPoint) };
 if (_startIndex < 0 or _endIndex < 0) exitWith { -1 };
 if (NavGrid#_startIndex#1 != NavGrid#_endIndex#1) exitWith { -1 };          // different islands, no route
 

@@ -53,7 +53,7 @@ if (_reqMajor > _major || (_reqMajor == _major && (_reqMinor > _minor || (_reqMi
 
 //************************* Init goes here ***************************************
 
-call A3A_fnc_uintToHexGenTables;
-call A3A_fnc_shortID_init;
+call FUNCMAIN(uintToHexGenTables);
+call FUNCMAIN(shortID_init);
 
 Debug("fn_initPreJIP Finished");

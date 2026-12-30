@@ -24,7 +24,7 @@ private _limit = if (_difficulty) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-private _destinationName = [_markerX] call A3A_fnc_localizar;
+private _destinationName = [_markerX] call FUNCMAIN(localizar);
 
 Info_2("Side: %1, difficulty: %2.",str _side,str _difficulty);
 
@@ -73,21 +73,21 @@ private _buildings = _positionX nearObjects ["house",_size];
 
 if (isNil "_buildings" || {count _buildings < 0}) exitWith {
     Error("Problems with city buildings, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _capableBuildings = _buildings select {([_x] call BIS_fnc_buildingPositions) isNotEqualTo [] && {!(isObjectHidden _x)}};
 
 if (isNil "_capableBuildings" || {count _capableBuildings < 0}) exitWith {
     Error("Problems with city buildings, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _informerBuilding = selectRandom _capableBuildings;
 private _informerBuildingPosition = selectRandom ([_informerBuilding] call BIS_fnc_buildingPositions);
 
 private _grpInformer = createGroup teamPlayer;
-private _informer = [_grpInformer, A3A_faction_reb get "unitUnarmed", _informerBuildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+private _informer = [_grpInformer, A3A_faction_reb get "unitUnarmed", _informerBuildingPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
 _informer forceAddUniform (selectRandom (A3A_faction_civ get "uniforms"));
 _informer allowDamage false;
 [_informer,true] remoteExec ["setCaptive",0,_informer]; //will be turned off when players are close
@@ -97,12 +97,12 @@ _informer disableAI "TARGET";
 _informer setUnitPos "UP";
 _informer setBehaviour "CARELESS";
 _informer allowFleeing 0;
-[_informer, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+[_informer, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call FUNCMAIN(setIdentity);
 
 removeAllWeapons _informer;
 removeAllAssignedItems _informer;
 
-[_informer,"refugee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_informer];
+[_informer,"refugee"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_informer];
 _informer playMoveNow "ApanPknlMstpSnonWnonDnon_G01";
 
 private _searchHeliClass =  if (_difficulty) then {
@@ -110,11 +110,11 @@ private _searchHeliClass =  if (_difficulty) then {
 } else {
     selectRandom ((_faction get "vehiclesHelisLight") + (_faction get "vehiclesHelisLightAttack"))
 };
-private _searchHeliData = [[(_positionX select 0) + random 100, (_positionX select 1) + random 100, 300 + random 500], 0, _searchHeliClass, _side] call A3A_fnc_spawnVehicle;
+private _searchHeliData = [[(_positionX select 0) + random 100, (_positionX select 1) + random 100, 300 + random 500], 0, _searchHeliClass, _side] call FUNCMAIN(spawnVehicle);
 private _searchHeliVeh = _searchHeliData select 0;
-[_searchHeliVeh, _side] call A3A_fnc_AIVEHinit;
+[_searchHeliVeh, _side] call FUNCMAIN(AIVEHinit);
 private _searchHeliCrew = _searchHeliData select 1;
-{[_x] call A3A_fnc_NATOinit} forEach _searchHeliCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _searchHeliCrew;
 private _heliVehicleGroup = _searchHeliData select 2;
 
 
@@ -135,12 +135,12 @@ if(_searchHeliClass in (_faction get "vehiclesHelisLight")) then {
 
     //spawning heli inf
     private _heliInfGroup = selectRandom ([_faction, "groupsTierMedium"] call SCRT_fnc_unit_flattenTier);
-    private _heliInfgroupX = [_positionX, _side, _heliInfGroup] call A3A_fnc_spawnGroup;
+    private _heliInfgroupX = [_positionX, _side, _heliInfGroup] call FUNCMAIN(spawnGroup);
     {
         _x assignAsCargo _searchHeliVeh; 
         _x moveInAny _searchHeliVeh; 
         [_x] join _heliVehicleGroup; 
-        [_x] call A3A_fnc_NATOinit
+        [_x] call FUNCMAIN(NATOinit)
     } forEach units _heliInfgroupX;
     deleteGroup _heliInfgroupX;
 } else {
@@ -170,7 +170,7 @@ private _taskId = "RES" + str A3A_taskCount;
     "danger",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 Info("Informer has spawned, waiting until players will be close to the city");
 
@@ -222,11 +222,11 @@ for "_i" from 0 to _roadblockCount do {
         selectRandom (_faction get "vehiclesMilitiaLightArmed")
     };
 
-    private _roadblockVehicleData = [_roadblockPosition, 0, _typeVehX, _side] call A3A_fnc_spawnVehicle;
+    private _roadblockVehicleData = [_roadblockPosition, 0, _typeVehX, _side] call FUNCMAIN(spawnVehicle);
     private _roadblockVeh = _roadblockVehicleData select 0;
     private _vehCrew = crew _roadblockVeh;
-    {[_x] call A3A_fnc_NATOinit} forEach _vehCrew;
-    [_roadblockVeh, _side] call A3A_fnc_AIVEHinit;
+    {[_x] call FUNCMAIN(NATOinit)} forEach _vehCrew;
+    [_roadblockVeh, _side] call FUNCMAIN(AIVEHinit);
     private _roadblockVehicleGroup = _roadblockVehicleData select 2;
 
     _roadblockVeh setDir _dirveh + 90;
@@ -255,10 +255,10 @@ for "_i" from 0 to _roadblockCount do {
         [], //blacklist positions
         [_roadblockPosition, _roadblockPosition] //default position
     ] call BIS_fnc_findSafePos;
-    private _groupX = [_roadblockPosition, _side, _typeGroup, true] call A3A_fnc_spawnGroup;
+    private _groupX = [_roadblockPosition, _side, _typeGroup, true] call FUNCMAIN(spawnGroup);
     if !(isNull _groupX) then {
         {
-            [_x,"", false] call A3A_fnc_NATOinit;
+            [_x,"", false] call FUNCMAIN(NATOinit);
         } forEach units _groupX;
     };
     _groups pushBack _groupX;
@@ -269,7 +269,7 @@ deleteMarkerLocal _marker2;
 
 if (_earlyEscape) exitWith {
     Error("Problems with road positions, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 Info("Roadblocks have spawned.");
@@ -290,11 +290,11 @@ private _typeGroup = [
     selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier)
 ] select _difficulty;
 
-private _groupX = [_positionX,_side, _typeGroup] call A3A_fnc_spawnGroup;
-[_groupX, "Patrol_Area", 25, 250, 100, false, _positionX, false] call A3A_fnc_patrolLoop;
-{[_x] call A3A_fnc_NATOinit} forEach units _groupX;
-private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
-[_dog,_groupX] spawn A3A_fnc_guardDog;
+private _groupX = [_positionX,_side, _typeGroup] call FUNCMAIN(spawnGroup);
+[_groupX, "Patrol_Area", 25, 250, 100, false, _positionX, false] call FUNCMAIN(patrolLoop);
+{[_x] call FUNCMAIN(NATOinit)} forEach units _groupX;
+private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call FUNCMAIN(createUnit);
+[_dog,_groupX] spawn FUNCMAIN(guardDog);
 _groups pushBack _groupX;
 
 ////////////
@@ -385,49 +385,49 @@ switch(true) do {
     case (dateToNumber date > _dateLimitNum): {
         Info("Time is out, fail.");
 
-        [_side, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
-        [_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
+        [_side, -10, 60] remoteExec [QFUNCMAIN(addAggression),2];
+        [_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
 
-        [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+        [5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
-        [-900, _side] remoteExec ["A3A_fnc_timingCA",2];
-        [-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+        [-900, _side] remoteExec [QFUNCMAIN(timingCA),2];
+        [-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     };
     case (!alive _informer): {
         Info("Informer died, fail.");
 
-        [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+        [5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
-        [_side, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
-        [_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
+        [_side, -10, 60] remoteExec [QFUNCMAIN(addAggression),2];
+        [_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
         
-        [-900, _side] remoteExec ["A3A_fnc_timingCA",2];
-        [-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+        [-900, _side] remoteExec [QFUNCMAIN(timingCA),2];
+        [-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
     };
     case (alive _informer && {(_informer distance2D (getMarkerPos "Synd_HQ") < 25)}): {
         Info("Informer survived and arrived to HQ, success.");
-        [_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        [_taskId, "RES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
-        [0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-        [1, 0] remoteExec ["A3A_fnc_resourcesFIA",2];
-        [1800, _side] remoteExec ["A3A_fnc_timingCA",2];
+        [0,5*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+        [1, 0] remoteExec [QFUNCMAIN(resourcesFIA),2];
+        [1800, _side] remoteExec [QFUNCMAIN(timingCA),2];
 
         if (_difficulty) then {
-            ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+            ["Large", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
         } else {
-            ["Medium", _side] remoteExec ["A3A_fnc_selectIntel", 2];
+            ["Medium", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
         };
 
         { 
-            [30*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [600*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+            [30*_bonus,_x] call FUNCMAIN(addScorePlayer);
+            [600*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
-        [20*_bonus, theBoss] call A3A_fnc_addScorePlayer;
-        [400*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [20*_bonus, theBoss] call FUNCMAIN(addScorePlayer);
+        [400*_bonus,theBoss, true] call FUNCMAIN(addMoneyPlayer);
     };
     default {
         Error("Unexpected behaviour, cancelling mission.");
-        [_taskId, "RES", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "RES", "CANCELED"] call FUNCMAIN(taskSetState);
     };
 };
 
@@ -439,13 +439,13 @@ if (!isNil "_informerMarker") then {
     deleteMarker _informerMarker;
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 deleteVehicle(_effects + _props + [_informer]);
 
 missionNamespace setVariable ["A3U_dialogCivMissionInProgress", false, true];
 
-[_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "RES", 1200] spawn FUNCMAIN(taskDelete);
 
 Info("Rescue Rebel Informer clean up complete.");

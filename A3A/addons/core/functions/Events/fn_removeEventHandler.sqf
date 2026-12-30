@@ -13,9 +13,9 @@ Optional:
 
 Example:
     (begin example)
-    private _eventId = ["MyEvent1", { hint "Event triggered!" }] call A3A_fnc_addEventHandler;
+    private _eventId = ["MyEvent1", { hint "Event triggered!" }] call FUNCMAIN(addEventHandler);
     // ... later on ...
-    ["MyEvent1", _eventId] call A3A_fnc_removeEventHandler;
+    ["MyEvent1", _eventId] call FUNCMAIN(removeEventHandler);
     (end example)
 
 Returns:

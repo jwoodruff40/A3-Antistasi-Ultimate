@@ -30,7 +30,7 @@ private _missiles = 4;
 while {true} do
 {
     // check if launcher/crew are intact
-    if !(canFire _launcher and gunner _launcher call A3A_fnc_canFight) exitWith {
+    if !(canFire _launcher and gunner _launcher call FUNCMAIN(canFight)) exitWith {
         Info_1("%1 has been destroyed or disabled, aborting routine",_supportName);
     };
 
@@ -52,7 +52,7 @@ while {true} do
         };
         Debug_2("Next target for %2 is %1",_suppTarget,_supportName);
 
-        [_reveal, getPosATL _targetObj, _side, "SAM", _targetObj, 60] spawn A3A_fnc_showInterceptedSupportCall;
+        [_reveal, getPosATL _targetObj, _side, "SAM", _targetObj, 60] spawn FUNCMAIN(showInterceptedSupportCall);
         
         _targTimeout = (time + 120);
         _acquisition = 0;
@@ -85,7 +85,7 @@ while {true} do
     _targetObj confirmSensorTarget [_side, true];
     _side reportRemoteTarget [_targetObj, 300];
     _launcher fireAtTarget [_targetObj];
-    [_reveal, getPosATL _targetObj, _side, "SAM", _targetObj, 60] spawn A3A_fnc_showInterceptedSupportCall;
+    [_reveal, getPosATL _targetObj, _side, "SAM", _targetObj, 60] spawn FUNCMAIN(showInterceptedSupportCall);
     _missiles = _missiles - 1;
     _targTimeout = (time + 120);
     sleep 1;
@@ -93,5 +93,5 @@ while {true} do
 
 _suppData set [4, 0];       // zero radius to signal termination
 
-[_launcher] spawn A3A_fnc_vehDespawner;
-[_group] spawn A3A_fnc_groupDespawner;
+[_launcher] spawn FUNCMAIN(vehDespawner);
+[_group] spawn FUNCMAIN(groupDespawner);

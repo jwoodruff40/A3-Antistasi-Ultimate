@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_thisScript"]
 params ["_group", ["_checkNonRebel", false]];
 
@@ -18,14 +20,14 @@ if (_side == Occupants) then {_eny1 = teamPlayer} else {if (_side == Invaders) t
 
 private _fnc_distCheckEnemy = {
 	params ["_unit"];
-	if !([distanceSPWN,1,_unit,_eny1] call A3A_fnc_distanceUnits) exitWith { true };
-	if !([distanceSPWN,1,_unit,_eny2] call A3A_fnc_distanceUnits) exitWith { true };
+	if !([distanceSPWN,1,_unit,_eny1] call FUNCMAIN(distanceUnits)) exitWith { true };
+	if !([distanceSPWN,1,_unit,_eny2] call FUNCMAIN(distanceUnits)) exitWith { true };
 	false;
 };
 
 private _fnc_distCheckRebel = {
 	params ["_unit"];
-	if !([distanceSPWN,1,_unit,teamPlayer] call A3A_fnc_distanceUnits) exitWith { true };
+	if !([distanceSPWN,1,_unit,teamPlayer] call FUNCMAIN(distanceUnits)) exitWith { true };
 	false;
 };
 

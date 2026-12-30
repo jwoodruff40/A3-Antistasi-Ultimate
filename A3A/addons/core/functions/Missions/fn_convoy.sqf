@@ -30,11 +30,11 @@ missionNamespace setVariable ["A3A_convoyInProgress", true, true];
 if (_startDelay < 0) then { _startDelay = random 5 + ([10, 5] select _difficult) }; 		// start delay, 5-10 or 15-20 mins real time
 private _startDateNum = dateToNumber date + _startDelay * timeMultiplier / (365*24*60);
 private _startDate = numberToDate [date select 0, _startDateNum];
-private _displayTime = [_startDate] call A3A_fnc_dateToTimeString;
+private _displayTime = [_startDate] call FUNCMAIN(dateToTimeString);
 
-private _nameDest = [_mrkDest] call A3A_fnc_localizar;
-private _nameOrigin = [_mrkOrigin] call A3A_fnc_localizar;
-[_mrkOrigin, _startDelay + 1] call A3A_fnc_addTimeForIdle;      // best not to try driving past this stuff
+private _nameDest = [_mrkDest] call FUNCMAIN(localizar);
+private _nameOrigin = [_mrkOrigin] call FUNCMAIN(localizar);
+[_mrkOrigin, _startDelay + 1] call FUNCMAIN(addTimeForIdle);      // best not to try driving past this stuff
 
 
 // Determine convoy type from destination
@@ -44,7 +44,7 @@ private _convoyTypes = [];
 switch (true) do {
     case ((_mrkDest in airportsX) or {_mrkDest in outposts or {_mrkDest in milbases}}): {
         _convoyTypes append ["Ammunition", "Armor", "Repair"];
-        if (_mrkDest in outposts && {((count (garrison getVariable [_mrkDest, []])) / 2) >= [_mrkDest] call A3A_fnc_garrisonSize}) then {
+        if (_mrkDest in outposts && {((count (garrison getVariable [_mrkDest, []])) / 2) >= [_mrkDest] call FUNCMAIN(garrisonSize)}) then {
             _convoyTypes pushBack "Reinforcements";
         };
     };
@@ -53,13 +53,13 @@ switch (true) do {
     };
     case (_mrkDest in resourcesX or {_mrkDest in factories}): {
         _convoyTypes append ["Money", "Fuel"];
-        if (((count (garrison getVariable [_mrkDest, []]))/2) >= [_mrkDest] call A3A_fnc_garrisonSize) then {
+        if (((count (garrison getVariable [_mrkDest, []]))/2) >= [_mrkDest] call FUNCMAIN(garrisonSize)) then {
             _convoyTypes pushBack "Reinforcements";
         };
     };
     default {
         _convoyTypes pushBack "Prisoners";
-        if (((count (garrison getVariable [_mrkDest, []]))/2) >= [_mrkDest] call A3A_fnc_garrisonSize) then {
+        if (((count (garrison getVariable [_mrkDest, []]))/2) >= [_mrkDest] call FUNCMAIN(garrisonSize)) then {
             _convoyTypes pushBack "Reinforcements";
         };
     };
@@ -157,19 +157,19 @@ switch (toLowerANSI _convoyType) do ///why? toLowerANSI
 //_typeVehObj = selectRandom (if (tierWar < 5) then {FactionGet(_sideshort, "vehiclesMilitiaCargoTrucks")} else {_faction get "vehiclesTrucks"});
 
 // Find suitable nav points for origin/dest
-private _posOrigin = navGrid select ([_mrkOrigin] call A3A_fnc_getMarkerNavPoint) select 0;
-private _posDest = navGrid select ([_mrkDest] call A3A_fnc_getMarkerNavPoint) select 0;
+private _posOrigin = navGrid select ([_mrkOrigin] call FUNCMAIN(getMarkerNavPoint)) select 0;
+private _posDest = navGrid select ([_mrkDest] call FUNCMAIN(getMarkerNavPoint)) select 0;
 
 private _taskId = "CONVOY" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[_textX,_taskTitle,_mrkDest],_posDest,false,0,true,_taskIcon,true] call BIS_fnc_taskCreate;
-[_taskId, "CONVOY", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "CONVOY", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 ServerInfo_3("%1 convoy mission created from %2 to %3",_convoyType,_mrkOrigin,_mrkDest);
 
 
 // *********** Convoy vehicle spawning ***********************
 
-private _route = [_posOrigin, _posDest] call A3A_fnc_findPath;
+private _route = [_posOrigin, _posDest] call FUNCMAIN(findPath);
 
 private _markers = [];
 if (_visible) then {
@@ -190,7 +190,7 @@ if (_visible) then {
 _route = _route apply { _x select 0 };			// reduce to position array
 if (_route isEqualTo []) then { _route = [_posOrigin, _posDest] };
 
-private _vehPool = ([_sideX, tierWar] call A3A_fnc_getVehiclesGroundTransport) + ([_sideX, tierWar] call A3A_fnc_getVehiclesGroundSupport);
+private _vehPool = ([_sideX, tierWar] call FUNCMAIN(getVehiclesGroundTransport)) + ([_sideX, tierWar] call FUNCMAIN(getVehiclesGroundSupport));
 private _pathState = [];			// Set the scope so that state is preserved between findPosOnRoute calls
 private _resourcesSpent = 0;
 
@@ -201,11 +201,11 @@ private _fnc_spawnConvoyVehicle = {
     ServerDebug_1("Spawning vehicle type %1",_vehType);
 
     // Find location down route
-    _pathState = [_route, [20, 0] select (_pathState isEqualTo []), _pathState] call A3A_fnc_findPosOnRoute;
+    _pathState = [_route, [20, 0] select (_pathState isEqualTo []), _pathState] call FUNCMAIN(findPosOnRoute);
     while {true} do {
         // make sure there are no other vehicles within 10m
         if ((ASLToAGL (_pathState#0) nearEntities 10) isEqualTo []) exitWith {};
-        _pathState = [_route, 10, _pathState] call A3A_fnc_findPosOnRoute;
+        _pathState = [_route, 10, _pathState] call FUNCMAIN(findPosOnRoute);
     };
 
     private _veh = createVehicle [_vehType, ASLToAGL (_pathState#0) vectorAdd [0,0,0.5]];               // Give it a little air
@@ -213,13 +213,13 @@ private _fnc_spawnConvoyVehicle = {
     _veh setVectorDirAndUp [_pathState#1, _vecUp];
     _veh allowDamage false;
 
-    private _group = [_sideX, _veh] call A3A_fnc_createVehicleCrew;
-    { [_x, nil, nil, _resPool] call A3A_fnc_NATOinit; _x allowDamage false; _x disableAI "MINEDETECTION" } forEach (units _group);
+    private _group = [_sideX, _veh] call FUNCMAIN(createVehicleCrew);
+    { [_x, nil, nil, _resPool] call FUNCMAIN(NATOinit); _x allowDamage false; _x disableAI "MINEDETECTION" } forEach (units _group);
     _soldiers append (units _group);
     (driver _veh) stop true;
     deleteWaypoint [_group, 0];													// groups often start with a bogus waypoint
 
-    [_veh, _sideX, _resPool] call A3A_fnc_AIVEHinit;
+    [_veh, _sideX, _resPool] call FUNCMAIN(AIVEHinit);
     if (_vehType in FactionGet(all,"vehiclesArmor")) then { _veh allowCrewInImmobile true };			// move this to AIVEHinit at some point?
     _vehiclesX pushBack _veh;
     _markNames pushBack _markName;
@@ -231,10 +231,10 @@ private _fnc_spawnEscortVehicle = {
     
     private _veh = [_typeVehEsc, _EscortText] call _fnc_spawnConvoyVehicle;
 
-    private _typeGroup = [_typeVehEsc, _sideX] call A3A_fnc_cargoSeats;
+    private _typeGroup = [_typeVehEsc, _sideX] call FUNCMAIN(cargoSeats);
     if (count _typeGroup == 0) exitWith {};
-    private _groupEsc = [_posSpawn, _sideX, _typeGroup] call A3A_fnc_spawnGroup;				// Unit limit?
-    {[_x, nil, nil, _resPool] call A3A_fnc_NATOinit;_x assignAsCargo _veh;_x moveInCargo _veh;} forEach units _groupEsc;
+    private _groupEsc = [_posSpawn, _sideX, _typeGroup] call FUNCMAIN(spawnGroup);				// Unit limit?
+    {[_x, nil, nil, _resPool] call FUNCMAIN(NATOinit);_x assignAsCargo _veh;_x moveInCargo _veh;} forEach units _groupEsc;
     _soldiers append (units _groupEsc);
 };
 
@@ -247,15 +247,15 @@ sleep 2;
 private _objText = if (_difficult) then {localize "STR_marker_convoy_objective_space"} else {localize "STR_marker_convoy_objective"};
 private _vehObj = [_typeVehObj, _objText] call _fnc_spawnConvoyVehicle;
 private _supObj = objNull;
-private _objectiveIsCargo = (_vehObj call A3A_Logistics_fnc_getVehCapacity) > 0;
+private _objectiveIsCargo = (_vehObj call EFUNC(Logistics,getVehCapacity)) > 0;
 
 if (_convoyType isEqualTo "Prisoners") then
 {
     private _grpPOW = createGroup teamPlayer;
     for "_i" from 1 to (1+ round (random 11)) do
     {
-        private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _posSpawn, [], 0, "NONE"] call A3A_fnc_createUnit;
-        [_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+        private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _posSpawn, [], 0, "NONE"] call FUNCMAIN(createUnit);
+        [_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call FUNCMAIN(setIdentity);
         _unit setCaptive true;
         _unit disableAI "MOVE";
         _unit setBehaviour "CARELESS";
@@ -264,16 +264,16 @@ if (_convoyType isEqualTo "Prisoners") then
         _unit moveInCargo [_vehObj, _i + 3];
         removeAllWeapons _unit;
         removeAllAssignedItems _unit;
-        [_unit,"refugee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+        [_unit,"refugee"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
         _POWS pushBack _unit;
-        [_unit] call A3A_fnc_reDress;
+        [_unit] call FUNCMAIN(reDress);
     };
 };
 if (_convoyType isEqualTo "Reinforcements") then
 {
-    private _typeGroup = [_typeVehObj,_sideX] call A3A_fnc_cargoSeats;
-    private _groupEsc = [_posSpawn,_sideX,_typeGroup] call A3A_fnc_spawnGroup;
-    {[_x, nil, nil, _resPool] call A3A_fnc_NATOinit;_x assignAsCargo _vehObj;_x moveInCargo _vehObj;} forEach units _groupEsc;
+    private _typeGroup = [_typeVehObj,_sideX] call FUNCMAIN(cargoSeats);
+    private _groupEsc = [_posSpawn,_sideX,_typeGroup] call FUNCMAIN(spawnGroup);
+    {[_x, nil, nil, _resPool] call FUNCMAIN(NATOinit);_x assignAsCargo _vehObj;_x moveInCargo _vehObj;} forEach units _groupEsc;
     _soldiers append (units _groupEsc);
     _reinforcementsX append (units _groupEsc);
 };
@@ -284,7 +284,7 @@ if (_convoyType == "Money") then
             // * put a supply container in the truck so it can be identified more easily as the objective vehicle
         _supObj = "A3AU_moneyCrate_small_01" createVehicle (position _vehObj);
         
-        private _canLoad = [_vehObj, _supObj] call A3A_Logistics_fnc_canLoad;        
+        private _canLoad = [_vehObj, _supObj] call EFUNC(Logistics,canLoad);        
         if (_canLoad isEqualType []) then {
             clearMagazineCargoGlobal _supObj;
             clearWeaponCargoGlobal _supObj;
@@ -292,8 +292,8 @@ if (_convoyType == "Money") then
             clearBackpackCargoGlobal _supObj;
             _supObj setDamage 0.75;
             _supObj lockInventory true; // * don't want pesky inquisitive players to know there's not actually anything in here lol
-            _supObj call A3A_Logistics_fnc_addLoadAction;
-            (_canLoad + [true]) call A3A_Logistics_fnc_load;
+            _supObj call EFUNC(Logistics,addLoadAction);
+            (_canLoad + [true]) call EFUNC(Logistics,load);
         };
     };
     _vehObj setVariable ["A3A_reported", true, true];
@@ -306,7 +306,7 @@ if (_convoyType == "Supplies") then
             _supObj = _x createVehicle (position _vehObj);
         
             // * try to load a large container, then fall back to small box if we can't load large container
-            private _canLoad = [_vehObj, _supObj] call A3A_Logistics_fnc_canLoad;
+            private _canLoad = [_vehObj, _supObj] call EFUNC(Logistics,canLoad);
             if (_canLoad isEqualType -1) then {
                 deleteVehicle _supObj; 
                 continue 
@@ -317,8 +317,8 @@ if (_convoyType == "Supplies") then
                 clearBackpackCargoGlobal _supObj;
                 _supObj setDamage 0.75; // vanilla supply crates are ridiculously strong. Would make destroying (instead of stealing) the cargo way too hard / resource intensive
                 _supObj lockInventory true; // don't want pesky inquisitive players to know there's not actually anything in here lol
-                _supObj call A3A_Logistics_fnc_addLoadAction;
-                (_canLoad + [true]) call A3A_Logistics_fnc_load;
+                _supObj call EFUNC(Logistics,addLoadAction);
+                (_canLoad + [true]) call EFUNC(Logistics,load);
                 break
             };
         } forEach [selectRandom ["Land_PaperBox_01_open_boxes_F", "Land_PaperBox_01_open_water_F", "Land_PaperBox_01_small_stacked_F", "Land_WaterBottle_01_stack_F", "Land_FoodSacks_01_cargo_white_idap_F"], "Land_PaperBox_01_small_closed_white_med_F"];
@@ -327,7 +327,7 @@ if (_convoyType == "Supplies") then
 };
 if (_convoyType isEqualTo "Ammunition") then
 {
-    [_vehObj] spawn A3A_fnc_fillLootCrate;
+    [_vehObj] spawn FUNCMAIN(fillLootCrate);
 };
 
 // Initial escort vehicles, 0-1 for SP, 1-2 for 10+
@@ -350,13 +350,13 @@ private _LeadText = localize "STR_marker_convoy_lead_vehicle";
 private _vehLead = [_typeVehX, _LeadText] call _fnc_spawnConvoyVehicle;
 
 // With TRE, one escort vehicle may carry a radio jammer
-[_vehiclesX - [_vehObj], 0.5] call A3A_fnc_addEWJammer;
+[_vehiclesX - [_vehObj], 0.5] call FUNCMAIN(addEWJammer);
 
 // Apply convoy resource cost, if it's from attack or defence pool
 if (_resPool != "legacy") then {
     private _resources = 10 * count _soldiers;
     { _resources = _resources + (A3A_vehicleResourceCosts getOrDefault [typeOf _x, 0]) } forEach _vehiclesX;
-    [-_resources, _sideX, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+    [-_resources, _sideX, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 };
 
 // Remove spawn-suicide protection
@@ -378,8 +378,8 @@ reverse _convoyVehicles;
 reverse _markNames;
 {
     (driver _x) stop false;
-    [_x, _route, _convoyVehicles, 30, _x == _vehObj] spawn A3A_fnc_vehicleConvoyTravel;
-	[_x, _markNames#_forEachIndex, false] spawn A3A_fnc_inmuneConvoy;			// Disabled the stuck-vehicle hacks
+    [_x, _route, _convoyVehicles, 30, _x == _vehObj] spawn FUNCMAIN(vehicleConvoyTravel);
+	[_x, _markNames#_forEachIndex, false] spawn FUNCMAIN(inmuneConvoy);			// Disabled the stuck-vehicle hacks
     sleep 3;
 } forEach _convoyVehicles;
 
@@ -398,11 +398,11 @@ private _fnc_applyResults =
     _taskState = ["FAILED", "SUCCEEDED"] select (_success);
     _taskState1 = ["FAILED", "SUCCEEDED"] select (_success1);
 
-    [_adjustCA, _sideX] remoteExec ["A3A_fnc_timingCA", 2];
-    [_adjustBoss,theBoss] call A3A_fnc_addScorePlayer;
-    [(_adjustBoss * 10),theBoss] call A3A_fnc_addMoneyPlayer;
+    [_adjustCA, _sideX] remoteExec [QFUNCMAIN(timingCA), 2];
+    [_adjustBoss,theBoss] call FUNCMAIN(addScorePlayer);
+    [(_adjustBoss * 10),theBoss] call FUNCMAIN(addMoneyPlayer);
 
-    [_sideX, _aggroMod, _aggroTime] remoteExec ["A3A_fnc_addAggression", 2];
+    [_sideX, _aggroMod, _aggroTime] remoteExec [QFUNCMAIN(addAggression), 2];
 
     if !(_success1) then {
         private _killZones = killZones getVariable [_mrkOrigin,[]];
@@ -428,10 +428,10 @@ if (_convoyType isEqualTo "Ammunition") then
     else
     {
         [true, false, 400*_bonus, 10*_bonus, 10, 120, "ammo"] call _fnc_applyResults;
-        [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
         {
-            [10*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [(25*_bonus * 10),_x] call A3A_fnc_addMoneyPlayer;
+            [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
+            [(25*_bonus * 10),_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
     };
 };
@@ -446,10 +446,10 @@ if (_convoyType isEqualTo "Fuel") then
     else
     {
         [true, false, 1800*_bonus, 5*_bonus, 25, 120, "fuel"] call _fnc_applyResults;
-        [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
         {
-            [10*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [(25*_bonus * 10),_x] call A3A_fnc_addMoneyPlayer;
+            [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
+            [(25*_bonus * 10),_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
     };
 };
@@ -464,10 +464,10 @@ if (_convoyType isEqualTo "Repair") then
     else
     {
         [true, false, 1800*_bonus, 5*_bonus, 25, 120, "repair"] call _fnc_applyResults;
-        [0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [0,300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
         {
-            [10*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [(25*_bonus * 10),_x] call A3A_fnc_addMoneyPlayer;
+            [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
+            [(25*_bonus * 10),_x] call FUNCMAIN(addMoneyPlayer);
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
     };
 };
@@ -483,14 +483,14 @@ if (_convoyType isEqualTo "Armor") then
     else
     {
         [true, false, 400*_bonus, 10*_bonus, 10, 120, "armor"] call _fnc_applyResults;
-        [0,5*_bonus,_posDest] remoteExec ["A3A_fnc_citySupportChange",2];
+        [0,5*_bonus,_posDest] remoteExec [QFUNCMAIN(citySupportChange),2];
         {
             if (isPlayer _x) then
             {
-                [10*_bonus,_x] call A3A_fnc_addScorePlayer;
-                [450*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+                [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
+                [450*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
             };
-        } forEach ([500,0,_vehObj,teamPlayer] call A3A_fnc_distanceUnits);
+        } forEach ([500,0,_vehObj,teamPlayer] call FUNCMAIN(distanceUnits));
     };
 };
 
@@ -515,11 +515,11 @@ if (_convoyType isEqualTo "Prisoners") then
             _countX = {(alive _x) and (_x distance _posHQ < 150)} count _POWs;
             [true, false, 400*_bonus, _bonus*_countX/2, 10, 120, "prisoner"] call _fnc_applyResults;
 
-            [_countX,_countX*300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
-            [0,10*_bonus,_posSpawn] remoteExec ["A3A_fnc_citySupportChange",2];
+            [_countX,_countX*300*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
+            [0,10*_bonus,_posSpawn] remoteExec [QFUNCMAIN(citySupportChange),2];
             {
-                [_countX,_x] call A3A_fnc_addScorePlayer;
-                [_countX * 10,_x] call A3A_fnc_addMoneyPlayer;
+                [_countX,_x] call FUNCMAIN(addScorePlayer);
+                [_countX * 10,_x] call FUNCMAIN(addMoneyPlayer);
             } forEach (call SCRT_fnc_misc_getRebelPlayers);
         };
     };
@@ -527,14 +527,14 @@ if (_convoyType isEqualTo "Prisoners") then
 
 if (_convoyType isEqualTo "Reinforcements") then
 {
-    waitUntil {sleep 1; (time > _timeout) or (_vehObj distance _posDest < _arrivalDist) or ({_x call A3A_fnc_canFight} count _reinforcementsX == 0)};
-    if ({_x call A3A_fnc_canFight} count _reinforcementsX == 0) then
+    waitUntil {sleep 1; (time > _timeout) or (_vehObj distance _posDest < _arrivalDist) or ({_x call FUNCMAIN(canFight)} count _reinforcementsX == 0)};
+    if ({_x call FUNCMAIN(canFight)} count _reinforcementsX == 0) then
     {
         [true, false, 400*_bonus, 10*_bonus, 10, 120, "reinforcement"] call _fnc_applyResults;
-        [0,10*_bonus,_posSpawn] remoteExec ["A3A_fnc_citySupportChange",2];
+        [0,10*_bonus,_posSpawn] remoteExec [QFUNCMAIN(citySupportChange),2];
         {if (_x distance _vehObj < 500) then {
-            [10*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [25*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+            [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
+            [25*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
         }} forEach (call SCRT_fnc_misc_getRebelPlayers);
     }
     else
@@ -546,7 +546,7 @@ if (_convoyType isEqualTo "Reinforcements") then
         {
             private _typesX = [];
             {_typesX pushBack (_x getVariable "unitType")} forEach (_reinforcementsX select {alive _x});
-            [_typesX,_sideX,_mrkDest,0] remoteExec ["A3A_fnc_garrisonUpdate",2];
+            [_typesX,_sideX,_mrkDest,0] remoteExec [QFUNCMAIN(garrisonUpdate),2];
         };
     };
 };
@@ -560,7 +560,7 @@ if (_objectiveIsCargo) then {
         _driver = driver attachedTo _supObj;
         _vehObj addEventHandler ["Killed", {
             params ["_vehicle", "_killer", "_instigator", "_useEffects"];
-            private _cargoItem = _vehicle call A3A_Logistics_fnc_getCargo select 0;
+            private _cargoItem = _vehicle call EFUNC(Logistics,getCargo) select 0;
             _cargoItem setDamage 1;
             deleteVehicle _cargoItem;
 
@@ -593,10 +593,10 @@ if (_objectiveIsCargo) then {
         if (_objectiveObj distance _posHQ < 50) then
         {
             [true, false, 400*_bonus, 10*_bonus, 10, 120, "money"] call _fnc_applyResults;
-            [0,5000*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+            [0,5000*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
             {if (_x distance _objectiveObj < 500) then {
-                [10*_bonus,_x] call A3A_fnc_addScorePlayer;
-                [25*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+                [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
+                [25*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
             }} forEach (call SCRT_fnc_misc_getRebelPlayers);
         };
     };
@@ -612,7 +612,7 @@ if (_objectiveIsCargo) then {
         _driver = driver attachedTo _supObj;
         _vehObj addEventHandler ["Killed", {
             params ["_vehicle", "_killer", "_instigator", "_useEffects"];
-            private _cargoItem = _vehicle call A3A_Logistics_fnc_getCargo select 0;
+            private _cargoItem = _vehicle call EFUNC(Logistics,getCargo) select 0;
             _cargoItem setDamage 1;
             deleteVehicle _cargoItem;
 
@@ -635,34 +635,34 @@ if (_objectiveIsCargo) then {
             if (_objectiveObj distance _posDest < _arrivalDist) then
             {
 		        [true, false, 200*_bonus, 10*_bonus, 5, 120, "supply"] call _fnc_applyResults;
-                [0,15*_bonus,_mrkDest] remoteExec ["A3A_fnc_citySupportChange",2];
+                [0,15*_bonus,_mrkDest] remoteExec [QFUNCMAIN(citySupportChange),2];
                 {if (_x distance _objectiveObj < 500) then {
-                    [10*_bonus,_x] call A3A_fnc_addScorePlayer;
-                    [25*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+                    [10*_bonus,_x] call FUNCMAIN(addScorePlayer);
+                    [25*_bonus,_x] call FUNCMAIN(addMoneyPlayer);
                 }} forEach (call SCRT_fnc_misc_getRebelPlayers);
             }
             else
             {
                 [false, false, 0, -5, 0, 0, "supply"] call _fnc_applyResults;
-                [5*_bonus,0,_mrkDest] remoteExec ["A3A_fnc_citySupportChange",2];
+                [5*_bonus,0,_mrkDest] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
         }
         else
         {
             [false, true, 0, -10, 0, 0, "supply"] call _fnc_applyResults;
-            [15*_bonus,0,_mrkDest] remoteExec ["A3A_fnc_citySupportChange",2];
+            [15*_bonus,0,_mrkDest] remoteExec [QFUNCMAIN(citySupportChange),2];
         };
     };
     if (alive _supObj) then {deleteVehicle _supObj};
 };
 
-[_taskId, "CONVOY", _taskState] call A3A_fnc_taskSetState;
+[_taskId, "CONVOY", _taskState] call FUNCMAIN(taskSetState);
 
 // Cleanup
 
 deleteVehicle _POWs;
 
-[_taskId, "CONVOY", 600, true] spawn A3A_fnc_taskDelete;
+[_taskId, "CONVOY", 600, true] spawn FUNCMAIN(taskDelete);
 
 // Clear this array so the vehicleConvoyTravel spawns exit and merge groups
 _convoyVehicles resize 0;
@@ -671,8 +671,8 @@ sleep 5;
 // Groups change due to convoy crew group split/merge, so we recreate them
 private _groups = [];
 { if (alive _x) then {_groups pushBackUnique (group _x)} } forEach _soldiers;
-{ [_x] spawn A3A_fnc_groupDespawner } forEach _groups;
-{ [_x] spawn A3A_fnc_VEHdespawner } forEach _vehiclesX;
+{ [_x] spawn FUNCMAIN(groupDespawner) } forEach _groups;
+{ [_x] spawn FUNCMAIN(VEHdespawner) } forEach _vehiclesX;
 
 missionNamespace setVariable ["A3A_convoyInProgress", false, true];
 

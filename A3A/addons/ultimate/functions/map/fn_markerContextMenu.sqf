@@ -68,7 +68,7 @@ private _markerMetadata = _hoverMetaMap getOrDefault [_markerName, (_hoverMetaMa
 
 if (_markerMetadata isEqualTo []) then {
     missionNamespace setVariable ["A3U_suppressNetworkForUI", true];
-    [_originalMarkerName] call A3A_fnc_mrkUpdate;
+    [_originalMarkerName] call FUNCMAIN(mrkUpdate);
     missionNamespace setVariable ["A3U_suppressNetworkForUI", false];
     
     _hoverMetaMap = missionNamespace getVariable ["A3U_mrkHoverMetaMap", createHashMap];
@@ -139,7 +139,7 @@ if (!_isPlayerControlled && {!_isDestroyed}) then {
     private _isMilitary = _originalMarkerName in airportsX || _originalMarkerName in milbases || _originalMarkerName in outposts;
     
     if (_isMilitary) then {
-        private _busy = [_originalMarkerName, true] call A3A_fnc_airportCanAttack;
+        private _busy = [_originalMarkerName, true] call FUNCMAIN(airportCanAttack);
         _informationText = format [if (_busy) then {localize "STR_A3A_cityinfo_status_idle"} else {localize "STR_A3A_cityinfo_status_busy"}, _informationText];
     };
 
@@ -182,7 +182,7 @@ if (_resolvedScreenPosition isEqualTo []) then {
 
 if (_resolvedScreenPosition isEqualTo []) then { _resolvedScreenPosition = getMousePosition; };
 
-private _contextMenu = [_markerName, player] call A3A_ultimate_dynamic_hover_menu_fnc_collectMapContextMenuItems;
+private _contextMenu = [_markerName, player] call EFUNC(ultimate_dynamic_hover_menu,collectMapContextMenuItems);
 
 // --- DYNAMIC WIDTH CALCULATION FOR LOCALIZATIONS ---
 private _paddingX = 0.006 * safeZoneW;
@@ -304,7 +304,7 @@ if (_canShowGarrisonPanel) then {
         private _mainPos = _control getVariable ["A3U_mainGroupPos", []];
         _mainPos params ["_groupPositionX", "_groupPositionY", "_groupWidth", "_groupHeight"];
 
-        private _garrisonInfoRaw = [_origMarker] call A3A_fnc_garrisonInfo;
+        private _garrisonInfoRaw = [_origMarker] call FUNCMAIN(garrisonInfo);
         private _garrisonInfoText = _garrisonInfoRaw;
         private _garrisonStartIndex = _garrisonInfoRaw find "Squad Leaders:";
         if (_garrisonStartIndex >= 0) then {
@@ -433,7 +433,7 @@ _contextMenu apply {
 
     _button setVariable[QGVAR(contextMenuEntry), _entry];
     _button setVariable[QGVAR(contextMenuParams), [_markerName, player]];
-    _button ctrlAddEventHandler["ButtonClick", { call A3A_ultimate_dynamic_hover_menu_fnc_onContextMenuEntryClick }];
+    _button ctrlAddEventHandler["ButtonClick", { call EFUNC(ultimate_dynamic_hover_menu,onContextMenuEntryClick) }];
 
     if !(_entry get "active") then {
         _button ctrlEnable false;

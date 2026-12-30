@@ -40,8 +40,8 @@ while {waypoints _group isNotEqualTo []} do { deleteWaypoint [_group, 0] };
 // Group in vehicle
 if (vehicle leader _group != leader _group) exitWith
 {
-	[_group] spawn A3A_fnc_groupDespawner;
-    [vehicle leader _group] spawn A3A_fnc_vehDespawner;         // probably already done, but whatever
+	[_group] spawn FUNCMAIN(groupDespawner);
+    [vehicle leader _group] spawn FUNCMAIN(vehDespawner);         // probably already done, but whatever
 
     // Ignore captured marker, find nearest suitable base to return to
     if (vehicle leader _group isKindOf "Air") then {
@@ -62,19 +62,19 @@ if (vehicle leader _group != leader _group) exitWith
 // Foot infantry
 // If specified marker is (still) valid, garrison at it
 if (_marker != "") then {
-    if (([_marker] call A3A_fnc_garrisonSize) - count (garrison getVariable [_marker, []]) <= 0) exitWith { _marker = "" };
+    if (([_marker] call FUNCMAIN(garrisonSize)) - count (garrison getVariable [_marker, []]) <= 0) exitWith { _marker = "" };
     if (sidesX getVariable _marker != side _group) exitWith { _marker = "" }; 
     if (markerPos _marker distance2D leader _group >= 500) exitWith { _marker = "" };
 };
-if (_marker != "") exitWith { [_group, _marker] call A3A_fnc_enemyGarrison };
+if (_marker != "") exitWith { [_group, _marker] call FUNCMAIN(enemyGarrison) };
 
 // Foot troops can retreat to any unspawned friendly location
 _marker = [_group, outposts + airportsX + milbases + resourcesX + factories + seaports] call _fnc_nearestBase;
 if (isNil "_marker") exitWith {
     ServerDebug_1("Group %1 surrendering due to no retreat locations",_group);
-    { _x spawn A3A_fnc_surrenderAction } forEach units _group;
+    { _x spawn FUNCMAIN(surrenderAction) } forEach units _group;
 };
-[_group] spawn A3A_fnc_groupDespawner;
+[_group] spawn FUNCMAIN(groupDespawner);
 
 { _x disableAI "AUTOCOMBAT"; _x disableAI "TARGET"; } forEach units _group;
 _group setBehaviourStrong "AWARE";

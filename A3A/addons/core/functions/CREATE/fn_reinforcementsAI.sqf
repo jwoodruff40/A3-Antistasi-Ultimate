@@ -65,9 +65,9 @@ private _fnc_pickSquadType = {
 		if (_enemyAirfieldPositions inAreaArray [markerPos _x, 1000, 1000] isNotEqualTo []) then { continue };
 
 		// Don't reinforce places with significant recent violence (use QRFs instead)
-		if ([_side, markerPos _site, 300] call A3A_fnc_getRecentDamage > 50) then { continue };
+		if ([_side, markerPos _site, 300] call FUNCMAIN(getRecentDamage) > 50) then { continue };
 
-		private _maxTroops = [_site] call A3A_fnc_garrisonSize;
+		private _maxTroops = [_site] call FUNCMAIN(garrisonSize);
 		private _troopsNeeded = _maxTroops - count (garrison getVariable [_site, []]);
 		if (_troopsNeeded <= 0) then { continue };
 		_reinfTargets pushBack [_troopsNeeded/_maxTroops, _troopsNeeded, _site];
@@ -85,7 +85,7 @@ private _fnc_pickSquadType = {
 		if (_lowAir) then {
 			// Bias towards the highest-weight target and then find a suitable source base. Might be self.
 			_targIndex = floor (count _reinfTargets * (random 1)^2);
-			_source = [_side, _reinfTargets#_targIndex#2] call A3A_fnc_availableBasesLand;
+			_source = [_side, _reinfTargets#_targIndex#2] call FUNCMAIN(availableBasesLand);
 			if (isNil "_source") then {
 				// No possible reinforcements for this location, remove it from the list
 				_reinfTargets deleteAt _targIndex;
@@ -113,16 +113,16 @@ private _fnc_pickSquadType = {
 		Debug_3("Reinforcing garrison %1 from %2 with %3 troops",_target,_source,_numTroops);
 		if (_source == _target) then {
 			// Self-reinforce. Already know that we're not spawned, so this is fine
-			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 0] remoteExec ["A3A_fnc_garrisonUpdate",2];
+			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 0] remoteExec [QFUNCMAIN(garrisonUpdate),2];
 			continue;
 		};
-		if ([distanceSPWN1, 1, getMarkerPos _target, teamPlayer] call A3A_fnc_distanceUnits) then {
+		if ([distanceSPWN1, 1, getMarkerPos _target, teamPlayer] call FUNCMAIN(distanceUnits)) then {
 			// If rebels are near the target, send a real reinforcement
-			[[_target, _source, _numTroops, _side], "A3A_fnc_patrolReinf"] call A3A_fnc_scheduler;
+			[[_target, _source, _numTroops, _side], QFUNCMAIN(patrolReinf)] call FUNCMAIN(scheduler);
 			sleep 10;		// Might re-use this marker shortly, avoid collisions
 		} else {
 			// Otherwise just add troops directly
-			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 2] remoteExec ["A3A_fnc_garrisonUpdate", 2];
+			[[_numTroops, _faction] call _fnc_pickSquadType, _side, _target, 2] remoteExec [QFUNCMAIN(garrisonUpdate), 2];
 		};
 	};
 } forEach [Occupants, Invaders];
@@ -130,7 +130,7 @@ private _fnc_pickSquadType = {
 
 // If there aren't too many road patrols around already, generate about 3 * playerScale per hour
 if (AAFpatrols < round (3 * A3A_balancePlayerScale) and (random 2 < A3A_balancePlayerScale)) then {
-	[] spawn A3A_fnc_AAFroadPatrol;
+	[] spawn FUNCMAIN(AAFroadPatrol);
 };
 
 // Reduce loot crate cooldown if garrison is reasonably full
@@ -139,7 +139,7 @@ if (AAFpatrols < round (3 * A3A_balancePlayerScale) and (random 2 < A3A_balanceP
 		private _lootCD = garrison getVariable [_x + "_lootCD", 0];
 		if (_lootCD == 0) exitWith {};							// don't update unless changed
 		private _realSize = count (garrison getVariable [_x, []]);
-		private _maxSize = [_x, true] call A3A_fnc_garrisonSize;			// use non-frontline size
+		private _maxSize = [_x, true] call FUNCMAIN(garrisonSize);			// use non-frontline size
 		if (_realSize / _maxSize < 0.75) exitWith {};
 		garrison setVariable [_x + "_lootCD", 0 max (_lootCD - 10), true];
 	};

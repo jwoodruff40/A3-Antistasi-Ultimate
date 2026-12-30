@@ -53,7 +53,7 @@ private _totalSalary = _resAdd / 4;
 
 		sleep 10;
 		
-		[petros, "income", _paycheckText] remoteExec ["A3A_fnc_commsMP", _x];
+		[petros, "income", _paycheckText] remoteExec [QFUNCMAIN(commsMP), _x];
 	} forEach _rebels;
 };
 

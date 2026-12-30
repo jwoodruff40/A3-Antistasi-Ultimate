@@ -17,11 +17,11 @@ private _limit = if (_difficultX) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 
 private _taskId = "RES" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_RES_Prisoners_task_desc",_nameDest,_displayTime],localize "STR_A3A_Missions_RES_Prisoners_task_header",_markerX],_positionX,false,0,true,"run",true] call BIS_fnc_taskCreate;
-[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _posHouse = [];
 private _countX = 0;
@@ -51,8 +51,8 @@ if (_potentials isNotEqualTo []) then {
 private _grpPOW = createGroup teamPlayer;
 
 for "_i" from 0 to _countX do {
-	private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), (_posHouse select _i), [], 0, "NONE"] call A3A_fnc_createUnit;
-	[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+	private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), (_posHouse select _i), [], 0, "NONE"] call FUNCMAIN(createUnit);
+	[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call FUNCMAIN(setIdentity);
 	_unit allowDamage false;
 	_unit setCaptive true;
 	_unit disableAI "MOVE";
@@ -67,8 +67,8 @@ for "_i" from 0 to _countX do {
 	sleep 1;
 	//if (alive _unit) then {_unit playMove "UnaErcPoslechVelitele1";};
 	_POWS pushBack _unit;
-	[_unit,"prisonerX"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
-	[_unit] call A3A_fnc_reDress;
+	[_unit,"prisonerX"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
+	[_unit] call FUNCMAIN(reDress);
 };
 
 sleep 5;
@@ -101,12 +101,12 @@ waitUntil {sleep 1; _POWs findIf {alive _x} == -1 or {{(alive _x) and (_x distan
 private _bonus = [1, 2] select (_difficultX);
 
 if (_POWs findIf {alive _x} == -1) then {
-	[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
+	[_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
 	{[_x,false] remoteExec ["setCaptive",0,_x]; _x setCaptive false} forEach _POWs;
-	[-5*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+	[-5*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 } else {
 	sleep 5;
-	[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+	[_taskId, "RES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
 	private _hrMultiplier = overallHRGain / 100;
 	private _invertedMultiplier = 2 - _hrMultiplier; 
@@ -114,18 +114,18 @@ if (_POWs findIf {alive _x} == -1) then {
 	_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
 	private _hr = ceil((2 * _countX) * _invertedMultiplier);
 	private _resourcesFIA = 100 * _countX*_bonus;
-	[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-	[Occupants, -(_countX * 1.5), 90] remoteExec ["A3A_fnc_addAggression",2];
+	[_hr,_resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[0,5*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+	[Occupants, -(_countX * 1.5), 90] remoteExec [QFUNCMAIN(addAggression),2];
 
 	{
-		[_countX, _x] call A3A_fnc_addScorePlayer;
-		[_countX*10,_x] call A3A_fnc_addMoneyPlayer;
+		[_countX, _x] call FUNCMAIN(addScorePlayer);
+		[_countX*10,_x] call FUNCMAIN(addMoneyPlayer);
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
 
 	private _bonusAmount = round (_countX*_bonus/2);
-	[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-    [(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[_bonusAmount,theBoss] call FUNCMAIN(addScorePlayer);
+    [(_bonusAmount*10),theBoss, true] call FUNCMAIN(addMoneyPlayer);
 
 	{[_x] join _grpPOW; [_x] orderGetIn false} forEach _POWs;
 };
@@ -153,4 +153,4 @@ deleteGroup _grpPOW;
 
 missionNamespace setVariable ["A3U_dialogCivMissionInProgress", false, true];
 
-[_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "RES", 1200] spawn FUNCMAIN(taskDelete);

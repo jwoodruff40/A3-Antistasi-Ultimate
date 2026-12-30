@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     Author:
         MaxxLite
@@ -9,7 +11,7 @@
         _unit <Default: ObjNull>
     
     Usage:
-        [_unit] call A3A_fnc_unitAmbient;
+        [_unit] call FUNCMAIN(unitAmbient);
     
     Return:
         N/A
@@ -43,7 +45,7 @@ if (_unit isEqualTo objNull) exitWith {objNull};
 	while { (alive _unit) } do {
 		private _combo = selectRandom (_ambientSounds);
 
-        if (isNull objectParent _unit) then { [_unit, _combo#0, _combo#1, _combo#2] call A3A_fnc_unitAmbientPlay };
+        if (isNull objectParent _unit) then { [_unit, _combo#0, _combo#1, _combo#2] call FUNCMAIN(unitAmbientPlay) };
  
 		sleep (random 1800);
 

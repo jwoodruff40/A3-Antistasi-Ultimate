@@ -40,11 +40,11 @@ private _supportPool = [];
 
 // Bandaid fix for whatever was causing everything to break, this seems to work consistently. If _tierMod was 0, even the normal pools would break...
 if (_tanksOnly) then {
-	_transportPool = [_side, 6] call A3A_fnc_getVehiclesGroundTransport; 
-	_supportPool = [_side, 6, true] call A3A_fnc_getVehiclesGroundSupport;	
+	_transportPool = [_side, 6] call FUNCMAIN(getVehiclesGroundTransport); 
+	_supportPool = [_side, 6, true] call FUNCMAIN(getVehiclesGroundSupport);	
 } else {
-	_transportPool = [_side, tierWar+_tierMod] call A3A_fnc_getVehiclesGroundTransport; 
-	_supportPool = [_side, tierWar+_tierMod, true] call A3A_fnc_getVehiclesGroundSupport;
+	_transportPool = [_side, tierWar+_tierMod] call FUNCMAIN(getVehiclesGroundTransport); 
+	_supportPool = [_side, tierWar+_tierMod, true] call FUNCMAIN(getVehiclesGroundSupport);
 };
 
 private _numTransports = 0;
@@ -61,7 +61,7 @@ for "_i" from 1 to _vehCount do {
         _vehType = selectRandomWeighted _transportPool;
     };
 
-    private _vehData = [_vehType, _troopType, _resPool, _landPosBlacklist, _side, _base, _targPos] call A3A_fnc_createAttackVehicle;
+    private _vehData = [_vehType, _troopType, _resPool, _landPosBlacklist, _side, _base, _targPos] call FUNCMAIN(createAttackVehicle);
     if !(_vehData isEqualType []) exitWith {
         Error_1("Failed to spawn land vehicle at marker %1",_base);
     };          // couldn't create for some reason, assume we're out of spawn places?
@@ -82,14 +82,14 @@ for "_i" from 1 to _vehCount do {
 };
 
 // With TRE, one wheeled vehicle may carry a radio jammer
-[_vehicles] call A3A_fnc_addEWJammer;
+[_vehicles] call FUNCMAIN(addEWJammer);
 
 _vehicles spawn {
     sleep 60;
     // Free spawn places for any vehicles that still exist
     private _vehicles = _this select { !isNull _x };
     private _spawnPlaces = _vehicles apply { _x getVariable "spawnPlace" };
-    _spawnPlaces call A3A_fnc_freeSpawnPositions;
+    _spawnPlaces call FUNCMAIN(freeSpawnPositions);
     { _x setVariable ["spawnPlace", nil] } forEach _vehicles;
 };
 

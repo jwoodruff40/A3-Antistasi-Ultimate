@@ -20,7 +20,7 @@ private _limit = if (_isDifficult) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-private _radiusX = [_markerX] call A3A_fnc_sizeMarker;
+private _radiusX = [_markerX] call FUNCMAIN(sizeMarker);
 private _houses = (nearestObjects [_positionX, ["house"], _radiusX]) select {!((typeOf _x) in A3A_buildingBlacklist)};
 private _posHouse = [];
 private _houseX = _houses select 0;
@@ -36,7 +36,7 @@ private _posTraitor = _posHouse select _rnd;
 private _posSol1 = _posHouse select (_rnd + 1);
 private _posSol2 = (_houseX buildingExit 0);
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 
 private _groupTraitor = createGroup Invaders;
 private _bodyguardClass = selectRandom [
@@ -47,10 +47,10 @@ private _bodyguardClass = selectRandom [
 	_faction get "unitSaboteur",
 	_faction get "unitOppressor"
 ];
-private _traitor = [_groupTraitor, _faction get "unitCommander", _posTraitor, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
+private _traitor = [_groupTraitor, _faction get "unitCommander", _posTraitor, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
 _traitor allowDamage false;
 _traitor setPos _posTraitor;
-[_traitor, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+[_traitor, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call FUNCMAIN(setIdentity);
 
 [_traitor, 100, (random 3)] call SCRT_fnc_common_addRandomMoneyMagazine;
 _traitor setVariable ["hasLaptop", true, true];
@@ -66,11 +66,11 @@ _traitor addEventHandler ["Killed", {
 	_unit removeEventHandler ["Killed",_thisEventHandler];
 }];
 
-private _sol1 = [_groupTraitor, _bodyguardClass, _posSol1, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
-private _sol2 = [_groupTraitor, _bodyguardClass, _posSol2, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
+private _sol1 = [_groupTraitor, _bodyguardClass, _posSol1, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
+private _sol2 = [_groupTraitor, _bodyguardClass, _posSol2, [], 0, "NONE"] call FUNCMAIN(RivalsCreateUnit);
 _groupTraitor selectLeader _traitor;
 
-{[_x,""] call A3A_fnc_NATOinit; _x allowFleeing 0} forEach units _groupTraitor;
+{[_x,""] call FUNCMAIN(NATOinit); _x allowFleeing 0} forEach units _groupTraitor;
 _groups pushBack _groupTraitor;
 
 private _posTsk = (position _houseX) getPos [random 100, random 360];
@@ -91,7 +91,7 @@ private _taskId = "AS" + str A3A_taskCount;
 	"run",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "AS", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "AS", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 sleep 15;
 _traitor allowDamage true;
@@ -113,15 +113,15 @@ if (dateToNumber date < _dateLimitNum && alive _traitor) then {
 	};
 
 	for "_i" from 0 to _patrolCount do {
-		private _patrolGroup = [_positionX, Rivals, (selectRandom _patrolPool)] call A3A_fnc_RivalsSpawnGroup;
+		private _patrolGroup = [_positionX, Rivals, (selectRandom _patrolPool)] call FUNCMAIN(RivalsSpawnGroup);
 		(units _patrolGroup) apply {
 			private _unit = _x;
 			{_unit disableAI _x} forEach ["CHECKVISIBLE", "COVER", "SUPPRESSION", "FSM", "TARGET", "AUTOTARGET"];
 			_unit allowDamage false;
 			_unit setCaptive true;
-			[_unit,""] call A3A_fnc_NATOinit;
+			[_unit,""] call FUNCMAIN(NATOinit);
 		};
-		[_patrolGroup, "Patrol_Area", 25, 50, 100, false, [], false] call A3A_fnc_patrolLoop;
+		[_patrolGroup, "Patrol_Area", 25, 50, 100, false, [], false] call FUNCMAIN(patrolLoop);
 
 		_groups pushBack _patrolGroup;
 		_patrolGroups pushBack _patrolGroup;
@@ -131,7 +131,7 @@ if (dateToNumber date < _dateLimitNum && alive _traitor) then {
 		private _vehicleClass = selectRandom (A3A_faction_riv get "vehiclesRivalsLightArmed");
 
 		private _vehiclePosAndDir = [_positionX, _vehicleClass] call SCRT_fnc_common_findSafePositionForVehicle; 
-		private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, Rivals] call A3A_fnc_RivalsSpawnVehicle;
+		private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, Rivals] call FUNCMAIN(RivalsSpawnVehicle);
 		private _patrolVeh = _patrolVehicleData select 0;
 		_patrolVeh setDir (_vehiclePosAndDir select 1);
 		private _patrolVehCrew = _patrolVehicleData select 1;
@@ -142,10 +142,10 @@ if (dateToNumber date < _dateLimitNum && alive _traitor) then {
 			{_unit disableAI _x} forEach ["CHECKVISIBLE", "MOVE", "COVER", "SUPPRESSION", "FSM", "TARGET", "AUTOTARGET", "ANIM"];
 			_unit allowDamage false;
 			_unit setCaptive true;
-			[_unit] call A3A_fnc_NATOinit;
+			[_unit] call FUNCMAIN(NATOinit);
 		};
 
-		[_patrolVeh, Rivals] call A3A_fnc_AIVEHinit;
+		[_patrolVeh, Rivals] call FUNCMAIN(AIVEHinit);
 
 		_groups pushBack _patrolVehGroup;
 		_patrolGroups pushBack _patrolVehGroup;
@@ -190,10 +190,10 @@ waitUntil {
 
     switch _event do {
         case 200: {
-            [[_positionX], "SCRT_fnc_rivals_encounter_uavFlyby"] call A3A_fnc_scheduler;
+            [[_positionX], "SCRT_fnc_rivals_encounter_uavFlyby"] call FUNCMAIN(scheduler);
         };
         case 300: {
-            [[_positionX], "SCRT_fnc_rivals_encounter_rovingMortar"] call A3A_fnc_scheduler;
+            [[_positionX], "SCRT_fnc_rivals_encounter_rovingMortar"] call FUNCMAIN(scheduler);
         };
     };
 };
@@ -206,27 +206,27 @@ waitUntil {
 private _factor = [1,2] select (_isDifficult);
 
 if (!alive _traitor) then {
-	[_taskId, "AS", "SUCCEEDED", true] call A3A_fnc_taskSetState;
+	[_taskId, "AS", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 
     Debug("aggroEvent | Rebels won a rivals traitor mission");
 
 	[20*_factor, (100/baseRivalsDecay)] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
 	[10*_factor] remoteExecCall ["SCRT_fnc_rivals_addProgressToRivalsLocationReveal", 2];
 
-	[0,300 * _factor] remoteExec ["A3A_fnc_resourcesFIA",2];
+	[0,300 * _factor] remoteExec [QFUNCMAIN(resourcesFIA),2];
 	{
-		[300 * _factor,_x] call A3A_fnc_addMoneyPlayer;
-		[15 * _factor,_x] call A3A_fnc_addScorePlayer;
+		[300 * _factor,_x] call FUNCMAIN(addMoneyPlayer);
+		[15 * _factor,_x] call FUNCMAIN(addScorePlayer);
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
-	[5 * _factor,theBoss] call A3A_fnc_addScorePlayer;
-	[200 * _factor,theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[5 * _factor,theBoss] call FUNCMAIN(addScorePlayer);
+	[200 * _factor,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 } else {
-	[_taskId, "AS", "FAILED", true] call A3A_fnc_taskSetState;
-	if (_isDifficult) then {[-20,theBoss] call A3A_fnc_addScorePlayer} else {[-10,theBoss] call A3A_fnc_addScorePlayer};
+	[_taskId, "AS", "FAILED", true] call FUNCMAIN(taskSetState);
+	if (_isDifficult) then {[-20,theBoss] call FUNCMAIN(addScorePlayer)} else {[-10,theBoss] call FUNCMAIN(addScorePlayer)};
 	if (dateToNumber date > _dateLimitNum) then {
 		private _hrT = server getVariable "hr";
 		private _resourcesFIAT = server getVariable "resourcesFIA";
-		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec [QFUNCMAIN(resourcesFIA),2];
 		[-10*_factor, 90] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
 		{ A3A_curHQInfoInv = A3A_curHQInfoInv + 0.25 + random 0.5 } remoteExecCall ["call", 2];
 	};
@@ -234,9 +234,9 @@ if (!alive _traitor) then {
 
 sleep 30;
 
-[_taskId, "AS", 1200, true] spawn A3A_fnc_taskDelete;
+[_taskId, "AS", 1200, true] spawn FUNCMAIN(taskDelete);
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 Info("Rivals Eliminate the Defector cleanup complete.");

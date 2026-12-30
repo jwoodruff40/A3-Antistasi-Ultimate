@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_fnc_saveNames","_fnc_createLoadoutData","_fnc_copyLoadoutData","_fnc_generateAndSaveUnitsToTemplate","_fnc_saveToTemplate"]
 
 private _hasWs = "ws" in A3A_enabledDLC;
@@ -233,10 +235,10 @@ _loadoutData set ["rebUniforms", (_rebUniforms + _dlcUniforms)];
 _loadoutData set ["glasses", ["G_Aviator", "G_Spectacles", "G_Spectacles_Tinted", "G_Squares", "G_Squares_Tinted"]];
 _loadoutData set ["goggles", ["rhs_scarf", "AFR_LDF_Balaclava_Black", "G_oak_2", "G_oak_2_cut"]];
 
-_loadoutData set ["items_medical_basic", ["BASIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_standard", ["STANDARD"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_medic", ["MEDIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_miscEssentials", [] call A3A_fnc_itemset_miscEssentials];
+_loadoutData set ["items_medical_basic", ["BASIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_standard", ["STANDARD"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_medic", ["MEDIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_miscEssentials", [] call FUNCMAIN(itemset_miscEssentials)];
 
 ////////////////////////
 //  Rebel Unit Types  //
@@ -290,4 +292,4 @@ private _unitTypes = [
 
 waitUntil {sleep 1; !(isNil "jna_datalist")};
 
-_playerUnlocks apply {[_x, true] call A3A_fnc_unlockEquipment};
+_playerUnlocks apply {[_x, true] call FUNCMAIN(unlockEquipment)};

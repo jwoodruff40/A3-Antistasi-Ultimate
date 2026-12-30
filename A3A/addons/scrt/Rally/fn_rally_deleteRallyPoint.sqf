@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 isRallyPointPlaced = false;
 publicVariable "isRallyPointPlaced";
 
@@ -13,4 +15,4 @@ deleteMarker rallyPointMarker;
 deleteMarker "RallyPointMarker";
 publicVariable "rallyPointMarker";
 
-[petros, "support", localize "STR_comms_mp_RP_ran_out"] remoteExec ["A3A_fnc_commsMP", 0];
+[petros, "support", localize "STR_comms_mp_RP_ran_out"] remoteExec [QFUNCMAIN(commsMP), 0];

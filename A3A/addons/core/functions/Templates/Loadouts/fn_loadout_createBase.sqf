@@ -8,7 +8,7 @@
  * Returns:
  *    Loadout array as used by setUnitLoadout
  * Example Usage:
- *    private _loadout = ["my_uniform_class"] call A3A_fnc_loadout_createBase
+ *    private _loadout = ["my_uniform_class"] call FUNCMAIN(loadout_createBase)
  */
 
 params [["_uniform", ""]];

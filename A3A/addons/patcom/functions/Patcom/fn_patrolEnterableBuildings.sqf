@@ -15,7 +15,7 @@
     Public: No
 
     Example: 
-        _buildings = [_position, _radius] call A3A_fnc_patrolEnterableBuildings;
+        _buildings = [_position, _radius] call FUNCMAIN(patrolEnterableBuildings);
 
     License: MIT License
 */
@@ -26,7 +26,7 @@ params ["_position", "_radius"];
 private _enterable = [];
 
 {
-    if ([_x] call A3A_fnc_patrolBuildingEnterable) then {
+    if ([_x] call FUNCMAIN(patrolBuildingEnterable)) then {
         _enterable pushBack _x;
     };
 } forEach (nearestObjects [_position, ["House","Building"], _radius]);

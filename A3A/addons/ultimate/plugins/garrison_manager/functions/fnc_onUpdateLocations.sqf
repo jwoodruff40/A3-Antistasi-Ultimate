@@ -45,12 +45,12 @@ private _entries = markersX select {
     private _side = sidesX getVariable[_x, sideUnknown];
     private _entry = createHashMapFromArray[
         ["picture", ""],
-        ["limit", [_x] call A3A_fnc_getGarrisonLimit],
+        ["limit", [_x] call FUNCMAIN(getGarrisonLimit)],
         ["marker", _x],
         ["position", markerPos _x],
         ["side", _side],
         ["friendly", _side isEqualTo resistance],
-        ["enemiesClose", (_side isEqualTo resistance) && { [_x] call A3A_fnc_enemyNearCheck }]
+        ["enemiesClose", (_side isEqualTo resistance) && { [_x] call FUNCMAIN(enemyNearCheck) }]
     ];
 
     _entry set["color", switch (_entry get "side") do {

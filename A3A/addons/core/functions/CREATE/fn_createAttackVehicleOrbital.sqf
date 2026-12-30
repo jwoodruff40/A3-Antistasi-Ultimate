@@ -23,17 +23,17 @@
 params ["_vehicleType", "_troopType", "_resPool", "_landPosBlacklist", "_side", "_markerOrigin", "_posDestination", ["_isAirdrop", false]];
 
 private _faction = Faction(_side);
-private _vehicle = [_markerOrigin, _vehicleType] call A3A_fnc_spawnVehicleAtMarker;
+private _vehicle = [_markerOrigin, _vehicleType] call FUNCMAIN(spawnVehicleAtMarker);
 
 if(isNull _vehicle) exitWith {objNull};
 
 // Fill cargo turrets with crew for attack helis
 private _isAttackHeli = _vehicleType in FactionGet(all,"vehiclesHelisAttack") + FactionGet(all,"vehiclesHelisLightAttack");
-private _crewGroup = [_side, _vehicle, nil, _isAttackHeli] call A3A_fnc_createVehicleCrew;
+private _crewGroup = [_side, _vehicle, nil, _isAttackHeli] call FUNCMAIN(createVehicleCrew);
 {
-    [_x, nil, nil, _resPool] call A3A_fnc_NATOinit
+    [_x, nil, nil, _resPool] call FUNCMAIN(NATOinit)
 } forEach (units _crewGroup);
-[_vehicle, _side, _resPool] call A3A_fnc_AIVEHinit;
+[_vehicle, _side, _resPool] call FUNCMAIN(AIVEHinit);
 
 private _cargoGroup = grpNull;
 //private _expectedCargo = ([_vehicleType, true] call BIS_fnc_crewCount) - ([_vehicleType, false] call BIS_fnc_crewCount);
@@ -41,25 +41,25 @@ private _cargoGroup = grpNull;
 { */
     //Vehicle is able to transport units
 /*     private _groupType = call {
-        if (_troopType == "Normal") exitWith { [_vehicleType, _side] call A3A_fnc_cargoSeats };
+        if (_troopType == "Normal") exitWith { [_vehicleType, _side] call FUNCMAIN(cargoSeats) };
         if (_troopType == "Specops") exitWith { selectRandom (_faction get "groupSpecOpsRandom") };
         if (_troopType == "Air") exitWith { [_faction get "groupTierAA"] call SCRT_fnc_unit_getTiered };
         if (_troopType == "Tank") exitWith { [_faction get "groupTierAT"] call SCRT_fnc_unit_getTiered };
     }; */
     ///if (_expectedCargo < count _groupType) then { _groupType resize _expectedCargo };           // trim to cargo seat count
     private _groupType = selectRandom (_faction get "groupSpecOpsRandom");
-    _cargoGroup = [getMarkerPos _markerOrigin, _side, _groupType, true, false] call A3A_fnc_spawnGroup;         // force spawn, should be pre-checked
+    _cargoGroup = [getMarkerPos _markerOrigin, _side, _groupType, true, false] call FUNCMAIN(spawnGroup);         // force spawn, should be pre-checked
     /* if (_cargoGroup == grpNull) then {
         _cargoGroup = selectRandom (_faction get "groupSpecOpsRandom");
     }; */
     {
-        [_x, nil, nil, _resPool] call A3A_fnc_NATOinit;
+        [_x, nil, nil, _resPool] call FUNCMAIN(NATOinit);
     } forEach units _cargoGroup;
 
     
 //};
 
-_landPosBlacklist = [_vehicle, _crewGroup, _cargoGroup, _posDestination, _markerOrigin, _landPosBlacklist, _isAirdrop, _resPool] call A3A_fnc_createVehicleQRFBehaviour;
+_landPosBlacklist = [_vehicle, _crewGroup, _cargoGroup, _posDestination, _markerOrigin, _landPosBlacklist, _isAirdrop, _resPool] call FUNCMAIN(createVehicleQRFBehaviour);
 ServerDebug_5("Spawn Performed: Created vehicle %1 with %2 crew (%3) and %4 cargo (%5)",typeOf _vehicle,count units _crewGroup,_crewGroup,count units _cargoGroup,_cargoGroup);
 
 [_vehicle, _crewGroup, _cargoGroup, _landPosBlacklist];

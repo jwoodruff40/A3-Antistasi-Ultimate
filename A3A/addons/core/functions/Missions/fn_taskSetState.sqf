@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
     A3A_fnc_taskSetState
     Worker function to set fail & success states for A3A and BIS tasks
@@ -11,7 +13,7 @@
 
 params ["_taskId", "_taskType", "_state", ["_isTwin", false]];
 
-[_taskId, _taskType, _state] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, _taskType, _state] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 [_taskId, _state] call BIS_fnc_taskSetState;
 
 if (!_isTwin) exitWith {};

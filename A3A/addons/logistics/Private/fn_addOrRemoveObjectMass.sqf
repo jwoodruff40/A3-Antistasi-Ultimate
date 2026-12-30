@@ -100,10 +100,10 @@ private _text = format [
 ];
 _text = _text + _msg;
 
-[localize "STR_A3A_Logistics_header", parseText _text] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner];
+[localize "STR_A3A_Logistics_header", parseText _text] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner];
 private _crew = crew _vehicle;
 if (_crew isNotEqualTo []) then {
-    [localize "STR_A3A_Logistics_header", parseText _text] remoteExec ["A3A_fnc_customHint", _crew];
+    [localize "STR_A3A_Logistics_header", parseText _text] remoteExec [QFUNCMAIN(customHint), _crew];
 };
 
 nil;

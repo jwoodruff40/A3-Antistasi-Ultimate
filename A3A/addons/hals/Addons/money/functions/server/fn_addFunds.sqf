@@ -1,3 +1,5 @@
+#include "..\..\..\..\script_component.hpp"
+
 /*
 	Function: HALs_money_fnc_addFunds
 	Author: HallyG
@@ -28,4 +30,4 @@ _unit setVariable ["moneyX", _money, true];
 private _sign = ["", "+"] select (_funds > 0);
 
 private _textX = format ["<br/><br/><br/><br/><br/><br/><t color='#00FF00'>%1 %2 %3</t>", _sign, _funds, A3A_faction_civ get "currencySymbol"];
-[petros,"income",_textX] remoteExec ["A3A_fnc_commsMP",_unit];
+[petros,"income",_textX] remoteExec [QFUNCMAIN(commsMP),_unit];

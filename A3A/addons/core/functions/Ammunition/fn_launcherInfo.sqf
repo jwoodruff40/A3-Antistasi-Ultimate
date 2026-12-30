@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /**
     Gets the targets (ground/air) a launcher can lock on to, as well as which magazines can lock which targets.
 
@@ -41,7 +43,7 @@ if (_fakeLauncher) exitWith {
     if (!isNil "cba_disposable_LoadedLaunchers") exitWith {
         private _fireableLauncherName = cba_disposable_LoadedLaunchers getVariable [_launcherClassName, ""];
         if (_fireableLauncherName != "") exitWith {
-            [_fireableLauncherName, true] call A3A_fnc_launcherInfo;
+            [_fireableLauncherName, true] call FUNCMAIN(launcherInfo);
         };
         [false, false, [], [], []];
     };

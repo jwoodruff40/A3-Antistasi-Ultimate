@@ -13,7 +13,7 @@ Public: No
 Dependencies:
     None
 Example:
-    ["onLoad"] spawn A3A_fnc_buyVehicleDialog; // initialization
+    ["onLoad"] spawn FUNCMAIN(buyVehicleDialog); // initialization
 */
 
 #include "..\..\dialogues\ids.inc"
@@ -305,31 +305,31 @@ switch (_mode) do
     {
         ['on'] call SCRT_fnc_ui_toggleMenuBlur;
 
-        ["vehicles", [A3A_IDC_BUYCIVVEHICLECARS, A3A_IDC_CIVVEHICLESGROUPCARS, "civcars"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYCIVVEHICLETRUCKS, A3A_IDC_CIVVEHICLESGROUPTRUCKS, "civtrucks"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYCIVVEHICLEBOATS, A3A_IDC_CIVVEHICLESGROUPBOATS, "civboats"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYCIVVEHICLEHELI, A3A_IDC_CIVVEHICLESGROUPHELI, "civheli"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYCIVVEHICLEPLANE, A3A_IDC_CIVVEHICLESGROUPPLANE, "civplane"]] call A3A_fnc_buyVehicleTabs;
+        ["vehicles", [A3A_IDC_BUYCIVVEHICLECARS, A3A_IDC_CIVVEHICLESGROUPCARS, "civcars"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYCIVVEHICLETRUCKS, A3A_IDC_CIVVEHICLESGROUPTRUCKS, "civtrucks"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYCIVVEHICLEBOATS, A3A_IDC_CIVVEHICLESGROUPBOATS, "civboats"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYCIVVEHICLEHELI, A3A_IDC_CIVVEHICLESGROUPHELI, "civheli"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYCIVVEHICLEPLANE, A3A_IDC_CIVVEHICLESGROUPPLANE, "civplane"]] call FUNCMAIN(buyVehicleTabs);
         
-        ["vehicles", [A3A_IDC_BUYREBVEHICLEBASIC, A3A_IDC_REBVEHICLESGROUPBASIC, "militarybasic"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLETRUCKS, A3A_IDC_REBVEHICLESGROUPTRUCKS, "militarytrucks"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLELIGHTUNARMED, A3A_IDC_REBVEHICLESGROUPLIGHTUNARMED, "militarylightunarmed"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLEBOATS, A3A_IDC_REBVEHICLESGROUPBOATS, "militaryboats"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLEMEDICAL, A3A_IDC_REBVEHICLESGROUPMEDICAL, "militarymedical"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLELIGHTARMED, A3A_IDC_REBVEHICLESGROUPLIGHTARMED, "militarylightarmed"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLEAT, A3A_IDC_REBVEHICLESGROUPAT, "militaryat"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLEAA, A3A_IDC_REBVEHICLESGROUPAA, "militaryaa"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLEPLANE, A3A_IDC_REBVEHICLESGROUPPLANE, "militaryplane"]] call A3A_fnc_buyVehicleTabs;
+        ["vehicles", [A3A_IDC_BUYREBVEHICLEBASIC, A3A_IDC_REBVEHICLESGROUPBASIC, "militarybasic"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLETRUCKS, A3A_IDC_REBVEHICLESGROUPTRUCKS, "militarytrucks"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLELIGHTUNARMED, A3A_IDC_REBVEHICLESGROUPLIGHTUNARMED, "militarylightunarmed"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLEBOATS, A3A_IDC_REBVEHICLESGROUPBOATS, "militaryboats"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLEMEDICAL, A3A_IDC_REBVEHICLESGROUPMEDICAL, "militarymedical"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLELIGHTARMED, A3A_IDC_REBVEHICLESGROUPLIGHTARMED, "militarylightarmed"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLEAT, A3A_IDC_REBVEHICLESGROUPAT, "militaryat"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLEAA, A3A_IDC_REBVEHICLESGROUPAA, "militaryaa"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLEPLANE, A3A_IDC_REBVEHICLESGROUPPLANE, "militaryplane"]] call FUNCMAIN(buyVehicleTabs);
 
-        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEMG, A3A_IDC_STATICVEHICLESGROUPMG, "staticMG"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEAT, A3A_IDC_STATICVEHICLESGROUPAT, "staticAT"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEAA, A3A_IDC_STATICVEHICLESGROUPAA, "staticAA"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEMORTAR, A3A_IDC_STATICVEHICLESGROUPMORTAR, "staticMORTAR"]] call A3A_fnc_buyVehicleTabs;
+        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEMG, A3A_IDC_STATICVEHICLESGROUPMG, "staticMG"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEAT, A3A_IDC_STATICVEHICLESGROUPAT, "staticAT"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEAA, A3A_IDC_STATICVEHICLESGROUPAA, "staticAA"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYSTATICVEHICLEMORTAR, A3A_IDC_STATICVEHICLESGROUPMORTAR, "staticMORTAR"]] call FUNCMAIN(buyVehicleTabs);
 
-        ["vehicles", [A3A_IDC_BUYCIVVEHICLEMAIN, A3A_IDC_CIVVEHICLESGROUP, "civilian"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYREBVEHICLEMAIN, A3A_IDC_REBVEHICLESGROUP, "military"]] call A3A_fnc_buyVehicleTabs;
-        ["vehicles", [A3A_IDC_BUYSTATICMAIN, A3A_IDC_STATICSGROUP, "static"]] call A3A_fnc_buyVehicleTabs;
-        ["other"] call A3A_fnc_buyVehicleTabs;
+        ["vehicles", [A3A_IDC_BUYCIVVEHICLEMAIN, A3A_IDC_CIVVEHICLESGROUP, "civilian"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYREBVEHICLEMAIN, A3A_IDC_REBVEHICLESGROUP, "military"]] call FUNCMAIN(buyVehicleTabs);
+        ["vehicles", [A3A_IDC_BUYSTATICMAIN, A3A_IDC_STATICSGROUP, "static"]] call FUNCMAIN(buyVehicleTabs);
+        ["other"] call FUNCMAIN(buyVehicleTabs);
 
         // show the vehicle tab so that user don't freak out
         private _display = findDisplay A3A_IDD_BUYVEHICLEDIALOG;

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_moneyToAdd", "_player", ["_isSilent", false]];
 
 if (!isPlayer _player || {!(side _player in [teamPlayer, civilian])}) exitWith {};
@@ -16,8 +18,8 @@ if (_moneyToAdd > 1) then {
 			_moneyToAdd,
 			A3A_faction_civ get "currencySymbol"
 		];
-		[petros,"income",_textX] remoteExec ["A3A_fnc_commsMP",_player];
+		[petros,"income",_textX] remoteExec [QFUNCMAIN(commsMP),_player];
 	} else {
-		[] remoteExec ["A3A_fnc_statistics",_player];
+		[] remoteExec [QFUNCMAIN(statistics),_player];
 	};
 };

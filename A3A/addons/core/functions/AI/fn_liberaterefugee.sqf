@@ -1,10 +1,12 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_playerX"];
 
 if (!alive _unit) exitWith {
-    [_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+    [_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 };
 
-[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 
 if (captive _playerX) then { _playerX setCaptive false };
 
@@ -21,5 +23,5 @@ _unit enableAI "MOVE";
 _unit enableAI "AUTOTARGET";
 _unit enableAI "TARGET";
 _unit enableAI "ANIM";
-[_unit] spawn A3A_fnc_FIAInit;
+[_unit] spawn FUNCMAIN(FIAInit);
 if (captive _unit) then { _unit setCaptive false };

@@ -15,9 +15,9 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent1"] call A3A_fnc_triggerServerEvent;
-    ["MyEvent1", "Hello, world"] call A3A_fnc_triggerServerEvent;
-    ["MyEvent1", [0, 42, 1337]] call A3A_fnc_triggerServerEvent;
+    ["MyEvent1"] call FUNCMAIN(triggerServerEvent);
+    ["MyEvent1", "Hello, world"] call FUNCMAIN(triggerServerEvent);
+    ["MyEvent1", [0, 42, 1337]] call FUNCMAIN(triggerServerEvent);
     (end example)
 
 Returns:

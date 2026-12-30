@@ -16,7 +16,7 @@
     Public: No
 
     Example: 
-        private _garrisonGroups = [_group, getMarkerPos _markerX, _size] call A3A_fnc_patrolGroupGarrison;
+        private _garrisonGroups = [_group, getMarkerPos _markerX, _size] call FUNCMAIN(patrolGroupGarrison);
 
     License: MIT License
 */
@@ -35,7 +35,7 @@ _group lockWP true;
 _buildings = nearestObjects [_position, keys PATCOM_Garrison_Positions, _radius];
 
 if (_buildings isEqualTo []) then {
-    _buildings = [_position, _radius] call A3A_fnc_patrolEnterableBuildings;
+    _buildings = [_position, _radius] call FUNCMAIN(patrolEnterableBuildings);
 };
 
 // don't place units on destroyed buildings
@@ -79,6 +79,6 @@ if (_units isNotEqualTo []) then {
    private _groupSplit = createGroup (side _group);
    _newGroups pushBack _groupSplit;
    _units joinSilent _groupSplit;
-   [_groupSplit, "Patrol_Defend", 0, 100, -1, true, _position, false] call A3A_fnc_patrolLoop;
+   [_groupSplit, "Patrol_Defend", 0, 100, -1, true, _position, false] call FUNCMAIN(patrolLoop);
 };
 _newGroups

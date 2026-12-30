@@ -12,7 +12,7 @@
  * 0: timespan in antistasi format
  *
  * Example:
- * [systemTimeUTC, _locktime] call A3A_fnc_systemTimeDurationToTimeSpan
+ * [systemTimeUTC, _locktime] call FUNCMAIN(systemTimeDurationToTimeSpan)
  *
  * Public: No
  */

@@ -11,11 +11,11 @@ Public: Yes
 Dependency: <CODE> fn_shortID_init must of completed.
 
 Example:
-    call A3A_fnc_shortID_create;  // [1280,1]
+    call FUNCMAIN(shortID_create);  // [1280,1]
 
     [] spawn {
         private _id = 0;
-        isNil{_id = call A3A_fnc_shortID_create};
+        isNil{_id = call FUNCMAIN(shortID_create)};
         _id;  // [1280,2]
     };
 */

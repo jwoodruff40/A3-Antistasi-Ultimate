@@ -14,7 +14,7 @@ Info("initBuilderMonitors started");
 // on busy servers, player might not be recognized as engineer yet
 uiSleep 10;
 
-if !(player call A3A_fnc_isEngineer) exitWith { Info("initBuilderMonitors: Player is not an engineer, exiting"); };
+if !(player call FUNCMAIN(isEngineer)) exitWith { Info("initBuilderMonitors: Player is not an engineer, exiting"); };
 Info("initBuilderMonitors starting handlers");
 
 // EH to draw icons for nearby under-construction objects
@@ -49,7 +49,7 @@ while { true } do {
         "a3\ui_f\data\igui\cfg\actions\repair_ca.paa",
         "a3\ui_f\data\igui\cfg\actions\repair_ca.paa",
         QUOTE((isNull objectParent player) && { player getVariable[ARR_2(QQGVAR(isTeardownActive),false)] }),
-        "[player] call A3A_fnc_canFight",
+        "[player] call FUNCMAIN(canFight)",
         {},
         {},
         {

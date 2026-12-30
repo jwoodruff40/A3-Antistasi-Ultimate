@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [] call A3A_fnc_createCivilianTracks;
+        [] call FUNCMAIN(createCivilianTracks);
 
     License: MIT License
 */

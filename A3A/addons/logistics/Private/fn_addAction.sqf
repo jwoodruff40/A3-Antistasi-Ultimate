@@ -45,7 +45,7 @@ switch (_action) do {
             _loadText,
             {
                 params ["_target","_caller","_actionID","_breakUC"];
-                [_target] remoteExecCall ["A3A_Logistics_fnc_tryLoad",2];
+                [_target] remoteExecCall [QFUNC(tryLoad),2];
                 if (_breakUC) then {_caller setCaptive false};
             },
             _breakUC,
@@ -75,7 +75,7 @@ switch (_action) do {
             _text,
             {
                 params ["_target"];
-                [_target] remoteExec ["A3A_Logistics_fnc_unload",2];
+                [_target] remoteExec [QFUNC(unload),2];
             },
             nil,
             -5,

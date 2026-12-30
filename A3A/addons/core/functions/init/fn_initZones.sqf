@@ -11,9 +11,9 @@ scriptName "initZones.sqf";
 Info("initZones started");
 
 forcedSpawn = [];
-private _mapInfo = call A3A_fnc_getMapInfo;
+private _mapInfo = call FUNCMAIN(getMapInfo);
 
-[] call A3A_fnc_prepareMarkerArrays;
+[] call FUNCMAIN(prepareMarkerArrays);
 
 private ["_name", "_sizeX", "_sizeY", "_size", "_pos", "_mrk"];
 
@@ -61,14 +61,14 @@ markersX = airportsX + milbases + resourcesX + factories + outposts + seaports +
 } forEach markersX;
 
 // Set up dummy markers + autogen roadblocks
-call A3A_fnc_initBases;
+call FUNCMAIN(initBases);
 
 Info("Setting up towns");
 
 //Disables Towns/Villages, Names can be found in configFile >> "CfgWorlds" >> "WORLDNAME" >> "Names"
 private ["_nameX", "_roads", "_numCiv", "_roadsProv", "_roadcon", "_dmrk", "_info"];
 
-citiesX = ([true] call A3A_fnc_getCityData)#0;
+citiesX = ([true] call FUNCMAIN(getCityData))#0;
 
 markersX append citiesX;
 sidesX setVariable ["Synd_HQ", teamPlayer, true];
@@ -141,7 +141,7 @@ if (!_hardCodedAntennas) then {
 
                 citiesX apply {
                     if (([antennas,_x] call BIS_fnc_nearestPosition) == _antenna) then {
-                        [_x, false] spawn A3A_fnc_blackout;
+                        [_x, false] spawn FUNCMAIN(blackout);
                     };
                 };
 
@@ -151,7 +151,7 @@ if (!_hardCodedAntennas) then {
                 _mrk setMarkerType "A3AU_radiotower_dead_mrk";
                 publicVariable "antennas";
                 publicVariable "antennasDead";
-                [_mrk] call A3A_fnc_mrkUpdate;
+                [_mrk] call FUNCMAIN(mrkUpdate);
                 ["TaskSucceeded", ["", localize "STR_notifiers_radiotower_destroyed"]] remoteExec ["BIS_fnc_showNotification", teamPlayer];
                 ["TaskFailed", ["", localize "STR_notifiers_radiotower_destroyed"]] remoteExec ["BIS_fnc_showNotification", Occupants];
             }
@@ -192,7 +192,7 @@ if (_posAntennas isNotEqualTo []) then {
 
 						citiesX apply {
 							if (([antennas, _x] call BIS_fnc_nearestPosition) == _antenna) then {
-								[_x, false] spawn A3A_fnc_blackout
+								[_x, false] spawn FUNCMAIN(blackout)
 							};
 						};
 
@@ -202,7 +202,7 @@ if (_posAntennas isNotEqualTo []) then {
                         _mrk setMarkerType "A3AU_radiotower_dead_mrk";
                         publicVariable "antennas";
                         publicVariable "antennasDead";
-                        [_mrk] call A3A_fnc_mrkUpdate;
+                        [_mrk] call FUNCMAIN(mrkUpdate);
                         ["TaskSucceeded", ["", localize "STR_notifiers_radiotower_destroyed"]] remoteExec ["BIS_fnc_showNotification", teamPlayer];
 						["TaskFailed", ["", localize "STR_notifiers_radiotower_destroyed"]] remoteExec ["BIS_fnc_showNotification", Occupants];
 					}
@@ -229,7 +229,7 @@ if (_posBank isNotEqualTo []) then {
 // TODO: Nearly obsolete. Switch convoy code to road distance checks & markerNavPoint
 
 blackListDest = (markersX - controlsX - ["Synd_HQ"] - citiesX) select {
-	private _nearRoads = (getMarkerPos _x) nearRoads (([_x] call A3A_fnc_sizeMarker) * 1.5);
+	private _nearRoads = (getMarkerPos _x) nearRoads (([_x] call FUNCMAIN(sizeMarker)) * 1.5);
 //	_nearRoads = _nearRoads inAreaArray _x;
 	private _badSurfaces = ["#GdtForest", "#GdtRock", "#GdtGrassTall"];
 	private _idx = _nearRoads findIf { !(surfaceType (position _x) in _badSurfaces) && { roadsConnectedTo _x isNotEqualTo [] } };
@@ -325,7 +325,7 @@ _milAdminPositions apply {
             destroyedSites pushBackUnique _markerName;
             publicVariable "destroyedSites";
             
-            [_markerName] call A3A_fnc_mrkUpdate;
+            [_markerName] call FUNCMAIN(mrkUpdate);
         };
     }];
 };

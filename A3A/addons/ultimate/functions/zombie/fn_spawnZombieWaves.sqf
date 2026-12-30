@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [
     ["_waves", 5],
     ["_craterWaves", 3],
@@ -30,7 +32,7 @@ _sources pushBack _soundSourceQuake;
 		_waves, 
 		_craterWaves
 	]
-] remoteExec ["A3A_fnc_customHint", 0, false];
+] remoteExec [QFUNCMAIN(customHint), 0, false];
 
 uiSleep 60;
 

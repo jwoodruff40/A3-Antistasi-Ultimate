@@ -1,5 +1,7 @@
+#include "..\..\script_component.hpp"
+
 if (hcSelected player isEqualTo []) exitWith {
-	[localize "STR_A3A_reinf_vehStat_header", localize "STR_A3A_reinf_vehStat_one_group"] call A3A_fnc_customHint;};
+	[localize "STR_A3A_reinf_vehStat_header", localize "STR_A3A_reinf_vehStat_one_group"] call FUNCMAIN(customHint);};
 
 private ["_groupX","_veh","_textX","_unitsX"];
 
@@ -67,23 +69,23 @@ if (_this select 0 == "mount") exitWith {
 			};
 		};
 	} forEach hcSelected player;
-	if (_textX != "") then {[localize "STR_A3A_reinf_vehStat_header", format ["%1",_textX]] call A3A_fnc_customHint;};
+	if (_textX != "") then {[localize "STR_A3A_reinf_vehStat_header", format ["%1",_textX]] call FUNCMAIN(customHint);};
 };
 _textX = "";
 _groupX = (hcSelected player select 0);
 player sideChat format [localize "STR_A3A_reinf_vehStat_sitrep",groupId _groupX];
 _unitsX = units _groupX;
-_textX = format [localize "STR_A3A_reinf_vehStat_sitrep_status",groupId _groupX,{alive _x} count _unitsX,{[_x] call A3A_fnc_canFight} count _unitsX,_groupX getVariable ["taskX","Patrol"],behaviour (leader _groupX)];
-if ({[_x] call A3A_fnc_isMedic} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_opmedic",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_opmedic",_textX]};
-if ({_x call A3A_fnc_typeOfSoldier == "ATMan"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_aa",_textX]};
-if ({_x call A3A_fnc_typeOfSoldier == "AAMan"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_at",_textX]};
-if (!(isNull(_groupX getVariable ["mortarsX",objNull])) or ({_x call A3A_fnc_typeOfSoldier == "StaticMortar"} count _unitsX > 0)) then
+_textX = format [localize "STR_A3A_reinf_vehStat_sitrep_status",groupId _groupX,{alive _x} count _unitsX,{[_x] call FUNCMAIN(canFight)} count _unitsX,_groupX getVariable ["taskX","Patrol"],behaviour (leader _groupX)];
+if ({[_x] call FUNCMAIN(isMedic)} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_opmedic",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_opmedic",_textX]};
+if ({_x call FUNCMAIN(typeOfSoldier) == "ATMan"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_aa",_textX]};
+if ({_x call FUNCMAIN(typeOfSoldier) == "AAMan"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_at",_textX]};
+if (!(isNull(_groupX getVariable ["mortarsX",objNull])) or ({_x call FUNCMAIN(typeOfSoldier) == "StaticMortar"} count _unitsX > 0)) then
 	{
 	if (_unitsX findIf {vehicle _x isKindOf "StaticWeapon"} != -1) then {_textX = format [localize "STR_A3A_reinf_vehStat_mortar",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_mortar",_textX]};
 	}
 else
 	{
-	if ({_x call A3A_fnc_typeOfSoldier == "StaticGunner"} count _unitsX > 0) then
+	if ({_x call FUNCMAIN(typeOfSoldier) == "StaticGunner"} count _unitsX > 0) then
 		{
 		if (_unitsX findIf {vehicle _x isKindOf "StaticWeapon"} != -1) then {_textX = format [localize "STR_A3A_reinf_vehStat_static",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_static",_textX]};
 		};
@@ -118,4 +120,4 @@ if !(isNull _veh) then
 		_textX = format [localize "STR_A3A_reinf_vehStat_crew",_textX,{vehicle _x == _veh} count _unitsX,{alive _x} count _unitsX];
 		};
 	};
-[localize "STR_A3A_reinf_vehStat_header", format ["%1",_textX]] call A3A_fnc_customHint;
+[localize "STR_A3A_reinf_vehStat_header", format ["%1",_textX]] call FUNCMAIN(customHint);

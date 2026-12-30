@@ -52,7 +52,7 @@ private _hasOwnerShip = call {
 
 if !(_hasOwnerShip) exitWith { false };
 
-if ((FILTER_AT_CAPACITY in _filters) && { count(garrison getVariable[_marker, []]) >= ([_marker] call A3A_fnc_getGarrisonLimit) }) exitWith { false };
+if ((FILTER_AT_CAPACITY in _filters) && { count(garrison getVariable[_marker, []]) >= ([_marker] call FUNCMAIN(getGarrisonLimit)) }) exitWith { false };
 
 keys GVAR(locationFilters) findIf {
     (_x in _filters) && { _marker call (GVAR(locationFilters) get _x) }

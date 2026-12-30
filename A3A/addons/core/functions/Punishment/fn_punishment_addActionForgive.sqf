@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Function:
 	A3A_fnc_punishment_addActionForgive
@@ -19,7 +21,7 @@ Returns:
 	<BOOLEAN> true if it hasn't crashed; false if the detainee is free; nil if it has crashed.
 
 Examples:
-	[_UID] remoteExec ["A3A_fnc_punishment_addActionForgive",_admin,false];
+	[_UID] remoteExec [QFUNCMAIN(punishment_addActionForgive),_admin,false];
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -46,7 +48,7 @@ if (!_alreadyHasAction) then {
 		{
 			params ["_target", "_caller", "_actionId", "_arguments"];
 			if ([] call BIS_fnc_admin > 0 || isServer && hasInterface) then {
-				[_arguments,"forgive"] remoteExecCall ["A3A_fnc_punishment_release",2,false];
+				[_arguments,"forgive"] remoteExecCall [QFUNCMAIN(punishment_release),2,false];
 			};
 			player removeAction _actionId;
 		},

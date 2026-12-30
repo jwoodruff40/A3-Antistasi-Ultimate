@@ -17,7 +17,7 @@
     Example: 
         {
             private _PathEH = _x addEventHandler ["PathCalculated", {
-                _this spawn A3A_fnc_debug3DPath;
+                _this spawn FUNCMAIN(debug3DPath);
             }];
         } forEach (units _group);
 

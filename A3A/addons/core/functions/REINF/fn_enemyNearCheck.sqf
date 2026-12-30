@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: [A3A Team]
     Enemy near searches
@@ -13,7 +15,7 @@ Public: yes
 Dependencies: 
 
 Example:
-    [cursorObject] call A3A_fnc_enemyNearCheck; 
+    [cursorObject] call FUNCMAIN(enemyNearCheck); 
 */
 
 params [
@@ -22,6 +24,6 @@ params [
 ];
 
 private _nearEnemies = ((units Occupants + units Invaders) inAreaArray [
-    _unitPos, _distance, _distance]) select { behaviour _x isEqualTo "COMBAT" && {_x call A3A_fnc_canFight} };
+    _unitPos, _distance, _distance]) select { behaviour _x isEqualTo "COMBAT" && {_x call FUNCMAIN(canFight)} };
 
 (_nearEnemies isNotEqualTo [])

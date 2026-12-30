@@ -12,8 +12,8 @@ Optional:
 
 Example:
     (begin example)
-    ["Synd_HQ"] call A3A_fnc_isEmplacementMarker; // returns false
-    ["FIAHmgpost715.606"] call A3A_fnc_isEmplacementMarker; // returns true
+    ["Synd_HQ"] call FUNCMAIN(isEmplacementMarker); // returns false
+    ["FIAHmgpost715.606"] call FUNCMAIN(isEmplacementMarker); // returns true
     (end example)
 
 Returns:

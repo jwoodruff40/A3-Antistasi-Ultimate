@@ -73,7 +73,7 @@ private _fnc_validateArgsAndRun = {
 			_argsValidated = ["type", "side", "caller", "maxSpend", "target", "position", "reveal", "delay"] apply {_args get _x};
 			
 			/*
-			* This is only relevant for the support modules right now (those that call A3A_fnc_createSupport)
+			* This is only relevant for the support modules right now (those that call FUNCMAIN(createSupport))
 			* Will explore refactoring and / or generalizing later based on other modules implemented
 			*/
 			if (!isNull _target) then {

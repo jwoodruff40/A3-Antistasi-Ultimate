@@ -11,7 +11,7 @@ Environment: Unscheduled
 Public: 
 no
 Example:
-call A3A_fnc_initBuildableObjects;
+call FUNCMAIN(initBuildableObjects);
 */
 
 private _mapInfo = missionConfigFile/"A3A"/"mapInfo"/toLower worldName;

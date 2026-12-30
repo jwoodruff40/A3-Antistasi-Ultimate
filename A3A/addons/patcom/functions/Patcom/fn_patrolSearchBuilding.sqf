@@ -36,7 +36,7 @@ if ((leader _group) distance _building > 250) exitWith {};
     _group lockWP true;
 
     // Add a waypoint to regroup after the search
-    [_group, getPosATL _building, "MOVE", "PATCOM_HOUSE_SEARCH", -1, 50] call A3A_fnc_patrolCreateWaypoint;
+    [_group, getPosATL _building, "MOVE", "PATCOM_HOUSE_SEARCH", -1, 50] call FUNCMAIN(patrolCreateWaypoint);
 
     // Prepare group to search
     _group setBehaviour "AWARE";
@@ -69,6 +69,6 @@ if ((leader _group) distance _building > 250) exitWith {};
     _group setBehaviour "SAFE";
 
     // We set this waypoint quickly to leave the area. Hopefully this will help with units that get stuck
-    private _nextWaypoint = [getPosATL (leader _group), 50, 100, 0, 0, -1, 0, getPosATL (leader _group)] call A3A_fnc_getSafePos;
-    [_group, _nextWaypoint, "MOVE", "PATCOM_PATROL_AREA", -1, 50] call A3A_fnc_patrolCreateWaypoint;
+    private _nextWaypoint = [getPosATL (leader _group), 50, 100, 0, 0, -1, 0, getPosATL (leader _group)] call FUNCMAIN(getSafePos);
+    [_group, _nextWaypoint, "MOVE", "PATCOM_PATROL_AREA", -1, 50] call FUNCMAIN(patrolCreateWaypoint);
 };

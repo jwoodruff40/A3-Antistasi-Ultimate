@@ -30,23 +30,23 @@ params [
 ];
 
 //calculate base cost
-private _cost = if (isNull _vehicle) then { 0 } else { [typeOf _vehicle] call A3A_fnc_vehiclePrice };
+private _cost = if (isNull _vehicle) then { 0 } else { [typeOf _vehicle] call FUNCMAIN(vehiclePrice) };
 private _costHR = 0;
 {
     _cost = _cost + (server getVariable _x); _costHR = _costHR +1
 } forEach _unitTypes;
 
 //spawn group
-private _pos = ["Synd_HQ"] call A3A_fnc_findAiSpawnPosition;
-private _group = [_pos, teamPlayer, _unitTypes, true] call A3A_fnc_spawnGroup;
+private _pos = ["Synd_HQ"] call FUNCMAIN(findAiSpawnPosition);
+private _group = [_pos, teamPlayer, _unitTypes, true] call FUNCMAIN(spawnGroup);
 _group setGroupIdGlobal [_idFormat + str ({side (leader _x) == teamPlayer} count allGroups)];
 
 private _units = units _group;
-{[_x] call A3A_fnc_FIAinit} forEach _units;
+{[_x] call FUNCMAIN(FIAinit)} forEach _units;
 theBoss hcSetGroup [_group];
 
 petros directSay "SentGenReinforcementsArrived";
-[localize "STR_antistasi_dialogs_recruit_squad_title", format [localize "STR_antistasi_dialogs_recruit_squad_success", groupId _group]] call A3A_fnc_customHint;
+[localize "STR_antistasi_dialogs_recruit_squad_title", format [localize "STR_antistasi_dialogs_recruit_squad_success", groupId _group]] call FUNCMAIN(customHint);
 
 private _countUnits = count _units -1;
 private _bypassAI = true;
@@ -58,12 +58,12 @@ private _initInfVeh = {
     // Required because moveInAny is bugged for gunners (eg. GM trucks) and breaks the driving AI
     if (fullCrew [_vehicle, "gunner", true] isNotEqualTo []) then { (units _group # 1) moveInGunner _vehicle };
     call _initVeh;
-    [localize "STR_antistasi_dialogs_recruit_squad_title", localize "STR_antistasi_recruit_squad_hint_vehicle_purchased"] call A3A_fnc_customHint;
+    [localize "STR_antistasi_dialogs_recruit_squad_title", localize "STR_antistasi_recruit_squad_hint_vehicle_purchased"] call FUNCMAIN(customHint);
     petros directSay "SentGenBaseUnlockVehicle";
 };
 
 private _initVeh = {
-    [_vehicle, teamPlayer] call A3A_fnc_AIVEHinit;
+    [_vehicle, teamPlayer] call FUNCMAIN(AIVEHinit);
     _group addVehicle _vehicle;
     _vehicle setVariable ["owner",_group,true];
     driver _vehicle action ["engineOn", _vehicle];
@@ -82,8 +82,8 @@ switch _special do {
 
         call _initInfVeh;
         _group setVariable ["staticAutoT",false,true];
-        [_group, _staticType] spawn A3A_fnc_MortyAI;
-        _cost = _cost + ([_staticType] call A3A_fnc_vehiclePrice);
+        [_group, _staticType] spawn FUNCMAIN(MortyAI);
+        _cost = _cost + ([_staticType] call FUNCMAIN(vehiclePrice));
     };
 
     //vehicle squad
@@ -93,7 +93,7 @@ switch _special do {
         (_units # _countUnits) moveInGunner _static;
         call _initVeh;
         _vehicle allowCrewInImmobile true;
-        _cost = _cost + ([(FactionGet(reb,"staticAA")) # 0] call A3A_fnc_vehiclePrice);
+        _cost = _cost + ([(FactionGet(reb,"staticAA")) # 0] call FUNCMAIN(vehiclePrice));
     };
     case "VehicleSquad": {
         (_units # (_countUnits -1)) moveInDriver _vehicle;
@@ -109,18 +109,18 @@ switch _special do {
         private _backpacks = getArray (configFile/"CfgVehicles"/(FactionGet(reb,"staticMGs")) # 0/"assembleInfo"/"dissasembleTo");
         (_units # (_countUnits - 1)) addBackpackGlobal (_backpacks#1);
         (_units # _countUnits) addBackpackGlobal (_backpacks#0);
-        _cost = _cost + ([(FactionGet(reb,"staticMGs")) # 0] call A3A_fnc_vehiclePrice);
+        _cost = _cost + ([(FactionGet(reb,"staticMGs")) # 0] call FUNCMAIN(vehiclePrice));
     };
     case "Mortar": {
         private _backpacks = getArray (configFile/"CfgVehicles"/(FactionGet(reb,"staticMortars")) # 0/"assembleInfo"/"dissasembleTo");
         (_units # (_countUnits - 1)) addBackpackGlobal (_backpacks#1);
         (_units # _countUnits) addBackpackGlobal (_backpacks#0);
-        _cost = _cost + ([(FactionGet(reb,"staticMortars")) # 0] call A3A_fnc_vehiclePrice);
+        _cost = _cost + ([(FactionGet(reb,"staticMortars")) # 0] call FUNCMAIN(vehiclePrice));
     };
 };
 
-[- _costHR, - _cost] remoteExec ["A3A_fnc_resourcesFIA", 2];
+[- _costHR, - _cost] remoteExec [QFUNCMAIN(resourcesFIA), 2];
 
-if !(_bypassAI) then {_group spawn A3A_fnc_attackDrillAI};
+if !(_bypassAI) then {_group spawn FUNCMAIN(attackDrillAI)};
 
 _group

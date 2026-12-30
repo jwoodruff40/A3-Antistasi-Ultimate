@@ -29,7 +29,7 @@ _reviver removeItem "A3AP_SelfReviveKit";
 _revivee setVariable ["incapacitated",false,true]; 
 _revivee setDamage 0.25;
 
-[localize "STR_A3AP_items_crrk_name", localize "STR_antistasi_actions_crk_used"] call A3A_fnc_customHint;
+[localize "STR_A3AP_items_crrk_name", localize "STR_antistasi_actions_crk_used"] call FUNCMAIN(customHint);
 playSound "A3AP_UiSuccess";
 
 if (isPlayer _revivee) then {

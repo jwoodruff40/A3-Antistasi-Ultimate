@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_marker", ["_sides", []]];
 
 /*  Updates the reinf state if the marker, decides whether it can reinforce others and/or needs reinforcement
@@ -25,7 +27,7 @@ else
 };
 
 
-private _ratio = [_marker] call A3A_fnc_getGarrisonRatio;
+private _ratio = [_marker] call FUNCMAIN(getGarrisonRatio);
 
 //Remove old entry
 if(_loser != teamPlayer) then

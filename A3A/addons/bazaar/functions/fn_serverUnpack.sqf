@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: "Unpack Crate Into Arsenal" on one sealed crate at HQ - on the
 // ground or still loaded in a vehicle (v1.1.0: no more "unload it first";
 // it comes out of the vehicle properly - fn_crateRemove).
@@ -26,7 +28,7 @@ if !([_where] call ABZ_fnc_atHQ) exitWith {
 
 ([_crate, _player] call ABZ_fnc_unpackCrate) params ["_ok", "_msg", "_manage", "_label"];
 if (!_ok) exitWith {};
-if (_manage) then { [] spawn { sleep 1; call A3A_fnc_arsenalManage } };
+if (_manage) then { [] spawn { sleep 1; call FUNCMAIN(arsenalManage) } };
 ["ABZ_notify", [_msg], _player] call CBA_fnc_targetEvent;
 if (missionNamespace getVariable ["ABZ_announce", true]) then {
 	["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_CrateDelivered", name _player, _label]]] call CBA_fnc_globalEvent;

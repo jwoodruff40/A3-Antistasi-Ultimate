@@ -1,9 +1,11 @@
+#include "..\..\script_component.hpp"
+
 params ["_markerX", ["_ignoreFrontier", false]];
 
 if ("carrier" in _markerX) exitWith { 0 };
 
-private _size = [_markerX] call A3A_fnc_sizeMarker;
-private _frontierX = if (_ignoreFrontier) then { false } else { [_markerX] call A3A_fnc_isFrontline };
+private _size = [_markerX] call FUNCMAIN(sizeMarker);
+private _frontierX = if (_ignoreFrontier) then { false } else { [_markerX] call FUNCMAIN(isFrontline) };
 
 private _groups = 0;
 

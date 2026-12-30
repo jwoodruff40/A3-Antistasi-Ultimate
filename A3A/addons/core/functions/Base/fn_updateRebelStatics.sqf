@@ -32,7 +32,7 @@ private _fnc_scanHorizon = {
 };
 
 if (_target isEqualType objNull && {unitIsUAV _target}) exitWith { // UAVs (incl SAM / Radar statics) use virtual crew, so bypass checks for locally garrisoned AI
-    private _assignedUnits = units ([teamPlayer, _target] call A3A_fnc_createVehicleCrew);
+    private _assignedUnits = units ([teamPlayer, _target] call FUNCMAIN(createVehicleCrew));
     private _canReport = getNumber(configOf _target >> "reportRemoteTargets") isEqualTo 1; // only radar UAVs need to scan horizon
     if (GVAR(rebelStaticsScanHorizon) && {_canReport}) then { [_assignedUnits] spawn _fnc_scanHorizon }; 
 };
@@ -41,21 +41,21 @@ if (_target isEqualType objNull && {unitIsUAV _target}) exitWith { // UAVs (incl
 private _marker = _target;
 if !(_target isEqualType "") then {
     // Arbitrary search limit of 500m
-    _marker = [_target, 500] call A3A_fnc_nearestFriendlyMarker;
+    _marker = [_target, 500] call FUNCMAIN(nearestFriendlyMarker);
 };
 if (_marker isEqualTo "") exitWith {};
 
 // Find all statics within marker; may include bunkers.
 private _statics = staticsToSave select {
     !(_x isKindOf "Air") &&
-    { [_x, _marker] call A3A_fnc_isWithinMarkerArea };
+    { [_x, _marker] call FUNCMAIN(isWithinMarkerArea) };
 };
 if (_statics isEqualTo []) exitWith {};
 
 // Find unlocked & unoccupied statics
 private _freeStatics = _statics select {
     (isNull gunner _x) && 
-    { [_x] call A3A_fnc_canAIMountVehicle };
+    { [_x] call FUNCMAIN(canAIMountVehicle) };
 };
 if (_freeStatics isEqualTo []) exitWith {};
 
@@ -64,8 +64,8 @@ private _possibleCrew = allUnits select {
     (isNull objectParent _x) &&
     { _x getVariable ["markerX", ""] isEqualTo _marker } &&
     { _x getVariable ["UnitType", ""] isEqualTo FactionGet(reb,"unitRifle") } &&
-    { [_x] call A3A_fnc_canFight } &&
-    { [_x, _marker] call A3A_fnc_isWithinMarkerArea }
+    { [_x] call FUNCMAIN(canFight) } &&
+    { [_x, _marker] call FUNCMAIN(isWithinMarkerArea) }
 };
 if (_possibleCrew isEqualTo []) exitWith {};
 

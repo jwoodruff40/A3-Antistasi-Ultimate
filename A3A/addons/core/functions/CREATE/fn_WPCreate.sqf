@@ -17,7 +17,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [_path] call A3A_fnc_trimPath;
+    [_path] call FUNCMAIN(trimPath);
 */
 
 params
@@ -33,8 +33,8 @@ Debug_3("Creating waypoints for group %1 from %2 to %3",_group,_origin,_destinat
 private _posOrigin = if(_origin isEqualType "") then {getMarkerPos _origin} else {_origin};
 private _posDestination = if(_destination isEqualType "") then {getMarkerPos _destination} else {_destination};
 
-private _path = [_posOrigin, _posDestination] call A3A_fnc_findPath;
-_path = [_path] call A3A_fnc_trimPath;          // some functionality here is questionable...
+private _path = [_posOrigin, _posDestination] call FUNCMAIN(findPath);
+_path = [_path] call FUNCMAIN(trimPath);          // some functionality here is questionable...
 
 // Pathfinding failed? Just make a waypoint on the destination
 if(count _path < 2) exitWith {

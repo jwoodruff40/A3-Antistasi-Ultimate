@@ -12,8 +12,8 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3A_fnc_isRiverportMap; // --> true/false
-    ["enoch"] call A3A_fnc_isRiverportMap; // --> true
+    [] call FUNCMAIN(isRiverportMap); // --> true/false
+    ["enoch"] call FUNCMAIN(isRiverportMap); // --> true
     (end example)
 
 Returns:

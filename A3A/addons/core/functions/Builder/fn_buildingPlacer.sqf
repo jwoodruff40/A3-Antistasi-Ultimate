@@ -12,7 +12,7 @@ Environment: Unscheduled
 Public:
 no
 Example:
-[player, 100] call A3A_fnc_buildingPlacer.sqf
+[player, 100] call FUNCMAIN(buildingPlacer).sqf
 */
 
 #if __A3_DEBUG__
@@ -39,8 +39,8 @@ params [
 // Already in the placer
 if(!isNil "A3A_building_EHDB") exitWith {};
 
-[_centerObject, _buildingRadius, _teamLeaderBox] call A3A_fnc_initPlacerDB;
-[_centerObject, _buildingRadius] spawn A3A_fnc_initBuilderCollisionHelper;
+[_centerObject, _buildingRadius, _teamLeaderBox] call FUNCMAIN(initPlacerDB);
+[_centerObject, _buildingRadius] spawn FUNCMAIN(initBuilderCollisionHelper);
 
 ("A3A_PlacerHint" call BIS_fnc_rscLayer) cutRsc ["A3A_PlacerHints", "PLAIN", -1, false];
 A3A_cam = "camcurator" camCreate (position _centerObject vectorAdd [0,0,5]);
@@ -104,7 +104,7 @@ private _userActions = [
             private _buildData = _buildArray deleteAt _objIndex;
             private _supply = (A3A_building_EHDB get AVAILABLE_MONEY);
             A3A_building_EHDB set [AVAILABLE_MONEY, _supply + (_buildData#4)];
-            ["updateMoney"] call A3A_fnc_teamLeaderRTSPlacerDialog;
+            ["updateMoney"] call FUNCMAIN(teamLeaderRTSPlacerDialog);
         }
     ],
     [
@@ -112,7 +112,7 @@ private _userActions = [
         EVENT_TYPE_DEACTIVATE,
         {
             if (A3A_builderLimit isNotEqualTo -1 && {count (A3A_buildingsToSave) >= A3A_builderLimit}) exitWith {
-                ["Build Placer", format["There are too many builds. %1/%2", (count A3A_buildingsToSave), A3A_builderLimit]] call A3A_fnc_customHint;
+                ["Build Placer", format["There are too many builds. %1/%2", (count A3A_buildingsToSave), A3A_builderLimit]] call FUNCMAIN(customHint);
             };
 
             private _tempObject = (A3A_building_EHDB get BUILD_OBJECT_TEMP_OBJECT);
@@ -129,7 +129,7 @@ private _userActions = [
             if (_price > _supply) exitWith {};
 
             A3A_building_EHDB set [AVAILABLE_MONEY, _supply - _price];
-            ["updateMoney"] call A3A_fnc_teamLeaderRTSPlacerDialog;
+            ["updateMoney"] call FUNCMAIN(teamLeaderRTSPlacerDialog);
 
             private _position = getPosWorld _tempObject;
             private _dirAndUp = [vectorDir _tempObject, vectorUp _tempObject];
@@ -166,7 +166,7 @@ private _userActions = [
             private _supply = (A3A_building_EHDB get AVAILABLE_MONEY);
             if(_price > _supply) exitWith {};
             A3A_building_EHDB set [AVAILABLE_MONEY, _supply - _price];
-            ["updateMoney"] call A3A_fnc_teamLeaderRTSPlacerDialog;
+            ["updateMoney"] call FUNCMAIN(teamLeaderRTSPlacerDialog);
 
             // Place imitation of repaired building
             private _oldPos = getPosATL _building;
@@ -379,7 +379,7 @@ private _eventHanderEachFrame = addMissionEventHandler ["EachFrame", {
         private _intersects = lineIntersectsObjs[getPosASL A3A_cam, AGLToASL _vehiclePos, _object, A3A_cam];
         _intersects params[["_intersectObj", objNull, [objNull]]];
         A3A_building_EHDB set [CURSOR_OBJECT, _intersectObj];
-        ["setContextKey", [""]] call A3A_fnc_setupPlacerHints;
+        ["setContextKey", [""]] call FUNCMAIN(setupPlacerHints);
 
         if (_intersectObj isKindOf "Ruins") then {
             // Show T key and rebuild cost
@@ -393,12 +393,12 @@ private _eventHanderEachFrame = addMissionEventHandler ["EachFrame", {
             private _bbsize = (boundingBoxReal _building # 1) vectorDiff (boundingBoxReal _building # 0);
             private _price = 6 * sqrt((_bbsize#0) * (_bbsize#1) * (_bbsize#2));
             _price = 10 * round (_price / 10);
-            ["setContextKey", ["rebuild", _price]] call A3A_fnc_setupPlacerHints;
+            ["setContextKey", ["rebuild", _price]] call FUNCMAIN(setupPlacerHints);
         };
 
         if (_intersectObj in (A3A_building_EHDB get BUILD_OBJECT_TEMP_OBJECT_ARRAY)) then {
             // show C key
-            ["setContextKey", ["cancel", getText (configOf _intersectObj >> "displayName")]] call A3A_fnc_setupPlacerHints;
+            ["setContextKey", ["cancel", getText (configOf _intersectObj >> "displayName")]] call FUNCMAIN(setupPlacerHints);
         };
     };
 

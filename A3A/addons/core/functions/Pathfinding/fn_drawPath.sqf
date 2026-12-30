@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Wurzel0701
     Draws a given path
@@ -16,7 +18,7 @@ Dependencies:
     <NULL>
 
 Example:
-    [_path] call A3A_fnc_drawPath;
+    [_path] call FUNCMAIN(drawPath);
 */
 
 params
@@ -64,6 +66,6 @@ private _pathID = round (random 1000);
         {
             _nextPos = _nextPos select 0;
         };
-        [_nodePos, _nextPos, "ColorRed", _time] call A3A_fnc_drawLine;
+        [_nodePos, _nextPos, "ColorRed", _time] call FUNCMAIN(drawLine);
     };
 } forEach _path;

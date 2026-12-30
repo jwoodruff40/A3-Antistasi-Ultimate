@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Description:
     Client-side function to add actions for building and cancelling construction
@@ -18,8 +20,8 @@ _plankObject addAction [
         _arguments params ["_holdTime"];
 
         if !(isNull objectParent _caller) exitWith {};
-        if !(_caller call A3A_fnc_isEngineer) exitWith {};
-        if !([_caller] call A3A_fnc_canFight) exitWith {};
+        if !(_caller call FUNCMAIN(isEngineer)) exitWith {};
+        if !([_caller] call FUNCMAIN(canFight)) exitWith {};
         if (_caller distance _target >= 10) exitWith {};
 
         [
@@ -32,7 +34,7 @@ _plankObject addAction [
                 _caller isEqualTo player
                 && {alive _caller}
                 && {!isNull _target}
-                && {[_caller] call A3A_fnc_canFight}
+                && {[_caller] call FUNCMAIN(canFight)}
                 && {isNull objectParent _caller}
                 && {_caller distance _target < 10}
             },
@@ -40,7 +42,7 @@ _plankObject addAction [
                 params ["_args"];
                 _args params ["_target", "_caller"];
 
-                [_target, true] remoteExecCall ["A3A_fnc_buildingComplete", 2];
+                [_target, true] remoteExecCall [QFUNCMAIN(buildingComplete), 2];
             },
             {},
             [_target, _caller]
@@ -51,7 +53,7 @@ _plankObject addAction [
     true,
     true,
     "",
-    "isNull objectParent player && {player call A3A_fnc_isEngineer && {(player distance _target < 8)}}",
+    QUOTE(isNull objectParent player && {player call FUNCMAIN(isEngineer) && {(player distance _target < 8)}}),
     8,
     false
 ];
@@ -60,13 +62,13 @@ _plankObject addAction [
     localize "str_disp_cancel",
     {
         params ["_target"];
-        [_target, false] remoteExecCall ["A3A_fnc_buildingComplete", 2];
+        [_target, false] remoteExecCall [QFUNCMAIN(buildingComplete), 2];
     },
     nil,
     1.5,
     true,
     true,
     "",
-    "player call A3A_fnc_isEngineer",
+    QUOTE(player call FUNCMAIN(isEngineer)),
     8
 ];

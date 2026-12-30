@@ -44,4 +44,4 @@ for "_i" from 0 to ((count _unitObjects) - 1) do
 	_convoyData pushBack _convoyLine;
 };
 
-[_convoyID, _convoyData, _convoyPos, _target, _markerArray, _convoyType, _convoySide] spawn A3A_fnc_createConvoy;
+[_convoyID, _convoyData, _convoyPos, _target, _markerArray, _convoyType, _convoySide] spawn FUNCMAIN(createConvoy);

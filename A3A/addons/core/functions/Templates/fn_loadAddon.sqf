@@ -14,7 +14,7 @@ Environment: unscheduled
 Public: Yes
 Dependencies:
 
-Example: [civilian, "Templates\AddonVics\rds_Civ.sqf"] call A3A_fnc_loadAddon;
+Example: [civilian, "Templates\AddonVics\rds_Civ.sqf"] call FUNCMAIN(loadAddon);
 
 License: MIT License
 */

@@ -3,7 +3,7 @@
 params ["_unit"];
 
 if (isPlayer _unit) exitWith {};
-if !([_unit] call A3A_fnc_canFight) exitWith {};
+if !([_unit] call FUNCMAIN(canFight)) exitWith {};
 
 private _inPlayerGroup = (isPlayer (leader _unit));
 if (_unit getVariable ["helping",false]) exitWith {if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_rearm_heal_in_progress"}};
@@ -17,7 +17,7 @@ private _unitType = _unit getVariable "unitType";
 private _customLoadout = rebelLoadouts get _unitType;
 private _loadoutPrimaryWeapon = if (!isNil "_customLoadout") then { (_customLoadout select 0) select 0 } else { "" };
 private _primaryWeapon = primaryWeapon _unit;
-private _primaryWeaponWeight = [[_primaryWeapon, ["PrimaryWeaponsCatchAll", "Weapons"]] call A3A_fnc_itemArrayWeight, 0] select (_primaryWeapon isEqualTo "");
+private _primaryWeaponWeight = [[_primaryWeapon, ["PrimaryWeaponsCatchAll", "Weapons"]] call FUNCMAIN(itemArrayWeight), 0] select (_primaryWeapon isEqualTo "");
 private _validPrimaryWeapons = allRifles + allSniperRifles + allMachineGuns + allSMGs + allShotguns;
 private _secondaryWeapon = secondaryWeapon _unit;
 private _nearbyContainers = [];
@@ -52,7 +52,7 @@ if ((!isNil "_customLoadout" && {_primaryWeapon != _loadoutPrimaryWeapon}) || {i
 					_containerWeapons = weaponCargo _potentialContainer;
 					for "_i" from 0 to (count _containerWeapons - 1) do {
 						_potentialWeapon = _containerWeapons select _i;
-						private _potentialWeaponWeight = [_potentialWeapon, ["PrimaryWeaponsCatchAll", "Weapons"]] call A3A_fnc_itemArrayWeight;
+						private _potentialWeaponWeight = [_potentialWeapon, ["PrimaryWeaponsCatchAll", "Weapons"]] call FUNCMAIN(itemArrayWeight);
 						_baseWeapon = [_potentialWeapon] call BIS_fnc_baseWeapon;
 						if (!(_baseWeapon in ["hgun_PDW2000_F","hgun_Pistol_01_F","hgun_ACPC2_F"]) && (_baseWeapon in _validPrimaryWeapons) && (_potentialWeaponWeight > _primaryWeaponWeight)) then {
 							_selectedContainer = _potentialContainer;
@@ -70,8 +70,8 @@ if ((!isNil "_customLoadout" && {_primaryWeapon != _loadoutPrimaryWeapon}) || {i
 		_unit doMove (getPosATL _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_better_weapon"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
-		if ((unitReady _unit) && ([_unit] call A3A_fnc_canFight) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		if ((unitReady _unit) && ([_unit] call FUNCMAIN(canFight)) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
 		if (_unit distance _selectedContainer < 3) then {
 			_unit action ["TakeWeapon",_selectedContainer,_selectedWeapon];
 			sleep 5;
@@ -120,8 +120,8 @@ if ((_foundItem) && (_unit getVariable "rearming")) then {
 	_unit doMove (getPosATL _selectedContainer);
 	if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_rearming"};
 	_timeOut = time + 60;
-	waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
-	if ((unitReady _unit) && ([_unit] call A3A_fnc_canFight) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
+	waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+	if ((unitReady _unit) && ([_unit] call FUNCMAIN(canFight)) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
 	if (_unit distance _selectedContainer < 3) then {
 		_unit action ["rearm",_selectedContainer];
 		if ({_x in _primaryMagazines} count (magazines _unit) >= _targetMagazines) then {
@@ -161,8 +161,8 @@ if ((_secondaryWeapon == "") && (loadAbs _unit < 340)) then {
 		_unit doMove (getPosATL _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_secondary_weapon"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
-		if ((unitReady _unit) && ([_unit] call A3A_fnc_canFight) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		if ((unitReady _unit) && ([_unit] call FUNCMAIN(canFight)) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
 		if (_unit distance _selectedContainer < 3) then {
 			_unit action ["TakeWeapon",_selectedContainer,_selectedWeapon];
 			sleep 3;
@@ -209,11 +209,11 @@ if (_secondaryWeapon != "") then {
 		_unit doMove (position _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_rearming"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
-		if ((unitReady _unit) && ([_unit] call A3A_fnc_canFight) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		if ((unitReady _unit) && ([_unit] call FUNCMAIN(canFight)) && (_unit distance _selectedContainer > 3) && (_selectedContainer isKindOf "ReammoBox_F") && (!isNull _selectedContainer)) then {_unit setPos position _selectedContainer};
 		if (_unit distance _selectedContainer < 3) then {
 			if ((backpack _unit == "") && (backpack _selectedContainer != "")) then {
-				_unit addBackpackGlobal ((backpack _selectedContainer) call A3A_fnc_basicBackpack);
+				_unit addBackpackGlobal ((backpack _selectedContainer) call FUNCMAIN(basicBackpack));
 				_unit action ["rearm",_selectedContainer];
 				sleep 3;
 				{_unit addItemToBackpack _x} forEach (backpackItems _selectedContainer);
@@ -236,13 +236,13 @@ if (_secondaryWeapon != "") then {
 };
 
 _foundItem = false;
-if (!haveRadio && {!(_unit call A3A_fnc_hasARadio)}) then {
+if (!haveRadio && {!(_unit call FUNCMAIN(hasARadio))}) then {
 	_needsRearm = true;
 	_foundItem = false;
 	_deadBodies = allDead select {(_x distance _unit < _maxDistance) && (!(_x getVariable ["busy",false]))};
 	{
 		_selectedBody = _x;
-		if ((_selectedBody call A3A_fnc_getRadio != "") && (_unit distance _selectedBody < _maxDistance)) then {
+		if ((_selectedBody call FUNCMAIN(getRadio) != "") && (_unit distance _selectedBody < _maxDistance)) then {
 			_selectedContainer = _selectedBody;
 			_foundItem = true;
 		};
@@ -253,10 +253,10 @@ if (!haveRadio && {!(_unit call A3A_fnc_hasARadio)}) then {
 		_unit doMove (getPosATL _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_radio"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
 		if (_unit distance _selectedContainer < 3) then {
 			_unit action ["rearm",_selectedContainer];
-			private _radio = _selectedContainer call A3A_fnc_getRadio;
+			private _radio = _selectedContainer call FUNCMAIN(getRadio);
 			_unit linkItem _radio;
 			_selectedContainer unlinkItem _radio;
 		};
@@ -283,7 +283,7 @@ if (hmd _unit == "") then {
 		_unit doMove (getPosATL _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_nv_goggles"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
 		if (_unit distance _selectedContainer < 3) then {
 			_unit action ["rearm",_selectedContainer];
 			_unit linkItem _hmd;
@@ -312,7 +312,7 @@ if (!(headgear _unit in allArmoredHeadgear)) then {
 		_unit doMove (getPosATL _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_helmet"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
 		if (_unit distance _selectedContainer < 3) then {
 			_unit action ["rearm",_selectedContainer];
 			_unit addHeadgear _helmet;
@@ -323,7 +323,7 @@ if (!(headgear _unit in allArmoredHeadgear)) then {
 };
 
 _foundItem = false;
-private _targetFAKs = [1, 10] select ([_unit] call A3A_fnc_isMedic);
+private _targetFAKs = [1, 10] select ([_unit] call FUNCMAIN(isMedic));
 if ({_x == "FirstAidKit"} count (items _unit) < _targetFAKs) then {
 	_needsRearm = true;
 	_foundItem = false;
@@ -341,7 +341,7 @@ if ({_x == "FirstAidKit"} count (items _unit) < _targetFAKs) then {
 		_unit doMove (getPosATL _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_fak"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
 		if (_unit distance _selectedContainer < 3) then {
 			while {{_x == "FirstAidKit"} count (items _unit) < _targetFAKs} do {
 				_unit action ["rearm",_selectedContainer];
@@ -371,7 +371,7 @@ if ((_foundItem) && (_unit getVariable "rearming")) then {
 	_unit doMove (getPosATL _selectedContainer);
 	if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_vest"};
 	_timeOut = time + 60;
-	waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+	waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
 	if (_unit distance _selectedContainer < 3) then {
 		private _itemsUnit = vestItems _unit;
 		_unit addVest (vest _selectedContainer);
@@ -404,9 +404,9 @@ if (backpack _unit == "") then {
 		_unit doMove (getPosATL _selectedContainer);
 		if (_inPlayerGroup) then {_unit groupChat localize "STR_chats_autoloot_backpack"};
 		_timeOut = time + 60;
-		waitUntil {sleep 1; !([_unit] call A3A_fnc_canFight) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
+		waitUntil {sleep 1; !([_unit] call FUNCMAIN(canFight)) || (isNull _selectedContainer) || (_unit distance _selectedContainer < 3) || (_timeOut < time) || (unitReady _unit)};
 		if (_unit distance _selectedContainer < 3) then {
-			_unit addBackpackGlobal ((backpack _selectedContainer) call A3A_fnc_basicBackpack);
+			_unit addBackpackGlobal ((backpack _selectedContainer) call FUNCMAIN(basicBackpack));
 			_unit action ["rearm",_selectedContainer];
 			_bodyEquipment = nearestObjects [_selectedContainer, ["WeaponHolderSimulated", "GroundWeaponHolder", "WeaponHolder"], 5];
 			if (_bodyEquipment isNotEqualTo []) then {

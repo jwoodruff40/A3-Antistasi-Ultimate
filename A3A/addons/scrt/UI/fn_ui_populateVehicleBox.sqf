@@ -212,7 +212,7 @@ switch (_category) do {
 };
 
 {
-	private _vehiclePrice = [_x] call A3A_fnc_vehiclePrice;
+	private _vehiclePrice = [_x] call FUNCMAIN(vehiclePrice);
 	_buyableVehiclesList pushBack [_x, _vehiclePrice, _isCivilian];
 } forEach _vehicleClasses;
 

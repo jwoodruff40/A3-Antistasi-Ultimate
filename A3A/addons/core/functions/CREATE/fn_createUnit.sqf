@@ -26,7 +26,7 @@
  * Returns:
  *    Object - created unit
  * Example Usage:
- *    [group, _type, position, markers, placement, special] call A3A_fnc_createUnit
+ *    [group, _type, position, markers, placement, special] call FUNCMAIN(createUnit)
 */
 
 #include "..\..\script_component.hpp"
@@ -73,11 +73,11 @@ if (_unitDefinition isNotEqualTo []) exitWith {
 	_unit setVariable ["unitType", _type, true];
 
 	private _identity = if (isNil "_identity") then {
-		[Faction(side _unit), _type] call A3A_fnc_createRandomIdentity;
+		[Faction(side _unit), _type] call FUNCMAIN(createRandomIdentity);
 	} else {
 		_identity;
 	};
-	[_unit, _identity] call A3A_fnc_setIdentity;
+	[_unit, _identity] call FUNCMAIN(setIdentity);
 
 	//it's very fragile and non-extensible (adding second bool or string value into template will break this)
 	{

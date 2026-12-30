@@ -62,9 +62,9 @@ if (_civVehicles == "") exitWith {
     publicVariableServer "isEventInProgress";
 };
 
-private _posOrigin = navGrid select ([_city] call A3A_fnc_getMarkerNavPoint) select 0;
-private _posDest = navGrid select ([_anothercity] call A3A_fnc_getMarkerNavPoint) select 0;
-private _route = [_posOrigin, _posDest] call A3A_fnc_findPath;
+private _posOrigin = navGrid select ([_city] call FUNCMAIN(getMarkerNavPoint)) select 0;
+private _posDest = navGrid select ([_anothercity] call FUNCMAIN(getMarkerNavPoint)) select 0;
+private _route = [_posOrigin, _posDest] call FUNCMAIN(findPath);
 private _pathState = [];
 
 _route = _route apply { _x select 0 };			// reduce to position array
@@ -75,11 +75,11 @@ private _fnc_spawnConvoyVehicle = {
     ServerDebug_1("Spawning vehicle type %1",_vehType);
 
     // Find location down route
-    _pathState = [_route, [10, 0] select (count _pathState == 0), _pathState] call A3A_fnc_findPosOnRoute;
+    _pathState = [_route, [10, 0] select (count _pathState == 0), _pathState] call FUNCMAIN(findPosOnRoute);
     while {true} do {
         // make sure there are no other vehicles within 10m
         if ((ASLToAGL (_pathState#0) nearEntities 10) isEqualTo []) exitWith {};
-        _pathState = [_route, 10, _pathState] call A3A_fnc_findPosOnRoute;
+        _pathState = [_route, 10, _pathState] call FUNCMAIN(findPosOnRoute);
     };
 
     private _veh = createVehicle [_vehType, ASLToAGL (_pathState#0) vectorAdd [0,0,0.5]];               // Give it a little air
@@ -87,7 +87,7 @@ private _fnc_spawnConvoyVehicle = {
     _veh setVectorDirAndUp [_pathState#1, _vecUp];
     _veh allowDamage false;
 
-    private _group = [_side, _veh] call A3A_fnc_createVehicleCrew;
+    private _group = [_side, _veh] call FUNCMAIN(createVehicleCrew);
     {_x allowDamage false; _x disableAI "MINEDETECTION" } forEach (units _group);
     (driver _veh) stop true;
     deleteWaypoint [_group, 0];
@@ -112,7 +112,7 @@ private _fnc_fillcargo = {
             
         };
         for _i from 1 to _cargoSpace do {
-            _cargo = [_vehObjgroup, FactionGet(civ,"unitMan"), getPos _vehObj, [], 10] call A3A_fnc_createUnit;
+            _cargo = [_vehObjgroup, FactionGet(civ,"unitMan"), getPos _vehObj, [], 10] call FUNCMAIN(createUnit);
             _cargo moveInAny _vehObj; 
             _cargo disableAI "MOVE";
 		    _cargoSpace = _cargoSpace - 1; //round random [1,3,5]; 
@@ -138,17 +138,17 @@ _route = _route select [_pathState#2, count _route]; 	// remove navpoints that w
 reverse _convoyobj; //otherwise convoy lead is in the back
 private _text = (localize "STR_marker_civ_convoy");
 {
-    [_x, _route, _convoyobj, 60, false] spawn A3A_fnc_vehicleConvoyTravel;
-	//[_x, localize "STR_marker_civ_convoy", false] spawn A3A_fnc_inmuneConvoy;			// Disabled the stuck-vehicle hacks
+    [_x, _route, _convoyobj, 60, false] spawn FUNCMAIN(vehicleConvoyTravel);
+	//[_x, localize "STR_marker_civ_convoy", false] spawn FUNCMAIN(inmuneConvoy);			// Disabled the stuck-vehicle hacks
     sleep 2;
 } forEach _convoyobj;
 
-[_convoyobj select 0, localize "STR_marker_civ_convoy", true] spawn A3A_fnc_inmuneConvoy;			// Disabled the stuck-vehicle hacks
+[_convoyobj select 0, localize "STR_marker_civ_convoy", true] spawn FUNCMAIN(inmuneConvoy);			// Disabled the stuck-vehicle hacks
 
 private _civGroups = [];
 
 {
-	[_x, _side] call A3A_fnc_civVEHinit;
+	[_x, _side] call FUNCMAIN(civVEHinit);
 	_groups = group driver _x;
 	private _wp = _groups addWaypoint [_posDest, 10];
 	_wp setWaypointSpeed "NORMAL";
@@ -165,8 +165,8 @@ waitUntil {sleep 5; time > _timeOut};
 //{_x setVehicleLock "UNLOCKED"} forEach _convoyobj;
 
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _civGroups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _civGroups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

@@ -16,7 +16,7 @@ if (isNil "_player") exitWith {
 
 private _originPosition = position _player;
 
-private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call A3A_fnc_isFrontlineNoFIA && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
+private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select {([_x] call FUNCMAIN(isFrontlineNoFIA) && {sidesX getVariable [_x,sideUnknown] != teamPlayer})};
 private _frontlineSitesNearPlayer = ((outposts + milbases + airportsX + resourcesX + factories + citiesX) select {(_x in _frontLine) && {((getMarkerPos _x) distance2D _player <= distanceSPWN*2.5) && {sidesX getVariable [_x,sideUnknown] != teamPlayer}}}) call BIS_fnc_arrayShuffle;
 
 if (_frontlineSitesNearPlayer isNotEqualTo []) exitWith {
@@ -103,7 +103,7 @@ if (random 1 < 0.4) then {
 };
 
 _crashedVehicle setFuel 0;
-[_crashedVehicle, _side] call A3A_fnc_AIVEHinit;
+[_crashedVehicle, _side] call FUNCMAIN(AIVEHinit);
 _crashedVehicle setPos (_crashedVehicle modelToWorld [random [1,2,4.5], 0, 0]); // Physical displacement
 _vehicles pushBack _crashedVehicle;
 
@@ -125,8 +125,8 @@ private _seatCount = [_vehicleClass, false] call BIS_fnc_crewCount;
 
 // Create crew according to seat count (max 3)
 for "_i" from 1 to _seatCount do {
-    private _crew = [_groupCrew, _crewClass, _roadPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-    [_crew] call A3A_fnc_NATOinit;
+    private _crew = [_groupCrew, _crewClass, _roadPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
+    [_crew] call FUNCMAIN(NATOinit);
 };
 _groups pushBack _groupCrew;
 
@@ -155,12 +155,12 @@ private _roadconRepair = roadsConnectedTo ((_roadRepair select {
 private _dirvehRepair = if (_roadconRepair isNotEqualTo []) then {[_roadRepair select 0, _roadconRepair select 0] call BIS_fnc_dirTo} else {random 360};
 private _roadPositionRepair = getPos (_roadRepair select 0);
 
-private _repairVehicleData = [_roadPositionRepair, _dirvehRepair, _repairVehicleClass, _side] call A3A_fnc_spawnVehicle;
+private _repairVehicleData = [_roadPositionRepair, _dirvehRepair, _repairVehicleClass, _side] call FUNCMAIN(spawnVehicle);
 private _repairVehicle = _repairVehicleData select 0;
 _vehicles pushBack _repairVehicle;
 private _groupRepair = _repairVehicleData select 2;
 _groups pushBack _groupRepair;
-[_repairVehicle, _side] call A3A_fnc_AIVEHinit;
+[_repairVehicle, _side] call FUNCMAIN(AIVEHinit);
 _repairVehicle setDir _dirvehRepair; 
 
 // Send repair vehicle to crash site
@@ -223,8 +223,8 @@ waitUntil {
 };
 
 // Cleanup
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

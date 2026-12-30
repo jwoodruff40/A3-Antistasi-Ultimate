@@ -21,7 +21,7 @@
     Public: No
 
     Example: 
-        [_group] call A3A_fnc_patrolArea;
+        [_group] call FUNCMAIN(patrolArea);
 
     License: MIT License
 */
@@ -43,24 +43,24 @@ private _patrolParams = _group getVariable "PATCOM_Patrol_Params";
 
 // This is the only place we handle civilians in this Commander.
 if ((side leader _group) == civilian) then {
-    [_group, "CARELESS", "NORMAL", "LINE", "BLUE", "AUTO"] call A3A_fnc_patrolSetCombatModes;
+    [_group, "CARELESS", "NORMAL", "LINE", "BLUE", "AUTO"] call FUNCMAIN(patrolSetCombatModes);
 } else {
-    [_group, "SAFE", "LIMITED", "COLUMN", "WHITE", "AUTO"] call A3A_fnc_patrolSetCombatModes;
+    [_group, "SAFE", "LIMITED", "COLUMN", "WHITE", "AUTO"] call FUNCMAIN(patrolSetCombatModes);
     _group setVariable ["PATCOM_Group_State", "CALM"];
 };
 
 if (PATCOM_DEBUG) then {
     if ((side leader _group) == civilian) then {
-        [leader _group, "CIVILIAN THINGS", 10, "White"] call A3A_fnc_debugText3D;
+        [leader _group, "CIVILIAN THINGS", 10, "White"] call FUNCMAIN(debugText3D);
     } else {
-        [leader _group, "PATROL AREA", 10, "White"] call A3A_fnc_debugText3D;
+        [leader _group, "PATROL AREA", 10, "White"] call FUNCMAIN(debugText3D);
     };
 };
 
 // We check to see if the waypoint is still active after 3 minutes. If waypoint isn't complete the unit is likely stuck.
 if (_group getVariable "PATCOM_WaypointTime" < serverTime) exitWith {
     // Return home
-    [_group, _groupHomePosition, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call A3A_fnc_patrolCreateWaypoint;
+    [_group, _groupHomePosition, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call FUNCMAIN(patrolCreateWaypoint);
 };
 
 // Check for current waypoints and make sure they are type MOVE for patrol
@@ -68,9 +68,9 @@ if (currentWaypoint _group == count waypoints _group || waypointType [_group, cu
     if (_searchBuildings) then {
         // Percentage chance on searching a nearby building.
         if (15 > random 100) exitWith {
-            [_group] call A3A_fnc_patrolSearchBuilding;
+            [_group] call FUNCMAIN(patrolSearchBuilding);
             if (PATCOM_DEBUG) then {
-                [leader _group, "SEARCH BUILDING", 10, "Green"] call A3A_fnc_debugText3D;
+                [leader _group, "SEARCH BUILDING", 10, "Green"] call FUNCMAIN(debugText3D);
             };
         };
     };
@@ -78,17 +78,17 @@ if (currentWaypoint _group == count waypoints _group || waypointType [_group, cu
     if (_maxPatrolDistance != -1) then {
         if ((leader _group) distance _groupHomePosition > _maxPatrolDistance) exitWith {
             // Return home
-            [_group, _groupHomePosition, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call A3A_fnc_patrolCreateWaypoint;
+            [_group, _groupHomePosition, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call FUNCMAIN(patrolCreateWaypoint);
         };
     };
 
     if (_fromCenter) then {
         // | Center Position | Min Radius | Max Radius | Min Object Distance | Water Mode | Max Gradient | ShoreMode |
-        private _nextWaypointPos = [_centerPos, _minimumRadius, _maximumRadius, 2, 0, -1, 0] call A3A_fnc_getSafePos;
-        [_group, _nextWaypointPos, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call A3A_fnc_patrolCreateWaypoint;
+        private _nextWaypointPos = [_centerPos, _minimumRadius, _maximumRadius, 2, 0, -1, 0] call FUNCMAIN(getSafePos);
+        [_group, _nextWaypointPos, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call FUNCMAIN(patrolCreateWaypoint);
     } else {
         // | Center Position | Min Radius | Max Radius | Min Object Distance | Water Mode | Max Gradient | ShoreMode |
-        private _nextWaypointPos = [getPosATL (leader _group), _minimumRadius, _maximumRadius, 2, 0, -1, 0] call A3A_fnc_getSafePos;
-        [_group, _nextWaypointPos, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call A3A_fnc_patrolCreateWaypoint;
+        private _nextWaypointPos = [getPosATL (leader _group), _minimumRadius, _maximumRadius, 2, 0, -1, 0] call FUNCMAIN(getSafePos);
+        [_group, _nextWaypointPos, "MOVE", "PATCOM_PATROL_AREA", -1, _patrolParams # 1] call FUNCMAIN(patrolCreateWaypoint);
     };
 };

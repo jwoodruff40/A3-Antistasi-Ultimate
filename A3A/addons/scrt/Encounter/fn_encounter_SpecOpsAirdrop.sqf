@@ -19,7 +19,7 @@ if (isNil "_player") exitWith {
     publicVariableServer "isEventInProgress";
 };
 
-private _controlsX = ([controlsX, _player, true] call A3A_fnc_findIfNearAndHostile) select {
+private _controlsX = ([controlsX, _player, true] call FUNCMAIN(findIfNearAndHostile)) select {
     private _markerPos = getMarkerPos _x;
     private _distance = _markerPos vectorDistance _originPosition;
     private _isOnRoad = isOnRoad _markerPos;
@@ -49,14 +49,14 @@ private _AirDropPosition = [_outpostPosition, 100, 300, 10, 0, 10, 0, [], [[0,0,
 private _AirDropPositionActuall = [_AirDropPosition, 40, 100, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
 
 private _specOpsArray = if (_difficult) then {selectRandom (_faction get "groupSpecOpsRandom")} else {selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier)}; 
-private _InfGroup = [_AirDropPositionActuall, _side, _specOpsArray] call A3A_fnc_spawnGroup;
-{[_x] call A3A_fnc_NATOinit} forEach units _InfGroup;
+private _InfGroup = [_AirDropPositionActuall, _side, _specOpsArray] call FUNCMAIN(spawnGroup);
+{[_x] call FUNCMAIN(NATOinit)} forEach units _InfGroup;
 _InfGroup setBehaviourStrong "SAFE";
 private _wp = _InfGroup addWaypoint [_AirDropPosition, 50];
 _wp setWaypointType "SAD";
 
 _groups pushBack _InfGroup;
-[_InfGroup, "Patrol_Attack", 0, 50, 100, true, _AirDropPosition, true] call A3A_fnc_patrolLoop;
+[_InfGroup, "Patrol_Attack", 0, 50, 100, true, _AirDropPosition, true] call FUNCMAIN(patrolLoop);
 
 private _timeOut = time + 1200;
 
@@ -95,7 +95,7 @@ if(_smokes isNotEqualTo []) then {
     private _direction = [_initialPlanePosition, _AirDropPosition] call BIS_fnc_DirTo;
 
     private _planeType = selectRandom (_faction get "vehiclesPlanesTransport");
-    private _planeData = [[_initialPlanePosition select 0, _initialPlanePosition select 1, _height], _direction, _planeType, _side] call A3A_fnc_spawnVehicle;
+    private _planeData = [[_initialPlanePosition select 0, _initialPlanePosition select 1, _height], _direction, _planeType, _side] call FUNCMAIN(spawnVehicle);
     _planeVeh = _planeData select 0;
     _planeVeh setPosATL [getPosATL _planeVeh select 0, getPosATL _planeVeh select 1, _height];
     _planeVeh disableAI "TARGET";
@@ -154,8 +154,8 @@ if(alive _planeVeh) then {
     _box1 = [_boxType,position _planeVeh] call SCRT_fnc_common_airdropCargo;
     _box1 enableRopeAttach true;
     _box1 allowDamage false;
-    [_box1] call A3A_Logistics_fnc_addLoadAction;
-    [_box1, _side] call A3A_fnc_AIVEHinit;
+    [_box1] call EFUNC(Logistics,addLoadAction);
+    [_box1, _side] call FUNCMAIN(AIVEHinit);
 
 	driver _planeVeh setCaptive false;
     _planeVeh allowDamage true;
@@ -170,11 +170,11 @@ if(alive _planeVeh) then {
     _box2 = [_box2Class,position _planeVeh] call SCRT_fnc_common_airdropCargo;
     _box2 enableRopeAttach true;
     _box2 allowDamage false;
-    [_box2] call A3A_Logistics_fnc_addLoadAction;
-    [_box2, _side] call A3A_fnc_AIVEHinit;
+    [_box2] call EFUNC(Logistics,addLoadAction);
+    [_box2, _side] call FUNCMAIN(AIVEHinit);
 
     if (_box2Class isEqualTo (_faction get "ammobox")) then {
-        [_box2] spawn A3A_fnc_fillLootCrate;
+        [_box2] spawn FUNCMAIN(fillLootCrate);
     };
 
     _vehicles append [_box1, _box2];
@@ -230,8 +230,8 @@ waitUntil {
 	}
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

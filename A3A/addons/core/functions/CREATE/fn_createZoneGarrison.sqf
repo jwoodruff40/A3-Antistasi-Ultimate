@@ -31,7 +31,7 @@
 		Scheduled
 	
 	Usage:
-		([_markerX, _sideX, _garrison, _size] call A3A_fnc_createZoneGarrison) params ["_groups", "_soldiers"];
+		([_markerX, _sideX, _garrison, _size] call FUNCMAIN(createZoneGarrison)) params ["_groups", "_soldiers"];
 	
 	Return:
 		[_groups, _soldiers] <ARRAY>
@@ -73,22 +73,22 @@ for "_start" from 0 to (count _garrison - 1) step 8 do {
 	};
 
 	private _groupX = if (_forEachIndex isEqualTo 0) then {
-		[_positionX, _sideX, _groupTypes, true, false] call A3A_fnc_spawnGroup;
+		[_positionX, _sideX, _groupTypes, true, false] call FUNCMAIN(spawnGroup);
 	} else {
-		private _spawnPosition = [_positionX, _spawnMin, _spawnMax, _spawnGap, 0, -1, 0] call A3A_fnc_getSafePos;
-		[_spawnPosition, _sideX, _groupTypes, false, true] call A3A_fnc_spawnGroup;
+		private _spawnPosition = [_positionX, _spawnMin, _spawnMax, _spawnGap, 0, -1, 0] call FUNCMAIN(getSafePos);
+		[_spawnPosition, _sideX, _groupTypes, false, true] call FUNCMAIN(spawnGroup);
 	};
 	_groups pushBack _groupX;
 	{
-		[_x, _markerX] call A3A_fnc_NATOinit;
+		[_x, _markerX] call FUNCMAIN(NATOinit);
 		_soldiers pushBack _x;
 	} forEach units _groupX;
 
 	if (_forEachIndex isEqualTo 0) then {
 		// Returns additional defense groups if not enough garrison positions were found
-		_groups append ([_groupX, _positionX, _size] call A3A_fnc_patrolGroupGarrison);
+		_groups append ([_groupX, _positionX, _size] call FUNCMAIN(patrolGroupGarrison));
 	} else {
-		[_groupX, "Patrol_Defend", 0, _patrolRadius, -1, true, _positionX, false] call A3A_fnc_patrolLoop;
+		[_groupX, "Patrol_Defend", 0, _patrolRadius, -1, true, _positionX, false] call FUNCMAIN(patrolLoop);
 	};
 } forEach _chunks;
 

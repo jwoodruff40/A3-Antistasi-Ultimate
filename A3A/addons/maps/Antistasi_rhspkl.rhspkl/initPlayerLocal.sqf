@@ -1,1 +1,3 @@
-_this spawn A3A_fnc_initClient;
+#include "\x\A3A\addons\maps\script_component.hpp"
+
+_this spawn FUNCMAIN(initClient);

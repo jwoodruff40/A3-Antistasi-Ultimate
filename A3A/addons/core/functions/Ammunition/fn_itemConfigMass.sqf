@@ -8,7 +8,7 @@
  * Returns:
  *    Mass of the item, or '0' if no mass found (or mass is genuinely 0)
  * Example Usage:
- *   (configFile >> "CfgMagazines" >> "mySpecialMagazine") call A3A_fnc_itemConfigMass;
+ *   (configFile >> "CfgMagazines" >> "mySpecialMagazine") call FUNCMAIN(itemConfigMass);
  */
 
 

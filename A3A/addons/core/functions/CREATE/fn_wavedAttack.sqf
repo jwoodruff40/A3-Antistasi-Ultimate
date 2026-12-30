@@ -27,13 +27,13 @@ private _faction = Faction(_side);
 private _lowAir = _faction getOrDefault ["attributeLowAir", false];
 
 // Create a task for enemy vs rebel, notification only for enemy vs enemy
-private _nameDest = [_mrkDest] call A3A_fnc_localizar;
+private _nameDest = [_mrkDest] call FUNCMAIN(localizar);
 private _nameEnemy = _faction get "name";
 private _taskId = "wavedAttack" + str A3A_taskCount;
 if (_targside == teamPlayer) then {
     private _taskStr = format [localize "STR_wavedattack_desc", _nameEnemy, _nameDest];
     [true,_taskId,[_taskStr,format [localize "STR_wavedattack_task",_nameEnemy],_mrkDest],markerPos _mrkDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
-    [_taskId, "rebelAttack", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+    [_taskId, "rebelAttack", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 } else {
     private _text = format [localize "STR_notifiers_wavedattack", _nameEnemy, Faction(_targside) get "name", _nameDest];
     ["RadioIntercepted", [_text]] remoteExec ["BIS_fnc_showNotification", 0];
@@ -42,8 +42,8 @@ if (_targside == teamPlayer) then {
 // Generate reveal value for the attack wave notifications
 private _reveal = call {
     if (_targside != teamPlayer) exitWith {0};
-    private _reveal = [_targPos] call A3A_fnc_calculateSupportCallReveal;
-    [_side, _targPos, _reveal] call A3A_fnc_useRadioKey;
+    private _reveal = [_targPos] call FUNCMAIN(calculateSupportCallReveal);
+    [_side, _targPos, _reveal] call FUNCMAIN(useRadioKey);
 };
 
 
@@ -91,7 +91,7 @@ while {_wave <= _maxWaves and !_victory} do
     // Send the land units and air transports. Returns once air sent
     private _minDelay = [0, 300] select (_wave == 1 and _targSide == teamPlayer);
     //params ["_side", "_airbase", "_target", "_resPool", "_vehCount", "_delay", "_modifiers", "_attackType", "_reveal"];
-    private _data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount, _minDelay, ["noairsupport"], "MajorAttack", _reveal] call A3A_fnc_createAttackForceMixed;
+    private _data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount, _minDelay, ["noairsupport"], "MajorAttack", _reveal] call FUNCMAIN(createAttackForceMixed);
     _data params ["", "_newVehicles", "_crewGroups", "_cargoGroups"];
 
 
@@ -109,7 +109,7 @@ while {_wave <= _maxWaves and !_victory} do
         if (_support == "AH") then { _newAttackHelis = _newAttackHelis + 1 }
         else {
             // ["_type", "_side", "_caller", "_maxSpend", "_target", "_targPos", "_reveal", "_delay"];
-            private _suppName = [_support, _side, "attack", 500, objNull, _targPos, 0, 0] call A3A_fnc_createSupport;
+            private _suppName = [_support, _side, "attack", 500, objNull, _targPos, 0, 0] call FUNCMAIN(createSupport);
             if (_suppName == "") exitWith { _newAttackHelis = _newAttackHelis + 1 };
             _airSupports pushBack _support;
         };
@@ -118,12 +118,12 @@ while {_wave <= _maxWaves and !_victory} do
     // Spawn the attack helis
     if (_newAttackHelis > 0) then {
         // ["_side", "_originMrk", "_destMrk", "_resPool", "_vehCount", "_attackVehCount", "_tierMod"]
-        private _data = [_side, _mrkOrigin, _mrkDest, "attack", _newAttackHelis, _newAttackHelis, 2] call A3A_fnc_createAttackForceAir;
+        private _data = [_side, _mrkOrigin, _mrkDest, "attack", _newAttackHelis, _newAttackHelis, 2] call FUNCMAIN(createAttackForceAir);
         _newVehicles append _data#1;
         _attackHelis append _data#1;
         _crewGroups append _data#2;
 
-        [-(_data#0), _side, "attack"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+        [-(_data#0), _side, "attack"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
         ServerInfo_1("Spawn performed: Attack helis %1",(_data#1) apply {typeOf _x});
     };
@@ -137,7 +137,7 @@ while {_wave <= _maxWaves and !_victory} do
         if (_vehicles isNotEqualTo []) then { _target = selectRandom _vehicles };
 
         // ["_side", "_target", "_caller", "_precision", "_reveal", "_delay"];
-        [_side, _target, "attack", _wave min 4, 0, 0] call A3A_fnc_requestArtillery;
+        [_side, _target, "attack", _wave min 4, 0, 0] call FUNCMAIN(requestArtillery);
     };
 
     private _timeout = time + 900;		// wave timeout, 15 mins after the wave has finished spawning
@@ -151,14 +151,14 @@ while {_wave <= _maxWaves and !_victory} do
     // Wave termination monitor
     while {true} do
     {
-//    if (sidesX getVariable [_mrkDestination,sideUnknown] != teamPlayer) then {_soldiers spawn A3A_fnc_remoteBattle};
+//    if (sidesX getVariable [_mrkDestination,sideUnknown] != teamPlayer) then {_soldiers spawn FUNCMAIN(remoteBattle)};
         private _markerSide = sidesX getVariable _mrkDest;
         if(_markerSide == _side) exitWith {
             ServerInfo_2("Wave %1 has captured %2",_wave,_mrkDest);
             _victory = true;
         };
 
-        private _curSoldiers = { !fleeing _x and _x call A3A_fnc_canFight } count _soldiers;
+        private _curSoldiers = { !fleeing _x and _x call FUNCMAIN(canFight) } count _soldiers;
         Debug_2("%1 soldiers remaining out of %2",_curSoldiers,count _soldiers);
         if (_curSoldiers < count _soldiers * 0.25) exitWith {
             ServerInfo_2("Wave %1 against %2 has been defeated",_wave,_mrkDest);
@@ -168,7 +168,7 @@ while {_wave <= _maxWaves and !_victory} do
         };
 
         // Attempt to flip marker
-        [_mrkDest, _markerSide] remoteExec ["A3A_fnc_zoneCheck", 2];
+        [_mrkDest, _markerSide] remoteExec [QFUNCMAIN(zoneCheck), 2];
         sleep 10;
     };
     _wave = _wave + 1;
@@ -176,30 +176,30 @@ while {_wave <= _maxWaves and !_victory} do
 
 if (_victory) then {
     if (_targSide != teamPlayer) exitWith {};
-    [_taskId, "rebelAttack", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "rebelAttack", "FAILED"] call FUNCMAIN(taskSetState);
     if (_targside == teamPlayer) then {  
-        [-(round (5*tierWar)), theBoss] call A3A_fnc_addScorePlayer; 
+        [-(round (5*tierWar)), theBoss] call FUNCMAIN(addScorePlayer); 
     };
 } else {
-    [_mrkDest, _mrkOrigin] call A3A_fnc_minefieldAAF;
+    [_mrkDest, _mrkOrigin] call FUNCMAIN(minefieldAAF);
 
     if (_targSide != teamPlayer) exitWith {};
-    [_taskId, "rebelAttack", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "rebelAttack", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     {
-        [round (10*tierWar), _x] call A3A_fnc_addScorePlayer;
-        [round (110*tierWar), _x] call A3A_fnc_addMoneyPlayer;
+        [round (10*tierWar), _x] call FUNCMAIN(addScorePlayer);
+        [round (110*tierWar), _x] call FUNCMAIN(addMoneyPlayer);
     } forEach (call SCRT_fnc_misc_getRebelPlayers);
-    [10, theBoss] call A3A_fnc_addScorePlayer;
-    [100, theBoss, true] call A3A_fnc_addMoneyPlayer;
+    [10, theBoss] call FUNCMAIN(addScorePlayer);
+    [100, theBoss, true] call FUNCMAIN(addMoneyPlayer);
 };
-[_taskId, "rebelAttack", 30] spawn A3A_fnc_taskDelete;
+[_taskId, "rebelAttack", 30] spawn FUNCMAIN(taskDelete);
 
 ServerInfo("Reached end of winning conditions. Starting despawn");
 
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _allVehicles;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach _allCrewGroups;
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _allVehicles;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach _allCrewGroups;
 {
-    [_x, [nil, _mrkDest] select _victory] spawn A3A_fnc_enemyReturnToBase;
+    [_x, [nil, _mrkDest] select _victory] spawn FUNCMAIN(enemyReturnToBase);
     sleep 10;
 } forEach _allCargoGroups;
 

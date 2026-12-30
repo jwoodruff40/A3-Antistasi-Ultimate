@@ -12,8 +12,8 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3A_fnc_isSeaportMap; // --> true/false
-    ["enoch"] call A3A_fnc_isSeaportMap; // --> false
+    [] call FUNCMAIN(isSeaportMap); // --> true/false
+    ["enoch"] call FUNCMAIN(isSeaportMap); // --> false
     (end example)
 
 Returns:
@@ -25,4 +25,4 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-!(call A3A_fnc_isRiverportMap);
+!(call FUNCMAIN(isRiverportMap));

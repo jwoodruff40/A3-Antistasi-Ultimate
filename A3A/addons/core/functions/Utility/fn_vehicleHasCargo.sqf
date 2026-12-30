@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [vehicle player] call A3A_fnc_vehicleHasCargo;
+    [vehicle player] call FUNCMAIN(vehicleHasCargo);
     (end example)
 
 Returns:

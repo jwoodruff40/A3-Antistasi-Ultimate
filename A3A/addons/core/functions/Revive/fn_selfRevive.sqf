@@ -17,11 +17,11 @@ private _hasFAKs = _firstAidKits arrayIntersect items player;
 
 private _hintTitle = localize "STR_A3A_selfRevive_title";
 if (_hasFAKs isEqualTo []) exitWith {
-    [_hintTitle, localize "STR_A3A_selfRevive_noFAK"] call A3A_fnc_customHint;
+    [_hintTitle, localize "STR_A3A_selfRevive_noFAK"] call FUNCMAIN(customHint);
 };
 
 if (time < player getVariable ["A3A_selfReviveTimeout", -1]) exitWith {
-    [_hintTitle, localize "STR_A3A_selfRevive_recent"] call A3A_fnc_customHint;
+    [_hintTitle, localize "STR_A3A_selfRevive_recent"] call FUNCMAIN(customHint);
 };
 
 // ok so now we actually do it...
@@ -32,7 +32,7 @@ player removeItem selectRandom _hasFAKs;
 private _timeout = missionNamespace getVariable ["A3A_selfReviveTimeout", 300];
 player setVariable ["A3A_selfReviveTimeout", _timeout + time];
 
-[_hintTitle, localize "STR_A3A_selfRevive_success"] call A3A_fnc_customHint;
+[_hintTitle, localize "STR_A3A_selfRevive_success"] call FUNCMAIN(customHint);
 
 private _aimCoef = missionNamespace getVariable ["A3A_selfReviveAimCoef", 3];
 player setVariable[QGVAR(restoreAimCoef), getCustomAimCoef player];
@@ -51,7 +51,7 @@ A3A_selfRevivePPHandle = _handle;
 
 _timeout spawn {
     sleep _this;
-    [false] call A3A_fnc_selfReviveReset;
+    [false] call FUNCMAIN(selfReviveReset);
 };
 
 [CBA_EVENT_CLIENT_PLAYER_REVIVED, [player, player]] call FUNCMAIN(triggerLocalEvent);

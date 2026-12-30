@@ -25,7 +25,7 @@ Dependencies:
     <SIDE> Occupants
 
 Example:
-    [] call A3A_fnc_canGoUndercover;
+    [] call FUNCMAIN(canGoUndercover);
 */
 
 #include "..\..\script_component.hpp"
@@ -34,13 +34,13 @@ private _reasons = [];
 
 if (player != player getVariable["owner", player]) exitWith
 {
-    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_ai"] call A3A_fnc_customHint;
+    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_ai"] call FUNCMAIN(customHint);
     [false, "No Undercover while controlling AI"];
 };
 
 if (captive player) exitWith
 {
-    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_already"] call A3A_fnc_customHint;
+    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_already"] call FUNCMAIN(customHint);
     [false, "Already undercover"];
 };
 
@@ -50,7 +50,7 @@ private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", f
 private _roadblocks = controlsX select {isOnRoad(getMarkerPos _x)};
 
 if (_lowCiv || {_civNonHuman}) exitWith {
-    [localize "STR_A3A_goUndercover_title", localize "STR_A3A_fn_undercover_canGoUn_no_lowciv"] call A3A_fnc_customHint;
+    [localize "STR_A3A_goUndercover_title", localize "STR_A3A_fn_undercover_canGoUn_no_lowciv"] call FUNCMAIN(customHint);
     [false, "Undercover not allowed in current civ template."];
 };
 
@@ -61,17 +61,17 @@ if !(isNull (objectParent player)) then
 {
     if (!(typeOf(objectParent player) in undercoverVehicles)) exitWith
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_nociv"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_nociv"] call FUNCMAIN(customHint);
         _result = [false, "In non civilian vehicle"];
     };
     if ((objectParent player) getVariable ["A3A_reported", false]) exitWith
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_reported1"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_reported1"] call FUNCMAIN(customHint);
         _result = [false, "In reported vehicle"];
     };
     if ((objectParent player) getVariable ["SA_Tow_Ropes", []] isNotEqualTo []) exitWith
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_towrope"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_towrope"] call FUNCMAIN(customHint);
         _result = [false, "In vehicle with tow ropes attached"];
     };
 }
@@ -79,7 +79,7 @@ else
 {
     if (dateToNumber date < (player getVariable ["compromised", 0])) exitWith
     {
-        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_reported2"] call A3A_fnc_customHint;
+        ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_reported2"] call FUNCMAIN(customHint);
         _result = [false, "Recently reported"];
     };
 
@@ -129,7 +129,7 @@ else
     };
     if !(_result select 0) then
     {
-        ["Undercover", _text] call A3A_fnc_customHint;
+        ["Undercover", _text] call FUNCMAIN(customHint);
     };
 };
 
@@ -139,10 +139,10 @@ if (_result isNotEqualTo [] && !(_result select 0)) exitWith
 };
 
 private _base = [_secureBases, player] call BIS_fnc_nearestPosition;
-private _size = [_base] call A3A_fnc_sizeMarker;
+private _size = [_base] call FUNCMAIN(sizeMarker);
 if ((player distance2D getMarkerPos _base < _size * 2) && (sidesX getVariable [_base, sideUnknown] != teamPlayer)) exitWith
 {
-    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_close"] call A3A_fnc_customHint;
+    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_close"] call FUNCMAIN(customHint);
     [false, "Near enemy territory"];
 };
 
@@ -155,7 +155,7 @@ if
     } != -1
 ) exitWith
 {
-    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_spotted"] call A3A_fnc_customHint;
+    ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_spotted"] call FUNCMAIN(customHint);
     [false, "Spotted by enemies"];
 };
 

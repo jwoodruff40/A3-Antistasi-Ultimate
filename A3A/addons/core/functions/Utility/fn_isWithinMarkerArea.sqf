@@ -18,8 +18,8 @@ Optional:
 
 Example:
     (begin example)
-    [[1000,2000,0], "markerName"] call A3A_fnc_isWithinMarkerArea;
-    [player, "markerName", 150] call A3A_fnc_isWithinMarkerArea;
+    [[1000,2000,0], "markerName"] call FUNCMAIN(isWithinMarkerArea);
+    [player, "markerName", 150] call FUNCMAIN(isWithinMarkerArea);
     (end example)
 
 Returns:

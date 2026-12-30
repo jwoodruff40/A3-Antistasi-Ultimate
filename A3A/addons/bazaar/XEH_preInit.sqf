@@ -1,3 +1,5 @@
+#include "script_component.hpp"
+
 // Antistasi Bazaar - preInit
 // Runs on every machine before mission init.
 #include "dialogues\ids.inc"
@@ -99,12 +101,12 @@ if (hasInterface) then {
 		params [["_text", "", [""]]];
 		// through Antistasi's own notification queue when it's there - a plain
 		// hint gets painted over by Antistasi's hint renderer
-		if (!isNil "A3A_fnc_customHint") then {
+		if (!isNil QFUNCMAIN(customHint)) then {
 			if (!isNil "A3A_customHint_MSGs" && {A3A_customHint_MSGs isEqualType []}) then {
 				private _old = A3A_customHint_MSGs findIf { (_x param [0, ""]) isEqualTo "Bazaar rumours" };
 				if (_old > -1) then { A3A_customHint_MSGs deleteAt _old };
 			};
-			["Bazaar rumours", _text, true] call A3A_fnc_customHint;
+			["Bazaar rumours", _text, true] call FUNCMAIN(customHint);
 		} else {
 			hint parseText _text;
 		};

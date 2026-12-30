@@ -17,7 +17,7 @@ Dependencies:
     None
 
 Example:
-    ["onLoad"] spawn A3A_fnc_blackMarketDialog; // initialization
+    ["onLoad"] spawn FUNCMAIN(blackMarketDialog); // initialization
 */
 
 #include "..\..\dialogues\ids.inc"
@@ -57,7 +57,7 @@ private _fnc_buildTab = {
     _tabBuildState set [_category, 1];
     uiNamespace setVariable ["A3U_BM_tabBuildState", _tabBuildState];
 
-    [_tabIDC, _groupIDC, _category] spawn A3A_fnc_blackMarketTabs;
+    [_tabIDC, _groupIDC, _category] spawn FUNCMAIN(blackMarketTabs);
 };
 
 switch (_mode) do
@@ -92,7 +92,7 @@ switch (_mode) do
         _selectedTabCtrl ctrlShow true;
 
         _selectedTab call _fnc_buildTab;
-        ["search", [_selectedTab select 1]] call A3A_fnc_blackMarketDialog;
+        ["search", [_selectedTab select 1]] call FUNCMAIN(blackMarketDialog);
     };
 
     case ("search"):
@@ -143,7 +143,7 @@ switch (_mode) do
     case ("clearSearch"):
     {
         ctrlSetText [A3A_IDC_BLACKMARKETSEARCH_EDITBOX, ""];
-        ["search"] call A3A_fnc_blackMarketDialog;
+        ["search"] call FUNCMAIN(blackMarketDialog);
     };
 
     case ("onLoad"):
@@ -189,7 +189,7 @@ switch (_mode) do
             params ["_control", "_selectedIndex"];
             private _categoryIndex = lbCurSel _control;
             if (_categoryIndex isEqualTo -1) exitWith {};
-            ["switchTab", []] call A3A_fnc_blackMarketDialog;
+            ["switchTab", []] call FUNCMAIN(blackMarketDialog);
         }];
     };
 

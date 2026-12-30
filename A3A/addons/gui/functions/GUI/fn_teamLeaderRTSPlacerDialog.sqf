@@ -10,7 +10,7 @@ Environment: scheduled
 Public: 
 no
 Example:
-["onLoad"] spawn A3A_fnc_teamLeaderRTSPlacerDialog
+["onLoad"] spawn FUNCMAIN(teamLeaderRTSPlacerDialog)
 */
 
 
@@ -136,7 +136,7 @@ switch (_mode) do
                 // control (this button) in its own event handler causes Arma to
                 // throw a hissy fit and CTD.
                 [{
-                    call A3A_fnc_teamLeaderRTSPlacerDialog;
+                    call FUNCMAIN(teamLeaderRTSPlacerDialog);
                 }, ["onLoad", GVAR(builderMenuStack) deleteAt 0]] call CBA_fnc_execNextFrame;
             }];
         };
@@ -199,11 +199,11 @@ switch (_mode) do
 
                 if(isNil "A3A_building_EHDB") then {
                     // how the fuck did you do this? No databases?
-                    call A3A_fnc_initPlacerDB;
+                    call FUNCMAIN(initPlacerDB);
                 };
 
                 if !(isNil { _control getVariable "subMenu" }) exitWith {
-                    ["onLoad", [_control getVariable "subMenu", true]] call A3A_fnc_teamLeaderRTSPlacerDialog;
+                    ["onLoad", [_control getVariable "subMenu", true]] call FUNCMAIN(teamLeaderRTSPlacerDialog);
                 };
 
                 private _object = (A3A_building_EHDB get BUILD_OBJECT_TEMP_OBJECT);

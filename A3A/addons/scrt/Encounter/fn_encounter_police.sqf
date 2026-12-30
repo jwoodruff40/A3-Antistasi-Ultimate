@@ -39,21 +39,21 @@ private _roadPosition = getPos (_road select 0);
 
 private _policeVehicleClass = selectRandom (A3A_faction_occ get "vehiclesPolice");
 
-private _policeVehicleData = [(getPos (_road select 0)), _dirveh, _policeVehicleClass, Occupants] call A3A_fnc_spawnVehicle;
+private _policeVehicleData = [(getPos (_road select 0)), _dirveh, _policeVehicleClass, Occupants] call FUNCMAIN(spawnVehicle);
 private _policeVehicle = _policeVehicleData select 0;
 _policeVehicle limitSpeed 50;
-[_policeVehicle, Occupants] call A3A_fnc_AIVEHinit;
+[_policeVehicle, Occupants] call FUNCMAIN(AIVEHinit);
 [_policeVehicle, ["BeaconsStart", 1]] remoteExecCall ["animate", 0, _policeVehicle];
 
 private _policeVehicleCrew = _policeVehicleData select 1;
-{[_x] call A3A_fnc_NATOinit} forEach _policeVehicleCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _policeVehicleCrew;
 private _policeGroup = _policeVehicleData select 2;
 
 _groups pushBack _policeGroup;
 _vehicles pushBack _policeVehicle;
 
-private _typeCargoGroup = [_policeVehicleClass, Occupants] call A3A_fnc_cargoSeats;
-private _cargoGroup = [_cityPosition, Occupants, _typeCargoGroup, true,false] call A3A_fnc_spawnGroup;
+private _typeCargoGroup = [_policeVehicleClass, Occupants] call FUNCMAIN(cargoSeats);
+private _cargoGroup = [_cityPosition, Occupants, _typeCargoGroup, true,false] call FUNCMAIN(spawnGroup);
 
 {
     _x assignAsCargo _policeVehicle;
@@ -88,8 +88,8 @@ _wp1 setWaypointType "CYCLE";
 
 waitUntil { sleep 5; isNull _policeVehicle || {spawner getVariable _city == 2}};
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

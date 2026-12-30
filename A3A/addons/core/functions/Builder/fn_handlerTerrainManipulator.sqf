@@ -32,7 +32,7 @@ if (A3U_HelipadTerrainSmoothing && { "terrainSmootherExperimental" in _actions }
 };
 
 if ("terrainCleaner" in _actions) then {
-    [_object, getNumber(_properties >> "cleanRadius"), getArray(_properties >> "cleanTerrainTypes")] call A3A_fnc_terrainCleaner;
+    [_object, getNumber(_properties >> "cleanRadius"), getArray(_properties >> "cleanTerrainTypes")] call FUNCMAIN(terrainCleaner);
 };
 
 if ("terrainSmoother" in _actions) then {
@@ -40,7 +40,7 @@ if ("terrainSmoother" in _actions) then {
         ["_mainZoneRadius", 0, [0]],
         ["_smoothingZoneRadius", 0, [0]]
     ];
-    [_object, _mainZoneRadius, _smoothingZoneRadius] call A3A_fnc_terrainSmoother;
+    [_object, _mainZoneRadius, _smoothingZoneRadius] call FUNCMAIN(terrainSmoother);
 };
 
 if ("hideObject" in _actions) then {

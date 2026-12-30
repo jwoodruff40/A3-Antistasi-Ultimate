@@ -31,6 +31,6 @@ switch (_buildType) do {
         _costTextBox ctrlSetText format ["%1: 50%2", _costLocalized, A3A_faction_civ get "currencySymbol"];
     };
     default {
-        [2,"Bad build type.", "fn_setBuildTypeCostText"] call A3A_fnc_log;
+        [2,"Bad build type.", "fn_setBuildTypeCostText"] call FUNCMAIN(log);
     };
 };

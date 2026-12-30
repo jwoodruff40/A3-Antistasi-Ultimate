@@ -15,9 +15,9 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent1"] call A3A_fnc_triggerGlobalEvent;
-    ["MyEvent1", "Hello, world"] call A3A_fnc_triggerGlobalEvent;
-    ["MyEvent1", [0, 42, 1337]] call A3A_fnc_triggerGlobalEvent;
+    ["MyEvent1"] call FUNCMAIN(triggerGlobalEvent);
+    ["MyEvent1", "Hello, world"] call FUNCMAIN(triggerGlobalEvent);
+    ["MyEvent1", [0, 42, 1337]] call FUNCMAIN(triggerGlobalEvent);
     (end example)
 
 Returns:

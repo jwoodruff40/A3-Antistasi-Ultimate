@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
 Maintainer: Socrates
     Randomly selects an intel, executes code tied to it, then returns message about corresponding intel.
@@ -50,7 +52,7 @@ switch (_intelContent) do {
 			private _totalSalary = round ((random [400,500,800]) * _rebelsCount);
         	private _incomePerPlayer = round(_totalSalary / _rebelsCount);
 			{
-				[_incomePerPlayer,_x] call A3A_fnc_addMoneyPlayer;
+				[_incomePerPlayer,_x] call FUNCMAIN(addMoneyPlayer);
 			} forEach _rebels;
 		};
 	};
@@ -68,7 +70,7 @@ switch (_intelContent) do {
 		if (_locations isNotEqualTo []) then {
 			private _location = selectRandom _locations;
 			[_location] remoteExecCall ["SCRT_fnc_rivals_excludeLocation", 2];
-			_text = format [(localize "STR_intel_select_rivals_exclusion"), _rivalsName, ([_location] call A3A_fnc_localizar)];
+			_text = format [(localize "STR_intel_select_rivals_exclusion"), _rivalsName, ([_location] call FUNCMAIN(localizar))];
 		} else {
 			_text = [RIVALS_EXCLUDE] call SCRT_fnc_rivals_selectIntel;
 		};
@@ -78,5 +80,5 @@ switch (_intelContent) do {
 [15] remoteExecCall ["SCRT_fnc_rivals_addProgressToRivalsLocationReveal", 2];
 
 if (_text isNotEqualTo "") then {
-    [_text, true] remoteExec ["A3A_fnc_showIntel", [civilian, teamPlayer]];
+    [_text, true] remoteExec [QFUNCMAIN(showIntel), [civilian, teamPlayer]];
 };

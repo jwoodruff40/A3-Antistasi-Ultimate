@@ -18,7 +18,7 @@ Environment: Any
 Public: Yes
 
 Example:
-    private _identity = [A3A_faction_reb, "Rifleman"] call A3A_fnc_createRandomIdentity;
+    private _identity = [A3A_faction_reb, "Rifleman"] call FUNCMAIN(createRandomIdentity);
 */
 
 params ["_faction", "_unitType"];

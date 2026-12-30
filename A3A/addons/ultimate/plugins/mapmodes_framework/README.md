@@ -33,7 +33,7 @@ In your registration function (for example, `functions/fnc_registerMyMapmode.sqf
     { [] call MyAddon_fnc_deactivateMapmode; },
     100,
     "\a3\ui_f\data\igui\cfg\simpleTasks\types\map_ca.paa"
-] call A3A_fnc_mapmodesRegister;
+] call FUNCMAIN(mapmodesRegister);
 ```
 
 Replace the example ID, localized label, callbacks, and icon with your own values. Use a unique namespaced ID containing an underscore and define the label in your addon's stringtable. The example uses full function names so it does not depend on component macros. You can also use `FUNC` and `LSTRING` equivalents instead.
@@ -50,16 +50,16 @@ The selected mode remains selected while the map is closed. Your provider must h
 
 | Function   | Call                                                                           | Returns                                                      |
 | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| Register   | `[id, label, activate, deactivate, order, icon] call A3A_fnc_mapmodesRegister` | Boolean; order and icon can be omitted                       |
-| Unregister | `[id] call A3A_fnc_mapmodesUnregister`                                         | Boolean; deactivates an active mode first                    |
-| Get modes  | `[] call A3A_fnc_mapmodesGetModes`                                             | Detached `[[id, label, official, order, icon], ...]` records |
-| Get active | `[] call A3A_fnc_mapmodesGetActive`                                            | ID, or `""` for Default Mapmode                              |
-| Select     | `[id] call A3A_fnc_mapmodesSelect`                                             | Boolean; `""` selects Default Mapmode                        |
+| Register   | `[id, label, activate, deactivate, order, icon] call FUNCMAIN(mapmodesRegister)` | Boolean; order and icon can be omitted                       |
+| Unregister | `[id] call FUNCMAIN(mapmodesUnregister)`                                         | Boolean; deactivates an active mode first                    |
+| Get modes  | `[] call FUNCMAIN(mapmodesGetModes)`                                             | Detached `[[id, label, official, order, icon], ...]` records |
+| Get active | `[] call FUNCMAIN(mapmodesGetActive)`                                            | ID, or `""` for Default Mapmode                              |
+| Select     | `[id] call FUNCMAIN(mapmodesSelect)`                                             | Boolean; `""` selects Default Mapmode                        |
 
 For example, remove a mode when unloading its feature:
 
 ```sqf
-["MyAddon_overview"] call A3A_fnc_mapmodesUnregister;
+["MyAddon_overview"] call FUNCMAIN(mapmodesUnregister);
 ```
 
 Calls are local, not broadcast. Dedicated servers and headless clients do not register modes.

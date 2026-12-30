@@ -37,8 +37,8 @@ if (_type isEqualTo "attack") exitWith {
     };
 };
 if (_type isEqualTo "legacy") exitWith {
-    [_count/2, _side, "defence"] call A3A_fnc_addEnemyResources;
-    [_count/2, _side, "attack"] call A3A_fnc_addEnemyResources;
+    [_count/2, _side, "defence"] call FUNCMAIN(addEnemyResources);
+    [_count/2, _side, "attack"] call FUNCMAIN(addEnemyResources);
 };
 
 Error_1("Called with unknown type: %1",_type);

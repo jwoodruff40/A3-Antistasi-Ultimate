@@ -40,14 +40,14 @@ if (_riflemanType in _garrison) then {
     _veh = _typeVehX createVehicle getPos (_road select 0);
     _veh setDir _dirveh + 90;
     _veh lock 3;
-    [_veh, teamPlayer] call A3A_fnc_AIVEHinit;
+    [_veh, teamPlayer] call FUNCMAIN(AIVEHinit);
 };
 
-private _groupX = [_positionX, teamPlayer, _garrison,true,false] call A3A_fnc_spawnGroup;
+private _groupX = [_positionX, teamPlayer, _garrison,true,false] call FUNCMAIN(spawnGroup);
 private _groupXUnits = units _groupX;
 
 {
-    [_x,_markerX] spawn A3A_fnc_FIAinitBases; 
+    [_x,_markerX] spawn FUNCMAIN(FIAinitBases); 
 } forEach _groupXUnits;
 
 private _crewManIndex = _groupXUnits findIf {(_x getVariable "unitType") == (A3A_faction_reb get "unitRifle")};
@@ -70,7 +70,7 @@ if (units _groupX findIf {alive _x} == -1) then {
 	roadblocksFIA = roadblocksFIA - [_markerX]; publicVariable "roadblocksFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_roadblock_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };

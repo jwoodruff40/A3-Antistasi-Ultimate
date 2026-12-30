@@ -96,11 +96,11 @@ _heli setVelocity [
 	(_velocity select 2)
 ];
 
-private _groupHeli = [Rivals, _heli, A3A_faction_riv get "unitRifle"] call A3A_fnc_RivalsCreateVehicleCrew;
+private _groupHeli = [Rivals, _heli, A3A_faction_riv get "unitRifle"] call FUNCMAIN(RivalsCreateVehicleCrew);
 {
-	[_x] call A3A_fnc_NATOinit;	
+	[_x] call FUNCMAIN(NATOinit);	
 } forEach (units _groupHeli);
-[_heli, Rivals] call A3A_fnc_AIVEHinit;
+[_heli, Rivals] call FUNCMAIN(AIVEHinit);
 
 _vehicles pushBack _heli;
 _groups pushBack _groupHeli;
@@ -119,7 +119,7 @@ if (_players isEqualTo []) then {
 
 	_wp setWaypointStatements [
 		"true", 
-		"private _heli = vehicle this; private _heliPos = position _heli; private _bombType = selectRandomWeighted ['HE', 1.5, 'CLUSTER', 1.25, 'CHEMICAL', 1]; private _bombParams = [_heli, _bombType, 1, 200, true]; _bombParams spawn A3A_fnc_airbomb;"
+		QUOTE(private _heli = vehicle this; private _heliPos = position _heli; private _bombType = selectRandomWeighted [ARR_6('HE',1.5,'CLUSTER',1.25,'CHEMICAL',1)]; private _bombParams = [ARR_5(_heli,_bombType,1,200,true)]; _bombParams spawn FUNCMAIN(airbomb);)
 	];
 
 	[_originPosition, _vehicles, _timeOut] spawn _fnc_notifyPlayers;
@@ -152,20 +152,20 @@ if (_players isEqualTo []) then {
 			_lastPos = position _player;
 			private _bombType = selectRandomWeighted ["HE", 1.5, "CLUSTER", 1.25, "CHEMICAL", 1];
 			private _bombParams = [_heli, _bombType, 1, 200];
-			_bombParams spawn A3A_fnc_airbomb;
+			_bombParams spawn FUNCMAIN(airbomb);
 		};
 	};
 };
 
-if (_lastPos isNotEqualTo [] && {getPylonMagazines _heli isNotEqualTo [] && {canMove _heli && {alive _heli && {([driver _heli] call A3A_fnc_canFight)}}}}) then {
-	[_heli, _groupHeli, _lastPos] spawn A3A_fnc_attackHeli;
+if (_lastPos isNotEqualTo [] && {getPylonMagazines _heli isNotEqualTo [] && {canMove _heli && {alive _heli && {([driver _heli] call FUNCMAIN(canFight))}}}}) then {
+	[_heli, _groupHeli, _lastPos] spawn FUNCMAIN(attackHeli);
 
 	waitUntil { 
 		sleep 5; 
 		(time > _timeOut) || 
 		!(canMove _heli) ||
 		!(alive _heli) ||
-		!([driver _heli] call A3A_fnc_canFight)
+		!([driver _heli] call FUNCMAIN(canFight))
 	};
 };
 
@@ -175,7 +175,7 @@ _wp2 setWaypointSpeed "FULL";
 _wp2 setWaypointTimeout [4, 5, 6];
 _wp2 setWaypointStatements [
 	"true", 
-	"private _heli = vehicle this; private _groupHeli = group (crew _heli select 1); [_heli] spawn A3A_fnc_vehDespawner; [_groupHeli] spawn A3A_fnc_groupDespawner;"
+	QUOTE(private _heli = vehicle this; private _groupHeli = group (crew _heli select 1); [_heli] spawn FUNCMAIN(vehDespawner); [_groupHeli] spawn FUNCMAIN(groupDespawner);)
 ];
 
 waitUntil { sleep 5; 
@@ -184,8 +184,8 @@ waitUntil { sleep 5;
 	(_vehicles findIf { !alive (driver _x) } != -1)
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isRivalEventInProgress = false;
 publicVariableServer "isRivalEventInProgress";

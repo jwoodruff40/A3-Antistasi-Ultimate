@@ -11,7 +11,7 @@
  * None
  *
  * Example:
- * call A3A_fnc_initACE;
+ * call FUNCMAIN(initACE);
  *
  * Public: No
  */

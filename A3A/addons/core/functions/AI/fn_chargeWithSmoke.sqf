@@ -1,6 +1,8 @@
+#include "..\..\script_component.hpp"
+
 params ["_unit", "_helped", "_enemy"];
 
-if !(_unit call A3A_fnc_canFight) exitWith {false};
+if !(_unit call FUNCMAIN(canFight)) exitWith {false};
 if (!isNull objectParent _unit) exitWith {false};
 
 if (time < _unit getVariable ["smokeUsed",time - 1]) exitWith {false};

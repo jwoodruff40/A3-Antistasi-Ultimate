@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 private _positionOrigin = getMarkerPos supportMarkerOrigin;
 private _positionDestination = getMarkerPos supportMarkerDestination;
 private _angle = [_positionOrigin, _positionDestination] call BIS_fnc_dirTo;
@@ -6,7 +8,7 @@ private _angleOrigin = _angle - 180;
 private _originPosition = [_positionOrigin, 2500, _angleOrigin] call BIS_fnc_relPos;
 private _finPosition = [_positionDestination, 2500, _angle] call BIS_fnc_relPos;
 
-private _planeData = [_originPosition, _angle, selectRandom (A3A_faction_reb get "vehiclesPlane"), teamPlayer] call A3A_fnc_spawnVehicle;
+private _planeData = [_originPosition, _angle, selectRandom (A3A_faction_reb get "vehiclesPlane"), teamPlayer] call FUNCMAIN(spawnVehicle);
 private _plane = _planeData select 0;
 private _planeCrew = _planeData select 1;
 private _groupPlane = _planeData select 2;
@@ -65,7 +67,7 @@ switch (supportType) do {
 			params ["_pos", "_pilot"];
 			waitUntil {sleep 0.1; ((_pos distance2D _pilot) < 250) || {isNull (objectParent _pilot)}};
 			if(isNull (objectParent _pilot)) exitWith {};
-			(_pilot getVariable 'bombParams') remoteExec ["A3A_fnc_airbomb", 2];
+			(_pilot getVariable 'bombParams') remoteExec [QFUNCMAIN(airbomb), 2];
 		};
 	};
 };
@@ -84,7 +86,7 @@ sleep 50;
 
 if (canMove _plane && {alive _plane}) then {
 	private _targets = [1000, _positionDestination] call SCRT_fnc_common_getNearPlayers;
-	[petros, "support", _text] remoteExec["A3A_fnc_commsMP", _targets];
+	[petros, "support", _text] remoteExec[QFUNCMAIN(commsMP), _targets];
 };
 
 

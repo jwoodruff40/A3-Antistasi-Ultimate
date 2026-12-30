@@ -16,9 +16,9 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent1", nil, group player] call A3A_fnc_triggerTargetEvent;
-    ["MyEvent1", ["blow-up"], vehicle player]] call A3A_fnc_triggerTargetEvent;
-    ["MyEvent1", [0, 42, 1337], [1,2,3]] call A3A_fnc_triggerTargetEvent;
+    ["MyEvent1", nil, group player] call FUNCMAIN(triggerTargetEvent);
+    ["MyEvent1", ["blow-up"], vehicle player]] call FUNCMAIN(triggerTargetEvent);
+    ["MyEvent1", [0, 42, 1337], [1,2,3]] call FUNCMAIN(triggerTargetEvent);
     (end example)
 
 Returns:

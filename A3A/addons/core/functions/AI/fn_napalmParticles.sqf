@@ -18,7 +18,7 @@ Environment: Scheduled
 Public: Yes. Can be called on positions independently, will not trigger other effects or functions.
 
 Example:
-    [screenToWorld [0.5,0.5], true] call A3A_fnc_napalmParticles;  // Spawn napalm particles at the terrain position you are looking at.
+    [screenToWorld [0.5,0.5], true] call FUNCMAIN(napalmParticles);  // Spawn napalm particles at the terrain position you are looking at.
 */
 params [
     ["_pos",[],[ [] ], [2,3]],

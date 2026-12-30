@@ -34,7 +34,7 @@ if (_radiomanIndex isEqualTo -1) exitWith {
 private _radioMan = (units _group) select _radiomanIndex;
 
 //If radioman is down, dont call support
-if !(_radioMan call A3A_fnc_canFight) exitWith {};
+if !(_radioMan call FUNCMAIN(canFight)) exitWith {};
 if((_group getVariable ["A3A_canCallSupportAt", -1]) > time) exitWith {};
 
 private _timeToCallSupport = (15 + random 15) / A3A_balancePlayerScale;
@@ -54,7 +54,7 @@ _radioMan spawn {
 
 _radioMan addEventHandler ["AnimDone", {
     params ["_supportCaller"];
-    if (([_supportCaller] call A3A_fnc_canFight) && {(time <= (_supportCaller getVariable ["timeToCall",time])) && {isNull objectParent _supportCaller}}) then {
+    if (([_supportCaller] call FUNCMAIN(canFight)) && {(time <= (_supportCaller getVariable ["timeToCall",time])) && {isNull objectParent _supportCaller}}) then {
         _supportCaller spawn {
             sleep random 3;
             playSound3D [(selectRandom radioSoundsMid), _this, false, getPosASL _this, 3, 1, 30];
@@ -63,7 +63,7 @@ _radioMan addEventHandler ["AnimDone", {
     } else {
         _supportCaller removeEventHandler ["AnimDone",_thisEventHandler];
         _supportCaller setVariable ["callAnimsDone",true];
-        if (([_supportCaller] call A3A_fnc_canFight) && {isNull objectParent _supportCaller}) then {
+        if (([_supportCaller] call FUNCMAIN(canFight)) && {isNull objectParent _supportCaller}) then {
             _supportCaller playMoveNow "Acts_SupportTeam_Front_FromKneelLoop";
             _supportCaller spawn {
                 sleep random 3;
@@ -85,10 +85,10 @@ ServerDebug_4("Radioman of %1 (side %2) is starting to request support against %
 
 if(_radioMan getVariable ["callSuccess",true]) then {
     // why here? Are we intercepting the radio traffic?
-    private _revealed = [getPosATL _radioMan, side _group] call A3A_fnc_calculateSupportCallReveal;
+    private _revealed = [getPosATL _radioMan, side _group] call FUNCMAIN(calculateSupportCallReveal);
     //Starting the support
     ServerDebug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
-    [_side, _target, getPosATL _radioMan, _group knowsAbout _target, _revealed] remoteExec ["A3A_fnc_requestSupport", 2];
+    [_side, _target, getPosATL _radioMan, _group knowsAbout _target, _revealed] remoteExec [QFUNCMAIN(requestSupport), 2];
 } else {
     //Support call failed, reset cooldown
     ServerDebug_1("%1 failed to request support as the leader is dead or down",_group);

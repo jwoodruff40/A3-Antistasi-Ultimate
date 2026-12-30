@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
     By: Jeroen Notenbomer
 
@@ -45,8 +47,6 @@
 	IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC\
 
 #define IDCS	[IDCS_LEFT,IDCS_RIGHT]
-
-#define ERROR if !(_item in _disabledItems) then {_disabledItems set [count _disabledItems,_item];};
 
 disableSerialization;
 
@@ -299,7 +299,7 @@ switch _mode do {
 
 			// Add compatible vehicle magazines for 3CB-style ammunition systems
 			private _cfgVehicle = configOf _objectSelected;
-			private _vehMagTypes = _cfgVehicle call A3A_fnc_allMagazines;
+			private _vehMagTypes = _cfgVehicle call FUNCMAIN(allMagazines);
 			{ _usableMagazines pushBackUnique toLower _x } forEach _vehMagTypes;
 
 
@@ -507,7 +507,7 @@ switch _mode do {
 			private _grayout = false;
 
 			private _min = [_index, _item] call _minItemsMember;
-			if ((_amount <= _min) AND (_amount != -1) AND (_amount !=0) AND !(player call A3A_fnc_isMember)) then{_grayout = true};
+			if ((_amount <= _min) AND (_amount != -1) AND (_amount !=0) AND !(player call FUNCMAIN(isMember))) then{_grayout = true};
 
 			private _isIncompatible = _ctrlList lnbValue [_r,1];
 			private _mass = _ctrlList lbValue (_r * _columns);
@@ -599,7 +599,7 @@ switch _mode do {
 
 				//non-member limits
 				private _min = [_index, _item] call _minItemsMember;
-				if((_amount <= _min) AND (_amount != -1) AND !(player call A3A_fnc_isMember)) exitWith{
+				if((_amount <= _min) AND (_amount != -1) AND !(player call FUNCMAIN(isMember))) exitWith{
 					['showMessage',[_display,(localize "STR_JNA_ACT_ONLY_MEMBERS")]] call jn_fnc_arsenal;
 				};
 

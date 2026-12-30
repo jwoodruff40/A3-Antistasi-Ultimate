@@ -18,7 +18,7 @@
         Unscheduled
     
     Usage:
-        [_unit] call A3A_fnc_dialogCiv;
+        [_unit] call FUNCMAIN(dialogCiv);
     
     Return:
         false if failure is handled
@@ -44,7 +44,7 @@ params [["_unit", objNull]];
     },
     {},
     {
-        [_target, _caller] remoteExecCall ["A3A_fnc_dialogCivFinished", 2]; // server should be handling this
+        [_target, _caller] remoteExecCall [QFUNCMAIN(dialogCivFinished), 2]; // server should be handling this
     },
     {
         private _interruption = selectRandom [

@@ -54,14 +54,14 @@ if (_truckClass == "") exitWith {
     [VEH_MOVE] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
 };
 
-private _truckVehicleData = [_roadPosition, _dirveh, _truckClass, _side] call A3A_fnc_spawnVehicle;
+private _truckVehicleData = [_roadPosition, _dirveh, _truckClass, _side] call FUNCMAIN(spawnVehicle);
 
 private _truckVehicle = _truckVehicleData select 0;
 _truckVehicle limitSpeed 50;
-[_truckVehicle, _side] call A3A_fnc_AIVEHinit;
+[_truckVehicle, _side] call FUNCMAIN(AIVEHinit);
 
 private _truckVehicleCrew = _truckVehicleData select 1;
-{[_x] call A3A_fnc_NATOinit} forEach _truckVehicleCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _truckVehicleCrew;
 private _truckGroup = _truckVehicleData select 2;
 
 _groups pushBack _truckGroup;
@@ -80,8 +80,8 @@ waitUntil {
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D (position _truckVehicle) < distanceSPWN} == -1
 }}};
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

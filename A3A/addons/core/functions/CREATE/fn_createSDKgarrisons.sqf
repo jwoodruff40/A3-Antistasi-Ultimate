@@ -16,7 +16,7 @@ private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", f
 if (_markerX != "Synd_HQ" && {!(_markerX in milAdministrationsX)}) then {  ///maaaaaaybe we should save vehicles near ANY friendly marker?
 	if (!(_markerX in citiesX)) then {
 		private _veh = nil;
-		private _spawnParameter = [_markerX, "flag"] call A3A_fnc_findSpawnPosition;
+		private _spawnParameter = [_markerX, "flag"] call FUNCMAIN(findSpawnPosition);
 		if (_spawnParameter isEqualType []) then {
 			_veh = createVehicle [FactionGet(reb,"flag"), (_spawnParameter select 0), [], 0, "NONE"];
 			_veh setDir (_spawnParameter select 1); // this probably doesn't matter, but eh why not?
@@ -27,15 +27,15 @@ if (_markerX != "Synd_HQ" && {!(_markerX in milAdministrationsX)}) then {  ///ma
 		_veh setFlagTexture FactionGet(reb,"flagTexture");
 		_veh allowDamage false;
 		_vehiclesX pushBack _veh;
-		[_veh,"SDKFlag"] remoteExec ["A3A_fnc_flagaction",0,_veh];
+		[_veh,"SDKFlag"] remoteExec [QFUNCMAIN(flagaction),0,_veh];
 
 		if (_markerX in seaports) then {
-			[_veh,"seaport"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_veh];
+			[_veh,"seaport"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_veh];
 		};
 	};
 
 	if ((_markerX in resourcesX) or (_markerX in factories)) then {
-		private _spawnedCivilians = [_markerX, 4] call A3A_fnc_createResourceCiv;
+		private _spawnedCivilians = [_markerX, 4] call FUNCMAIN(createResourceCiv);
 		if !(isNil "_spawnedCivilians") then {
 			_groups pushBack (_spawnedCivilians # 0);
 			_civs append (_spawnedCivilians # 1);
@@ -43,10 +43,10 @@ if (_markerX != "Synd_HQ" && {!(_markerX in milAdministrationsX)}) then {  ///ma
 	};
 };
 
-private _size = [_markerX] call A3A_fnc_sizeMarker;
+private _size = [_markerX] call FUNCMAIN(sizeMarker);
 private _staticsX = staticsToSave select {_x distance2D _positionX < _size};
 
-_positionX = [_markerX] call A3A_fnc_findAiSpawnPosition;
+_positionX = [_markerX] call FUNCMAIN(findAiSpawnPosition);
 
 private _garrison = [];
 _garrison = _garrison + (garrison getVariable [_markerX,[]]);
@@ -60,16 +60,16 @@ private _typeCrew = FactionGet(reb,"unitCrew");
 if (_typeCrew in _garrison) then {
 	_groupMortars = createGroup teamPlayer;
 	{
-		private _unit = [_groupMortars, _typeCrew, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
-		private _pos = [_positionX] call A3A_fnc_mortarPos;
+		private _unit = [_groupMortars, _typeCrew, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
+		private _pos = [_positionX] call FUNCMAIN(mortarPos);
 		private _veh = (FactionGet(reb,"staticMortars")) # 0 createVehicle _pos;
 		_vehiclesX pushBack _veh;
 
-		[_groupMortars] call A3A_fnc_artilleryAdd;
+		[_groupMortars] call FUNCMAIN(artilleryAdd);
 
 		_unit assignAsGunner _veh;
 		_unit moveInGunner _veh;
-		[_veh, teamPlayer] call A3A_fnc_AIVEHinit;
+		[_veh, teamPlayer] call FUNCMAIN(AIVEHinit);
 		_soldiers pushBack _unit;
 	} forEach (_garrison select {_x == _typeCrew});
 	_garrison deleteAt (_garrison find _typeCrew);
@@ -116,14 +116,14 @@ if (_typeCrew in _garrison) then {
             _groupStatics
         };
         
-        private _unit = [_unitGroup, _garrison select _index, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+        private _unit = [_unitGroup, _garrison select _index, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
         
         // Assign position
         switch (_role) do {
             case "Gunner": { 
                 _unit moveInGunner _veh;
                 if (_unitGroup == _groupMortars) then {
-                    [_unitGroup] call A3A_fnc_artilleryAdd;
+                    [_unitGroup] call FUNCMAIN(artilleryAdd);
                 };
             };
             case "Commander": { _unit moveInCommander _veh };
@@ -131,7 +131,7 @@ if (_typeCrew in _garrison) then {
         };
         
         // Initialize and track unit
-        [_unit,_markerX] call A3A_fnc_FIAinitBases;
+        [_unit,_markerX] call FUNCMAIN(FIAinitBases);
         _soldiers pushBack _unit;
         _garrison deleteAt _index;
         
@@ -141,7 +141,7 @@ if (_typeCrew in _garrison) then {
 
 
 // Make A3A_rebelGarrisonGroupSize groups out of the remainder of the garrison
-_garrison = _garrison call A3A_fnc_garrisonReorg;
+_garrison = _garrison call FUNCMAIN(garrisonReorg);
 
 private _totalUnits = count _garrison;
 private _countUnits = 0;
@@ -155,9 +155,9 @@ while {(spawner getVariable _markerX != 2) and (_countUnits < _totalUnits)} do {
 		_countGroup = 0;
 	};
 	private _typeX = _garrison select _countUnits;
-	private _unit = [_groupX, _typeX, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+	private _unit = [_groupX, _typeX, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
 	if (_typeX isEqualTo FactionGet(reb,"unitSL")) then {_groupX selectLeader _unit};
-	[_unit,_markerX] call A3A_fnc_FIAinitBases;
+	[_unit,_markerX] call FUNCMAIN(FIAinitBases);
 	_soldiers pushBack _unit;
 	_countUnits = _countUnits + 1;
 	_countGroup = _countGroup + 1;
@@ -168,12 +168,12 @@ while {(spawner getVariable _markerX != 2) and (_countUnits < _totalUnits)} do {
 for "_i" from 0 to (count _groups) - 1 do {
 	_groupX = _groups select _i;
 	if (_i == 0) then {
-		private _garrisonGroup = [_groupX, getMarkerPos _markerX, _size] call A3A_fnc_patrolGroupGarrison;
+		private _garrisonGroup = [_groupX, getMarkerPos _markerX, _size] call FUNCMAIN(patrolGroupGarrison);
 		if (_garrisonGroup isNotEqualTo []) then {
 			_groups append _garrisonGroup;
 		};
 	} else {
-		[_groupX, "Patrol_Defend", 0, 150, -1, true, getMarkerPos _markerX, false] call A3A_fnc_patrolLoop;
+		[_groupX, "Patrol_Defend", 0, 150, -1, true, getMarkerPos _markerX, false] call FUNCMAIN(patrolLoop);
 	};
 };
 

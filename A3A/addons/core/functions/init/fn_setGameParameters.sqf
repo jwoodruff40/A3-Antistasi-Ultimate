@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [_parameters] call A3A_fnc_setGameParameters;
+    [_parameters] call FUNCMAIN(setGameParameters);
     (end example)
 
 Returns:

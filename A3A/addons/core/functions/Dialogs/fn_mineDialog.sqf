@@ -11,19 +11,19 @@ if (_typeX == "delete") then {
 	_hrCost = 1;
 };
 
-[-_hrCost,-_moneyCost] remoteExec ["A3A_fnc_resourcesFIA",2];
+[-_hrCost,-_moneyCost] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 if (_typeX == "delete") exitWith {
 	closeDialog 0;
 	closeDialog 0;
-	[localize "STR_A3A_Dialogs_mineDialog_header", localize "STR_A3A_Dialogs_mineDialog_desc"] call A3A_fnc_customHint;
+	[localize "STR_A3A_Dialogs_mineDialog_header", localize "STR_A3A_Dialogs_mineDialog_desc"] call FUNCMAIN(customHint);
 
 	if ([] call FUNCMAIN(isTeardownEnabled)) exitWith {
 		playSound "A3AP_UiFailure";
-		[localize "STR_A3A_Dialogs_mineDialog_header", localize "STR_A3A_Dialogs_teardownActivePleaseDisable_text"] call A3A_fnc_customHint;
+		[localize "STR_A3A_Dialogs_mineDialog_header", localize "STR_A3A_Dialogs_teardownActivePleaseDisable_text"] call FUNCMAIN(customHint);
 	};
 
-	[[],"A3A_fnc_mineSweep"] remoteExec ["A3A_fnc_scheduler",2];
+	[[],QFUNCMAIN(mineSweep)] remoteExec [QFUNCMAIN(scheduler),2];
 };
 
 private _quantityMax = [40, 20] select (_typeX == "ATMine");
@@ -36,7 +36,7 @@ if (_quantity isEqualTo -1) then {
 	_quantity = _quantityMax;
 };
 
-[[_typeX,_position,_quantity,_mine],"A3A_fnc_buildMinefield"] remoteExec ["A3A_fnc_scheduler",2];
+[[_typeX,_position,_quantity,_mine],QFUNCMAIN(buildMinefield)] remoteExec [QFUNCMAIN(scheduler),2];
 
 closeDialog 0;
 closeDialog 0;

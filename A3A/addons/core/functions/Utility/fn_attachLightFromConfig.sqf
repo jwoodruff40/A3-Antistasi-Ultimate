@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [myObject1] call A3A_fnc_attachLightFromConfig;
+    [myObject1] call FUNCMAIN(attachLightFromConfig);
     (end example)
 
 Returns:

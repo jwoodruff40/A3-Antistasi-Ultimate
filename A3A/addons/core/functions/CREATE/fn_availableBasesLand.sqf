@@ -20,7 +20,7 @@ Return value:
 params ["_side", "_target", ["_returnAll", false]];
 
 private _lowAir = Faction(_side) getOrDefault ["attributeLowAir", false];
-private _nearMarkers = [_target, _lowAir] call A3A_fnc_findLandSupportMarkers;
+private _nearMarkers = [_target, _lowAir] call FUNCMAIN(findLandSupportMarkers);
 
 // Just go simple here for the moment. Point is not to spawn at a site that's under attack
 private _rebelSpawners = units teamPlayer select { _x getVariable ["spawner", false] };
@@ -32,7 +32,7 @@ private _weights = [];
     if (sidesX getVariable [_marker, sideUnknown] != _side) then {continue};
     if (dateToNumber date < server getVariable [_marker, 0]) then {continue};       // addTimeForIdle
     //if (spawner getVariable _marker == 0) then {continue};                           // spawn places should coexist now...
-    if ([_marker, "Vehicle"] call A3A_fnc_countFreeSpawnPositions == 0) then {continue};             // maybe request by required place count?
+    if ([_marker, "Vehicle"] call FUNCMAIN(countFreeSpawnPositions) == 0) then {continue};             // maybe request by required place count?
     if (count (garrison getVariable [_marker,[]]) < 16) then {continue};
     if (_rebelSpawners inAreaArray [markerPos _marker, 700, 700] isNotEqualTo []) then {continue};
 
@@ -50,7 +50,7 @@ _freeBases selectRandomWeighted _weights;
 // Uncached version
 params ["_side", "_targPos", ["_returnAll", false]];
 
-private _targNavIndex = [_targPos] call A3A_fnc_getNearestNavPoint;
+private _targNavIndex = [_targPos] call FUNCMAIN(getNearestNavPoint);
 if (_targNavIndex == -1) exitWith { nil };
 private _lowAir = Faction(_side) getOrDefault ["attributeLowAir", false];
 private _maxLandDist = distanceForLandAttack + ([1000, 2000] select _lowAir);        // Allow extra crow-flies distance, because it checks real distance later
@@ -64,10 +64,10 @@ private _weights = [];
     if (markerPos _x distance2d _targPos > _maxLandDist) then {continue};
     if (count (garrison getVariable [_x,[]]) < 16) then {continue};
     if (spawner getVariable (_x + "_spawns") select 0 isEqualTo []) then {continue};        // any vehicle spawn places on base
-//	if !([_x, _targPos] call A3A_fnc_arePositionsConnected) then {continue};                // checked by findNavDistance
+//	if !([_x, _targPos] call FUNCMAIN(arePositionsConnected)) then {continue};                // checked by findNavDistance
 
-    private _navIndex = _x call A3A_fnc_getMarkerNavPoint;
-    private _navDist = [_targNavIndex, _navIndex, _maxLandDist+500] call A3A_fnc_findNavDistance;
+    private _navIndex = _x call FUNCMAIN(getMarkerNavPoint);
+    private _navDist = [_targNavIndex, _navIndex, _maxLandDist+500] call FUNCMAIN(findNavDistance);
     if (_navDist < 0) then { continue };        // no path found within range
 
     _freeBases pushBack _x;

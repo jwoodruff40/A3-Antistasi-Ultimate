@@ -13,10 +13,10 @@ Optional:
 Example:
     (begin example)
     // Checks if teardown mode is enabled for the local player.
-    [] call A3A_fnc_isTeardownEnabled;
+    [] call FUNCMAIN(isTeardownEnabled);
 
     // Checks if teardown mode is enabled for a specific player.
-    [somePlayer] call A3A_fnc_isTeardownEnabled;
+    [somePlayer] call FUNCMAIN(isTeardownEnabled);
     (end example)
 
 Returns:

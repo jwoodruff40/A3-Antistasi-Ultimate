@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 /*
     Author: [Håkon]
     [Description]
@@ -20,7 +21,7 @@
     License: MIT License
 */
 params [["_vehicle", objNull, [objNull, ""]]];
-private _config = [_vehicle] call A3A_Logistics_fnc_getNodeConfig;
+private _config = [_vehicle] call FUNC(getNodeConfig);
 if (isNull _config) exitWith { 0 };
 
 count (configProperties [(_config/"Nodes"), "true", true]);

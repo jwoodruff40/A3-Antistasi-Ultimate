@@ -212,7 +212,7 @@ while {true} do
     };
 
     // Target no longer valid (canFight isn't ideal for vehicles but it works)
-    if (_state != STATE_PICK_TARGET && !(_targetObj call A3A_fnc_canFight)) then {
+    if (_state != STATE_PICK_TARGET && !(_targetObj call FUNCMAIN(canFight))) then {
         Debug_1("%1 target lost or destroyed, returning to loiter",_supportName);
         _suppTarget resize 0;
         _group setCurrentWaypoint _loiterWP;
@@ -232,13 +232,13 @@ while {true} do
             
             _targetObj = _suppTarget select 0;
             _lastKnownPos = ATLToASL (_suppTarget select 1);
-            if !(_targetObj call A3A_fnc_canFight) exitWith {
+            if !(_targetObj call FUNCMAIN(canFight)) exitWith {
                 _suppTarget resize 0;
                 Debug_1("%1 skips target, as it is already dead",_supportName);
             };
             Debug_2("Next target for %2 is %1",_suppTarget,_supportName);
 
-            [_reveal, getPosATL _targetObj, _side, "CAS", _targetObj, 60] spawn A3A_fnc_showInterceptedSupportCall;
+            [_reveal, getPosATL _targetObj, _side, "CAS", _targetObj, 60] spawn FUNCMAIN(showInterceptedSupportCall);
             
             _timeout = _timeout + 300;
             _loiterWP setWaypointPosition [_suppTarget select 1, 0];
@@ -255,7 +255,7 @@ while {true} do
                 if (_targetObj isKindOf "Man" and _lastKnownPos distance2D _targetObj > 100) then {
                     // Switch to any man-sized target near the target zone
                     private _nearTarget = selectRandom (units side _targetObj inAreaArray [_lastKnownPos, 100, 100]);
-                    if (!isNil "_nearTarget" and {_nearTarget call A3A_fnc_canFight} ) then { _targetObj = _nearTarget };
+                    if (!isNil "_nearTarget" and {_nearTarget call FUNCMAIN(canFight)} ) then { _targetObj = _nearTarget };
                 };
                 private _targetPos = eyePos _targetObj;                 // Seems to work well even for non-turreted vehicles?
                 private _planePos = getPosASL _plane;
@@ -294,7 +294,7 @@ while {true} do
                 _plane setVehicleRadar 1;
                 // Kick off the attack run and wait until it's done
                 _group setCurrentWaypoint _loiterWP;
-                private _runHandle = [_plane, _targetObj, _supportName] spawn A3A_fnc_SUP_CASRun;
+                private _runHandle = [_plane, _targetObj, _supportName] spawn FUNCMAIN(SUP_CASRun);
                 waitUntil { sleep 2; scriptDone _runHandle };
 
                 // Run complete

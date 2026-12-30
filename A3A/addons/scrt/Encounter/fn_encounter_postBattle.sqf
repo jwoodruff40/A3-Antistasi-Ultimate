@@ -27,7 +27,7 @@ private _originPosition = position _player;
 Info_2("%1 will be used as center of the event at %2 position.",name _player,str _originPosition);
 
 private _frontLine = (outposts + milbases + airportsX + resourcesX + factories + citiesX) select { 
-    [_x] call A3A_fnc_isFrontlineNoFIA && 
+    [_x] call FUNCMAIN(isFrontlineNoFIA) && 
     {sidesX getVariable [_x,sideUnknown] != teamPlayer}
 };
 
@@ -265,7 +265,7 @@ private _fnc_createVehicleWithEffects = {
     };
     
     // Initialization and effects
-    [_vehicle, _side] call A3A_fnc_AIVEHinit;
+    [_vehicle, _side] call FUNCMAIN(AIVEHinit);
     if (random 1 <= 0.3) then {
         [_vehiclePos, 5000] remoteExec ["SCRT_fnc_effect_createBurningDebrisEffect", 0];
     };
@@ -290,7 +290,7 @@ private _fnc_createCrew = {
     };
 
     private _spawnPos = getPos _vehicle getPos [random 5, random 360];
-    private _unit = [_crewGroup, _crewType, _spawnPos, [], 5, "NONE"] call A3A_fnc_createUnit;
+    private _unit = [_crewGroup, _crewType, _spawnPos, [], 5, "NONE"] call FUNCMAIN(createUnit);
     
     if (random 1 > 0.5) then {
         _unit setDamage random [0.3, 0.5, 0.7];
@@ -321,7 +321,7 @@ private _fnc_createCrew = {
         _unit setDamage 1;
         _unit setPosATL [_spawnPos#0 + random 3, _spawnPos#1 + random 3, 0];
     };
-    [_unit] call A3A_fnc_NATOinit;
+    [_unit] call FUNCMAIN(NATOinit);
     [_unit] joinSilent _surenderGroup;
     _groups pushBack _crewGroup;
 };
@@ -393,9 +393,9 @@ for "_i" from 1 to _vehicleCountLose do {
 private _spawnSurvivor = {
     params ["_group","_faction","_pos","_roadPos"];
     private _unitType = [(_faction get "unitRifle")] call SCRT_fnc_unit_getTiered;
-    private _unit = [_group, _unitType, _pos, [], 5, "NONE"] call A3A_fnc_createUnit;
+    private _unit = [_group, _unitType, _pos, [], 5, "NONE"] call FUNCMAIN(createUnit);
     _unit setDamage random [0.4, 0.6, 0.8];
-    [_unit] call A3A_fnc_NATOinit;
+    [_unit] call FUNCMAIN(NATOinit);
     _unit removeItems "FirstAidKit";
 
     if (random 1 < 0.4) then {
@@ -458,8 +458,8 @@ waitUntil {
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D _roadPosition < 1400} == -1}
 };
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 deleteVehicle _others;
 
 isEventInProgress = false;

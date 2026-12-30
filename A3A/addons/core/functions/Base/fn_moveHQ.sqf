@@ -23,10 +23,10 @@ Dependencies:
     <HASHMAP> A3A_faction_reb
 
 Example:
-[] call A3A_fnc_moveHQ;
+[] call FUNCMAIN(moveHQ);
 */
 #include "..\..\script_component.hpp"
-private _possible = [] call A3A_fnc_canMoveHQ;
+private _possible = [] call FUNCMAIN(canMoveHQ);
 if !(_possible#0) exitWith {};
 
 private _groupPetros = group petros;
@@ -37,8 +37,8 @@ petros setBehaviour "AWARE";
 petros enableAI "MOVE";
 petros enableAI "AUTOTARGET";
 
-[respawnTeamPlayer, 0, teamPlayer] call A3A_fnc_setMarkerAlphaForSide;
-[respawnTeamPlayer, 0, civilian] call A3A_fnc_setMarkerAlphaForSide;
+[respawnTeamPlayer, 0, teamPlayer] call FUNCMAIN(setMarkerAlphaForSide);
+[respawnTeamPlayer, 0, civilian] call FUNCMAIN(setMarkerAlphaForSide);
 
 private _garrison = garrison getVariable ["Synd_HQ", []];
 private _posHQ = getMarkerPos "Synd_HQ";
@@ -49,13 +49,13 @@ if (count _garrison > 0) then
     private _hr = 0;
     if (allUnits findIf {(alive _x) && (!captive _x) && ((side (group _x) == Occupants) || (side (group _x) == Invaders)) && {_x distance2D _posHQ < 500}} != -1) then
     {
-        [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_A3A_Base_moveHq_garrison_1"] call A3A_fnc_customHint;
+        [localize "STR_antistasi_journal_entry_header_commander_5", localize "STR_A3A_Base_moveHq_garrison_1"] call FUNCMAIN(customHint);
         //Is there a despawn routine attached to them?
         //Why are they getting refunded if they stay?
     }
     else
     {
-        private _size = ["Synd_HQ"] call A3A_fnc_sizeMarker;
+        private _size = ["Synd_HQ"] call FUNCMAIN(sizeMarker);
         {
             if ((side (group _x) == teamPlayer) && (!(_x getVariable ["spawner",false])) && (_x distance2D _posHQ < _size) && (_x != petros)) then
             {
@@ -66,7 +66,7 @@ if (count _garrison > 0) then
                     {
                         if (_unitType == FactionGet(reb,"unitCrew")) then
                         {
-                            _costs = _costs - ([(FactionGet(reb,"staticMortars")) # 0] call A3A_fnc_vehiclePrice)
+                            _costs = _costs - ([(FactionGet(reb,"staticMortars")) # 0] call FUNCMAIN(vehiclePrice))
                         };
                         _hr = _hr - 1;
                         _costs = _costs - (server getVariable (_unitType));
@@ -83,12 +83,12 @@ if (count _garrison > 0) then
     {
         if (_x == FactionGet(reb,"unitCrew")) then
         {
-            _costs = _costs + ([(FactionGet(reb,"staticMortars")) # 0] call A3A_fnc_vehiclePrice)
+            _costs = _costs + ([(FactionGet(reb,"staticMortars")) # 0] call FUNCMAIN(vehiclePrice))
         };
         _hr = _hr + 1;
         _costs = _costs + (server getVariable _x);
     } forEach _garrison;
-    [_hr,_costs] remoteExec ["A3A_fnc_resourcesFIA",2];
+    [_hr,_costs] remoteExec [QFUNCMAIN(resourcesFIA),2];
     garrison setVariable ["Synd_HQ",[],true];
-    [localize "STR_antistasi_journal_entry_header_commander_5", format [localize "STR_A3A_Base_moveHq_garrison_2",_costs,_hr, A3A_faction_civ get "currencySymbol"]] call A3A_fnc_customHint;
+    [localize "STR_antistasi_journal_entry_header_commander_5", format [localize "STR_A3A_Base_moveHq_garrison_2",_costs,_hr, A3A_faction_civ get "currencySymbol"]] call FUNCMAIN(customHint);
 };

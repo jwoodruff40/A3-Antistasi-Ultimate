@@ -1,8 +1,8 @@
 class A3A_BuyVehicleDialog : A3A_TabbedDialog
 {
   idd = A3A_IDD_BUYVEHICLEDIALOG;
-  onLoad = "['onLoad'] spawn A3A_fnc_buyVehicleDialog";
-  onUnload = "['onUnload'] spawn A3A_fnc_buyVehicleDialog";
+  onLoad = "['onLoad'] spawn FUNCMAIN(buyVehicleDialog)";
+  onUnload = "['onUnload'] spawn FUNCMAIN(buyVehicleDialog)";
 
     class Controls
     {
@@ -40,7 +40,7 @@ class A3A_BuyVehicleDialog : A3A_TabbedDialog
                 {
                     idc = -1;
                     text = "$STR_antistasi_dialogs_vehicle_tab_civ";
-                    onButtonClick = "[""switchTab"", [""civil""]] call A3A_fnc_buyVehicleDialog";
+                    onButtonClick = "[""switchTab"", [""civil""]] call FUNCMAIN(buyVehicleDialog)";
                     x = 0;
                     y = 0;
                     w = QUOTE(40 * GRID_W);
@@ -51,7 +51,7 @@ class A3A_BuyVehicleDialog : A3A_TabbedDialog
                 {
                     idc = -1;
                     text = "$STR_antistasi_dialogs_vehicle_tab_reb";
-                    onButtonClick = "[""switchTab"", [""rebel""]] call A3A_fnc_buyVehicleDialog";
+                    onButtonClick = "[""switchTab"", [""rebel""]] call FUNCMAIN(buyVehicleDialog)";
                     x = QUOTE(40 * GRID_W);
                     y = 0;
                     w = QUOTE(40 * GRID_W);
@@ -62,7 +62,7 @@ class A3A_BuyVehicleDialog : A3A_TabbedDialog
                 {
                     idc = -1;
                     text = "$STR_antistasi_dialogs_vehicle_tab_static";
-                    onButtonClick = "[""switchTab"", [""static""]] call A3A_fnc_buyVehicleDialog";
+                    onButtonClick = "[""switchTab"", [""static""]] call FUNCMAIN(buyVehicleDialog)";
                     x = QUOTE(80 * GRID_W);
                     y = 0;
                     w = QUOTE(40 * GRID_W);
@@ -73,7 +73,7 @@ class A3A_BuyVehicleDialog : A3A_TabbedDialog
                 {
                     idc = -1;
                     text = "$STR_antistasi_dialogs_vehicle_tab_other";
-                    onButtonClick = "[""switchTab"", [""other""]] call A3A_fnc_buyVehicleDialog";
+                    onButtonClick = "[""switchTab"", [""other""]] call FUNCMAIN(buyVehicleDialog)";
                     x = QUOTE(120 * GRID_W);
                     y = 0;
                     w = QUOTE(40 * GRID_W);
@@ -85,7 +85,7 @@ class A3A_BuyVehicleDialog : A3A_TabbedDialog
                     idc = A3A_IDC_SETUP_CVTABLE;
                     fade = 0;
                     access = 1;
-                    onLBSelChanged = "private _controller = (_this select 0); private _selectedIndex = lbCurSel _controller; private _selectedString = _controller lbText _selectedIndex; [""selectCategory"", [_selectedString]] call A3A_fnc_buyVehicleDialog;";
+                    onLBSelChanged = "private _controller = (_this select 0); private _selectedIndex = lbCurSel _controller; private _selectedString = _controller lbText _selectedIndex; [""selectCategory"", [_selectedString]] call FUNCMAIN(buyVehicleDialog);";
                     x = QUOTE(0 * GRID_W);
                     y = QUOTE(5.1 * GRID_H);
                     w = QUOTE(160 * GRID_W);

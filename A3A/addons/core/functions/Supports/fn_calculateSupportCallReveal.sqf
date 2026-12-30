@@ -20,7 +20,7 @@ Dependencies:
     <ARRAY> outposts
 
 Example:
-    [getPos player] call A3A_fnc_calculateSupportCallReveal;
+    [getPos player] call FUNCMAIN(calculateSupportCallReveal);
 */
 
 params

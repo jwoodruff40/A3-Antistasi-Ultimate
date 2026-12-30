@@ -21,7 +21,7 @@
         Scheduled
     
     Usage:
-        [_side, _mrkDest, _mrkOrigin, _delay] call A3A_fnc_townBattle;
+        [_side, _mrkDest, _mrkOrigin, _delay] call FUNCMAIN(townBattle);
     
     Return:
         N/A
@@ -32,14 +32,14 @@
 private _fnc_endMission = {
     params ["_taskId", "_mrkDest", "_closestAdminMarker", ["_vip", objNull]];
 
-    [_taskId, "townBattle", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "townBattle", "FAILED"] call FUNCMAIN(taskSetState);
 
-    [0,-30,_mrkDest,false] spawn A3A_fnc_citySupportChange;
+    [0,-30,_mrkDest,false] spawn FUNCMAIN(citySupportChange);
     townSkirmishes = townSkirmishes - [_mrkDest, _closestAdminMarker];
     bigAttackInProgress = false; publicVariable "bigAttackInProgress";
 
     sleep 60;
-    [_taskId, "townBattle", 0] spawn A3A_fnc_taskDelete;
+    [_taskId, "townBattle", 0] spawn FUNCMAIN(taskDelete);
     deleteVehicle _vip;
 };
 
@@ -49,7 +49,7 @@ private _fnc_adjustNearCities = {
         private _dist = getMarkerPos _x distance2D _position;
         if (_dist > _maxDist) then { continue };
         private _suppChange = linearConversion [0, _maxDist, _dist, _maxSupport, 0, true];
-        [0,_suppChange,_x,false] spawn A3A_fnc_citySupportChange;		// don't scale this by pop
+        [0,_suppChange,_x,false] spawn FUNCMAIN(citySupportChange);		// don't scale this by pop
     } forEach citiesX;
 };
 
@@ -74,7 +74,7 @@ if (_side isEqualTo Invaders && {areInvadersDefeated}) exitWith {
 private _posDest = getMarkerPos _mrkDest;
 private _posOrigin = getMarkerPos _mrkOrigin;
 
-private _size = [_mrkDest] call A3A_fnc_sizeMarker;
+private _size = [_mrkDest] call FUNCMAIN(sizeMarker);
 private _sizeSpawn = 50 min _size;
 private _sizeFail = 200 max _size; // Minimum size of 200m
 
@@ -91,10 +91,10 @@ private _faction = Faction(_side);
 private _factionReb = A3A_faction_reb;
 private _factionName = _faction get "name";
 
-private _nameDest = [_mrkDest] call A3A_fnc_localizar;
+private _nameDest = [_mrkDest] call FUNCMAIN(localizar);
 private _taskId = format ["townBattle_%1_%2", _mrkDest, A3A_taskCount];
 [[teamPlayer,civilian,Occupants],_taskId,[format [localize "STR_townBattle_desc",_nameDest,_factionName],format [localize "STR_townBattle_task",_nameDest,_factionName],_mrkDest],_posDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
-[_taskId, "townBattle", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "townBattle", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _closestAdminMarker = [milAdministrationsX, _posDest] call BIS_fnc_nearestPosition;
 townSkirmishes append [_mrkDest, _closestAdminMarker]; // Should probably move to A3A_townData in future
@@ -120,7 +120,7 @@ if (_nearestRoad isEqualTo objNull) then {_nearestRoad = _pos};
 
 private _vehicleClass = selectRandom ["vehiclesLightArmed", "vehiclesLightUnarmed", "vehiclesCivCar", "vehiclesCivSupply"];
 private _vipVehicleClass = selectRandom (A3A_faction_reb getOrDefault [_vehicleClass, A3A_faction_reb get "vehiclesBasic"]);
-private _vipVehicleData = [_nearestRoad, (random 360), _vipVehicleClass, _groupVIP] call A3A_fnc_spawnVehicle;
+private _vipVehicleData = [_nearestRoad, (random 360), _vipVehicleClass, _groupVIP] call FUNCMAIN(spawnVehicle);
 private _vipVehicle = _vipVehicleData select 0;
 deleteVehicle(crew _vipVehicle);
 
@@ -128,18 +128,18 @@ deleteVehicle(crew _vipVehicle);
 private _unitTypeCiv = A3A_faction_civ getOrDefault ["unitVIP", ""];
 private _unitTypeOcc = _faction getOrDefault ["unitOfficial", ""];
 private _unitType = [_unitTypeOcc, _unitTypeCiv] select (A3A_customUnitTypes getVariable [_unitTypeCiv, []] isNotEqualTo []);
-private _identity = [A3A_faction_civ, _unitType] call A3A_fnc_createRandomIdentity;
-private _vip = [_groupVIP, _unitType, _nearestRoad, [], 0, "NONE", _identity] call A3A_fnc_createUnit;
-[_vip, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call A3A_fnc_setIdentity;
-[_vip, "townVIP"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_vip];
-[_vip, false, false] call A3A_fnc_FIAinit;
+private _identity = [A3A_faction_civ, _unitType] call FUNCMAIN(createRandomIdentity);
+private _vip = [_groupVIP, _unitType, _nearestRoad, [], 0, "NONE", _identity] call FUNCMAIN(createUnit);
+[_vip, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call FUNCMAIN(setIdentity);
+[_vip, "townVIP"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_vip];
+[_vip, false, false] call FUNCMAIN(FIAinit);
 _vip setVariable ["spawner",false,true];
 _vip setUnitPos "UP";
 _vip setDir (random 360);
 
 if ((primaryWeapon _vip) isEqualTo "") then {
     private _weapon = (selectRandom allRifles);
-    private _magazine = ([_weapon] call A3A_fnc_loadout_defaultWeaponMag select 0);
+    private _magazine = ([_weapon] call FUNCMAIN(loadout_defaultWeaponMag) select 0);
 
     _vip addMagazineGlobal _magazine;
     _vip addWeaponGlobal _weapon;
@@ -171,7 +171,7 @@ waitUntil [
     {
         ((call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_posDest, 1500, 1500, 0, false]) isNotEqualTo [] ||
         {time > _missionExpireTime} ||
-        {!([_vip] call A3A_fnc_canFight)} ||
+        {!([_vip] call FUNCMAIN(canFight))} ||
         {(_vip distance2D _posDest) > _sizeFail}
     },
     -1,
@@ -180,11 +180,11 @@ waitUntil [
 
  if (
     time > _missionExpireTime ||
-    {!([_vip] call A3A_fnc_canFight)} ||
+    {!([_vip] call FUNCMAIN(canFight))} ||
     {(_vip distance2D _posDest) > _sizeFail}
 ) exitWith {
     [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
-    [_vipVehicle] spawn A3A_fnc_VEHDespawner;
+    [_vipVehicle] spawn FUNCMAIN(VEHDespawner);
  };
 
 {
@@ -221,7 +221,7 @@ for "_i" from 0 to round(random [4,5,6]) do {
 
 waitUntil {
     sleep 10; 
-    !([_vip] call A3A_fnc_canFight) || {(_vip distance2D _posDest) > _sizeFail}
+    !([_vip] call FUNCMAIN(canFight)) || {(_vip distance2D _posDest) > _sizeFail}
     or (group _vip != _groupVIP) || (time > _missionExpireTime); // Wait until the vip is joined to a player group to trigger the boom booms
 };
 
@@ -229,21 +229,21 @@ if (time > _missionExpireTime) exitWith {
     Info("No players reached the battle in time, aborting.");
     [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
 
-    [_vipVehicle] spawn A3A_fnc_VEHDespawner;
+    [_vipVehicle] spawn FUNCMAIN(VEHDespawner);
     deleteVehicle(_effectsUnits + _effectsVehicle + _effectsFire);
-    { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
+    { [_x] remoteExec [QFUNCMAIN(repairRuinedBuilding), 2] } forEach _damagedBuildings;
 };
 
-if ((_vip distance2D _posDest > _sizeFail) || !([_vip] call A3A_fnc_canFight)) exitWith {
+if ((_vip distance2D _posDest > _sizeFail) || !([_vip] call FUNCMAIN(canFight))) exitWith {
     Info("VIP was too far from the battle or unable to fight, aborting.");
     [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
 
-    [_vipVehicle] spawn A3A_fnc_VEHDespawner;
+    [_vipVehicle] spawn FUNCMAIN(VEHDespawner);
     deleteVehicle(_effectsUnits + _effectsVehicle + _effectsFire);
-    { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
+    { [_x] remoteExec [QFUNCMAIN(repairRuinedBuilding), 2] } forEach _damagedBuildings;
 };
 
-[1, _side, "QRFLAND", getPosATL player, 300] call A3A_fnc_showInterceptedSetupCall;
+[1, _side, "QRFLAND", getPosATL player, 300] call FUNCMAIN(showInterceptedSetupCall);
 
 ServerInfo_3("Launching %1 Battle Against %2 from %3",_side,_mrkDest,_mrkOrigin);
 
@@ -263,15 +263,15 @@ if (isNil "_delay") then {
 
 uiSleep 180; // 3 minutes to prepare
 
-[1, _side, "QRFLAND", getPosATL player, 60] call A3A_fnc_showInterceptedSetupCall;
+[1, _side, "QRFLAND", getPosATL player, 60] call FUNCMAIN(showInterceptedSetupCall);
 
-_data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount, _delay, _modifiers] call A3A_fnc_createAttackForceMixed;
+_data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount, _delay, _modifiers] call FUNCMAIN(createAttackForceMixed);
 _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 
 // if (tierWar >= 3 || {_side isEqualTo Invaders}) then { // Send militia or police reinforcements. Invaders get militia only
-//     _data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount, _vehCount/2] call A3A_fnc_createAttackForceLandMilitia;
+//     _data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount, _vehCount/2] call FUNCMAIN(createAttackForceLandMilitia);
 // } else { 
-//     _data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount] call A3A_fnc_createAttackForcePolice;
+//     _data = [_side, _mrkOrigin, _mrkDest, "attack", _vehCount] call FUNCMAIN(createAttackForcePolice);
 // };
 
 // Termination conditions
@@ -283,45 +283,45 @@ private _missionMinTime = time + 600;
 
 waitUntil {
     sleep 10;
-    ({_x call A3A_fnc_canFight} count _soldiers <= _soldiersWin)
-    or ([_vip] call A3A_fnc_canFight isEqualTo false || {(_vip distance2D _posDest) > _sizeFail})
+    ({_x call FUNCMAIN(canFight)} count _soldiers <= _soldiersWin)
+    or ([_vip] call FUNCMAIN(canFight) isEqualTo false || {(_vip distance2D _posDest) > _sizeFail})
     or (time > _missionMinTime || {time > _missionExpireTime})
 };
 
-private _canSucceed = (({_x call A3A_fnc_canFight} count _soldiers <= _soldiersWin) || time > _missionMinTime);
+private _canSucceed = (({_x call FUNCMAIN(canFight)} count _soldiers <= _soldiersWin) || time > _missionMinTime);
 if (_canSucceed) then {
     Info_2("Rebels defeated a town attack against %1, %2",_side,_mrkDest);
-    [_taskId, "townBattle", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "townBattle", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     [_posDest, 10, 3000] call _fnc_adjustNearCities;
-    [_mrkDest, true] call A3A_fnc_cityChangeSide;
+    [_mrkDest, true] call FUNCMAIN(cityChangeSide);
 
-    [_side, -10, 90] remoteExec ["A3A_fnc_addAggression",2];
+    [_side, -10, 90] remoteExec [QFUNCMAIN(addAggression),2];
     {
-        [round (7*tierWar), _x] call A3A_fnc_addScorePlayer;
-        [round (75*tierWar), _x] call A3A_fnc_addMoneyPlayer;
+        [round (7*tierWar), _x] call FUNCMAIN(addScorePlayer);
+        [round (75*tierWar), _x] call FUNCMAIN(addMoneyPlayer);
     } forEach (call SCRT_fnc_misc_getRebelPlayers);
 
-    [10,theBoss] call A3A_fnc_addScorePlayer;
-    [round (100*((tierWar/3) max 1)), theBoss, true] call A3A_fnc_addMoneyPlayer;
+    [10,theBoss] call FUNCMAIN(addScorePlayer);
+    [round (100*((tierWar/3) max 1)), theBoss, true] call FUNCMAIN(addMoneyPlayer);
 
     private _hrMultiplier = overallHRGain / 100;
     private _invertedMultiplier = 2 - _hrMultiplier;
     private _baseBattleReward = (_numCiv / 100) * _invertedMultiplier;
     private _hrAdd = round (_baseBattleReward);
     private _resourcesFIA = round (100 * _baseBattleReward);
-    [_hrAdd,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
+    [_hrAdd,_resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];
 } else {
     Info_2("Rebels lost a town attack against %1, %2",_side,_mrkDest);
-    [_taskId, "townBattle", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "townBattle", "FAILED"] call FUNCMAIN(taskSetState);
     [_posDest, -20, 3000] call _fnc_adjustNearCities;
-    [_mrkDest, false] call A3A_fnc_citySupportReset;
+    [_mrkDest, false] call FUNCMAIN(citySupportReset);
 
     // Side pay extra to attack a city
-    [-4 * _numCiv * A3A_balancePlayerScale, _side, "attack"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+    [-4 * _numCiv * A3A_balancePlayerScale, _side, "attack"] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 };
 
 sleep 60;
-[_taskId, "townBattle", 0] spawn A3A_fnc_taskDelete;
+[_taskId, "townBattle", 0] spawn FUNCMAIN(taskDelete);
 
 bigAttackInProgress = false; publicVariable "bigAttackInProgress";
 forcedSpawn = forcedSpawn - [_mrkDest]; publicVariable "forcedSpawn";
@@ -329,11 +329,11 @@ forcedSpawn = forcedSpawn - [_mrkDest]; publicVariable "forcedSpawn";
 private _groupsEnemy = _crewGroups + _cargoGroups;
 
 // Order remaining aggressor units back to base, hand them to the group despawner
-[_vipVehicle] spawn A3A_fnc_VEHDespawner;
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _vehicles;
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _effectsVehicle;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach _groupsEnemy;
-{ [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings; // This doesn't seem to work so err... lol
+[_vipVehicle] spawn FUNCMAIN(VEHDespawner);
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehicles;
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _effectsVehicle;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach _groupsEnemy;
+{ [_x] remoteExec [QFUNCMAIN(repairRuinedBuilding), 2] } forEach _damagedBuildings; // This doesn't seem to work so err... lol
 
 // When the city marker is despawned, get rid of everything
 waitUntil {sleep 5; (spawner getVariable _mrkDest == 2)};

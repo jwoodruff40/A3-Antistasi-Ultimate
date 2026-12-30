@@ -14,8 +14,8 @@ Optional:
 
 Example:
     (begin example)
-    ["MyEvent1", { hint "Event triggered!" }] call A3A_fnc_addEventHandler;
-    ["MyEvent2", { params["_arg1","_arg2"]; hint format["Args: %1, %2", _arg1, _arg2]; }, [42, "Hello"]] call A3A_fnc_addEventHandler;
+    ["MyEvent1", { hint "Event triggered!" }] call FUNCMAIN(addEventHandler);
+    ["MyEvent2", { params["_arg1","_arg2"]; hint format["Args: %1, %2", _arg1, _arg2]; }, [42, "Hello"]] call FUNCMAIN(addEventHandler);
     (end example)
 
 Returns:

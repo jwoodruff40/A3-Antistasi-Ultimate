@@ -56,7 +56,7 @@ private _isTransport = _vehAttackCount < _vehCount;            // normal case, f
 private _landPosBlacklist = [];
 
 private _route = [getMarkerPos (_base), _targpos];
-// private _route = [getMarkerPos (_base), _targpos] call A3A_fnc_findPath;
+// private _route = [getMarkerPos (_base), _targpos] call FUNCMAIN(findPath);
 // private _routeClean = [];
 // {_routeClean pushBack (_x#0)} forEach _route; // lazy but works
 
@@ -73,7 +73,7 @@ for "_i" from 1 to _vehCount do {
         _vehType = selectRandom _transportPool;
     };
 
-    private _vehData = [_vehType, _troopType, _resPool, _landPosBlacklist, _side, _base, _targPos] call A3A_fnc_createAttackVehicle;
+    private _vehData = [_vehType, _troopType, _resPool, _landPosBlacklist, _side, _base, _targPos] call FUNCMAIN(createAttackVehicle);
     if !(_vehData isEqualType []) exitWith {
         Error_1("Failed to spawn land vehicle at marker %1",_base);
     };          // couldn't create for some reason, assume we're out of spawn places?
@@ -97,7 +97,7 @@ for "_i" from 1 to _vehCount do {
     if (_isTransport) then { _numTransports = _numTransports + 1 };
     _isTransport = _vehAttackCount == 0 or (_numTransports / _i) < _transportRatio;
 
-    // [_vehicle, _route, _vehicles, _speed, false, true, [20, 30], _leadVehicle] spawn A3A_fnc_vehicleConvoyTravel;
+    // [_vehicle, _route, _vehicles, _speed, false, true, [20, 30], _leadVehicle] spawn FUNCMAIN(vehicleConvoyTravel);
 
     sleep 10;
 };
@@ -107,7 +107,7 @@ _vehicles spawn {
     // Free spawn places for any vehicles that still exist
     private _vehicles = _this select { !isNull _x };
     private _spawnPlaces = _vehicles apply { _x getVariable "spawnPlace" };
-    _spawnPlaces call A3A_fnc_freeSpawnPositions;
+    _spawnPlaces call FUNCMAIN(freeSpawnPositions);
     { _x setVariable ["spawnPlace", nil] } forEach _vehicles;
 };
 

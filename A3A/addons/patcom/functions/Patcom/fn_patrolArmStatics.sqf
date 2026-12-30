@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [_group] call A3A_fnc_patrolArmStatics;
+        [_group] call FUNCMAIN(patrolArmStatics);
 
     License: MIT License
 
@@ -84,7 +84,7 @@ if (count _assignedPairs isEqualTo 0) exitWith {};
             _unit setUnitCombatMode "BLUE";
 
             if (PATCOM_DEBUG) then {
-                [_unit, "STATIC FOUND", 5, "Green"] call A3A_fnc_debugText3D;
+                [_unit, "STATIC FOUND", 5, "Green"] call FUNCMAIN(debugText3D);
             };
 
             _unit doMove (getPosATL _static);
@@ -99,7 +99,7 @@ if (count _assignedPairs isEqualTo 0) exitWith {};
             _unit setUnitCombatMode "YELLOW";
 
             if (typeOf _static in FactionGet(all,"vehiclesArtillery")) then {
-                [_group] call A3A_fnc_artilleryAdd;
+                [_group] call FUNCMAIN(artilleryAdd);
             };
 
             [_unit, _static, _group] spawn {

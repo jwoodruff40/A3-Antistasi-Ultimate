@@ -11,7 +11,7 @@ private _markersX = markersX + [respawnTeamPlayer];
 
 // private _titleStr = localize "STR_A3A_fn_dialogs_ftradio_title";
 private _titleStr = "Fast Travel";
-if (limitedFT == 3) exitWith {[_titleStr, "Fast travel is disabled for this server."] call A3A_fnc_customHint}; // [_titleStr, localize "STR_A3A_fn_dialogs_ftradio_no_param"]
+if (limitedFT == 3) exitWith {[_titleStr, "Fast travel is disabled for this server."] call FUNCMAIN(customHint)}; // [_titleStr, localize "STR_A3A_fn_dialogs_ftradio_no_param"]
 // This needs a proper stringtable ^
 
 if (!isNil "traderMarker") then {
@@ -77,7 +77,7 @@ if (_units findIf {
 
 positionTel = [];
 
-if (_quickMarker == "") then {[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_click"] call A3A_fnc_customHint;};
+if (_quickMarker == "") then {[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_click"] call FUNCMAIN(customHint);};
 if (!visibleMap) then {openMap true};
 showCommandingMenu "";
 if (_quickMarker != "") then {
@@ -110,15 +110,15 @@ if (_earlyEscape) exitWith {};
 
 private _areEnemiesNearby = false;
 
-if (_esHC && {_units findIf {[getPosATL _x] call A3A_fnc_enemyNearCheck} != -1}) exitWith {
+if (_esHC && {_units findIf {[getPosATL _x] call FUNCMAIN(enemyNearCheck)} != -1}) exitWith {
 	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_enemiesnear_group"] call SCRT_fnc_misc_deniedHint;
 };
 
-if (!_esHC && {!fastTravelEnemyCheck && {[getPosATL player] call A3A_fnc_enemyNearCheck}}) exitWith {
+if (!_esHC && {!fastTravelEnemyCheck && {[getPosATL player] call FUNCMAIN(enemyNearCheck)}}) exitWith {
 	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_enemiesnear_individual"] call SCRT_fnc_misc_deniedHint;
 };
 
-if (!_esHC && {fastTravelEnemyCheck && {_units findIf {[getPosATL _x] call A3A_fnc_enemyNearCheck} != -1}}) exitWith {
+if (!_esHC && {fastTravelEnemyCheck && {_units findIf {[getPosATL _x] call FUNCMAIN(enemyNearCheck)} != -1}}) exitWith {
 	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_enemiesnear_group"] call SCRT_fnc_misc_deniedHint;
 };
 
@@ -164,8 +164,8 @@ if (_base in forcedSpawn) exitWith {
 	HIDEMAP();
 };
 
-if ([getMarkerPos _base] call A3A_fnc_enemyNearCheck) exitWith {
-	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_no_enemy_surrounding"] call A3A_fnc_customHint; 
+if ([getMarkerPos _base] call FUNCMAIN(enemyNearCheck)) exitWith {
+	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_no_enemy_surrounding"] call FUNCMAIN(customHint); 
 	HIDEMAP();
 };
 
@@ -181,7 +181,7 @@ if (!_esHC) then {
 	disableUserInput true; 
 	cutText [format [localize "STR_hints_FT_timer", _distanceX],"BLACK",1]; 
 } else {
-	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_moving_hc_group",groupId _groupX]] call A3A_fnc_customHint; 
+	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_moving_hc_group",groupId _groupX]] call FUNCMAIN(customHint); 
 	sleep _distanceX;
 };
 
@@ -195,7 +195,7 @@ if (!_esHC) then {
 };
 
 if (_checkForPlayer and !_isValidTargetLocation) exitWith {
-	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_cancel",groupId _groupX]] call A3A_fnc_customHint;
+	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_cancel",groupId _groupX]] call FUNCMAIN(customHint);
 };
 
 private _movedUnits = units _groupX;
@@ -236,9 +236,9 @@ private _ftUnits = [];
 if (!_esHC) then {
 	disableUserInput false;
 	cutText["","BLACK IN",0.1];
-	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_hints_FT_dest"] call A3A_fnc_customHint;
+	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_hints_FT_dest"] call FUNCMAIN(customHint);
 } else {
-	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_arrived_hc",groupId _groupX]] call A3A_fnc_customHint;
+	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_arrived_hc",groupId _groupX]] call FUNCMAIN(customHint);
 };
 
 if (_forcedX) then {

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_squadLeader", "_caller", "_searchAction"];
 
 /*  Searches a squadleader for small intel
@@ -30,7 +32,7 @@ _caller addEventHandler
     {
         private _caller = _this select 0;
         if (
-            ([_caller] call A3A_fnc_canFight) &&                        //Caller is still able to fight
+            ([_caller] call FUNCMAIN(canFight)) &&                        //Caller is still able to fight
             {(time <= (_caller getVariable ["intelSearchTime",time])) &&     //Time is not yet finished
             {!(_caller getVariable ["cancelIntelSearch",false]) &&           //Search hasn't been cancelled
             {(isNull objectParent _caller)}}}                           //Caller has not entered a vehicle
@@ -65,7 +67,7 @@ _caller addEventHandler
             _caller removeEventHandler ["AnimDone", _thisEventHandler];
             _caller setVariable ["intelAnimsDone",true];
             if (
-                ([_caller] call A3A_fnc_canFight) &&                //Can fight
+                ([_caller] call FUNCMAIN(canFight)) &&                //Can fight
                 {!(_caller getVariable ["cancelIntelSearch",false]) &&   //Not cancelled
                 {(isNull objectParent _caller)}}                     //Not in vehicle
             ) then {
@@ -87,7 +89,7 @@ _caller setVariable ["cancelIntelSearch", nil];
 
 if(_wasCancelled) exitWith
 {
-    [(localize "STR_intel_search_intel_header"), (localize "STR_cancel_search_tooltip")] call A3A_fnc_customHint;
+    [(localize "STR_intel_search_intel_header"), (localize "STR_cancel_search_tooltip")] call FUNCMAIN(customHint);
     _caller setVariable ["intelFound", nil];
     _squadLeader setVariable ["intelSearchDone", nil, true];
 };
@@ -96,14 +98,14 @@ if(_caller getVariable ["intelFound", false]) then {
     private _hasIntel = _squadLeader getVariable ["hasIntel", false];
     if(_hasIntel) then
     {
-        [(localize "STR_intel_search_intel_header"), (localize "STR_intel_search_success_description")] call A3A_fnc_customHint;
-        ["Small", _side] remoteExec ["A3A_fnc_selectIntel", 2];
-        [5, _caller] call A3A_fnc_addScorePlayer;
-        [50,_caller] call A3A_fnc_addMoneyPlayer;
+        [(localize "STR_intel_search_intel_header"), (localize "STR_intel_search_success_description")] call FUNCMAIN(customHint);
+        ["Small", _side] remoteExec [QFUNCMAIN(selectIntel), 2];
+        [5, _caller] call FUNCMAIN(addScorePlayer);
+        [50,_caller] call FUNCMAIN(addMoneyPlayer);
     }
     else
     {
-        [] call A3A_fnc_showNoIntelMessage;
+        [] call FUNCMAIN(showNoIntelMessage);
     };
 }
 else

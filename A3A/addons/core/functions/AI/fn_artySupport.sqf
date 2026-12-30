@@ -1,5 +1,5 @@
 #include "..\..\script_component.hpp"
-if (hcSelected player isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select"] call A3A_fnc_customHint;};
+if (hcSelected player isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select"] call FUNCMAIN(customHint);};
 
 private ["_groups","_artyArray","_artyRoundsArr","_hasAmmunition","_areReady","_hasArtillery","_areAlive","_soldierX","_veh","_typeAmmunition","_typeArty","_positionTel","_artyArrayDef1","_artyRoundsArr1","_piece","_isInRange","_positionTel2","_rounds","_roundsMax","_markerX","_size","_forcedX","_textX","_mrkFinal","_mrkFinal2","_timeX","_eta","_countX","_pos","_ang"];
 
@@ -59,11 +59,11 @@ _areAlive = false;
 	};
 } forEach _unitsX;
 
-if (!_hasArtillery) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select_2"] call A3A_fnc_customHint;};
-if (!_areAlive) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_capability"] call A3A_fnc_customHint;};
-if ((_hasAmmunition < 2) and (!_areReady)) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_ammo"] call A3A_fnc_customHint;};
-if (!_areReady) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_busy"] call A3A_fnc_customHint;};
-if (_typeAmmunition == "") exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_modset"] call A3A_fnc_customHint;};
+if (!_hasArtillery) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select_2"] call FUNCMAIN(customHint);};
+if (!_areAlive) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_capability"] call FUNCMAIN(customHint);};
+if ((_hasAmmunition < 2) and (!_areReady)) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_ammo"] call FUNCMAIN(customHint);};
+if (!_areReady) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_busy"] call FUNCMAIN(customHint);};
+if (_typeAmmunition == "") exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_modset"] call FUNCMAIN(customHint);};
 if (isNil "_typeAmmunition") exitWith {};
 
 hcShowBar false;
@@ -93,7 +93,7 @@ typeArty = nil;
 
 positionTel = [];
 
-[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_select_pos"] call A3A_fnc_customHint;
+[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_select_pos"] call FUNCMAIN(customHint);
 
 if (!visibleMap) then {openMap true};
 onMapSingleClick "positionTel = _pos;";
@@ -119,7 +119,7 @@ for "_i" from 0 to (count _artyArray) - 1 do
 		};
 	};
 
-if (_artyArrayDef1 isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_out_of_bounds"] call A3A_fnc_customHint;};
+if (_artyArrayDef1 isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_out_of_bounds"] call FUNCMAIN(customHint);};
 
 _mrkFinal = createMarkerLocal [format ["Arty%1", random 100], _positionTel];
 _mrkFinal setMarkerShapeLocal "ICON";
@@ -131,7 +131,7 @@ if (_typeArty == "BARRAGE") then
 	_mrkFinal setMarkerTextLocal (localize "STR_markers_arty_barrage_starting_pos");
 	positionTel = [];
 
-	[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_second_pos"] call A3A_fnc_customHint;
+	[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_second_pos"] call FUNCMAIN(customHint);
 
 	if (!visibleMap) then {openMap true};
 	onMapSingleClick "positionTel = _pos;";
@@ -178,7 +178,7 @@ else
 	};
 
 _markerX = [markersX,_positionTel] call BIS_fnc_nearestPosition;
-_size = [_markerX] call A3A_fnc_sizeMarker;
+_size = [_markerX] call FUNCMAIN(sizeMarker);
 _forcedX = false;
 
 if ((not(_markerX in forcedSpawn)) and (_positionTel distance (getMarkerPos _markerX) < _size) and ((spawner getVariable _markerX != 0))) then
@@ -189,7 +189,7 @@ if ((not(_markerX in forcedSpawn)) and (_positionTel distance (getMarkerPos _mar
 	};
 
 _textX = format [localize "STR_chats_mortar_barrage", mapGridPosition _positionTel, round _rounds];
-[theBoss,"sideChat",_textX] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+[theBoss,"sideChat",_textX] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 
 if (_typeArty == "BARRAGE") then
 	{
@@ -203,15 +203,15 @@ if (_typeArty == "BARRAGE") then
 	_eta = (_artyArrayDef1 select 0) getArtilleryETA [_positionTel, ((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0)];
 	_timeX = time + _eta;
 	_textX = format [localize "STR_chats_mortar_barrage_confirm",round _eta];
-	[_fdc,"sideChat",_textX]remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",_textX]remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	[_timeX, _fdc] spawn
 		{
 		params ["_timeX", "_fdc"];
-		[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 		waitUntil {sleep 1; time > (_timeX - 5)}; // splash over (warning) 5s before ETA
-		[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 		waitUntil {sleep 1; time > (_timeX + 5)}; // getArtilleryETA usually seems to underestimate impact time
-		[player,"sideChat",localize "STR_chats_splash_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[player,"sideChat",localize "STR_chats_splash_out"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 		};
 	}
 else
@@ -224,7 +224,7 @@ else
         Error_4("Params: %1,%2,%3,%4",_artyArrayDef1 select 0,_positionTel,((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0),(_artyArrayDef1 select 0) getArtilleryETA ARTILLERY_ERROR_INFORMATION);
     };
 	_textX = format [localize "STR_chats_mortar_barrage_confirm",round _eta,_roundsMax - _rounds];
-	[_fdc,"sideChat",_textX] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",_textX] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	};
 
 _pos = _positionTel getPos [random 10, random 360];
@@ -236,8 +236,8 @@ for "_i" from 0 to (count _artyArrayDef1) - 1 do
 		_piece = _artyArrayDef1 select _i;
 		_countX = _artyRoundsArr1 select _i;
 		
-		[_fdc,"sideChat",localize "STR_chats_shot_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-		[] spawn { sleep 1; [player,"sideChat",localize "STR_chats_shot_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]] };
+		[_fdc,"sideChat",localize "STR_chats_shot_over"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
+		[] spawn { sleep 1; [player,"sideChat",localize "STR_chats_shot_out"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]] };
 
 		if (_countX >= _rounds) then
 			{
@@ -279,11 +279,11 @@ for "_i" from 0 to (count _artyArrayDef1) - 1 do
 
 if (_typeArty != "BARRAGE") then
 	{
-	[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	waitUntil {sleep 1; time > (_timeX - 5)}; // splash over (warning) 5s before ETA
-	[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	waitUntil {sleep 1; time > (_timeX + 5)}; // getArtilleryETA usually seems to underestimate impact time
-	[player,"sideChat",localize "STR_chats_splash_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[player,"sideChat",localize "STR_chats_splash_out"] remoteExec [QFUNCMAIN(commsMP),[teamPlayer,civilian]];
 	};
 sleep 10;
 deleteMarkerLocal _mrkFinal;

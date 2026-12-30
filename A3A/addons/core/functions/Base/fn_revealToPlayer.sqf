@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (isDedicated) exitWith {};
 private ["_LeaderX"];
 if (count _this == 0) then
@@ -6,7 +8,7 @@ if (count _this == 0) then
 		{
 		if (player == leader group player) then
 			{
-			if ([player] call A3A_fnc_hasRadio) then
+			if ([player] call FUNCMAIN(hasRadio)) then
 				{
 				{
 				_LeaderX = leader _x;

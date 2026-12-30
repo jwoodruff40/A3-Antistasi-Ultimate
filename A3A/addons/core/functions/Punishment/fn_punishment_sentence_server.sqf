@@ -21,7 +21,7 @@ Returns:
     <BOOLEAN> true if it hasn't crashed; false if invalid params; nil if it has crashed.
 
 Examples:
-    [_UID,_timeTotal] remoteExecCall ["A3A_fnc_punishment_sentence_server",2,false];
+    [_UID,_timeTotal] remoteExecCall [QFUNCMAIN(punishment_sentence_server),2,false];
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -31,11 +31,11 @@ params ["_UID","_timeTotal"];
 
 _timeTotal = 5*(floor (_timeTotal/5)); // Rounds up so the loop lines up.
 private _sentenceEndTime = (floor serverTime) + _timeTotal;
-private _varspace = [missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",_sentenceEndTime] call A3A_fnc_setNestedObject;
+private _varspace = [missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",_sentenceEndTime] call FUNCMAIN(setNestedObject);
 _varspace setVariable ["timeTotal",_timeTotal];
 _varspace setVariable ["offenceTotal",2];
 
-private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call A3A_fnc_getNestedObject;
+private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call FUNCMAIN(getNestedObject);
 private _name = _varspace getVariable ["name","NO NAME"];
 private _detainee = _varspace getVariable ["player",objNull];
 
@@ -51,31 +51,31 @@ private _detainee = _varspace getVariable ["player",objNull];
 
     while {(ceil serverTime) < _sentenceEndTime-1} do { // ceil and -1 if something doesn't sync up
         if (!isPlayer _detainee) exitWith {_disconnected=true};
-        _admin = [] call A3A_fnc_getAdmin;  // Refreshes in case the admin logged in.
+        _admin = [] call FUNCMAIN(getAdmin);  // Refreshes in case the admin logged in.
         if (_admin isNotEqualTo _lastAdmin) then {  // Admin Change
             if (!isNull _lastAdmin) then {
-                [_name] remoteExecCall ["A3A_fnc_punishment_removeActionForgive",_lastAdmin,false];
+                [_name] remoteExecCall [QFUNCMAIN(punishment_removeActionForgive),_lastAdmin,false];
             };
             if (!isNull _admin) then {
-                if (_admin isEqualTo _detainee) exitWith { [_UID,"forgive"] call A3A_fnc_punishment_release; };  // The admin cannot use the self forgive scroll-action when attached to the surf-board.
-                [localize "STR_A3A_punishment_FF_header", [_name,localize "STR_A3A_punishment_guilty"] joinString ""] remoteExecCall ["A3A_fnc_customHint",_admin,false];
-                [_UID,[missionNamespace,"A3A_FFPun",_UID,"offenceTotal",0] call A3A_fnc_getNestedObject,_name] remoteExecCall ["A3A_fnc_punishment_addActionForgive",_admin,false];
+                if (_admin isEqualTo _detainee) exitWith { [_UID,"forgive"] call FUNCMAIN(punishment_release); };  // The admin cannot use the self forgive scroll-action when attached to the surf-board.
+                [localize "STR_A3A_punishment_FF_header", [_name,localize "STR_A3A_punishment_guilty"] joinString ""] remoteExecCall [QFUNCMAIN(customHint),_admin,false];
+                [_UID,[missionNamespace,"A3A_FFPun",_UID,"offenceTotal",0] call FUNCMAIN(getNestedObject),_name] remoteExecCall [QFUNCMAIN(punishment_addActionForgive),_admin,false];
             };
             _lastAdmin = _admin;
         };
-        [_detainee,_sentenceEndTime - (floor serverTime)] remoteExec ["A3A_fnc_punishment_sentence_client",_detainee,false];
-        [_UID,"add"] call A3A_fnc_punishment_oceanGulag;
+        [_detainee,_sentenceEndTime - (floor serverTime)] remoteExec [QFUNCMAIN(punishment_sentence_client),_detainee,false];
+        [_UID,"add"] call FUNCMAIN(punishment_oceanGulag);
         uiSleep 5;
-        _sentenceEndTime = [missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",floor serverTime] call A3A_fnc_getNestedObject; // Polls for updates from admin forgive
+        _sentenceEndTime = [missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",floor serverTime] call FUNCMAIN(getNestedObject); // Polls for updates from admin forgive
 
     };
     if (_disconnected) then {
         private _playerStats = format["Player: %1 [%2], _timeTotal: %3", _name, _UID, str _timeTotal];
         Info_1("DISCONNECTED/DIED WHILE PUNISHED | %1",_playerStats);
         systemChat format[localize "STR_antistasi_schat_disconnect_ff", _name];
-        [_UID,"remove"] call A3A_fnc_punishment_oceanGulag;
+        [_UID,"remove"] call FUNCMAIN(punishment_oceanGulag);
     } else {
-        [_UID,["punishment_warden_manual","punishment_warden"] select (_sentenceEndTime_old isEqualTo _sentenceEndTime)] call A3A_fnc_punishment_release;
+        [_UID,["punishment_warden_manual","punishment_warden"] select (_sentenceEndTime_old isEqualTo _sentenceEndTime)] call FUNCMAIN(punishment_release);
     };
 };
 true;

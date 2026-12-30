@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 #pragma hemtt ignore_variables ["_thisScript"]
 params ["_veh", ["_checkNonRebel", false]];
 
@@ -14,10 +16,10 @@ while {alive _veh} do
 	private _despawn = call {
 		if (crew _veh findIf { alive _x } != -1) exitWith {false};
 		if !(isNull attachedTo _veh) exitWith {false};		// don't despawn attached objects
-		if ([distanceSPWN,1,_veh,teamPlayer] call A3A_fnc_distanceUnits) exitWith {false};
+		if ([distanceSPWN,1,_veh,teamPlayer] call FUNCMAIN(distanceUnits)) exitWith {false};
 		if !(_checkNonRebel) exitWith {true};
-		if ([distanceSPWN,1,_veh,Occupants] call A3A_fnc_distanceUnits) exitWith {false};
-		if ([distanceSPWN,1,_veh,Invaders] call A3A_fnc_distanceUnits) exitWith {false};
+		if ([distanceSPWN,1,_veh,Occupants] call FUNCMAIN(distanceUnits)) exitWith {false};
+		if ([distanceSPWN,1,_veh,Invaders] call FUNCMAIN(distanceUnits)) exitWith {false};
 		true;
 	};
 

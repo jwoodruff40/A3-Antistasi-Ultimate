@@ -34,7 +34,7 @@ private _shorePosition = [
 
 if (_shorePosition isEqualTo [0,0,0]) exitWith {
     Error("Problems with shore position, rerequesting new rescue mission.");
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _shoreMarker = createMarkerLocal ["ShoreMarker", _shorePosition];
@@ -85,7 +85,7 @@ if (!(surfaceIsWater _shipPosition) || {_outOfBounds}) then {
 if (_shipPosition isEqualTo [0,0,0]) exitWith {
     Error("Problems with ship position, rerequesting new rescue mission.");
     deleteVehicle _ship;
-    ["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+    ["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 
@@ -108,7 +108,7 @@ private _limit = if (_difficultX) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _taskId = "RES" + str A3A_taskCount;
 
 [
@@ -126,7 +126,7 @@ private _taskId = "RES" + str A3A_taskCount;
     "boat",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {sleep 1;dateToNumber date > _dateLimitNum or {(call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_shorePosition, distanceSPWN1, distanceSPWN1] isNotEqualTo []}};
 
@@ -134,8 +134,8 @@ private _grpPOW = createGroup teamPlayer;
 private _smugglerCount = random [3, 5, 6];
 
 for "_i" from 0 to _smugglerCount do {
-    private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _shorePosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-    [_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+    private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _shorePosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
+    [_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call FUNCMAIN(setIdentity);
 	_unit allowDamage false;
 	_unit setCaptive true;
 	_unit disableAI "MOVE";
@@ -149,8 +149,8 @@ for "_i" from 0 to _smugglerCount do {
 	removeAllAssignedItems _unit;
 	sleep 1;
 	_POWS pushBack _unit;
-	[_unit,"prisonerX"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
-	[_unit] call A3A_fnc_reDress;
+	[_unit,"prisonerX"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
+	[_unit] call FUNCMAIN(reDress);
 };
 
 {
@@ -168,7 +168,7 @@ private _infantrySquadArray = [
 
 if (isNil "_infantrySquadArray" || {isNil "_boatClass"} || {isNil "_officerClass"} || {isNil "_truckClass"}) exitWith {
     Error("Problems with unit templates, rerequesting new rescue mission.");
-	["RES"] remoteExec ["A3A_fnc_missionRequest",2];
+	["RES"] remoteExec [QFUNCMAIN(missionRequest),2];
 };
 
 private _searchBoatPosition = [
@@ -183,11 +183,11 @@ private _searchBoatPosition = [
     [_shipPosition, _shipPosition] //default position
 ] call BIS_fnc_findSafePos;
 
-private _boatData = [_searchBoatPosition, 0, _boatClass, _sideX] call A3A_fnc_spawnVehicle;
+private _boatData = [_searchBoatPosition, 0, _boatClass, _sideX] call FUNCMAIN(spawnVehicle);
 private _boatVeh = _boatData select 0;
-[_boatVeh, _sideX] call A3A_fnc_AIVEHinit;
+[_boatVeh, _sideX] call FUNCMAIN(AIVEHinit);
 private _boatCrew = _boatData select 1;
-{[_x] call A3A_fnc_NATOinit} forEach _boatCrew;
+{[_x] call FUNCMAIN(NATOinit)} forEach _boatCrew;
 private _boatGroup = _boatData select 2;
 
 [_boatGroup, _shipPosition, 250] call bis_fnc_taskPatrol;
@@ -195,16 +195,16 @@ private _boatGroup = _boatData select 2;
 _groups pushBack _boatGroup;
 _vehicles pushBack _boatVeh;
 
-private _patrolGroup1 = [_shorePosition, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+private _patrolGroup1 = [_shorePosition, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
 { 
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _patrolGroup1;
 
 [_patrolGroup1, _shorePosition, 100] call bis_fnc_taskPatrol;
 
-private _patrolGroup2 = [_shorePosition, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+private _patrolGroup2 = [_shorePosition, _sideX, _infantrySquadArray] call FUNCMAIN(spawnGroup);
 { 
-    [_x] call A3A_fnc_NATOinit;
+    [_x] call FUNCMAIN(NATOinit);
 } forEach units _patrolGroup2;
 
 [_patrolGroup2, _shorePosition, 200] call bis_fnc_taskPatrol;
@@ -224,8 +224,8 @@ private _officerPosition = [
 ] call BIS_fnc_findSafePos;
 
 private _officerGroup = createGroup _sideX;
-private _officer = [_officerGroup, _officerClass, _shorePosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-[_officer] call A3A_fnc_NATOinit;
+private _officer = [_officerGroup, _officerClass, _shorePosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
+[_officer] call FUNCMAIN(NATOinit);
 _officer setDir ([_officer, selectRandom _POWS] call BIS_fnc_dirTo);
 
 _groups pushBack _officerGroup;
@@ -243,11 +243,11 @@ private _truckPosition = [
     [_shorePosition, _shorePosition] //default position
 ] call BIS_fnc_findSafePos;
 
-private _truckData = [_truckPosition, 0, _truckClass, _sideX] call A3A_fnc_spawnVehicle;
+private _truckData = [_truckPosition, 0, _truckClass, _sideX] call FUNCMAIN(spawnVehicle);
 private _truckVeh = _truckData select 0;
 (driver _truckVeh) action ["lightOff", _truckVeh];  
 sleep 0.5;
-[_truckVeh, _sideX] call A3A_fnc_AIVEHinit;
+[_truckVeh, _sideX] call FUNCMAIN(AIVEHinit);
 private _truckCrew = _truckData select 1;
 deleteVehicle _truckCrew;
 private _truckGroup = _truckData select 2;
@@ -356,34 +356,34 @@ waitUntil {
 private _bonus = [1, 2] select (_difficultX);
 
 if (_POWs findIf {alive _x} == -1) then {
-	[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
+	[_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
 	{
         [_x,false] remoteExec ["setCaptive",0,_x]; 
         _x setCaptive false;
     } forEach _POWs;
-    [-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
+    [-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
 } else {
 	sleep 5;
-    [_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "RES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
     private _rebels = call SCRT_fnc_misc_getRebelPlayers;
 
 	private _countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
 	private _resourcesFIA = 100 * _countX * _bonus;
-	[_countX, _resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
-	[0, 10 *_bonus, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[_countX, _resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];
+	[0, 10 *_bonus, _positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 
     private _aggroValue = -(_countX * 1.5);
-    [_sideX, _aggroValue, 90] remoteExec ["A3A_fnc_addAggression",2];
+    [_sideX, _aggroValue, 90] remoteExec [QFUNCMAIN(addAggression),2];
 
 	{ 
-        [_countX*10,_x] call A3A_fnc_addMoneyPlayer;
-        [_countX, _x] call A3A_fnc_addScorePlayer;
+        [_countX*10,_x] call FUNCMAIN(addMoneyPlayer);
+        [_countX, _x] call FUNCMAIN(addScorePlayer);
     } forEach _rebels;
 
     private _bonusAmount = round (_countX*_bonus/2);
-	[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-    [(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+	[_bonusAmount,theBoss] call FUNCMAIN(addScorePlayer);
+    [(_bonusAmount*10),theBoss, true] call FUNCMAIN(addMoneyPlayer);
 
 	{
         [_x] join _grpPOW; 
@@ -392,13 +392,13 @@ if (_POWs findIf {alive _x} == -1) then {
 
     private _ammoBox = (_faction get "ammobox") createVehicle (getMarkerPos "Synd_HQ");
     _ammoBox hideObjectGlobal true;
-    [_ammoBox] spawn A3A_fnc_fillLootCrate;
+    [_ammoBox] spawn FUNCMAIN(fillLootCrate);
     sleep 15;
     clearMagazineCargoGlobal _ammoBox;
     clearWeaponCargoGlobal _ammoBox;
     _ammoBox hideObjectGlobal false;
 
-    [localize "STR_A3A_Missions_RES_Shipwreck_task_header", localize "STR_A3A_Missions_RES_Shipwreck_tip_1"] remoteExecCall ["A3A_fnc_customHint", teamPlayer];
+    [localize "STR_A3A_Missions_RES_Shipwreck_task_header", localize "STR_A3A_Missions_RES_Shipwreck_tip_1"] remoteExecCall [QFUNCMAIN(customHint), teamPlayer];
 };
 
 //////////////
@@ -430,7 +430,7 @@ deleteGroup _grpPOW;
     boxX addItemCargoGlobal [_x,1]
 } forEach _items;
 
-[_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "RES", 1200] spawn FUNCMAIN(taskDelete);
 
 deleteVehicle(_effects + _props);
 
@@ -438,11 +438,11 @@ deleteMarker _shoreMarker;
 deleteMarker "ShoreMarker";
 
 {
-    [_x] spawn A3A_fnc_vehDespawner
+    [_x] spawn FUNCMAIN(vehDespawner)
 } forEach _vehicles;
 
 {
-    [_x] spawn A3A_fnc_groupDespawner
+    [_x] spawn FUNCMAIN(groupDespawner)
 } forEach _groups;
 
 

@@ -2,12 +2,12 @@
 
 params ["_units"];
 
-if (player != leader group player) exitWith {[localize "STR_A3A_reinf_dismiss_group_header", localize "STR_A3A_reinf_dismiss_group_no_leader"] call A3A_fnc_customHint;};
+if (player != leader group player) exitWith {[localize "STR_A3A_reinf_dismiss_group_header", localize "STR_A3A_reinf_dismiss_group_no_leader"] call FUNCMAIN(customHint);};
 
 _units deleteAt (_units find player);
 _units = _units select { !(isPlayer _x) && { (_x != petros) } };
 if (_units isEqualTo []) exitWith {};
-if (_units findIf {!([_x] call A3A_fnc_canFight)} != -1) exitWith {[localize "STR_A3A_reinf_dismiss_group_header", localize "STR_A3A_reinf_dismiss_no_special_states"] call A3A_fnc_customHint;};
+if (_units findIf {!([_x] call FUNCMAIN(canFight))} != -1) exitWith {[localize "STR_A3A_reinf_dismiss_group_header", localize "STR_A3A_reinf_dismiss_no_special_states"] call FUNCMAIN(customHint);};
 
 private _newGroup = createGroup teamPlayer;
 
@@ -32,7 +32,7 @@ private ["_hr","_unit"];
 
 {
 	_unit = _x;
-	if ([_unit] call A3A_fnc_canFight) then {
+	if ([_unit] call FUNCMAIN(canFight)) then {
 		_resourcesFIA = _resourcesFIA + (server getVariable (_unit getVariable "unitType"));
 		_hr = _hr +1;
 		private _orgLoadout = flatten (_unit getVariable ["orgLoadout", []]) select {_x isEqualType ""};
@@ -42,8 +42,8 @@ private ["_hr","_unit"];
 	deleteVehicle _x;
 } forEach units _newGroup;
 
-[_hr,0] remoteExec ["A3A_fnc_resourcesFIA",2]; 
-[_resourcesFIA] call A3A_fnc_resourcesPlayer;
+[_hr,0] remoteExec [QFUNCMAIN(resourcesFIA),2]; 
+[_resourcesFIA] call FUNCMAIN(resourcesPlayer);
 
 { boxX addItemCargoGlobal [_x, 1] } forEach (_items);
 deleteGroup _newGroup;

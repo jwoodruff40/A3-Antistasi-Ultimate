@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (!isServer and hasInterface) exitWith{};
 
 private ["_pos","_side","_newPos","_road"];
@@ -18,7 +20,7 @@ while {alive _veh} do
 		if ((teamPlayer knowsAbout _veh > 1.4) or revealX or _convoy) then
 			{
 			_veh setVariable ["revealed",true,true];
-			[_veh,_text] remoteExec  ["A3A_fnc_vehicleMarkers",[teamPlayer,civilian]];
+			[_veh,_text] remoteExec  [QFUNCMAIN(vehicleMarkers),[teamPlayer,civilian]];
 			};
 		}
 	else

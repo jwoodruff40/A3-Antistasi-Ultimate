@@ -38,7 +38,7 @@ for "_i" from 1 to _attempts do {
 	};
 
 	if (_spawnPosition isNotEqualTo []) then {
-		_willCollide = [_vehicle, _spawnPosition] call A3A_fnc_vehicleWillCollideAtPosition;
+		_willCollide = [_vehicle, _spawnPosition] call FUNCMAIN(vehicleWillCollideAtPosition);
 		_finished = !_willCollide;
 	};
 

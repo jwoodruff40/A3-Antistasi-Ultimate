@@ -9,9 +9,9 @@ if (isNil "_city" || {_city isEqualTo ""}) exitWith {Error("Function was called 
 if (_rebel) then {
     ["TaskSucceeded", ["", format [localize "STR_notifiers_city_joined",_city,FactionGet(reb,"name")]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
     sidesX setVariable [_city,teamPlayer,true];
-    [Occupants, 10, 60] remoteExec ["A3A_fnc_addAggression",2];
+    [Occupants, 10, 60] remoteExec [QFUNCMAIN(addAggression),2];
     garrison setVariable [_city,[],true];
-    [_city] call A3A_fnc_mrkUpdate;
+    [_city] call FUNCMAIN(mrkUpdate);
 
     private _closestAdminMarker = [milAdministrationsX, _city] call BIS_fnc_nearestPosition;
     if (_closestAdminMarker isEqualType "" && {(getMarkerPos _closestAdminMarker) distance2D (getMarkerPos _city) < 800}) then {
@@ -20,14 +20,14 @@ if (_rebel) then {
     };
 
     sleep 5;
-    controlsX apply { [_city, _x] spawn A3A_fnc_deleteControls };
-    [] call A3A_fnc_tierCheck;
+    controlsX apply { [_city, _x] spawn FUNCMAIN(deleteControls) };
+    [] call FUNCMAIN(tierCheck);
 } else {
     ["TaskFailed", ["", format [localize "STR_notifiers_city_joined",_city,FactionGet(occ,"name")]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
     sidesX setVariable [_city,Occupants,true];
-    [Occupants, -10, 45] remoteExec ["A3A_fnc_addAggression",2];
+    [Occupants, -10, 45] remoteExec [QFUNCMAIN(addAggression),2];
     garrison setVariable [_city,[],true];
-    [_city] call A3A_fnc_mrkUpdate;
+    [_city] call FUNCMAIN(mrkUpdate);
     sleep 5;
-    [] call A3A_fnc_tierCheck;
+    [] call FUNCMAIN(tierCheck);
 };

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_podX", "_pod", "_dist", "_x", "_positionX", "_posOrigin"];
 
 _podX allowDamage false;
@@ -29,10 +31,10 @@ _podX allowDamage true;
 _x allowDamage true;
 
 sleep 0.45;
-[_podX, "open"] spawn A3A_fnc_PodsDoors;
+[_podX, "open"] spawn FUNCMAIN(PodsDoors);
 
 sleep 1.55;
 
 _x action ["Eject", _podX];
 _x leaveVehicle _podX;
-[_podX] spawn A3A_fnc_VEHDespawner;
+[_podX] spawn FUNCMAIN(VEHDespawner);

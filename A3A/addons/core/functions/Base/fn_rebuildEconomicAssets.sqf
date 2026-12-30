@@ -20,11 +20,11 @@ private _repairTypes = ["Building", "House"]; // So depots and such in resources
 private _economicSitePosition = getMarkerPos _economicSite;
 private _economicBuildings = nearestObjects [_economicSitePosition, _repairTypes, 250];
 {
-    [_x] call A3A_fnc_repairRuinedBuilding;
+    [_x] call FUNCMAIN(repairRuinedBuilding);
 } forEach _economicBuildings;
 
 // Notify players about successful rebuild
-private _nameX = [_economicSite] call A3A_fnc_localizar;
+private _nameX = [_economicSite] call FUNCMAIN(localizar);
 ["TaskSucceeded", ["", format [localize "STR_notifiers_rebuild_assets_success", _nameX]]] remoteExec ["BIS_fnc_showNotification",[teamPlayer, civilian]];
 
 Info_1("%1 has been Rebuilt.",_economicSite);

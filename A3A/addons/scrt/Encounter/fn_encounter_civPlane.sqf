@@ -36,12 +36,12 @@ Info_2("%1 will be used as center of the event at %2 position.",name _player,str
 private _finPosition = [_originPosition, 3500, (random 360)] call BIS_fnc_relPos;
 
 private _spawnPosition = [_originPosition, 2400, 2600, 0, 0, 1] call BIS_fnc_findSafePos;
-private _civPlaneData = [[(_spawnPosition select 0), (_spawnPosition select 1), 100 + random 200], 0, selectRandom (A3A_faction_civ get "vehiclesCivPlanes"), civilian] call A3A_fnc_spawnVehicle;
+private _civPlaneData = [[(_spawnPosition select 0), (_spawnPosition select 1), 100 + random 200], 0, selectRandom (A3A_faction_civ get "vehiclesCivPlanes"), civilian] call FUNCMAIN(spawnVehicle);
 private _planeVeh = _civPlaneData select 0;
-[_planeVeh, civilian] call A3A_fnc_AIVEHinit;
+[_planeVeh, civilian] call FUNCMAIN(AIVEHinit);
 private _planeCrew = _civPlaneData select 1;
 
-{[_x] spawn A3A_fnc_civilianInitEH} forEach _planeCrew;
+{[_x] spawn FUNCMAIN(civilianInitEH)} forEach _planeCrew;
 private _planeGroup = _civPlaneData select 2;
 
 _groups pushBack _planeGroup;
@@ -74,8 +74,8 @@ _wp3 setWaypointSpeed "NORMAL";
 private _timeOut = time + 600;
 waitUntil { sleep 5; (currentWaypoint _planeGroup == 3) || (time > _timeOut) || !(canMove _planeVeh) || !alive (driver _planeVeh)};
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

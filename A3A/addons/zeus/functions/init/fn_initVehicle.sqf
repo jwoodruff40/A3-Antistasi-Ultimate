@@ -63,17 +63,17 @@ if (isNil "_typeX") exitWith {
 };
 
 private _veh = _typeX createVehicle _pos;
-[_veh, _side] call A3A_fnc_AIVEHinit;
+[_veh, _side] call FUNCMAIN(AIVEHinit);
 
-private _crewFunc = [A3A_fnc_createVehicleCrew, A3A_fnc_RivalsCreateVehicleCrew] select (_vehFaction isEqualTo "riv");
+private _crewFunc = [FUNCMAIN(createVehicleCrew), FUNCMAIN(RivalsCreateVehicleCrew)] select (_vehFaction isEqualTo "riv");
 if (_withCrew) then { [_side, _veh] call _crewFunc };
 
 // Respect plane loadouts for occupant and invader planes
 // This should already be done automatically when spawned by the support modules as the supports create the vehicles and set their loadouts accordingly
 if (_vehFaction in ["occ", "inv"]) then {
 	switch (_vehType) do {
-		case ("vehiclesPlanesCAS"): { [_veh, "CAS"] call A3A_fnc_setPlaneLoadout };
-		case ("vehiclesPlanesAA"): { [_veh, "AA"] call A3A_fnc_setPlaneLoadout };
+		case ("vehiclesPlanesCAS"): { [_veh, "CAS"] call FUNCMAIN(setPlaneLoadout) };
+		case ("vehiclesPlanesAA"): { [_veh, "AA"] call FUNCMAIN(setPlaneLoadout) };
 	};
 };
 

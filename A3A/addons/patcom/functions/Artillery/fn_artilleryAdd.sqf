@@ -15,7 +15,7 @@
     Public: No
 
     Example: 
-        [_group, _variance] call A3A_fnc_artilleryAdd;
+        [_group, _variance] call FUNCMAIN(artilleryAdd);
 
     License: MIT License
 */

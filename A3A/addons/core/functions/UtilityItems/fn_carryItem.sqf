@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Killerswin2,
     trys to carry an object to a place
@@ -13,7 +15,7 @@ Public: yes
 Dependencies: 
 
 Example:
-    [cursorObject] call A3A_fnc_carryItem; 
+    [cursorObject] call FUNCMAIN(carryItem); 
 
 */
 
@@ -34,7 +36,7 @@ _item attachTo [_player, [0, _spacing, _height]];
 // We need to prevent the player from carrying an object into a vehicle to prevent damage to vehicle
 private _eventIDcarry = _player addEventHandler ["GetInMan", {
     params ["_unit", "_role", "_vehicle", "_turret"];
-    _unit call A3A_fnc_dropItem;
+    _unit call FUNCMAIN(dropItem);
 }];
 
 _player setVariable ["A3A_eventIDcarry", _eventIDcarry];
@@ -43,7 +45,7 @@ _player setVariable ["A3A_carryingObject", true];
 
 private _dropID = _player addAction [
     localize "STR_A3A_dropObject",
-    { (_this#1) call A3A_fnc_dropItem }, _item, 4, true, true, "", "true"
+    { (_this#1) call FUNCMAIN(dropItem) }, _item, 4, true, true, "", "true"
 ];
 _player setVariable ["A3A_actionIDdrop", _dropID];
 
@@ -59,7 +61,7 @@ _player setVariable ["A3A_actionIDdrop", _dropID];
         or (_player != attachedTo _item)
         or (_isHQ and _player distance2D markerPos "Synd_HQ" > 50)
     };
-    if (_player getVariable ["A3A_carryingObject", false]) then { _player call A3A_fnc_dropItem };
+    if (_player getVariable ["A3A_carryingObject", false]) then { _player call FUNCMAIN(dropItem) };
     _player allowSprint true;
 };
 

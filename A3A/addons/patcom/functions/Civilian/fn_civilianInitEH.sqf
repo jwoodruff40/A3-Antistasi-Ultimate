@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [_civUnit] spawn A3A_fnc_civilianInitEH;
+        [_civUnit] spawn FUNCMAIN(civilianInitEH);
 
     License: MIT License
 */
@@ -26,7 +26,7 @@ _unit setSkill 0;
 _unit disableAI "TARGET";
 _unit disableAI "AUTOTARGET";
 //Stops civilians from shouting out commands.
-[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call A3A_fnc_setIdentity;
+[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call FUNCMAIN(setIdentity);
 
 _unit addEventHandler ["HandleDamage", {
     private _unit = _this select 0;
@@ -55,7 +55,7 @@ if (_civNotHuman) exitWith
 
 _unit addEventHandler["FiredNear", {
     params ["_unit"];
-    [_unit, _thisEvent, _thisEventHandler] call A3A_fnc_civilianFiredNearEH;
+    [_unit, _thisEvent, _thisEventHandler] call FUNCMAIN(civilianFiredNearEH);
 }];
 
 _unit addEventHandler ["Killed", {
@@ -71,11 +71,11 @@ _unit addEventHandler ["Killed", {
     };
 
     if (_victim == _killer) then {
-        [-1,-1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+        [-1,-1,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
     } else {
         if (isPlayer _killer) then {
             if (_victim getVariable "unitType" == FactionGet(civ,"unitWorker")) then {_killer addRating 1000};
-            [-10,_killer] call A3A_fnc_addScorePlayer;
+            [-10,_killer] call FUNCMAIN(addScorePlayer);
         };
         private _multiplier = 1;
         if ((_victim getVariable "unitType") == FactionGet(civ,"unitPress")) then {_multiplier = 3};
@@ -83,15 +83,15 @@ _unit addEventHandler ["Killed", {
             //Must be group, in case they're undercover.
             case (side group _killer == teamPlayer): {
                 ServerDebug("aggroEvent | Rebels killed a civilian");
-                [Occupants, 10 * _multiplier, 60] remoteExec ["A3A_fnc_addAggression",2];
-                [1,0,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                [Occupants, 10 * _multiplier, 60] remoteExec [QFUNCMAIN(addAggression),2];
+                [1,0,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
             case (side group _killer == Occupants): {
-                [Occupants, -5 * _multiplier, 60] remoteExec ["A3A_fnc_addAggression",2];
-                [0,1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                [Occupants, -5 * _multiplier, 60] remoteExec [QFUNCMAIN(addAggression),2];
+                [0,1,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
             case (side group _killer == Invaders): {
-                [0,1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                [0,1,getPosATL _victim] remoteExec [QFUNCMAIN(citySupportChange),2];
             };
         };
     };

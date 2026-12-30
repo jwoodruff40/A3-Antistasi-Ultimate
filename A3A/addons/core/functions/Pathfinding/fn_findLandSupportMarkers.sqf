@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Maintainer: John Jordan
     Generates list of outposts, milbases and airports within land support distance of nav index. Cached.
@@ -17,14 +19,14 @@ Return Value:
 
 params ["_target", "_lowAir"];
 
-private _navIndex = if (_target isEqualType 0) then { _target } else { [_target] call A3A_fnc_getNearestNavPoint };
+private _navIndex = if (_target isEqualType 0) then { _target } else { [_target] call FUNCMAIN(getNearestNavPoint) };
 if (_navIndex == -1) exitWith { [] };
 
 if (isNil "A3A_landSupportMarkers") then {
     A3A_landSupportMarkers = createHashMap;
     A3A_outpostAirportXYI = [];        // format [x, y, index into markersX]
 	{
-        private _nIndex = _x call A3A_fnc_getMarkerNavPoint;
+        private _nIndex = _x call FUNCMAIN(getMarkerNavPoint);
         if (_nIndex == -1) then { continue };
 		private _npos = NavGrid#_nIndex#0;
 		A3A_outpostAirportXYI pushBack [_npos#0, _npos#1, markersX find _x];
@@ -42,9 +44,9 @@ private _supportMrk = [];
 {
     private _suppMrk = markersX#(_x#2);
     if (spawner getVariable (_suppMrk + "_spawns") select 0 isEqualTo []) then {continue};        // any vehicle spawn places on base. huh.
-    private _suppNavIndex = _suppMrk call A3A_fnc_getMarkerNavPoint;
+    private _suppNavIndex = _suppMrk call FUNCMAIN(getMarkerNavPoint);
 
-    private _navDist = [_navIndex, _suppNavIndex, _maxLandDist+500] call A3A_fnc_findNavDistance;
+    private _navDist = [_navIndex, _suppNavIndex, _maxLandDist+500] call FUNCMAIN(findNavDistance);
     if (_navDist < 0) then { continue };        // no path found within range
     _supportMrk pushBack [_suppMrk, _navDist];
 

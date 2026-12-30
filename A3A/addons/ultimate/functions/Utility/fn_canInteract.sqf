@@ -15,9 +15,9 @@ Optional:
 Example:
     (begin example)
     // Normal interaction validation
-    [player, cursorTarget] call A3A_fnc_canInteract;
+    [player, cursorTarget] call FUNCMAIN(canInteract);
     // Can interact with dead targets, too
-    [player, cursorTarget, ["isNotDeadTarget"]] call A3A_fnc_canInteract;
+    [player, cursorTarget, ["isNotDeadTarget"]] call FUNCMAIN(canInteract);
     (end example)
 
 Returns:

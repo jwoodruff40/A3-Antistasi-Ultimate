@@ -20,19 +20,19 @@
 
 params ["_class", ["_categories", []]];
 
-private _config = _class call A3A_fnc_itemConfig;
+private _config = _class call FUNCMAIN(itemConfig);
 
 // Total "score" (array weight) of the item based on calculated properties
 private _arrayWeight = 1; // in case this function is called with an itemType without custom weighting setup or without an item type, just use default weight (but this shouldn't be called unless you're attempting to change this behavior)
 
 if (_class in allWeapons) then {
-	private _magcfg = getArray (_config >> "Magazines") # 0 call A3A_fnc_itemConfig;
-	if (isNil "_magcfg") then { _magcfg = (compatibleMagazines _class) # 0 call A3A_fnc_itemConfig};
-	private _ammocfg = getText (_magcfg >> "ammo") call A3A_fnc_itemConfig;
+	private _magcfg = getArray (_config >> "Magazines") # 0 call FUNCMAIN(itemConfig);
+	if (isNil "_magcfg") then { _magcfg = (compatibleMagazines _class) # 0 call FUNCMAIN(itemConfig)};
+	private _ammocfg = getText (_magcfg >> "ammo") call FUNCMAIN(itemConfig);
 	private _firemode = getArray (_config >> "modes") # 0; // primary firemode ("SINGLE", "FULLAUTO", etc)
 	private _modecfg = [_config >> _firemode, _config] select (isNil "_fireMode" || {_firemode == "this"});
 
-	private _weight = (_config call A3A_fnc_itemConfigMass); // Mass / Weight
+	private _weight = (_config call FUNCMAIN(itemConfigMass)); // Mass / Weight
 	private _accuracy = getNumber (_modecfg >> "dispersion"); // Dispersion / Accuracy
 	private _reloadTime = getNumber (_modecfg >> "reloadTime");
 	private _rof = if (_reloadTime == 0) then {0} else {1 / _reloadTime};

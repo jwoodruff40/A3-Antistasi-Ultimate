@@ -20,7 +20,7 @@
         Unscheduled
     
     Usage:
-        [] call A3A_fnc_generateSaveID;
+        [] call FUNCMAIN(generateSaveID);
     
     Return:
         _newID <STRING>

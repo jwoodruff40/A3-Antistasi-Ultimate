@@ -28,6 +28,6 @@ if !assert(params[
 ]) exitWith {};
 
 uiNamespace getVariable QGVAR(display) closeDisplay 2;
-[LLSTRING(Dialog_MainTitle), format[LLSTRING(TerminateUI_Message), _remotePlayer]] call A3A_fnc_customHint;
+[LLSTRING(Dialog_MainTitle), format[LLSTRING(TerminateUI_Message), _remotePlayer]] call FUNCMAIN(customHint);
     
 nil;

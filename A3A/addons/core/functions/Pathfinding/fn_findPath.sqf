@@ -19,7 +19,7 @@ Dependencies:
     <ARRAY> navGrid
 
 Example:
-    [pos player, pos _target, []] call A3A_fnc_findPath;
+    [pos player, pos _target, []] call FUNCMAIN(findPath);
 */
 
 params
@@ -41,10 +41,10 @@ private _fileName = "findPath";
 private _deltaTime = time;
 Debug_2("Starting pathfinding from %1 to %2",_startPos,_endPos);
 
-private _startNavIndex = [_startPos] call A3A_fnc_getNearestNavPoint;
-private _endNavIndex = [_endPos] call A3A_fnc_getNearestNavPoint;
+private _startNavIndex = [_startPos] call FUNCMAIN(getNearestNavPoint);
+private _endNavIndex = [_endPos] call FUNCMAIN(getNearestNavPoint);
 
-private _preCheckValue = [_startNavIndex, _endNavIndex] call A3A_fnc_findPathPrecheck;
+private _preCheckValue = [_startNavIndex, _endNavIndex] call FUNCMAIN(findPathPrecheck);
 if(_preCheckValue isEqualType []) exitWith
 {
     Info("Requested path was cached, returned cached path");
@@ -83,7 +83,7 @@ private _startNavPos = _startNav select 0;
 private _maxDistance = 10 * ((_endNav select 0) distance (_startNav select 0));
 private _lastNav = -1;
 
-_openList pushBack [_startNav, 0, [_startNav select 0, _endNav select 0] call A3A_fnc_calculateH, "Start"];
+_openList pushBack [_startNav, 0, [_startNav select 0, _endNav select 0] call FUNCMAIN(calculateH), "Start"];
 missionNamespace setVariable [format ["PF_%1", str (_startNav select 0)], WORKSTATE_OPENED];
 _touchedNodes pushBack (str (_startNav select 0));
 
@@ -121,7 +121,7 @@ while {(!(_lastNav isEqualType [])) && {_openList isNotEqualTo []}} do
             if(_workState == WORKSTATE_UNTOUCHED || _workState == WORKSTATE_AVOID_UNTOUCHED) then
             {
                 //Not in open list, add to it
-                private _h = [_conNode select 0, _targetPos] call A3A_fnc_calculateH;
+                private _h = [_conNode select 0, _targetPos] call FUNCMAIN(calculateH);
                 private _newDistance = (_current select 1) + (_conData select 2) * (1 / ((_conData select 1) max 0.5));
                 if(_workState == WORKSTATE_AVOID_UNTOUCHED) then
                 {
@@ -129,9 +129,9 @@ while {(!(_lastNav isEqualType [])) && {_openList isNotEqualTo []}} do
                 };
                 if(_newDistance < _maxDistance) then
                 {
-                    //[_conIndex, "mil_dot", "ColorBlue", str (count (_conNode select 3))] call A3A_fnc_markNode;
+                    //[_conIndex, "mil_dot", "ColorBlue", str (count (_conNode select 3))] call FUNCMAIN(markNode);
                     //Debug_1("Adding %1 to the list", str ([_conNode, _newDistance, _h, (_current select 0 select 0)]));
-                    _openList = [_openList, [_conNode, _newDistance, _h, (_current select 0 select 0)]] call A3A_fnc_listInsert;
+                    _openList = [_openList, [_conNode, _newDistance, _h, (_current select 0 select 0)]] call FUNCMAIN(listInsert);
                     missionNamespace setVariable [format ["PF_%1", str (_conNode select 0)], WORKSTATE_OPENED];
                     if(_workState == WORKSTATE_AVOID_UNTOUCHED) then
                     {
@@ -164,12 +164,12 @@ while {(!(_lastNav isEqualType [])) && {_openList isNotEqualTo []}} do
                         _openData set [3, (_current select 0 select 0)];
                     };
                     //Debug_1("Replacing %1 into the list", str (_openData));
-                    _openList = [_openList, _openData] call A3A_fnc_listInsert;
+                    _openList = [_openList, _openData] call FUNCMAIN(listInsert);
                 }
                 else
                 {
                     Error_1("BROKEN NODE %1",_conNode);
-                    //[_conIndex, "mil_dot", "ColorRed", "BROKEN"] call A3A_fnc_markNode;
+                    //[_conIndex, "mil_dot", "ColorRed", "BROKEN"] call FUNCMAIN(markNode);
                 };
             };
         };

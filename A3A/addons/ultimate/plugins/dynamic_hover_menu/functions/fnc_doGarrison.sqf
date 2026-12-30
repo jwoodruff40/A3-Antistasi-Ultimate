@@ -33,7 +33,7 @@ if !assert(MARKER_EXISTS(_marker)) exitWith {};
 if !assert(!isNull _player) exitWith {};
 
 [{
-    ["add", _this] spawn A3A_fnc_garrisonDialog;
+    ["add", _this] spawn FUNCMAIN(garrisonDialog);
     ["off"] call SCRT_fnc_ui_toggleMenuBlur;
 }, _marker] call CBA_fnc_execNextFrame;
 

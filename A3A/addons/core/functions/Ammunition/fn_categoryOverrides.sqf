@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 
 //asval, Mk17 and SCAR-H arguable
 
@@ -414,7 +416,7 @@ private _categoryOverrideTable = [
 ];
 
 //Create a local namespace.
-A3A_categoryOverrides = false call A3A_fnc_createNamespace;
+A3A_categoryOverrides = false call FUNCMAIN(createNamespace);
 {
 	A3A_categoryOverrides setVariable [_x select 0, _x select 1];
 } forEach _categoryOverrideTable;

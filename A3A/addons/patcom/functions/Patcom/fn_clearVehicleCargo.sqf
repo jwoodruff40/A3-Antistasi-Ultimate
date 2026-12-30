@@ -18,7 +18,7 @@
     Public: No
 
     Example: 
-        [_veh, false, false, false, false] call A3A_fnc_clearVehicleCargo;
+        [_veh, false, false, false, false] call FUNCMAIN(clearVehicleCargo);
 
     License: MIT License
 */

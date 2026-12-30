@@ -49,6 +49,6 @@ if(supportPoints > maxSupportPoints) then {
 publicVariable "supportPoints";
 
 private _textX = format [localize "STR_comms_mp_taxes_income", _hrAdd, _resAdd, A3A_faction_civ get "currencySymbol"];
-private _textArsenal = [] call A3A_fnc_arsenalManage;
+private _textArsenal = [] call FUNCMAIN(arsenalManage);
 if (_textArsenal != "") then {_textX = format [localize "STR_comms_mp_arsenal_updated", _textX, _textArsenal]};
-[petros, "taxRep", _textX] remoteExec ["A3A_fnc_commsMP", [teamPlayer, civilian]];
+[petros, "taxRep", _textX] remoteExec [QFUNCMAIN(commsMP), [teamPlayer, civilian]];

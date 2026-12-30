@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 /*
     Author: [Håkon]
     [Description]
@@ -19,7 +20,7 @@
 params ["_weapon"];
 
 //weapon recoil
-private _cargoConfig = [_weapon] call A3A_Logistics_fnc_getCargoConfig;
+private _cargoConfig = [_weapon] call FUNC(getCargoConfig);
 private _fireForce = if (isNull _cargoConfig) then { 0 } else { getNumber (_cargoConfig/"recoil") };
 _weapon setVariable ["fireForce", _fireForce, true];
 

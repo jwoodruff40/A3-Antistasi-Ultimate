@@ -1,3 +1,5 @@
+#include "..\..\..\script_component.hpp"
+
 /*
 Maintainer: Caleb Serafin
     Formats a scalar as the specified length hexadecimal string.
@@ -14,14 +16,14 @@ Dependency:
 */
 
 // Example:
-floor random 0x1000000 call A3A_fnc_uint24ToHex;
-16777215 call A3A_fnc_uint24ToHex;
+floor random 0x1000000 call FUNCMAIN(uint24ToHex);
+16777215 call FUNCMAIN(uint24ToHex);
 // Tests:
 [
     A3A_base16LookupTable   # 0x0        isEqualTo "0",
     A3A_base16e2LookupTable # 0xb4       isEqualTo "b4",
-    0xaaf       call A3A_fnc_uint12ToHex isEqualTo "aaf",
-    0xdead      call A3A_fnc_uint16ToHex isEqualTo "dead",
-    0xca1eb     call A3A_fnc_uint20ToHex isEqualTo "ca1eb",
-    0xffffff    call A3A_fnc_uint24ToHex isEqualTo "ffffff"
+    0xaaf       call FUNCMAIN(uint12ToHex) isEqualTo "aaf",
+    0xdead      call FUNCMAIN(uint16ToHex) isEqualTo "dead",
+    0xca1eb     call FUNCMAIN(uint20ToHex) isEqualTo "ca1eb",
+    0xffffff    call FUNCMAIN(uint24ToHex) isEqualTo "ffffff"
 ];

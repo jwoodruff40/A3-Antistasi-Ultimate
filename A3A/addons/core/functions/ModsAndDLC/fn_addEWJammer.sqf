@@ -16,7 +16,7 @@
     Public: No
 
     Example:
-        [_vehicles] call A3A_fnc_addEWJammer;
+        [_vehicles] call FUNCMAIN(addEWJammer);
 */
 #include "..\..\script_component.hpp"
 
@@ -24,7 +24,7 @@ params [["_vehicles", [], [[]]], ["_chance", 0.33, [0]]];
 
 if !(A3A_hasTRE && EGVAR(ultimate,towerJamming)) exitWith { objNull };
 if (!isServer) exitWith {
-    [_vehicles, _chance] remoteExecCall ["A3A_fnc_addEWJammer", 2];
+    [_vehicles, _chance] remoteExecCall [QFUNCMAIN(addEWJammer), 2];
     objNull
 };
 

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_engineerX", "_nearX", "_building"];
 
 _engineerX setVariable ["maneuvering",true];
@@ -12,21 +14,21 @@ doStop _engineerX;
 _engineerX doMove (getPos _building);
 
 while {true} do {
-	if !([_engineerX] call A3A_fnc_canFight) exitWith {};
+	if !([_engineerX] call FUNCMAIN(canFight)) exitWith {};
 	private _arrayObjs = lineIntersectsObjs[eyePos _engineerX, _engineerX modelToWorldWorld[0, 3, 0], objNull, _engineerX, false, 32];
 	if (_building in _arrayObjs) exitWith {};
 	if (_engineerX distance _building < 3) exitWith {};
 	sleep 1;
 };
 
-if !([_engineerX] call A3A_fnc_canFight) exitWith {
+if !([_engineerX] call FUNCMAIN(canFight)) exitWith {
 	_engineerX enableAI "TARGET";
 	_engineerX enableAI "AUTOTARGET";
 	_engineerX enableAI "SUPPRESSION";
 	_engineerX enableAI "CHECKVISIBLE";
 	_engineerX enableAI "COVER";
 	_engineerX enableAI "AUTOCOMBAT";
-	_engineerX call A3A_fnc_recallGroup;
+	_engineerX call FUNCMAIN(recallGroup);
 	_building setVariable ["assaulted",false];
 };
 
@@ -35,7 +37,7 @@ _engineerX playActionNow "PutDown";
 private _mineX = "SatchelCharge_Remote_Ammo" createVehicle (getPosATL _engineerX);
 private _mag = (magazines _engineerX select {(_x call BIS_fnc_itemType) select 0 == "Mine"}) select 0;
 _engineerX removeMagazineGlobal _mag;
-if (_engineerX != leader _engineerX) then {_engineerX doMove (getPos (leader _engineerX))} else {_engineerX call A3A_fnc_recallGroup};
+if (_engineerX != leader _engineerX) then {_engineerX doMove (getPos (leader _engineerX))} else {_engineerX call FUNCMAIN(recallGroup)};
 private _timeOut = time + 60;
 waitUntil [
     {!alive _engineerX || {allUnits findIf {(side _x == _side) && {_x distance _building < 20}} == -1}},
@@ -50,5 +52,5 @@ _engineerX enableAI "SUPPRESSION";
 _engineerX enableAI "CHECKVISIBLE";
 _engineerX enableAI "COVER";
 _engineerX enableAI "AUTOCOMBAT";
-_engineerX call A3A_fnc_recallGroup;
+_engineerX call FUNCMAIN(recallGroup);
 _building setVariable ["assaulted",false];

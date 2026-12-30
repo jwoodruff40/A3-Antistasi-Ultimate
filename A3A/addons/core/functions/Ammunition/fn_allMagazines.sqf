@@ -14,8 +14,8 @@ Public: Yes
 Dependencies:
 
 Example:
-    [configFile/"cfgVehicles"/"B_MBT_01_base_F"] call A3A_fnc_allMagazines;
-    [configFile/"cfgWeapons"/"arifle_MX_GL_F"] call A3A_fnc_allMagazines;
+    [configFile/"cfgVehicles"/"B_MBT_01_base_F"] call FUNCMAIN(allMagazines);
+    [configFile/"cfgWeapons"/"arifle_MX_GL_F"] call FUNCMAIN(allMagazines);
 
 License: MIT License
 */

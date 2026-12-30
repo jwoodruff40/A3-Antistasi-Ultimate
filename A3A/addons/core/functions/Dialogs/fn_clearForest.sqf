@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (player != theBoss) exitWith {
     [localize "STR_A3A_Dialogs_clear_forest_header", localize "STR_A3A_Dialogs_clear_forest_only_comm"] call SCRT_fnc_misc_deniedHint;
 };
@@ -8,4 +10,4 @@ chopForest = true;
 publicVariable "chopForest";
 
 playSound "A3AP_UiSuccess";
-[localize "STR_A3A_Dialogs_clear_forest_header", localize "STR_A3A_Dialogs_clear_forest_success"] call A3A_fnc_customHint;
+[localize "STR_A3A_Dialogs_clear_forest_header", localize "STR_A3A_Dialogs_clear_forest_success"] call FUNCMAIN(customHint);

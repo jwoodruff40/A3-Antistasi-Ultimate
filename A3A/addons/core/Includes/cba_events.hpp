@@ -209,7 +209,7 @@
 
             player setVariable["MyCustomVar1", _saveData get "MyCustomVar1"];
             player setVariable["MyCustomVar2", _saveData get "MyCustomVar2"];
-        }] call A3A_fnc_addEventHandler;
+        }] call FUNCMAIN(addEventHandler);
         (end example)
 
     Broadcast:
@@ -238,7 +238,7 @@
             ]) exitWith {};
 
             _newUnit addAction ["some action", {}];
-        }] call A3A_fnc_addEventHandler;
+        }] call FUNCMAIN(addEventHandler);
         (end example)
 
     Broadcast:
@@ -270,7 +270,7 @@
             ]) exitWith {};
 
             _cured setVariable ["some_variable", "some_value"];
-        }] call A3A_fnc_addEventHandler;
+        }] call FUNCMAIN(addEventHandler);
         (end example)
 
     Broadcast:
@@ -307,7 +307,7 @@
 
             _saveData set["MyCustomVar1", player getVariable "MyCustomVar1"];
             _saveData set["MyCustomVar2", player getVariable "MyCustomVar2"];
-        }] call A3A_fnc_addEventHandler;
+        }] call FUNCMAIN(addEventHandler);
         (end example)
 
     Broadcast:
@@ -579,7 +579,7 @@
                 ["object", someObject],
                 ["position", somePosition]
             ]];
-        }] call A3A_fnc_addEventHandler;
+        }] call FUNCMAIN(addEventHandler);
         (end example)
 
     Broadcast:

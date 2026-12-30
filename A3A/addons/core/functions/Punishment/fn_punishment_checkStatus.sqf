@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Function:
 	A3A_fnc_punishment_checkStatus
@@ -18,13 +20,13 @@ Returns:
 	<BOOLEAN> true if it hasn't crashed; false if something is wrong disabled; nil if it has crashed.
 
 Examples:
-	[_UID] remoteExec ["A3A_fnc_punishment_checkStatus",2,false];
+	[_UID] remoteExec [QFUNCMAIN(punishment_checkStatus),2,false];
 
 	// Unit Test
 	private _UID = getPlayerUID player;
-	([missionNamespace,"A3A_FFPun",_UID,"timeTotal",10] call A3A_fnc_setNestedObject) setVariable ["offenceTotal",1];
-	[_UID] remoteExec ["A3A_fnc_punishment_checkStatus",2,false];
-	allVariables [missionNamespace,"A3A_FFPun",_UID,locationNull] call A3A_fnc_getNestedObject;
+	([missionNamespace,"A3A_FFPun",_UID,"timeTotal",10] call FUNCMAIN(setNestedObject)) setVariable ["offenceTotal",1];
+	[_UID] remoteExec [QFUNCMAIN(punishment_checkStatus),2,false];
+	allVariables [missionNamespace,"A3A_FFPun",_UID,locationNull] call FUNCMAIN(getNestedObject);
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -34,12 +36,12 @@ private _fileName = "fn_punishment_checkStatus";
 
 if ((!tkPunish) || {_UID isEqualTo ""}) exitWith {false;};
 
-private _offenceTotal = [missionNamespace,"A3A_FFPun",_UID,"offenceTotal",0] call A3A_fnc_getNestedObject;
+private _offenceTotal = [missionNamespace,"A3A_FFPun",_UID,"offenceTotal",0] call FUNCMAIN(getNestedObject);
 
 if (_offenceTotal >= 1) then {
 	private _instigator = [_UID] call BIS_fnc_getUnitByUid;
 	if (!isPlayer _instigator) exitWith {};
-	[missionNamespace,"A3A_FFPun",_UID,"lastOffenceTime",nil] call A3A_fnc_setNestedObject;  // CLears any sort of depreciation that would gather over time away from server.
-	[_instigator, 0, 0] call A3A_fnc_punishment;
+	[missionNamespace,"A3A_FFPun",_UID,"lastOffenceTime",nil] call FUNCMAIN(setNestedObject);  // CLears any sort of depreciation that would gather over time away from server.
+	[_instigator, 0, 0] call FUNCMAIN(punishment);
 };
 true;

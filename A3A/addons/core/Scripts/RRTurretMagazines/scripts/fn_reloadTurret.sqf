@@ -9,7 +9,7 @@
  * None
  *
  * Example:
- * [] call A3A_fnc_reloadTurret;
+ * [] call FUNCMAIN(reloadTurret);
  *
  * Public: No
  */

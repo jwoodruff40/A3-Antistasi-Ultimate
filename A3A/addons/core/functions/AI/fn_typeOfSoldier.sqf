@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Author: Barbolani, changed by Triada
 
@@ -18,7 +20,7 @@ Environment: Any
 Public: No
 Dependencies: A3A_fnc_isMedic
 
-Example: unit call A3A_fnc_typeOfSoldier;
+Example: unit call FUNCMAIN(typeOfSoldier);
 */
 
 /* -------------------------------------------------------------------------- */
@@ -107,7 +109,7 @@ _soldierType = switch (true)
 do
 {
     case (call _fnc_isRight): { _toSet = false; _soldierType };
-    case ([_unit] call A3A_fnc_isMedic): { "Medic" };
+    case ([_unit] call FUNCMAIN(isMedic)): { "Medic" };
     case (call _fnc_haveMines): { "Engineer" };
 
     private _isAA = false;

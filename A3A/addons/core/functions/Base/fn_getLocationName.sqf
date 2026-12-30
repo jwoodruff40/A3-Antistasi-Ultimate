@@ -13,8 +13,8 @@ Optional:
 
 Example:
     (begin example)
-    ["outpost_3"] call A3A_fnc_getLocationName; // --> Thunder Ridge
-    ["outpost_3", true] call A3A_fnc_getLocationName; // --> Thunder Ridge Outpost
+    ["outpost_3"] call FUNCMAIN(getLocationName); // --> Thunder Ridge
+    ["outpost_3", true] call FUNCMAIN(getLocationName); // --> Thunder Ridge Outpost
     (end example)
 
 Returns:
@@ -45,7 +45,7 @@ if (isNil QGVAR(locationNamesCache)) then {
         ["mrkAntennas", "STR_radiotower"],
         ["outposts", "STR_localizar_outpost", "STR_outpost", "STR_A3AU_outpostNames"],
         ["resourcesX", "STR_resources"],
-        ["seaports", "STR_localizar_riverport", "STR_port_river", "STR_A3AU_seaportNames", {[] call A3A_fnc_isRiverportMap}],
+        ["seaports", "STR_localizar_riverport", "STR_port_river", "STR_A3AU_seaportNames", {[] call FUNCMAIN(isRiverportMap)}],
         ["seaports", "STR_localizar_seaport", "STR_port_sea", "STR_A3AU_seaportNames"]
     ] apply {
         _x params["_key", "_fallback", ["_wrapStr", ""], ["_namesLocalization", nil], ["_condition", {true}, [{}]]];

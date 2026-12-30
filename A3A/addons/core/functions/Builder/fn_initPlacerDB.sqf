@@ -14,7 +14,7 @@ Environment: Unscheduled
 Public:
 no
 Example:
-[player, 100] call A3A_fnc_initPlacerDB
+[player, 100] call FUNCMAIN(initPlacerDB)
 */
 params [
 	["_buildCenter", player, [objNull]],
@@ -86,7 +86,7 @@ A3A_building_EHDB = createHashMapFromArray[
 	[END_BUILD_FUNC, {
 		// Finished so release
 		private _remMoney = (A3A_building_EHDB get AVAILABLE_MONEY);
-		[A3A_building_EHDB get TEAMLEADER_BOX, player, false, _remMoney] remoteExecCall ["A3A_fnc_lockBuilderBox", 2];
+		[A3A_building_EHDB get TEAMLEADER_BOX, player, false, _remMoney] remoteExecCall [QFUNCMAIN(lockBuilderBox), 2];
 		deleteVehicle A3A_boundingCircle;
 		deleteVehicle(A3A_building_EHDB get BUILD_OBJECT_TEMP_OBJECT_ARRAY);
 		{
@@ -103,7 +103,7 @@ A3A_building_EHDB = createHashMapFromArray[
 		A3A_buildingRays = nil;
 		A3A_building_EHDB = nil;
 		player enableSimulation true;
-		[_params] remoteExecCall ["A3A_fnc_placeBuilderObjects", 2];
+		[_params] remoteExecCall [QFUNCMAIN(placeBuilderObjects), 2];
 		[CBA_EVENT_CLIENT_BUILDER_ABORT] call FUNCMAIN(triggerLocalEvent);
 	}],
     // BUILD_DISPLAY -

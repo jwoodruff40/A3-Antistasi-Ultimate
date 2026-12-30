@@ -9,7 +9,7 @@
 		None; call with an empty array.
 	
 	Example:
-		[] call A3A_fnc_mapmodesGetModes;
+		[] call FUNCMAIN(mapmodesGetModes);
 	
 	Returns:
 		<Array> [[ID, label, official boolean, order, icon path], ...]. Returns [] for malformed

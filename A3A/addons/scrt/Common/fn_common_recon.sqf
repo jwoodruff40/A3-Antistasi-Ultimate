@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_position", "_radius", "_revealTime", ["_isInterrogation", false]];
 
 private _affectedEntities = ["Car","Truck","CAManBase", "StaticWeapon"];
@@ -22,7 +24,7 @@ if (!isNil "_enemyUnits" && {_enemyUnits isNotEqualTo []}) then {
     } forEach _enemyUnits;
 
     private _friendlyUnits = allUnits select {
-        side (group _x) == teamPlayer && {_x distance2D _position < 500 && {[_x] call A3A_fnc_canFight}} 
+        side (group _x) == teamPlayer && {_x distance2D _position < 500 && {[_x] call FUNCMAIN(canFight)}} 
     };
 
     {
@@ -46,7 +48,7 @@ if (!isNil "_enemyUnits" && {_enemyUnits isNotEqualTo []}) then {
     };
 };
 
-[petros, "support", _revealText] remoteExec["A3A_fnc_commsMP", [500, _position] call SCRT_fnc_common_getNearPlayers];
+[petros, "support", _revealText] remoteExec[QFUNCMAIN(commsMP), [500, _position] call SCRT_fnc_common_getNearPlayers];
 
 waitUntil {sleep 1; time > _timeOut};
 

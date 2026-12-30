@@ -21,10 +21,10 @@ _unit setVariable ["IMS_EventHandler_StealthKill",{
             if ([(side _x), resistance] call BIS_fnc_sideIsEnemy || {(side _x) isEqualTo civilian}) then
             {
                 if (side _x isEqualTo civilian && {(round random 3) isEqualTo 1}) then {
-                    [_unit] call A3A_fnc_civilianPanic;
+                    [_unit] call FUNCMAIN(civilianPanic);
                 };
                 _unit setCaptive false;
-                ["Undercover", "You were detected doing a stealth kill!"] call A3A_fnc_customHint;
+                ["Undercover", "You were detected doing a stealth kill!"] call FUNCMAIN(customHint);
             };
         } forEach _units
     };

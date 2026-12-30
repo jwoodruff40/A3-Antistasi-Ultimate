@@ -13,7 +13,7 @@ switch (_convoyType) do
     //Patrol arrived, nothing found on the way, return to start point
     //Cause thats how patrols work
     sleep 15;
-    [_convoyID, _units, _startPos, _endPos, ["",""], _convoyType, _sideConvoy] spawn A3A_fnc_createConvoy;
+    [_convoyID, _units, _startPos, _endPos, ["",""], _convoyType, _sideConvoy] spawn FUNCMAIN(createConvoy);
   };
   case ("convoy"):
   {
@@ -31,7 +31,7 @@ switch (_convoyType) do
     if(_index != -1) then
     {
       private _marker = markersX select _index;
-      [_marker, _units] call A3A_fnc_addGarrison;
+      [_marker, _units] call FUNCMAIN(addGarrison);
     }
     else
     {

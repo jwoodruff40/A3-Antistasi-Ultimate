@@ -425,11 +425,11 @@ switch _mode do {
 			//Arsenal gives players base TFAR radio items. TFAR will, at some point, replace this with an 'instanced' version.
 			//This can cause freq to reset. To fix, check if we have a radio first, and wait around if we do, but TFAR isn't showing it.
 			//Spawn so we can sleep without bothering the arsenal.
-			private _hasRadio = player call A3A_fnc_hasARadio;
+			private _hasRadio = player call FUNCMAIN(hasARadio);
 			if (_hasRadio) then {
 				[] spawn {
 					//Wait around until TFAR has done its work. Frequent checks - we shouldn't have to wait more than a handful of seconds for TFAR;
-					waitUntil {sleep 1; player call A3A_fnc_hasARadio && call TFAR_fnc_haveSWRadio};
+					waitUntil {sleep 1; player call FUNCMAIN(hasARadio) && call TFAR_fnc_haveSWRadio};
 					private _swRadio = if (call TFAR_fnc_haveSWRadio) then { call TFAR_fnc_activeSwRadio } else { nil };
 					//Doesn't hurt to be careful!
 					if (!isNil "_swRadio") then {
@@ -821,7 +821,7 @@ switch _mode do {
 
 		//Some mod backpacks have no empty variant
 		if (_backpack isNotEqualTo []) then {
-			_backpack set [0,((_backpack select 0) call A3A_fnc_basicBackpack)];
+			_backpack set [0,((_backpack select 0) call FUNCMAIN(basicBackpack))];
 		};
 
 		private _uniformitems = _uniform param [1,[]];
@@ -1762,7 +1762,7 @@ switch _mode do {
 		private _grayout = false;
 		private _min = [_index, _item] call _minItemsMember;
 		private _initialEquipment = FactionGet(reb,"initialRebelEquipment");
-		if (_amount <= _min && {_amount != -1 && {!([player] call A3A_fnc_isMember)}}) then{_grayout = true};
+		if (_amount <= _min && {_amount != -1 && {!([player] call FUNCMAIN(isMember))}}) then{_grayout = true};
 
 		//grayout attachments
 		private _isIncompatible = if !(_index in [
@@ -1986,7 +1986,7 @@ switch _mode do {
 
 		//check if weapon is unlocked
 		private _min = [_index, _item] call _minItemsMember;
-		if ((_amount <= _min) AND (_amount != -1) AND (_item !="") AND !(player call A3A_fnc_isMember) AND !_type) exitWith{
+		if ((_amount <= _min) AND (_amount != -1) AND (_item !="") AND !(player call FUNCMAIN(isMember)) AND !_type) exitWith{
 			['showMessage',[_display,localize "STR_JNA_ACT_ONLY_MEMBERS"]] call jn_fnc_arsenal;
 
 			//reset _cursel
@@ -2539,7 +2539,7 @@ switch _mode do {
 			private _grayout = false;
 
 			private _min = [_index, _item] call _minItemsMember;
-			if ((_amount <= _min) AND (_amount != -1) AND (_amount !=0) AND !(player call A3A_fnc_isMember)) then{_grayout = true};
+			if ((_amount <= _min) AND (_amount != -1) AND (_amount !=0) AND !(player call FUNCMAIN(isMember))) then{_grayout = true};
 
 			private _isIncompatible = _ctrlList lnbValue [_r,1];
 			private _mass = _ctrlList lbValue (_r * _columns);
@@ -2596,7 +2596,7 @@ switch _mode do {
 
 			if (_add > 0) then {//add
 				private _min = [_index, _item] call _minItemsMember;
-				if((_amount <= _min) AND (_amount != -1) AND !(player call A3A_fnc_isMember)) exitWith{
+				if((_amount <= _min) AND (_amount != -1) AND !(player call FUNCMAIN(isMember))) exitWith{
 					['showMessage',[_display, localize "STR_JNA_ACT_ONLY_MEMBERS"]] call jn_fnc_arsenal;
 				};
 				if(_index in [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL])then{//magazines are handeld by bullet count
@@ -3165,7 +3165,7 @@ switch _mode do {
 		// backpack stuff
 		private _itemsBackpack = [];
 
-		if([player] call A3A_fnc_isMedic)then{
+		if([player] call FUNCMAIN(isMedic))then{
 
 			if(A3A_hasACEMedical) then { //Medic equipment
 				_itemsBackpack pushBack ["ACE_elasticBandage",15];
@@ -3194,7 +3194,7 @@ switch _mode do {
 			};
 		};
 
-		if(player call A3A_fnc_isEngineer) then {
+		if(player call FUNCMAIN(isEngineer)) then {
 					_itemsBackpack pushBack ["ToolKit",1];
 					if(A3A_hasACE) then {
 						_itemsbackpack pushBack ["ACE_Clacker",1];

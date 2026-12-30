@@ -16,11 +16,11 @@ Example:
     (begin example)
      // Returns the name of the nearest friendly marker to the player. Even if
      // its 8000m away.
-    [player] call A3A_fnc_nearestFriendlyMarker;
+    [player] call FUNCMAIN(nearestFriendlyMarker);
 
     // Returns the name of the nearest friendly marker to the player within
     // 2000m, or "" if none found.
-    [player, 2000] call A3A_fnc_nearestFriendlyMarker;
+    [player, 2000] call FUNCMAIN(nearestFriendlyMarker);
     (end example)
 
 Returns:

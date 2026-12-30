@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: the most Antistasi pays back for this class - the larger of
 //   - selling it at HQ (a mirror of A3A_fnc_sellVehicle's price table), and
 //   - selling it from the HQ garage (A3A_fnc_getVehicleSellPrice =
@@ -45,8 +47,8 @@ private _fnc_in = {
 };
 
 private _reb = _all getOrDefault ["vehiclesReb", []];
-if (_reb isEqualType [] && {_class in _reb} && {!isNil "A3A_fnc_vehiclePrice"}) exitWith {
-	([_class] call A3A_fnc_vehiclePrice) / 2
+if (_reb isEqualType [] && {_class in _reb} && {!isNil QFUNCMAIN(vehiclePrice)}) exitWith {
+	([_class] call FUNCMAIN(vehiclePrice)) / 2
 };
 switch (true) do {
 	case ([[_all], ["vehiclesLight"]] call _fnc_in): { 750 };

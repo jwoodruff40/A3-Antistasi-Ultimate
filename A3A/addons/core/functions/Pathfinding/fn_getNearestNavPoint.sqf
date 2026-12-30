@@ -15,13 +15,13 @@ Dependencies:
     <ARRAY> navGrid
 
 Example:
-    [getPos player] call A3A_fnc_getNearestNavPoint;
+    [getPos player] call FUNCMAIN(getNearestNavPoint);
 */
 
 #include "..\..\script_component.hpp"
 
 params ["_pos"];
-if (_pos isEqualType "") exitWith { _this call A3A_fnc_getMarkerNavPoint };
+if (_pos isEqualType "") exitWith { _this call FUNCMAIN(getMarkerNavPoint) };
 
 private _navCell = format ["%1/%2", floor ((_pos#0)/1000), floor ((_pos#1)/1000)];
 private _navPoints =  A3A_navCellHM getOrDefault [_navCell, []];

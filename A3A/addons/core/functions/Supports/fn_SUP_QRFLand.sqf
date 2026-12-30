@@ -20,11 +20,11 @@ Returns:
 
 params ["_suppName", "_side", "_resPool", "_maxSpend", "_target", "_targPos", "_reveal", "_delay"];
 
-private _base = [_side, _targPos] call A3A_fnc_availableBasesLand;
+private _base = [_side, _targPos] call FUNCMAIN(availableBasesLand);
 if (isNil "_base") exitWith { Info("QRF cancelled because no land bases available"); -1 };
 
 // Prevent ground QRFs spawning on top of each other. Should be gone after a minute.
-[_base, 1] call A3A_fnc_addTimeForIdle;
+[_base, 1] call FUNCMAIN(addTimeForIdle);
 
 private _vehCount = 3 min ceil (_maxSpend / A3A_balanceVehicleCost);
 private _attackCount = [0, 0, round random 1, 1] select _vehCount;
@@ -37,9 +37,9 @@ A3A_supportStrikes pushBack [_side, "TROOPS", _targPos, time + 2700, 2700, _estR
 if (_delay < 0) then { _delay = 0 };            // land QRFs slow enough already
 
 // kinda epic but whatever
-[[_suppName, _side, _resPool, _delay, _targPos, _base, "LAND", _vehCount, _attackCount, _estResources], "A3A_fnc_SUP_QRFRoutine"] call A3A_fnc_scheduler;
+[[_suppName, _side, _resPool, _delay, _targPos, _base, "LAND", _vehCount, _attackCount, _estResources], QFUNCMAIN(SUP_QRFRoutine)] call FUNCMAIN(scheduler);
 
 private _approxTime = _delay + (markerPos _base distance2D _targPos) / (30 / 3.6);      // (badly) estimated travel time
-[_reveal, _side, "QRFLAND", _targPos, _approxTime] spawn A3A_fnc_showInterceptedSetupCall;
+[_reveal, _side, "QRFLAND", _targPos, _approxTime] spawn FUNCMAIN(showInterceptedSetupCall);
 
 _estResources;            // *estimated* resource cost of QRF

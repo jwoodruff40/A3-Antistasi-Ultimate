@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 // SERVER: authoritative charge for a purchase. The client only pre-checks
 // for UX; the deduction happens HERE so no client-side state (money not yet
 // synced, free-trade fallback) can turn a purchase silently free.
@@ -14,7 +16,7 @@ private _done = false;
 if ((missionNamespace getVariable ["ABZ_funds", 0]) == 1) then {
 	private _srv = missionNamespace getVariable ["server", objNull];
 	private _f = if (isNull _srv) then { -1 } else { _srv getVariable ["resourcesFIA", -1] };
-	if (_f isEqualType 0 && {_f >= 0} && {!isNil "A3A_fnc_resourcesFIA"}) then {
+	if (_f isEqualType 0 && {_f >= 0} && {!isNil QFUNCMAIN(resourcesFIA)}) then {
 		_done = true;
 		// Deducted HERE, in the same unscheduled step as the delivery, so an
 		// Antistasi save can never hold the goods without their cost (and two
@@ -41,7 +43,7 @@ if (_done) exitWith { _ok };
 private _mx = _player getVariable ["moneyX", -1];
 if !(_mx isEqualType 0) exitWith { true };
 if (_mx < 0) exitWith {
-	if (!isNil "A3A_fnc_resourcesPlayer") then {
+	if (!isNil QFUNCMAIN(resourcesPlayer)) then {
 		// Antistasi, but this player's money hasn't synced yet - never hand out free gear
 		["ABZ_notify", [localize "STR_A3U_Bazaar_Notify_MoneyNotSynced"], _player] call CBA_fnc_targetEvent;
 		false

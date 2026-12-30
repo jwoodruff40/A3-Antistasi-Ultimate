@@ -18,7 +18,7 @@
         Scheduled, any machine
     
     Usage:
-        [] call A3A_fnc_generateRebelGear;
+        [] call FUNCMAIN(generateRebelGear);
     
     Return:
         Nothing
@@ -122,7 +122,7 @@ private _opticsMidCount = 0;
 {
     {
         _x params ["_class", "_amount"];
-        private _categories = _class call A3A_fnc_equipmentClassToCategories;
+        private _categories = _class call FUNCMAIN(equipmentClassToCategories);
         private _mainCategory = _categories select 0;
 
         switch (_mainCategory) do {
@@ -135,7 +135,7 @@ private _opticsMidCount = 0;
             case "Shotguns";
             case "PrimaryWeaponsCatchAll" : {
                 if !([_class, _categories] call _fnc_getAvailableMagazines) exitWith {}; // * Don't add weapon to hashmap if we don't have mags for it
-                private _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
+                private _arrayWeight = [_class, _categories] call FUNCMAIN(itemArrayWeight);
                 private _array = _rebelGear getOrDefault [[_mainCategory, "GrenadeLaunchers"] select ("GrenadeLaunchers" in _categories), [], true];
                 [_array, _class, _amount, _arrayWeight] call _fnc_addItem;
             };
@@ -143,7 +143,7 @@ private _opticsMidCount = 0;
             // Secondary Weapons
             case "RocketLaunchers": {
                 if !([_class, _categories] call _fnc_getAvailableMagazines) exitWith {}; // * Don't add weapon to hashmap if we don't have mags for it
-                private _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
+                private _arrayWeight = [_class, _categories] call FUNCMAIN(itemArrayWeight);
                 private _array = _rebelGear getOrDefault ["RocketLaunchers", [], true]; 
                 [_array, _class, _amount, _arrayWeight] call _fnc_addItem;
             };
@@ -164,7 +164,7 @@ private _opticsMidCount = 0;
             // Handguns
             case "Handguns": {
                 if !([_class, _categories] call _fnc_getAvailableMagazines) exitWith {}; // * Don't add weapon to hashmap if we don't have mags for it
-                private _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
+                private _arrayWeight = [_class, _categories] call FUNCMAIN(itemArrayWeight);
                 private _array = _rebelGear getOrDefault ["Handguns", [], true];
                 [_array, _class, _amount, _arrayWeight] call _fnc_addItem;
             };

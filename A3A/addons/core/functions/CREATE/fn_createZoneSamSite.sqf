@@ -23,7 +23,7 @@
 		Scheduled
 	
 	Usage:
-		([_markerX, _sideX, 900] call A3A_fnc_createZoneSamSite) params ["_groups", "_soldiers", "_vehicles", "_spawnsUsed"];
+		([_markerX, _sideX, 900] call FUNCMAIN(createZoneSamSite)) params ["_groups", "_soldiers", "_vehicles", "_spawnsUsed"];
 	
 	Return:
 		[_groups, _soldiers, _vehicles, _spawnsUsed] <ARRAY>
@@ -62,19 +62,19 @@ if (garrison getVariable [_markerX + "_samDestroyedCD", 0] isNotEqualTo 0) exitW
  // but just to guarantee spawn of *some thing* at milbases / airbases
  if (_radarType isEqualTo "" || {_samType isEqualTo ""}) exitWith { [_groups, _soldiers, _vehicles, _spawnsUsed] };
 
-private _spawnParameter = [_markerX, "Sam"] call A3A_fnc_findSpawnPosition;
+private _spawnParameter = [_markerX, "Sam"] call FUNCMAIN(findSpawnPosition);
 if !(_spawnParameter isEqualType []) exitWith { [_groups, _soldiers, _vehicles, _spawnsUsed] };
 _spawnsUsed pushBack _spawnParameter#2;
 
 {
 	private _aaVehicle = nil;
 	isNil {
-		_aaVehicle = [_x, _spawnParameter select 0, 25, 10, true] call A3A_fnc_safeVehicleSpawn;
+		_aaVehicle = [_x, _spawnParameter select 0, 25, 10, true] call FUNCMAIN(safeVehicleSpawn);
 		_aaVehicle setDir (_spawnParameter select 1);
 	};
 
-	private _aaGroup = [_sideX, _aaVehicle] call A3A_fnc_createVehicleCrew;
-	[_aaVehicle, _sideX] call A3A_fnc_AIVEHinit;
+	private _aaGroup = [_sideX, _aaVehicle] call FUNCMAIN(createVehicleCrew);
+	[_aaVehicle, _sideX] call FUNCMAIN(AIVEHinit);
 
 	_soldiers append (units _aaGroup);
 	_groups pushBack _aaGroup;

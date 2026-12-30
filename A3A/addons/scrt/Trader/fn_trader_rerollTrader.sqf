@@ -33,7 +33,7 @@ if (_resourcesFIA < COST) exitWith {
 closeDialog 0;
 closeDialog 0;
 
-[0, -COST] remoteExec ["A3A_fnc_resourcesFIA",2];
+[0, -COST] remoteExec [QFUNCMAIN(resourcesFIA),2];
 
 Debug("Cancelling state variables.");
 

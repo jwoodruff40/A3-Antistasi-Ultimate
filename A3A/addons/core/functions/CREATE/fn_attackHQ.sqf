@@ -38,12 +38,12 @@ private _taskId = "DEF_HQ" + str A3A_taskCount;
     true
 ] call BIS_fnc_taskCreate;
 
-[_taskId, "DEF_HQ", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "DEF_HQ", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 
 // Send in a UAV. Add half a vehicle if they're unavailable
 // ["_type", "_side", "_caller", "_maxSpend", "_target", "_targPos", "_reveal", "_delay"];
-private _uavSupp = ["UAV", _side, "attack", 500, objNull, _targPos, 0, 0] call A3A_fnc_createSupport;
+private _uavSupp = ["UAV", _side, "attack", 500, objNull, _targPos, 0, 0] call FUNCMAIN(createSupport);
 
 // Create the attacking force
 private _vehCount = round (1 + random 1 + 2 * A3A_balancePlayerScale + ([0, 0.5] select (_uavSupp == "")));
@@ -52,7 +52,7 @@ private _vehCount = round (1 + random 1 + 2 * A3A_balancePlayerScale + ([0, 0.5]
 if (isNil "_delay") then { _delay = 300 / A3A_balancePlayerScale };
 
 //params ["_side", "_airbase", "_target", "_resPool", "_vehCount", "_delay", "_modifiers", "_attackType", "_reveal"];
-private _data = [_side, _airbase, _targPos, "attack", _vehCount, _delay, ["airboost", "specops"]] call A3A_fnc_createAttackForceMixed;
+private _data = [_side, _airbase, _targPos, "attack", _vehCount, _delay, ["airboost", "specops"]] call FUNCMAIN(createAttackForceMixed);
 _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 
 // May as well do it properly here
@@ -68,7 +68,7 @@ call {
     if (_vehicles isNotEqualTo []) then { _target = selectRandom _vehicles };
 
     // ["_side", "_target", "_pool", "_precision", "_reveal", "_delay"];
-    [_side, _target, "attack", 2, 0, 0] call A3A_fnc_requestArtillery;
+    [_side, _target, "attack", 2, 0, 0] call FUNCMAIN(requestArtillery);
 };
 
 // TODO: Could add an extra timed "petros surrender" condition if there are too many enemies near him
@@ -80,7 +80,7 @@ private _origPetros = petros;
 
 while {true} do
 {
-    private _curSoldiers = { !fleeing _x and _x call A3A_fnc_canFight } count _soldiers;
+    private _curSoldiers = { !fleeing _x and _x call FUNCMAIN(canFight) } count _soldiers;
     if (_curSoldiers < count _soldiers * 0.33) exitWith {
         ServerInfo("HQ attack has been defeated, starting retreat");
     };
@@ -93,22 +93,22 @@ while {true} do
     sleep 30;
 };
 
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _vehicles;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach (_crewGroups + _cargoGroups);
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehicles;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach (_crewGroups + _cargoGroups);
 
 sleep 60;
 
 if (!alive _origPetros) then {
-    [_taskId, "DEF_HQ", "FAILED"] call A3A_fnc_taskSetState;
+    [_taskId, "DEF_HQ", "FAILED"] call FUNCMAIN(taskSetState);
     // Other results handled by petros death code
 } else {
-    [_taskId, "DEF_HQ", "SUCCEEDED"] call A3A_fnc_taskSetState;
+    [_taskId, "DEF_HQ", "SUCCEEDED"] call FUNCMAIN(taskSetState);
     if (_targPos distance markerPos respawnTeamPlayer < 500) then {			// assume we fought it out?
-        [_side, 10, 60] remoteExec ["A3A_fnc_addAggression",2];
+        [_side, 10, 60] remoteExec [QFUNCMAIN(addAggression),2];
     };
     {
-        [round (5*tierWar), _x] call A3A_fnc_addScorePlayer;
-        [round (150*tierWar), _x] call A3A_fnc_addMoneyPlayer;
+        [round (5*tierWar), _x] call FUNCMAIN(addScorePlayer);
+        [round (150*tierWar), _x] call FUNCMAIN(addMoneyPlayer);
     } forEach (call SCRT_fnc_misc_getRebelPlayers);
 };
 
@@ -116,4 +116,4 @@ bigAttackInProgress = false; publicVariable "bigAttackInProgress";
 HQAttackInProgress = false; publicVariable "HQAttackInProgress";
 forcedSpawn = forcedSpawn - ["Synd_HQ"]; publicVariable "forcedSpawn";
 
-[_taskId, "DEF_HQ", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "DEF_HQ", 1200] spawn FUNCMAIN(taskDelete);

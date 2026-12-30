@@ -8,7 +8,7 @@ private _difficultX = random 10 < tierWar;
 private _positionX = getMarkerPos _markerX;
 private _POWs = [];
 
-private _radiusX = [_markerX] call A3A_fnc_sizeMarker;
+private _radiusX = [_markerX] call FUNCMAIN(sizeMarker);
 //_houses = nearestObjects [_positionX, ["house"], _radiusX];
 private _houses = (nearestObjects [_positionX, ["house"], _radiusX]) select {!((typeOf _x) in A3A_buildingBlacklist)};
 private _posHouse = [];
@@ -19,7 +19,7 @@ while {count _posHouse < 3} do {
 	if (count _posHouse < 3) then {_houses = _houses - [_houseX]};
 };
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _limit = if (_difficultX) then {
 	30 call SCRT_fnc_misc_getTimeLimit
 } else {
@@ -46,12 +46,12 @@ if (_sideX == Occupants) then {
 
 private _taskId = "RES" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[_text,_header,_nameDest],_posTsk,false,0,true,"run",true] call BIS_fnc_taskCreate;
-[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "RES", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 private _groupPOW = createGroup teamPlayer;
 for "_i" from 1 to (((count _posHouse) - 1) min 6) do {
-	private _unit = [_groupPOW, FactionGet(reb,"unitUnarmed"), _posHouse select _i, [], 0, "NONE"] call A3A_fnc_createUnit;
-	[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+	private _unit = [_groupPOW, FactionGet(reb,"unitUnarmed"), _posHouse select _i, [], 0, "NONE"] call FUNCMAIN(createUnit);
+	[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call FUNCMAIN(setIdentity);
 	_unit allowDamage false;
 	_unit disableAI "MOVE";
 	_unit disableAI "AUTOTARGET";
@@ -60,9 +60,9 @@ for "_i" from 1 to (((count _posHouse) - 1) min 6) do {
 	_unit allowFleeing 0;
 	_unit setSkill 0;
 	_POWs pushBack _unit;
-	[_unit,"refugee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+	[_unit,"refugee"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 	if (_sideX == Occupants) then {_unit setCaptive true};
-	[_unit] call A3A_fnc_reDress;
+	[_unit] call FUNCMAIN(reDress);
 	sleep 0.5;
 };
 
@@ -82,8 +82,8 @@ if (_sideX == Invaders) then {
 		if !(_taskId call BIS_fnc_taskCompleted) then
 		{
 			// Needs rework, probably
-			private _reveal = [_positionX , Invaders] call A3A_fnc_calculateSupportCallReveal;
-			[getPos _house, 4, ["QRF"], Invaders, _reveal] remoteExec ["A3A_fnc_createSupport", 2];
+			private _reveal = [_positionX , Invaders] call FUNCMAIN(calculateSupportCallReveal);
+			[getPos _house, 4, ["QRF"], Invaders, _reveal] remoteExec [QFUNCMAIN(createSupport), 2];
 		};
 	};
 } else {
@@ -116,27 +116,27 @@ if (_sideX == Invaders) then {
 	_veh setDir _dirVeh;
 	sleep 15;
 	_veh allowDamage true;
-	[_veh, Occupants] call A3A_fnc_AIVEHinit;
+	[_veh, Occupants] call FUNCMAIN(AIVEHinit);
 	if ((random 100 < aggressionOccupants) or (_difficultX)) then
 	{
-		_groupX = [getPos _houseX,Occupants, selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier)] call A3A_fnc_spawnGroup;
+		_groupX = [getPos _houseX,Occupants, selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier)] call FUNCMAIN(spawnGroup);
 		sleep 1;
 	}
 	else
 	{
 		_groupX = createGroup Occupants;
-		_groupX = [getPos _houseX,Occupants, _faction get "groupPoliceSquad"] call A3A_fnc_spawnGroup;
+		_groupX = [getPos _houseX,Occupants, _faction get "groupPoliceSquad"] call FUNCMAIN(spawnGroup);
 	};
 	if (random 10 < 2.5) then
 	{
-		private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
-		[_dog] spawn A3A_fnc_guardDog;
+		private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call FUNCMAIN(createUnit);
+		[_dog] spawn FUNCMAIN(guardDog);
 	};
 
-	[_groupX, "Patrol_Area", 25, 50, 100, true, _positionX, true] call A3A_fnc_patrolLoop;
+	[_groupX, "Patrol_Area", 25, 50, 100, true, _positionX, true] call FUNCMAIN(patrolLoop);
 	
-	{[_x,""] call A3A_fnc_NATOinit} forEach units _groupX;
-	_groupX1 = [_houseX buildingExit 0, Occupants, _faction get "groupPolice"] call A3A_fnc_spawnGroup;
+	{[_x,""] call FUNCMAIN(NATOinit)} forEach units _groupX;
+	_groupX1 = [_houseX buildingExit 0, Occupants, _faction get "groupPolice"] call FUNCMAIN(spawnGroup);
 };
 
 private _bonus = [1, 2] select (_difficultX);
@@ -145,7 +145,7 @@ if (_sideX == Occupants) then {
 	waitUntil {sleep 1; (_POWs findIf {alive _x} == -1) or ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0) or (dateToNumber date > _dateLimitNum)};
 	if ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0) then {
 		sleep 5;
-		[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		[_taskId, "RES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 
 		private _hrMultiplier = overallHRGain / 100;
 		private _invertedMultiplier = 2 - _hrMultiplier; 
@@ -153,45 +153,45 @@ if (_sideX == Occupants) then {
 		private _countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
 		private _hr = ceil(_countX * _invertedMultiplier);
 		private _resourcesFIA = 100 * _countX;
-		[_hr,_resourcesFIA*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
+		[_hr,_resourcesFIA*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[Occupants, -10, 60] remoteExec [QFUNCMAIN(addAggression),2];
 		{
-			[_countX*_bonus, _x] call A3A_fnc_addScorePlayer;
-			[_countX*_bonus*10,_x] call A3A_fnc_addMoneyPlayer;
+			[_countX*_bonus, _x] call FUNCMAIN(addScorePlayer);
+			[_countX*_bonus*10,_x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 
 		private _bonusAmount = round (_countX*_bonus/2);
-		[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-		[(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[_bonusAmount,theBoss] call FUNCMAIN(addScorePlayer);
+		[(_bonusAmount*10),theBoss, true] call FUNCMAIN(addMoneyPlayer);
 		{[_x] join _groupPOW; [_x] orderGetIn false} forEach _POWs;
-		[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,5*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	} else {
-		[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
-		[-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-		[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
+		[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
+		[5*_bonus,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	};
 } else {
 	waitUntil {sleep 1; (_POWs findIf {alive _x} == -1) or ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0)};
 	if (_POWs findIf {alive _x} == -1) then {
-		[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
-		[-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-		[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[_taskId, "RES", "FAILED"] call FUNCMAIN(taskSetState);
+		[-10*_bonus,theBoss] call FUNCMAIN(addScorePlayer);
+		[5*_bonus,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	} else {
-		[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		[_taskId, "RES", "SUCCEEDED"] call FUNCMAIN(taskSetState);
 		private _countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
 		private _hr = _countX;
 		private _resourcesFIA = 100 * _countX;
-		[_hr,_resourcesFIA*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+		[_hr,_resourcesFIA*_bonus] remoteExec [QFUNCMAIN(resourcesFIA),2];
 		{
-			[_countX*_bonus, _x] call A3A_fnc_addScorePlayer;
-			[_countX*_bonus*10,_x] call A3A_fnc_addMoneyPlayer;
+			[_countX*_bonus, _x] call FUNCMAIN(addScorePlayer);
+			[_countX*_bonus*10,_x] call FUNCMAIN(addMoneyPlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 
 		private _bonusAmount = round (_countX*_bonus/2);
-		[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-		[(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[_bonusAmount,theBoss] call FUNCMAIN(addScorePlayer);
+		[(_bonusAmount*10),theBoss, true] call FUNCMAIN(addMoneyPlayer);
 		{[_x] join _groupPOW; [_x] orderGetIn false} forEach _POWs;
-		[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,5*_bonus,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	};
 };
 
@@ -216,11 +216,11 @@ deleteGroup _groupPOW;
 
 if (_sideX == Occupants) then
 {
-	if (!isNull _veh) then { [_veh] spawn A3A_fnc_vehDespawner };
-	if (!isNull _groupX1) then { [_groupX1] spawn A3A_fnc_groupDespawner };
-	[_groupX] spawn A3A_fnc_groupDespawner;
+	if (!isNull _veh) then { [_veh] spawn FUNCMAIN(vehDespawner) };
+	if (!isNull _groupX1) then { [_groupX1] spawn FUNCMAIN(groupDespawner) };
+	[_groupX] spawn FUNCMAIN(groupDespawner);
 };
 
 missionNamespace setVariable ["A3U_dialogCivMissionInProgress", false, true];
 
-[_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "RES", 1200] spawn FUNCMAIN(taskDelete);

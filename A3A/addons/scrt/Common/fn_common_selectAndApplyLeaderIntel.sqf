@@ -15,7 +15,7 @@ switch (true) do {
 		if ((random 100) < 35) then {
 			_unit setVariable ["canBeInterrogated", true, true];
 		} else {
-			[_unit, "Intel_Small"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _unit];
+			[_unit, "Intel_Small"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian], _unit];
 		};
 	};
 	case (_isRival && {_type in FactionGet(all,"SquadLeaders")}): {
@@ -48,7 +48,7 @@ switch (true) do {
 		if ((random 100) < 35) then {
 			_unit setVariable ["canBeInterrogated", true, true];
 		} else {
-			[_unit, "Intel_Small"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _unit];
+			[_unit, "Intel_Small"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian], _unit];
 		};
 	};
 

@@ -8,10 +8,10 @@ if (!isServer) exitWith {
 // Suspend ourselves so while-loops don't get suicidal.
 if !(canSuspend) exitWith { _this spawn FUNCMAIN(saveLoop) };
 
-if (savingServer) exitWith {[localize "STR_A3A_save_persisent_save", localize "STR_A3A_save_save_game_desc"] remoteExecCall ["A3A_fnc_customHint",theBoss]};
+if (savingServer) exitWith {[localize "STR_A3A_save_persisent_save", localize "STR_A3A_save_save_game_desc"] remoteExecCall [QFUNCMAIN(customHint),theBoss]};
 savingServer = true;
 Info("Starting persistent save");
-[localize "STR_A3A_save_persisent_save",localize "STR_A3A_save_save_game_starting"] remoteExecCall ["A3A_fnc_customHint",0,false];
+[localize "STR_A3A_save_persisent_save",localize "STR_A3A_save_save_game_starting"] remoteExecCall [QFUNCMAIN(customHint),0,false];
 
 // Tell third party mods we're saving the game. Do this very early in case
 // they attempt to overwrite stuff we're saving later below.
@@ -91,7 +91,7 @@ while { keys _waitData isNotEqualTo [] } do {
 		Debug_2("Received save acknowledgement from player %1 with UID %2",_player,_uid);
 		Verbose_2("UID=%1; pluginsData=%2",_uid,_pluginsData);
 
-		[_uid, _player, true, _pluginsData] call A3A_fnc_savePlayer;
+		[_uid, _player, true, _pluginsData] call FUNCMAIN(savePlayer);
 	};
 
 	if (diag_tickTime > _waitUntil) then {
@@ -119,11 +119,11 @@ Info_2("Spent %1 seconds and %2 loops waiting for player data saves to complete"
 	private _playerData = _y;
 	{
 		if (isNil {_playerData get _x}) then { continue };				// old game data will have missing entries
-		[_uid, _x, _playerData get _x] call A3A_fnc_savePlayerStat;
+		[_uid, _x, _playerData get _x] call FUNCMAIN(savePlayerStat);
 	} forEach ["moneyX", "loadoutPlayer", "scorePlayer", "rankPlayer", "personalGarage", "pluginsData"];
 } forEach A3A_playerSaveData;
 
-["savedPlayers", keys A3A_playerSaveData] call A3A_fnc_setStatVariable;
+["savedPlayers", keys A3A_playerSaveData] call FUNCMAIN(setStatVariable);
 
 
 // Move this campaign to the end of the save list
@@ -138,60 +138,60 @@ if (!_saveToNewNamespace) then { _namespace setVariable ["ss_campaignID", _campa
 
 // Save persistent global variables defined in params config
 private _savedParams = A3A_saveData get "params";
-["params", _savedParams] call A3A_fnc_setStatVariable;
+["params", _savedParams] call FUNCMAIN(setStatVariable);
 
 // Save vars from save selector
-["name", A3A_saveData get "name"] call A3A_fnc_setStatVariable;
-["factions", A3A_saveData get "factions"] call A3A_fnc_setStatVariable;
-["DLC", A3A_saveData get "DLC"] call A3A_fnc_setStatVariable;
-["addonVics", A3A_saveData get "addonVics"] call A3A_fnc_setStatVariable;
+["name", A3A_saveData get "name"] call FUNCMAIN(setStatVariable);
+["factions", A3A_saveData get "factions"] call FUNCMAIN(setStatVariable);
+["DLC", A3A_saveData get "DLC"] call FUNCMAIN(setStatVariable);
+["addonVics", A3A_saveData get "addonVics"] call FUNCMAIN(setStatVariable);
 
 private ["_garrison"];
-["version", QUOTE(VERSION_FULL)] call A3A_fnc_setStatVariable;
-["saveTime", systemTimeUTC] call A3A_fnc_setStatVariable;
-["gameMode", gameMode] call A3A_fnc_setStatVariable;					// backwards compatibility
-["bombRuns", bombRuns] call A3A_fnc_setStatVariable;
-["membersX", membersX] call A3A_fnc_setStatVariable;
+["version", QUOTE(VERSION_FULL)] call FUNCMAIN(setStatVariable);
+["saveTime", systemTimeUTC] call FUNCMAIN(setStatVariable);
+["gameMode", gameMode] call FUNCMAIN(setStatVariable);					// backwards compatibility
+["bombRuns", bombRuns] call FUNCMAIN(setStatVariable);
+["membersX", membersX] call FUNCMAIN(setStatVariable);
 private _antennasDeadPositions = [];
 { _antennasDeadPositions pushBack getPos _x; } forEach antennasDead;
-["antennas", _antennasDeadPositions] call A3A_fnc_setStatVariable;
-//["mrkNATO", (markersX - controlsX) select {sidesX getVariable [_x,sideUnknown] == Occupants}] call A3A_fnc_setStatVariable;
-["mrkSDK", (markersX - controlsX -  watchpostsFIA - roadblocksFIA - aapostsFIA - atpostsFIA - hmgpostsFIA) select {sidesX getVariable [_x,sideUnknown] == teamPlayer}] call A3A_fnc_setStatVariable;
-["mrkCSAT", (markersX - controlsX) select {sidesX getVariable [_x,sideUnknown] == Invaders}] call A3A_fnc_setStatVariable;
-["posHQ", [getMarkerPos respawnTeamPlayer,[getDir boxX,getPos boxX],[getDir mapX,getPos mapX],getPos flagX,[getDir vehicleBox,getPos vehicleBox]]] call A3A_fnc_setStatVariable;
-["dateX", date] call A3A_fnc_setStatVariable;
-["skillFIA", skillFIA] call A3A_fnc_setStatVariable;
-["destroyedSites", destroyedSites] call A3A_fnc_setStatVariable;
-["distanceSPWN", distanceSPWN] call A3A_fnc_setStatVariable;		// backwards compatibility
-["chopForest", chopForest] call A3A_fnc_setStatVariable;
-["weather",[fogParams,overcast,gusts,humidity,lightnings,rain,rainParams,rainbow,waves,wind,windDir,windStr]] call A3A_fnc_setStatVariable; //rrobably should be rain
+["antennas", _antennasDeadPositions] call FUNCMAIN(setStatVariable);
+//["mrkNATO", (markersX - controlsX) select {sidesX getVariable [_x,sideUnknown] == Occupants}] call FUNCMAIN(setStatVariable);
+["mrkSDK", (markersX - controlsX -  watchpostsFIA - roadblocksFIA - aapostsFIA - atpostsFIA - hmgpostsFIA) select {sidesX getVariable [_x,sideUnknown] == teamPlayer}] call FUNCMAIN(setStatVariable);
+["mrkCSAT", (markersX - controlsX) select {sidesX getVariable [_x,sideUnknown] == Invaders}] call FUNCMAIN(setStatVariable);
+["posHQ", [getMarkerPos respawnTeamPlayer,[getDir boxX,getPos boxX],[getDir mapX,getPos mapX],getPos flagX,[getDir vehicleBox,getPos vehicleBox]]] call FUNCMAIN(setStatVariable);
+["dateX", date] call FUNCMAIN(setStatVariable);
+["skillFIA", skillFIA] call FUNCMAIN(setStatVariable);
+["destroyedSites", destroyedSites] call FUNCMAIN(setStatVariable);
+["distanceSPWN", distanceSPWN] call FUNCMAIN(setStatVariable);		// backwards compatibility
+["chopForest", chopForest] call FUNCMAIN(setStatVariable);
+["weather",[fogParams,overcast,gusts,humidity,lightnings,rain,rainParams,rainbow,waves,wind,windDir,windStr]] call FUNCMAIN(setStatVariable); //rrobably should be rain
 private _destroyedPositions = destroyedBuildings apply { getPosATL _x };
-["destroyedBuildings",_destroyedPositions] call A3A_fnc_setStatVariable;
+["destroyedBuildings",_destroyedPositions] call FUNCMAIN(setStatVariable);
 
 //Save aggression values
-["aggressionOccupants", [aggressionLevelOccupants, aggressionStackOccupants]] call A3A_fnc_setStatVariable;
-["aggressionInvaders", [aggressionLevelInvaders, aggressionStackInvaders]] call A3A_fnc_setStatVariable;
+["aggressionOccupants", [aggressionLevelOccupants, aggressionStackOccupants]] call FUNCMAIN(setStatVariable);
+["aggressionInvaders", [aggressionLevelInvaders, aggressionStackInvaders]] call FUNCMAIN(setStatVariable);
 
 //Antistasi Plus variables
-["supportPoints", supportPoints] call A3A_fnc_setStatVariable;
-["areOccupantsDefeated", areOccupantsDefeated] call A3A_fnc_setStatVariable;
-["areInvadersDefeated", areInvadersDefeated] call A3A_fnc_setStatVariable;
-["isTraderQuestCompleted", isTraderQuestCompleted] call A3A_fnc_setStatVariable;
-["traderDiscount", traderDiscount] call A3A_fnc_setStatVariable;
-["traderPosition", traderPosition] call A3A_fnc_setStatVariable;
-["rebelLoadouts", rebelLoadouts] call A3A_fnc_setStatVariable;
-["randomizeRebelLoadoutUniforms", randomizeRebelLoadoutUniforms] call A3A_fnc_setStatVariable;
-["areRivalsDefeated", areRivalsDefeated] call A3A_fnc_setStatVariable;
-["areRivalsDiscovered", areRivalsDiscovered] call A3A_fnc_setStatVariable;
-["rivalsLocationsMap", rivalsLocationsMap] call A3A_fnc_setStatVariable;
-["rivalsExcludedLocations", rivalsExcludedLocations] call A3A_fnc_setStatVariable;
-["nextRivalsLocationReveal", nextRivalsLocationReveal] call A3A_fnc_setStatVariable;
-["inactivityRivals", [inactivityLevelRivals, inactivityStackRivals]] call A3A_fnc_setStatVariable;
-["isRivalsDiscoveryQuestAssigned", isRivalsDiscoveryQuestAssigned] call A3A_fnc_setStatVariable;
+["supportPoints", supportPoints] call FUNCMAIN(setStatVariable);
+["areOccupantsDefeated", areOccupantsDefeated] call FUNCMAIN(setStatVariable);
+["areInvadersDefeated", areInvadersDefeated] call FUNCMAIN(setStatVariable);
+["isTraderQuestCompleted", isTraderQuestCompleted] call FUNCMAIN(setStatVariable);
+["traderDiscount", traderDiscount] call FUNCMAIN(setStatVariable);
+["traderPosition", traderPosition] call FUNCMAIN(setStatVariable);
+["rebelLoadouts", rebelLoadouts] call FUNCMAIN(setStatVariable);
+["randomizeRebelLoadoutUniforms", randomizeRebelLoadoutUniforms] call FUNCMAIN(setStatVariable);
+["areRivalsDefeated", areRivalsDefeated] call FUNCMAIN(setStatVariable);
+["areRivalsDiscovered", areRivalsDiscovered] call FUNCMAIN(setStatVariable);
+["rivalsLocationsMap", rivalsLocationsMap] call FUNCMAIN(setStatVariable);
+["rivalsExcludedLocations", rivalsExcludedLocations] call FUNCMAIN(setStatVariable);
+["nextRivalsLocationReveal", nextRivalsLocationReveal] call FUNCMAIN(setStatVariable);
+["inactivityRivals", [inactivityLevelRivals, inactivityStackRivals]] call FUNCMAIN(setStatVariable);
+["isRivalsDiscoveryQuestAssigned", isRivalsDiscoveryQuestAssigned] call FUNCMAIN(setStatVariable);
 
 private _milAdminPositions = [];
 { _milAdminPositions pushBack getPos _x; } forEach A3A_destroyedMilAdministrations;
-["destroyedMilAdmins", _milAdminPositions] call A3A_fnc_setStatVariable;
+["destroyedMilAdmins", _milAdminPositions] call FUNCMAIN(setStatVariable);
 
 //Antistasi Ultimate variables
 private _revealedZones = [];
@@ -205,16 +205,16 @@ private _revealedZones = [];
     };
 } forEach markersX;
 
-["revealedZones", _revealedZones] call A3A_fnc_setStatVariable;
+["revealedZones", _revealedZones] call FUNCMAIN(setStatVariable);
 
 if (isNil "unlockedVehicleTypes") then {
 	unlockedVehicleTypes = [];
 };
 
-["unlockedVehicleTypes", unlockedVehicleTypes] call A3A_fnc_setStatVariable;
+["unlockedVehicleTypes", unlockedVehicleTypes] call FUNCMAIN(setStatVariable);
 
-["invaderRadioKeys", invaderRadioKeys] call A3A_fnc_setStatVariable;
-["occupantsRadioKeys", occupantsRadioKeys] call A3A_fnc_setStatVariable;
+["invaderRadioKeys", invaderRadioKeys] call FUNCMAIN(setStatVariable);
+["occupantsRadioKeys", occupantsRadioKeys] call FUNCMAIN(setStatVariable);
 
 Info_1("Saving revealed zones: %1",_revealedZones);
 Info_1("Saving unlocked vehicle types: %1",unlockedVehicleTypes);
@@ -235,7 +235,7 @@ _resourcesBackground = server getVariable "resourcesFIA";
 				private _backpck = backpack _friendX;
 				if (_backpck != "") then {
                     private _assemblesTo = getText (configFile/"CfgVehicles"/_backpck/"assembleInfo"/"assembleTo");
-                    if (_backpck isNotEqualTo "") then {_resourcesBackground = _resourcesBackground + ([_assemblesTo] call A3A_fnc_vehiclePrice)/2};
+                    if (_backpck isNotEqualTo "") then {_resourcesBackground = _resourcesBackground + ([_assemblesTo] call FUNCMAIN(vehiclePrice))/2};
 				};
 				if (!isNull objectParent _friendX) then {
 					_veh = vehicle _friendX;
@@ -243,10 +243,10 @@ _resourcesBackground = server getVariable "resourcesFIA";
 					if (not(_veh in staticsToSave)) then {
 						if ((_veh isKindOf "StaticWeapon") or (driver _veh == _friendX)) then {
 							if (group _friendX in (hcAllGroups theBoss)) then {
-								_resourcesBackground = _resourcesBackground + ([_typeVehX] call A3A_fnc_vehiclePrice);
+								_resourcesBackground = _resourcesBackground + ([_typeVehX] call FUNCMAIN(vehiclePrice));
 								if (attachedObjects _veh isNotEqualTo []) then {
 									attachedObjects _veh apply {
-										_resourcesBackground = _resourcesBackground + ([typeOf _x] call A3A_fnc_vehiclePrice);
+										_resourcesBackground = _resourcesBackground + ([typeOf _x] call FUNCMAIN(vehiclePrice));
 									};
 								};
 							};
@@ -259,20 +259,20 @@ _resourcesBackground = server getVariable "resourcesFIA";
 } forEach allUnits;
 
 private _lootCrateClass = FactionGet(reb,"lootCrate");
-private _lootCratePrice = [_lootCrateClass] call A3A_fnc_vehiclePrice;
+private _lootCratePrice = [_lootCrateClass] call FUNCMAIN(vehiclePrice);
 
 {
 	_resourcesBackground = _resourcesBackground + _lootCratePrice;
 } forEach (allMissionObjects _lootCrateClass);
 
 if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
-	private _rallyPointCost = [FactionGet(reb,"lootCrate")] call A3A_fnc_vehiclePrice;
+	private _rallyPointCost = [FactionGet(reb,"lootCrate")] call FUNCMAIN(vehiclePrice);
 	_resourcesBackground = _resourcesBackground + round(_rallyPointCost/1.3);
 };
 
-["resourcesFIA", _resourcesBackground] call A3A_fnc_setStatVariable;
-["hr", _hrBackground] call A3A_fnc_setStatVariable;
-["HR_Garage", [] call HR_GRG_fnc_getSaveData] call A3A_fnc_setStatVariable;
+["resourcesFIA", _resourcesBackground] call FUNCMAIN(setStatVariable);
+["hr", _hrBackground] call FUNCMAIN(setStatVariable);
+["HR_Garage", [] call HR_GRG_fnc_getSaveData] call FUNCMAIN(setStatVariable);
 
 _arrayEst = [];
 
@@ -298,7 +298,7 @@ staticsToSave select {
 
 // Bring out your dead. Ignore vehicles not near friendly markers.
 _arrayEst = _arrayEst select {
-	(alive _x) && { [_x] call A3A_fnc_isWithinNearestFriendlyMarker };
+	(alive _x) && { [_x] call FUNCMAIN(isWithinNearestFriendlyMarker) };
 };
 
 // Push buildings to save; ignore dead or outside friendly markers.
@@ -321,7 +321,7 @@ _arrayEst = _arrayEst apply {
 		];
 	};
 
-	private _saveData = [_x] call A3A_fnc_getObjectSaveData;
+	private _saveData = [_x] call FUNCMAIN(getObjectSaveData);
 
 	if !(isNil "_saveData") then {
 		_properties pushBack _saveData;
@@ -331,7 +331,7 @@ _arrayEst = _arrayEst apply {
 };
 
 reverse _arrayEst;
-["staticsX", _arrayEst] call A3A_fnc_setStatVariable;
+["staticsX", _arrayEst] call FUNCMAIN(setStatVariable);
 
 [] call SCRT_fnc_build_trimConstructions;
 
@@ -341,11 +341,11 @@ private _arrayConstructions = [];
 		_arrayConstructions pushBack [typeOf _x,getPosWorld _x,vectorUp _x, vectorDir _x];
 	};
 } forEach constructionsToSave;
-["constructionsX", _arrayConstructions] call A3A_fnc_setStatVariable;
+["constructionsX", _arrayConstructions] call FUNCMAIN(setStatVariable);
 
-[] call A3A_fnc_arsenalManage;
+[] call FUNCMAIN(arsenalManage);
 
-["jna_dataList", +jna_dataList] call A3A_fnc_setStatVariable;
+["jna_dataList", +jna_dataList] call FUNCMAIN(setStatVariable);
 
 _prestigeOPFOR = [];
 _prestigeBLUFOR = [];
@@ -357,8 +357,8 @@ _prestigeBLUFOR = [];
 	_prestigeBLUFOR pushBack (_dataX select 3);
 } forEach citiesX;
 
-["prestigeOPFOR", _prestigeOPFOR] call A3A_fnc_setStatVariable;
-["prestigeBLUFOR", _prestigeBLUFOR] call A3A_fnc_setStatVariable;
+["prestigeOPFOR", _prestigeOPFOR] call FUNCMAIN(setStatVariable);
+["prestigeBLUFOR", _prestigeBLUFOR] call FUNCMAIN(setStatVariable);
 
 _markersX = markersX - controlsX - watchpostsFIA - roadblocksFIA - aapostsFIA - atpostsFIA - hmgpostsFIA;
 _garrison = [];
@@ -380,9 +380,9 @@ private _wurzelGarrison = [];
 	];
 } forEach _markersX;
 
-["garrison", _garrison] call A3A_fnc_setStatVariable;
-["wurzelGarrison", _wurzelGarrison] call A3A_fnc_setStatVariable;
-["usesWurzelGarrison", true] call A3A_fnc_setStatVariable;
+["garrison", _garrison] call FUNCMAIN(setStatVariable);
+["wurzelGarrison", _wurzelGarrison] call FUNCMAIN(setStatVariable);
+["usesWurzelGarrison", true] call FUNCMAIN(setStatVariable);
 
 private _arrayMines = [];
 private _mineChance = 500 / (500 max count allMines);
@@ -405,7 +405,7 @@ private _mineChance = 500 / (500 max count allMines);
 	_arrayMines pushBack [_typeMine,_posMine,_detected,_dirMine];
 } forEach allMines;
 
-["minesX", _arrayMines] call A3A_fnc_setStatVariable;
+["minesX", _arrayMines] call FUNCMAIN(setStatVariable);
 
 private _arrayWatchpostsFIA = [];
 
@@ -414,7 +414,7 @@ private _arrayWatchpostsFIA = [];
 	_arrayWatchpostsFIA pushBack [_positionOutpost,garrison getVariable [_x,[]]];
 } forEach watchpostsFIA;
 
-["watchpostsFIA", _arrayWatchpostsFIA] call A3A_fnc_setStatVariable;
+["watchpostsFIA", _arrayWatchpostsFIA] call FUNCMAIN(setStatVariable);
 
 private _arrayRoadblocksFIA = [];
 
@@ -423,7 +423,7 @@ private _arrayRoadblocksFIA = [];
 	_arrayRoadblocksFIA pushBack [_positionOutpost,garrison getVariable [_x,[]]];
 } forEach roadblocksFIA;
 
-["roadblocksFIA", _arrayRoadblocksFIA] call A3A_fnc_setStatVariable;
+["roadblocksFIA", _arrayRoadblocksFIA] call FUNCMAIN(setStatVariable);
 
 private _arrayAAPostsFIA = [];
 
@@ -436,7 +436,7 @@ private _arrayAAPostsFIA = [];
 	];
 } forEach aapostsFIA;
 
-["aapostsFIA", _arrayAAPostsFIA] call A3A_fnc_setStatVariable;
+["aapostsFIA", _arrayAAPostsFIA] call FUNCMAIN(setStatVariable);
 
 private _arrayATPostsFIA = [];
 
@@ -449,7 +449,7 @@ private _arrayATPostsFIA = [];
 	];
 } forEach atpostsFIA;
 
-["atpostsFIA", _arrayATPostsFIA] call A3A_fnc_setStatVariable;
+["atpostsFIA", _arrayATPostsFIA] call FUNCMAIN(setStatVariable);
 
 private _arrayHMGPostsFIA = [];
 
@@ -462,7 +462,7 @@ private _arrayHMGPostsFIA = [];
 	];
 } forEach hmgpostsFIA;
 
-["hmgpostsFIA", _arrayHMGPostsFIA] call A3A_fnc_setStatVariable;
+["hmgpostsFIA", _arrayHMGPostsFIA] call FUNCMAIN(setStatVariable);
 
 if (!isDedicated) then {
 	// Not currently used by loadServer due to timing bugs
@@ -474,7 +474,7 @@ if (!isDedicated) then {
 
 	} forEach ["AS","CON","DES","LOG","RES","TRADER","RIV_ENC","CONVOY","DEF_HQ","rebelAttack","invaderPunish"];
 
-	["tasks",_typesX] call A3A_fnc_setStatVariable;
+	["tasks",_typesX] call FUNCMAIN(setStatVariable);
 };
 
 
@@ -524,7 +524,7 @@ private _resDefInv = A3A_resourcesDefenceInv;
 } forEach vehicles;
 
 {
-	if !(_x call A3A_fnc_canFight) then { continue };
+	if !(_x call FUNCMAIN(canFight)) then { continue };
 	private _resPool = _x getVariable ["A3A_resPool", ""];
 	// TODO: potentially different values for different unit types?
 	if (_resPool == "defence") then { _resDefOcc = _resDefOcc + 10; continue };
@@ -532,7 +532,7 @@ private _resDefInv = A3A_resourcesDefenceInv;
 } forEach units Occupants;
 
 {
-	if !(_x call A3A_fnc_canFight) then { continue };
+	if !(_x call FUNCMAIN(canFight)) then { continue };
 	private _resPool = _x getVariable ["A3A_resPool", ""];
 	// TODO: potentially different values for different unit types?
 	if (_resPool == "defence") then { _resDefInv = _resDefInv + 10; continue };
@@ -544,10 +544,10 @@ _resDefOcc = _resDefOcc / A3A_balancePlayerScale;
 _resDefInv = _resDefInv / A3A_balancePlayerScale;
 
 // Enemy resources. Could hashmap this instead...
-["enemyResources", [_resDefOcc, _resDefInv, _resAttOcc, _resAttInv]] call A3A_fnc_setStatVariable;
+["enemyResources", [_resDefOcc, _resDefInv, _resAttOcc, _resAttInv]] call FUNCMAIN(setStatVariable);
 
 // HQ knowledge
-["HQKnowledge", [A3A_curHQInfoOcc, A3A_curHQInfoInv, A3A_oldHQInfoOcc, A3A_oldHQInfoInv]] call A3A_fnc_setStatVariable;
+["HQKnowledge", [A3A_curHQInfoOcc, A3A_curHQInfoInv, A3A_oldHQInfoOcc, A3A_oldHQInfoInv]] call FUNCMAIN(setStatVariable);
 
 
 _dataX = [];
@@ -555,11 +555,11 @@ _dataX = [];
 	_dataX pushBack [_x,killZones getVariable [_x,[]]];
 } forEach airportsX + outposts + milbases;
 
-["killZones",_dataX] call A3A_fnc_setStatVariable;
+["killZones",_dataX] call FUNCMAIN(setStatVariable);
 
 // Only save state of the hardcoded controls
 private _controlsX = controlsX select {(sidesX getVariable [_x,sideUnknown] == teamPlayer) and (controlsX find _x < defaultControlIndex)};
-["controlsSDK",_controlsX] call A3A_fnc_setStatVariable;
+["controlsSDK",_controlsX] call FUNCMAIN(setStatVariable);
 
 // fuel rework
 private _fuelAmountleftArray = [];
@@ -573,19 +573,19 @@ private _fuelAmountleftArray = [];
 	};
 
 } forEach A3A_fuelStations;
-["A3A_fuelAmountleftArray",_fuelAmountleftArray] call A3A_fnc_setStatVariable;
+["A3A_fuelAmountleftArray",_fuelAmountleftArray] call FUNCMAIN(setStatVariable);
 
 //Saving the state of the testing timer
-["testingTimerIsActive", testingTimerIsActive] call A3A_fnc_setStatVariable;
+["testingTimerIsActive", testingTimerIsActive] call FUNCMAIN(setStatVariable);
 
 // Save Petros location
-["petrosPosition", (getPosATL petros)] call A3A_fnc_setStatVariable;
+["petrosPosition", (getPosATL petros)] call FUNCMAIN(setStatVariable);
 
 // Save third-party plugin data
-["saveDataPlugins", _saveDataPlugins] call A3A_fnc_setStatVariable;
+["saveDataPlugins", _saveDataPlugins] call FUNCMAIN(setStatVariable);
 
 // Save world name for use in import / export functionality
-["map", _worldName] call A3A_fnc_setStatVariable;
+["map", _worldName] call FUNCMAIN(setStatVariable);
 
 // Store the entire save data hashmap as a single hashmap in the selected namespace
 _namespace setVariable [format ["A3A_saveData_%1", _campaignID], A3A_saveDataHM];
@@ -605,5 +605,5 @@ private _saveHintText = [
 	A3A_faction_civ get "currencySymbol",
 	"</t></t><br/><br/>"
 ] joinString "";
-[localize "STR_A3A_save_persisent_save",_saveHintText] remoteExecCall ["A3A_fnc_customHint",0,false];
+[localize "STR_A3A_save_persisent_save",_saveHintText] remoteExecCall [QFUNCMAIN(customHint),0,false];
 Info("Persistent Save Completed");

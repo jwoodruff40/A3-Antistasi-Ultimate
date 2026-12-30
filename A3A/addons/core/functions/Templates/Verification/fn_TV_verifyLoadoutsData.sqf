@@ -1,3 +1,5 @@
+#include "..\..\..\script_component.hpp"
+
 /*
     Function: A3A_fnc_TV_verifyLoadoutsData
 
@@ -27,7 +29,7 @@
         NONE
 
     Example:
-        [_faction, _file] call A3A_fnc_TV_verifyLoadoutsData;
+        [_faction, _file] call FUNCMAIN(TV_verifyLoadoutsData);
 
     License: 
         MIT License
@@ -54,7 +56,7 @@ private _standardTraits = createHashMapFromArray [
 
     //Validate loadouts
     {
-        private _loadoutValid = _x call A3A_fnc_TV_verifyLoadout;
+        private _loadoutValid = _x call FUNCMAIN(TV_verifyLoadout);
         if !(_loadoutValid#0) then {
             _failedLoadouts set [_loadoutName, _loadoutValid#1];
             _loadoutsValid = false

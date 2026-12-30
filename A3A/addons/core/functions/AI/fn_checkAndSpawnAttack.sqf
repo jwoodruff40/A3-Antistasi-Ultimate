@@ -30,7 +30,7 @@ if (
         {_vehType in FactionGet(all,"vehiclesTransportAir") && {_weapons > 2 || _weaponsturret > 2}} //assuming first 2 are laserdesignator and flares
     )
 ) then {
-    [_vehicle, _groupPilot, _targetPos] spawn A3A_fnc_attackHeli;
+    [_vehicle, _groupPilot, _targetPos] spawn FUNCMAIN(attackHeli);
     true
 } else {
     false

@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_mode"];
 
 if(_mode == "ADD") then {
@@ -6,7 +8,7 @@ if(_mode == "ADD") then {
         "onMapSingleClick",
         {
             playSound "readoutClick";
-            [minefieldType, _pos] spawn A3A_fnc_mineDialog;
+            [minefieldType, _pos] spawn FUNCMAIN(mineDialog);
         },
         []
 	] call BIS_fnc_addStackedEventHandler;

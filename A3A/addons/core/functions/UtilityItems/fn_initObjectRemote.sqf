@@ -36,20 +36,20 @@ private _flags = (A3A_utilityItemHM get typeOf _object) # 4;
 if ("move" in _flags) then {
     _object addAction [
         localize "STR_A3A_carryObject",
-        A3A_fnc_carryItem,
+        FUNCMAIN(carryItem),
         _object, 1.5, true, true, "",
-        "!(call A3A_fnc_isCarrying) and (isNull objectParent _this)
-            and (isNull attachedTo _originalTarget)", 8
+        QUOTE(!(call FUNCMAIN(isCarrying)) and (isNull objectParent _this)
+            and (isNull attachedTo _originalTarget)), 8
     ];
 };
 
 if ("rotate" in _flags) then {
     _object addAction [
         localize "STR_A3A_rotateObject",
-        { [_this#3] call A3A_fnc_rotateItem },
+        { [_this#3] call FUNCMAIN(rotateItem) },
         _object, 1.5, true, true, "",
-        "!(_originalTarget getVariable ['A3A_rotatingObject',false])
-            and (isNull attachedTo _originalTarget)", 8
+        QUOTE(!(_originalTarget getVariable [ARR_2('A3A_rotatingObject',false)]) and (isNull attachedTo _originalTarget)),
+        8
     ];
 };
 
@@ -57,7 +57,7 @@ if ("rotate" in _flags) then {
 if ("pack" in _flags) then {
     _object addAction [
         localize "STR_A3A_packObject",
-        { _this#0 call A3A_Logistics_fnc_packObject },
+        { _this#0 call EFUNC(Logistics,packObject) },
         nil, 1.5, true, true, "",
         "(isNull attachedTo _originalTarget)", 10
     ];
@@ -67,7 +67,7 @@ if ("pack" in _flags) then {
 if ("unpack" in _flags) then {
     _object addAction [
         localize "STR_A3A_unpackObject",
-        { _this#0 call A3A_Logistics_fnc_unpackObject },
+        { _this#0 call EFUNC(Logistics,unpackObject) },
         nil, 1.5, true, true, "",
         "(isNull attachedTo _originalTarget)", 10
     ];
@@ -77,7 +77,7 @@ if ("build" in _flags) then {
     _object lockInventory true;
     _object addAction [
         localize "STR_A3A_buildingplacer",
-        { [_this#0, 75, _this#0] spawn A3A_fnc_buildingPlacerStart },
+        { [_this#0, 75, _this#0] spawn FUNCMAIN(buildingPlacerStart) },
         nil, 1.5, true, true, "",
         "(isNull attachedTo _originalTarget)", 4
     ];

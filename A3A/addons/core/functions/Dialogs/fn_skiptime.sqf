@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [["_hours", 6]];
 
 if (player != theBoss) exitWith {
@@ -10,7 +12,7 @@ if (player != theBoss) exitWith {
 };
 
 private _rebelSpawners = units teamPlayer select { _x getVariable ["spawner",false] };
-private _isEnemyNear = _rebelSpawners findIf { [getPosATL _x] call A3A_fnc_enemyNearCheck } != -1;
+private _isEnemyNear = _rebelSpawners findIf { [getPosATL _x] call FUNCMAIN(enemyNearCheck) } != -1;
 
 if (_isEnemyNear) exitWith {
 	[
@@ -67,6 +69,6 @@ if (!_allPlayersInRadius) exitWith {
 	] spawn SCRT_fnc_ui_showMessage;
 };
 
-_hours remoteExec ["A3A_fnc_resourcecheckSkipTime", 0];
+_hours remoteExec [QFUNCMAIN(resourcecheckSkipTime), 0];
 closeDialog 0; 
 closeDialog 0;

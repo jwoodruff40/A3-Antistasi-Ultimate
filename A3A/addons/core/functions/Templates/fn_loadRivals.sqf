@@ -19,10 +19,10 @@ params [
 private _factionDefaultFile = "EnemyDefaults";
 _factionDefaultFile = QPATHTOFOLDER(Templates\Templates\FactionDefaults) + "\" + _factionDefaultFile + ".sqf";
 
-private _faction = [[_factionDefaultFile,_file]] call A3A_fnc_loadFaction;
+private _faction = [[_factionDefaultFile,_file]] call FUNCMAIN(loadFaction);
 private _factionPrefix = "riv";
 missionNamespace setVariable ["A3A_faction_" + _factionPrefix, _faction];
-[_faction, _factionPrefix] call A3A_fnc_compileGroups;
+[_faction, _factionPrefix] call FUNCMAIN(compileGroups);
 
 private _unitClassMap = [
 	"militia_Cellleader",
@@ -67,18 +67,18 @@ private _loadoutsPrefix = format ["loadouts_%1_", _factionPrefix];
 private _allDefinitions = _faction get "loadouts";
 
 #if __A3_DEBUG__
-    [_faction, _file] call A3A_fnc_TV_verifyLoadoutsData;
+    [_faction, _file] call FUNCMAIN(TV_verifyLoadoutsData);
 #endif
 
 //Register loadouts globally.
 {
     private _loadoutName = _x;
     private _unitClass = _unitClassMap getOrDefault [_loadoutName, _baseUnitClass];
-    [_loadoutsPrefix + _loadoutName, _y + [_unitClass]] call A3A_fnc_registerUnitType;
+    [_loadoutsPrefix + _loadoutName, _y + [_unitClass]] call FUNCMAIN(registerUnitType);
 } forEach _allDefinitions;
 
 #if __A3_DEBUG__
-    [_faction, east, _file] call A3A_fnc_TV_verifyAssets;
+    [_faction, east, _file] call FUNCMAIN(TV_verifyAssets);
 #endif
 
 _faction;

@@ -9,7 +9,7 @@ private _dogs = [];
 
 private _positionX = getMarkerPos _markerX;
 
-private _num = [_markerX] call A3A_fnc_sizeMarker;
+private _num = [_markerX] call FUNCMAIN(sizeMarker);
 private _patrolSize = _num;
 
 private _sideX = sidesX getVariable [_markerX,sideUnknown];
@@ -31,7 +31,7 @@ if (_markerX in destroyedSites) then {
 	_params = [_positionX,Invaders, selectRandom (_faction get "groupSpecOpsRandom")];
 } else {
 	_num = round (_num * (_prestigeOPFOR + _prestigeBLUFOR)/100);
-	private _frontierX = [_markerX] call A3A_fnc_isFrontline;
+	private _frontierX = [_markerX] call FUNCMAIN(isFrontline);
 	if (_frontierX) then {
 		_num = _num * 2;
 		_params = [_positionX, Occupants, (selectRandom ([_faction, "groupsTierSmall"] call SCRT_fnc_unit_flattenTier))];
@@ -75,23 +75,23 @@ while {(spawner getVariable _markerX != 2) and (_countX < _num)} do {
 		_spawnPosition = _positionX;
 	};
 
-	_groupX = [_spawnPosition, (_params # 1), (_params # 2)] call A3A_fnc_spawnGroup;
+	_groupX = [_spawnPosition, (_params # 1), (_params # 2)] call FUNCMAIN(spawnGroup);
 
 	// Forced non-spawner for performance and consistency with other garrison patrols
 	{
-		[_x, "", false] call A3A_fnc_NATOinit; 
+		[_x, "", false] call FUNCMAIN(NATOinit); 
 		_soldiers pushBack _x;
 	} forEach units _groupX;
 
 	// Only spawn dog units with Occupant forces.
 	if (_isAAF) then {
 		if (random 10 < 2.5) then {
-			private _dog = [_groupX, "Fin_random_F", _spawnPosition, [], 0, "FORM"] call A3A_fnc_createUnit;
+			private _dog = [_groupX, "Fin_random_F", _spawnPosition, [], 0, "FORM"] call FUNCMAIN(createUnit);
 			_dogs pushBack _dog;
-			[_dog] spawn A3A_fnc_guardDog;
+			[_dog] spawn FUNCMAIN(guardDog);
 		};
 	};
-	[_groupX, "Patrol_Area", 25, 150, 150, false, _positionX, true] call A3A_fnc_patrolLoop;
+	[_groupX, "Patrol_Area", 25, 150, 150, false, _positionX, true] call FUNCMAIN(patrolLoop);
 	_groups pushBack _groupX;
 	_countX = _countX + 1;
 };

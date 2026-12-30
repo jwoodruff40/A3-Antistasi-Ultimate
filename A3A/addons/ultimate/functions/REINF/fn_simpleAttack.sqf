@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params [
     ["_target", ""],
     ["_vehCount", 5],
@@ -16,6 +18,6 @@ private _data = [
     _vehCount, 
     _delay, 
     _modifiers
-] call A3A_fnc_createAttackForceMixed;
+] call FUNCMAIN(createAttackForceMixed);
 
 _data;

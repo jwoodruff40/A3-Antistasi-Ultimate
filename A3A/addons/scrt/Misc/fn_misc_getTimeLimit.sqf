@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 /*
 Maintainer: Socrates
     Gets time limit with time multiplier and datetime usage.
@@ -32,6 +34,6 @@ private _dateLimit = if ((_hours + _timeLimit % 60) > 1) then {
 
 private _dateLimitNum = dateToNumber _dateLimit;
 _dateLimit = numberToDate [date select 0, _dateLimitNum];
-private _displayTime = [_dateLimit] call A3A_fnc_dateToTimeString;
+private _displayTime = [_dateLimit] call FUNCMAIN(dateToTimeString);
 
 [_dateLimitNum, _displayTime]

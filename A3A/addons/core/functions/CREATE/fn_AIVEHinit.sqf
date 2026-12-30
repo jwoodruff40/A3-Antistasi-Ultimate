@@ -19,7 +19,7 @@ if (isNil "_veh") exitWith {};
 // Not a crewed vehicle, nothing to do here
 if (fullCrew [_veh, "", true] isEqualTo []) exitWith {
 	// buyable item, use initObject. Happens on game loading at the moment
-	if (typeOf _veh in A3A_utilityItemHM) then { _veh call A3A_fnc_initObject };
+	if (typeOf _veh in A3A_utilityItemHM) then { _veh call FUNCMAIN(initObject) };
 };
 
 _veh setVehicleRadar (parseNumber (getNumber(configOf _veh >> "radarType") in [2, 4]));
@@ -29,7 +29,7 @@ _veh setVehicleReportOwnPosition true;
 
 if !(isNil { _veh getVariable "ownerSide" }) exitWith {
 	// vehicle already initialized, just swap side and exit
-	[_veh, _side, true] call A3A_fnc_vehKilledOrCaptured;
+	[_veh, _side, true] call FUNCMAIN(vehKilledOrCaptured);
 };
 
 _veh setVariable ["originalSide", _side, true];
@@ -49,7 +49,7 @@ if (_side == teamPlayer) then {
 };
 
 // Sync the vehicle textures if necessary
-_veh call A3A_fnc_vehicleTextureSync;
+_veh call FUNCMAIN(vehicleTextureSync);
 
 private _typeX = typeOf _veh;
 if (_veh isKindOf "Car" or {_veh isKindOf "Tank"}) then {
@@ -57,7 +57,7 @@ if (_veh isKindOf "Car" or {_veh isKindOf "Tank"}) then {
 	if (_side isEqualTo teamPlayer) exitWith {};				// arguable
 	if (_side isEqualTo civilian && {enableVehicleAutoLockCiv}) exitWith { [_veh, true] call A3U_fnc_setLock};
 
-	if (_typeX in FactionGet(all,"vehiclesArmor")) then { _veh call A3A_fnc_addActionBreachVehicle };
+	if (_typeX in FactionGet(all,"vehiclesArmor")) then { _veh call FUNCMAIN(addActionBreachVehicle) };
 
 	switch (true) do {
 		case (_veh isKindOf "Car"): {
@@ -85,7 +85,7 @@ if (_veh isKindOf "Car" or {_veh isKindOf "Tank"}) then {
 	switch (true) do {
 		case (unitIsUAV _veh && {_side isEqualTo teamPlayer}): {
 			if (crew _veh isNotEqualTo []) then { deleteVehicleCrew _veh };
-			[_side, _veh] call A3A_fnc_createVehicleCrew;
+			[_side, _veh] call FUNCMAIN(createVehicleCrew);
 		};
 		case (_typeX in (FactionGet(all,"vehiclesFixedWing") + FactionGet(all,"vehiclesHelis"))): {
 			/*
@@ -94,7 +94,7 @@ if (_veh isKindOf "Car" or {_veh isKindOf "Tank"}) then {
 				_unit = _this select 2;
 				if (!isPlayer _unit and {_unit getVariable ["spawner",false] and {side group _unit == teamPlayer}}) then {
 					moveOut _unit;
-					[localize "STR_A3A_Create_AIVEHINIT_header", localize "STR_A3A_Create_AIVEHINIT_only_humans"] call A3A_fnc_customHint;
+					[localize "STR_A3A_Create_AIVEHINIT_header", localize "STR_A3A_Create_AIVEHINIT_only_humans"] call FUNCMAIN(customHint);
 				};
 			}];
 			*/
@@ -119,13 +119,13 @@ if ((_veh isKindOf  "LandVehicle") || (_veh isKindOf  "Ship")) then {
 		waitUntil { sleep 0.1; !isNil "serverInitDone" };
 		params ["_veh", "_flagAction"];
 		
-		[_veh, _flagAction] remoteExec ["A3A_fnc_flagAction", [teamPlayer, civilian], _veh];
+		[_veh, _flagAction] remoteExec [QFUNCMAIN(flagAction), [teamPlayer, civilian], _veh];
 		
 		if (locked _veh >= 2) exitWith {};
 		private _isUAV = unitIsUAV _veh; // ! HR Garage force-crews all rebel UAVs, so call unlockStatic to update staticsToFlip and available vehicle actions appropriately
 		private _saved = _veh in staticsToSave;
 		private _flipped = _veh in staticsToFlip;
-		_veh call ([A3A_fnc_lockStatic, A3A_fnc_unlockStatic] select (_isUAV || {_saved && {XOR(A3U_enableVehiclesForAI,_flipped)}}));
+		_veh call ([FUNCMAIN(lockStatic), FUNCMAIN(unlockStatic)] select (_isUAV || {_saved && {XOR(A3U_enableVehiclesForAI,_flipped)}}));
 
 		// add *all* rebel vehicles to staticsToSave since we don't have an appropriate rebelVehicles var
 		// only vehicles in staticsToSave AND near a rebel marker will actually be saved during the save loop
@@ -135,7 +135,7 @@ if ((_veh isKindOf  "LandVehicle") || (_veh isKindOf  "Ship")) then {
 		publicVariable "staticsToSave";
 	};
 
-	if ([_veh] call A3A_fnc_isWithinNearestFriendlyMarker) then {
+	if ([_veh] call FUNCMAIN(isWithinNearestFriendlyMarker)) then {
 		if (_veh isKindOf "StaticWeapon") then {
 			_veh setCenterOfMass [(getCenterOfMass _veh) vectorAdd [0, 0, -1], 0];
 			[_veh, "static"] spawn _staticVehInit;
@@ -172,10 +172,10 @@ if (_side == Invaders || _side == Occupants) then {
 
 		// Add 1/3 cost to recent casualties list on server
 		private _vehCost = A3A_vehicleResourceCosts getOrDefault [typeOf _veh, 0];
-		[_veh getVariable "ownerSide", getPos _veh, _vehCost/3, _source] remoteExec ["A3A_fnc_addRecentDamage", 2];
+		[_veh getVariable "ownerSide", getPos _veh, _vehCost/3, _source] remoteExec [QFUNCMAIN(addRecentDamage), 2];
 
 		// Attempt to call for support if there's a crew. Assume local, should be true
-		if !(isNull group _veh) then { [group _veh, _source] spawn A3A_fnc_callForSupport };
+		if !(isNull group _veh) then { [group _veh, _source] spawn FUNCMAIN(callForSupport) };
 		nil;
 	}];
 
@@ -200,7 +200,7 @@ if (_side == Invaders || _side == Occupants) then {
 
 		//it would be really annoying if on each missile launch support will be called
 		if (random 10 < tierWar + aggressionOccupants/10) then {
-			[_group, _source] spawn A3A_fnc_callForSupport;
+			[_group, _source] spawn FUNCMAIN(callForSupport);
 		}; 
     }];
 };
@@ -209,10 +209,10 @@ if (_side == Invaders || _side == Occupants) then {
 if(isNumber (configFile >> "CfgVehicles" >> _typeX >> "artilleryScanner") && {(getNumber (configFile >> "CfgVehicles" >> _typeX >> "artilleryScanner") isEqualTo 1)}) then {
 	_veh addEventHandler ["Fired", SCRT_fnc_common_triggerArtilleryResponseEH];
 	if (!_excludeTrails) then {
-		[_veh] call A3A_fnc_addArtilleryTrailEH;
+		[_veh] call FUNCMAIN(addArtilleryTrailEH);
 	};
 	// Redundant with support system?
-	//[_veh] remoteExec ["A3A_fnc_addArtilleryDetectionEH", 2];
+	//[_veh] remoteExec [QFUNCMAIN(addArtilleryDetectionEH), 2];
 };
 
 // EH behaviour:
@@ -234,7 +234,7 @@ if (_side != teamPlayer) then
 		if (_oldside != teamPlayer) then
 		{
 			ServerDebug_2("%1 switching side from %2 to rebels",typeOf _veh,_oldside);
-			[_veh, teamPlayer, true] call A3A_fnc_vehKilledOrCaptured;
+			[_veh, teamPlayer, true] call FUNCMAIN(vehKilledOrCaptured);
 		};
 		_veh removeEventHandler ["GetIn", _thisEventHandler];
 	}];
@@ -248,16 +248,16 @@ if(_veh isKindOf "Air") then
 		if((side (group _unit) == teamPlayer) && {isPlayer _unit}) then
 		{
 			// TODO: check this isn't spammed
-			[_veh] spawn A3A_fnc_airspaceControl;
+			[_veh] spawn FUNCMAIN(airspaceControl);
 		};
     }];
 };
 
-if(([_veh] call A3A_Logistics_fnc_getVehCapacity) > 1) then {
+if(([_veh] call EFUNC(Logistics,getVehCapacity)) > 1) then {
 	_veh addEventHandler ["Killed", {
 		params ["_vehicle", "_killer", "_instigator", "_useEffects"];
 
-		private _cargo = _vehicle call A3A_Logistics_fnc_getCargo;
+		private _cargo = _vehicle call EFUNC(Logistics,getCargo);
 		if (_cargo isEqualTo []) exitWith {};
 
 		_cargo = _cargo select {typeOf _x isEqualTo FactionGet(reb,"lootCrate")};
@@ -275,15 +275,15 @@ if(([_veh] call A3A_Logistics_fnc_getVehCapacity) > 1) then {
 
 // Handler for refunding vehicles after cleanup
 if (A3A_vehicleResourceCosts getOrDefault [typeOf _veh, 0] > 0) then {
-	_veh addEventHandler ["Deleted", A3A_fnc_vehicleDeletedEH];
+	_veh addEventHandler ["Deleted", FUNCMAIN(vehicleDeletedEH)];
 };
 
 
 //add logistics loading to loadable objects
-if([typeOf _veh] call A3A_Logistics_fnc_isLoadable) then {[_veh] call A3A_Logistics_fnc_addLoadAction;};
+if([typeOf _veh] call EFUNC(Logistics,isLoadable)) then {[_veh] call EFUNC(Logistics,addLoadAction);};
 
 // deletes vehicle if it exploded on spawn...
-[_veh] spawn A3A_fnc_cleanserVeh;
+[_veh] spawn FUNCMAIN(cleanserVeh);
 
 //initializes animiation sources and camo variants
 if (_side != teamPlayer) then {///might need to change that, tho I'm not sure

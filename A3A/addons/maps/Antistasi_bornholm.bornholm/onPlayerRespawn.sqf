@@ -1,1 +1,3 @@
-_this call A3A_fnc_onPlayerRespawn;
+#include "\x\A3A\addons\maps\script_component.hpp"
+
+_this call FUNCMAIN(onPlayerRespawn);

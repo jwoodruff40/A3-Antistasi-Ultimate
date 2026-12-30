@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 #define KEY_ESCAPE 1
 #define TIME_WINDOW 5
 
@@ -69,7 +71,7 @@ private _iterations = 0;
 while {true} do {
     if (vehicle player == paradropPlane) exitWith {};
     if (_iterations > 30) exitWith {_earlyEscape = true;};
-    if (isNil "paradropPlane" || {!alive paradropPlane || {!([player] call A3A_fnc_canFight)}}) exitWith {
+    if (isNil "paradropPlane" || {!alive paradropPlane || {!([player] call FUNCMAIN(canFight))}}) exitWith {
         _earlyEscape = true;
     };
 
@@ -91,6 +93,6 @@ cutText [localize "STR_cut_text_paradrop_notification_3","BLACK IN", 3, true, tr
 
 waitUntil {sleep 0.001; isNil "paradropPlane" || {vehicle player != paradropPlane}};
 
-if (!([player] call A3A_fnc_canFight) || {isNil "paradropPlane"}) exitWith {};
+if (!([player] call FUNCMAIN(canFight)) || {isNil "paradropPlane"}) exitWith {};
 
 player call SCRT_fnc_paradrop_jump;

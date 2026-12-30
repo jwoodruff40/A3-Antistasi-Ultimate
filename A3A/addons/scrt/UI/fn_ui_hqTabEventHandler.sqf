@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 params ["_mode"];
 
 if(_mode isEqualTo "ADD") then {
@@ -37,7 +39,7 @@ if(_mode isEqualTo "ADD") then {
                 ] spawn SCRT_fnc_ui_showMessage;
             };
 
-            [_site, _pos] call A3A_fnc_rebuildAssets;
+            [_site, _pos] call FUNCMAIN(rebuildAssets);
         },
         []
 	] call BIS_fnc_addStackedEventHandler;

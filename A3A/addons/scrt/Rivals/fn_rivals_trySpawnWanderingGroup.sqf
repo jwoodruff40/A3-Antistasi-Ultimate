@@ -73,7 +73,7 @@ if (_spawnableVehicle != "") then {
 
 	while {true} do {
 		_roads = _originPosition nearRoads _radiusX;
-		if (_roads isNotEqualTo [] && {_roads findIf {!([position _x] call A3A_fnc_enemyNearCheck)} != -1}) exitWith {};
+		if (_roads isNotEqualTo [] && {_roads findIf {!([position _x] call FUNCMAIN(enemyNearCheck))} != -1}) exitWith {};
 		if (_iterations > 30) exitWith {};
 		_iterations = _iterations + 1;
 		_radiusX = _radiusX + 50;
@@ -105,22 +105,22 @@ if (_spawnableVehicle != "") then {
 		_vehicleSpawnPosition = _emptyPos;
 	};
 
-	private _vehicleData = [_vehicleSpawnPosition, _dirVeh, _spawnableVehicle, Rivals] call A3A_fnc_RivalsSpawnVehicle;
+	private _vehicleData = [_vehicleSpawnPosition, _dirVeh, _spawnableVehicle, Rivals] call FUNCMAIN(RivalsSpawnVehicle);
 	private _vehicle = _vehicleData select 0;
-	[_vehicle, Rivals] call A3A_fnc_AIVEHinit;
+	[_vehicle, Rivals] call FUNCMAIN(AIVEHinit);
 	private _vehicleCrew = _vehicleData select 1;
 	private _vehicleGroup = _vehicleData select 2;
-	{[_x] call A3A_fnc_NATOinit} forEach _vehicleCrew;
+	{[_x] call FUNCMAIN(NATOinit)} forEach _vehicleCrew;
 
-	private _group = [_vehicleSpawnPosition, Rivals, _spawnableGroup] call A3A_fnc_RivalsSpawnGroup;
+	private _group = [_vehicleSpawnPosition, Rivals, _spawnableGroup] call FUNCMAIN(RivalsSpawnGroup);
 	{
 		[_x] join _vehicleGroup; 
-		[_x] call A3A_fnc_NATOinit;
+		[_x] call FUNCMAIN(NATOinit);
 	} forEach units _group;
 	deleteGroup _group;
 	
 	// [_vehicleGroup, _markerPosition, 500] call bis_fnc_taskPatrol;
-	[_vehicleGroup, "Patrol_Area", 25, 100, 500, true, _markerPosition, false] call A3A_fnc_patrolLoop;
+	[_vehicleGroup, "Patrol_Area", 25, 100, 500, true, _markerPosition, false] call FUNCMAIN(patrolLoop);
 
 	_groups pushBack _vehicleGroup;
 	_vehicles pushBack _vehicle;
@@ -157,16 +157,16 @@ if (_spawnableVehicle != "") then {
 		_iterations = _iterations + 1;
 	};
 
-	private _group = [_originPosition, Rivals, _spawnableGroup] call A3A_fnc_RivalsSpawnGroup;
+	private _group = [_originPosition, Rivals, _spawnableGroup] call FUNCMAIN(RivalsSpawnGroup);
 	{
-		[_x] call A3A_fnc_NATOinit;
+		[_x] call FUNCMAIN(NATOinit);
 	} forEach units _group;
 
-	[_group, "Patrol_Area", 25, 250, 350, true, (getMarkerPos _marker), false] call A3A_fnc_patrolLoop;
+	[_group, "Patrol_Area", 25, 250, 350, true, (getMarkerPos _marker), false] call FUNCMAIN(patrolLoop);
 	_groups pushBack _group;
 };
 
 waitUntil {sleep 1; (spawner getVariable _marker == 2)};
 
-{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
-{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+{[_x] spawn FUNCMAIN(vehDespawner)} forEach _vehicles;
+{[_x] spawn FUNCMAIN(groupDespawner)} forEach _groups;

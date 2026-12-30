@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 private _saveString = [
     localize "STR_A3A_Dialogs_create_dialog_save_personal_save_1",
     localize "STR_A3A_Dialogs_create_dialog_save_personal_save_2"
@@ -15,8 +17,8 @@ _saveString = if (autoSave) then {
 };
 
 private _enableInitMessages = profileNamespace getVariable ["A3U_setting_enableInitMessages", true];
-if (_enableInitMessages) then { [localize "STR_A3A_Dialogs_create_dialog_save_personal_save_header", _saveString] call A3A_fnc_customHint };
+if (_enableInitMessages) then { [localize "STR_A3A_Dialogs_create_dialog_save_personal_save_header", _saveString] call FUNCMAIN(customHint) };
 
-[getPlayerUID player, player] remoteExecCall ["A3A_fnc_loadPlayer", 2];
+[getPlayerUID player, player] remoteExecCall [QFUNCMAIN(loadPlayer), 2];
 
-[] spawn A3A_fnc_credits;
+[] spawn FUNCMAIN(credits);

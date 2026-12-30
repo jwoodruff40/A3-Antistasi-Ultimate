@@ -16,7 +16,7 @@ Dependencies:
     <ARRAY> navGrid
 
 Example:
-    [12, _myNode] call A3A_fnc_areNodesConnected;
+    [12, _myNode] call FUNCMAIN(areNodesConnected);
 */
 
 params

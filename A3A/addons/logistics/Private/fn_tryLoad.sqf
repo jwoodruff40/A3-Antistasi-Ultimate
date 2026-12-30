@@ -29,11 +29,11 @@ private _firstViable = _vehicles findIf {
 };
 
 if (_firstViable isEqualTo -1) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_novehclose"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_novehclose"] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner]
 };
 
 private _vehicle = _vehicles select _firstViable;
-private _return = [_vehicle, _cargo] call A3A_Logistics_fnc_canLoad;
+private _return = [_vehicle, _cargo] call FUNC(canLoad);
 if (_return isEqualType 0) exitWith {
 
     private _cargoName = getText (configOf _cargo >> "displayName");
@@ -41,19 +41,19 @@ if (_return isEqualType 0) exitWith {
     if (_cargo isKindOf "CAManBase") then {_cargoName = name _cargo};
 
     switch _return do {
-        case -1: { [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_nodestroyedveh"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
-        case -2: { [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_nodestroyedcargo"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
-        case -3: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_itemcantbeloaded", _cargoName]] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
-        case -4: { [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_nomountedstatic"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
-        case -5: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_incompat", _cargoName, _vehicleName]] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] }; //vehicle in weapon blacklist
-        case -6: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_alreadyhelped",_cargoName]] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
-        case -7: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_unableToLoad", _vehicleName]] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
-        case -8: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_not_enough_space", _vehicleName, _cargoName]] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
-        case -9: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_blocking_plane_cargo", _vehicleName]] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner] };
+        case -1: { [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_nodestroyedveh"] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
+        case -2: { [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_nodestroyedcargo"] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
+        case -3: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_itemcantbeloaded", _cargoName]] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
+        case -4: { [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_tryLoad_nomountedstatic"] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
+        case -5: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_incompat", _cargoName, _vehicleName]] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] }; //vehicle in weapon blacklist
+        case -6: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_alreadyhelped",_cargoName]] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
+        case -7: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_unableToLoad", _vehicleName]] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
+        case -8: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_not_enough_space", _vehicleName, _cargoName]] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
+        case -9: { [localize "STR_A3A_Logistics_header", format [localize "STR_A3A_Logistics_tryLoad_blocking_plane_cargo", _vehicleName]] remoteExec [QFUNCMAIN(customHint), remoteExecutedOwner] };
         default { Error_1("Unknown error code: %1",_return) };
     };
 };
 
-_return spawn A3A_Logistics_fnc_load;
+_return spawn FUNC(load);
 
 nil

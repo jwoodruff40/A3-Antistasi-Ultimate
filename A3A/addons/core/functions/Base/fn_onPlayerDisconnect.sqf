@@ -17,11 +17,11 @@ Debug_3("Player unit %1, original unit %2, boss %3",_unit,_realUnit,theBoss);
 
 if (_realUnit == theBoss) then
 {
-	if (group petros == group _realUnit) then { [] spawn A3A_fnc_buildHQ };
+	if (group petros == group _realUnit) then { [] spawn FUNCMAIN(buildHQ) };
 
 	// Remove our real unit from boss
 	_realUnit setVariable ["eligible", false, true];
-	[] call A3A_fnc_assignBossIfNone;
+	[] call FUNCMAIN(assignBossIfNone);
 };
 
 //Need to check the group's side, as player may be a civ. Unknown is in case they've been moved out of their group.
@@ -33,7 +33,7 @@ if (side group _unit == teamPlayer || side group _unit == sideUnknown) then
 	};
 };
 
-[_uid, _realUnit, false] call A3A_fnc_savePlayer;
+[_uid, _realUnit, false] call FUNCMAIN(savePlayer);
 
 // Preventing duping due to weapon loadout saves
 if (alive _realUnit && {!(_realUnit getVariable ["incapacitated", false])} ) then { deleteVehicle _realUnit }

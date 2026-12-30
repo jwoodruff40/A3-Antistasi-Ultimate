@@ -16,9 +16,9 @@ private _vehiclesX = [];
 private _spawnsUsed = [];
 
 private _positionX = getMarkerPos _markerX;
-private _size = [_markerX] call A3A_fnc_sizeMarker;
+private _size = [_markerX] call FUNCMAIN(sizeMarker);
 
-private _frontierX = [_markerX] call A3A_fnc_isFrontline;
+private _frontierX = [_markerX] call FUNCMAIN(isFrontline);
 private _sideX = sidesX getVariable [_markerX,sideUnknown];
 private _faction = Faction(_sideX);
 
@@ -47,10 +47,10 @@ if (_frontierX) then {
 			_veh setPos _pos;
 			_veh setDir _dirVeh + 180;
 			private _typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
-			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
 			_unit moveInGunner _veh;
-			[_unit,_markerX] call A3A_fnc_NATOinit;
-			[_veh, _sideX] call A3A_fnc_AIVEHinit;
+			[_unit,_markerX] call FUNCMAIN(NATOinit);
+			[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 			_soldiers pushBack _unit;
 		} else {
 			private _bunker = (_faction get "sandbag") createVehicle _pos;
@@ -63,10 +63,10 @@ if (_frontierX) then {
 			_veh setPos _pos;
 			_veh setDir _dirVeh + 180;
 			private _typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
-			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+			private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call FUNCMAIN(createUnit);
 			_unit moveInGunner _veh;
-			[_unit,_markerX] call A3A_fnc_NATOinit;
-			[_veh, _sideX] call A3A_fnc_AIVEHinit;
+			[_unit,_markerX] call FUNCMAIN(NATOinit);
+			[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 			_soldiers pushBack _unit;
 		};
 	};
@@ -86,28 +86,28 @@ private _additionalGarrison = [_sideX, _markerX] call SCRT_fnc_garrison_rollOver
 if (_additionalGarrison isNotEqualTo []) then {
 	for "_i" from 0 to (count _additionalGarrison) - 1 do {
 		private _groupTypes = _additionalGarrison select _i;
-		private _group = [_positionX, _sideX, _groupTypes, false, true] call A3A_fnc_spawnGroup;
+		private _group = [_positionX, _sideX, _groupTypes, false, true] call FUNCMAIN(spawnGroup);
 		if !(isNull _group) then {
-			[_group, "Patrol_Area", 25, 150, 300, false, [], false] call A3A_fnc_patrolLoop;
+			[_group, "Patrol_Area", 25, 150, 300, false, [], false] call FUNCMAIN(patrolLoop);
 			_groups pushBack _group;
-			{[_x] call A3A_fnc_NATOinit; _soldiers pushBack _x} forEach units _group;
+			{[_x] call FUNCMAIN(NATOinit); _soldiers pushBack _x} forEach units _group;
 		};
 	};
 };
 
 private _garrison = garrison getVariable [_markerX,[]];
-_garrison = _garrison call A3A_fnc_garrisonReorg;
+_garrison = _garrison call FUNCMAIN(garrisonReorg);
 private _radiusX = count _garrison;
 private _patrol = true;
 //If one is missing, there are no patrols??
-if (_radiusX < ([_markerX] call A3A_fnc_garrisonSize)) then {
+if (_radiusX < ([_markerX] call FUNCMAIN(garrisonSize))) then {
 	_patrol = false;
 } else {
 	//No patrol if patrol area overlaps with an enemy site
 	_patrol = ((markersX findIf {(getMarkerPos _x inArea _mrk) && {sidesX getVariable [_x, sideUnknown] != _sideX}}) == -1);
 };
 
-([_markerX, _sideX, _garrison, _size] call A3A_fnc_createZoneGarrison) params ["_garrisonGroups", "_garrisonSoldiers"];
+([_markerX, _sideX, _garrison, _size] call FUNCMAIN(createZoneGarrison)) params ["_garrisonGroups", "_garrisonSoldiers"];
 _groups append _garrisonGroups;
 _soldiers append _garrisonSoldiers;
 
@@ -115,7 +115,7 @@ if (_patrol) then {
 	[_markerX, _positionX, _sideX, _faction, 4] call SCRT_fnc_location_createPatrols;
 };
 
-([_markerX] call A3A_fnc_createZoneFlag) params ["_flagX", "_flagSpawn"];
+([_markerX] call FUNCMAIN(createZoneFlag)) params ["_flagX", "_flagSpawn"];
 _vehiclesX pushBack _flagX;
 if (!isNil "_flagSpawn") then { _spawnsUsed pushBack _flagSpawn };
 
@@ -123,14 +123,14 @@ private _lowCiv = Faction(civilian) getOrDefault ["attributeLowCiv", false];
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
 
 if (_lowCiv isEqualTo false) then {
-	private _spawnedCivilians = [_markerX, 4] call A3A_fnc_createResourceCiv;
+	private _spawnedCivilians = [_markerX, 4] call FUNCMAIN(createResourceCiv);
 	if !(isNil "_spawnedCivilians") then {
 		_groups pushBack (_spawnedCivilians # 0);
 		_civs append (_spawnedCivilians # 1);
 	};
 };
 
-private _spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
+private _spawnParameter = [_markerX, "Vehicle"] call FUNCMAIN(findSpawnPosition);
 private _veh = nil;
 
 if (_spawnParameter isEqualType []) then {
@@ -152,7 +152,7 @@ if (_spawnParameter isEqualType []) then {
 		_veh setDir (_spawnParameter select 1);
 	};
 	_vehiclesX pushBack _veh;
-	[_veh, _sideX] call A3A_fnc_AIVEHinit;
+	[_veh, _sideX] call FUNCMAIN(AIVEHinit);
 };
 
 { _x setVariable ["originalPos", getPos _x] } forEach _vehiclesX;
@@ -161,7 +161,7 @@ if (_spawnParameter isEqualType []) then {
 
 waitUntil {sleep 1; (spawner getVariable _markerX == 2)};
 
-_spawnsUsed call A3A_fnc_freeSpawnPositions;
+_spawnsUsed call FUNCMAIN(freeSpawnPositions);
 
 deleteMarker _mrk;
 
@@ -174,7 +174,7 @@ deleteVehicle _dogs;
 	// delete all vehicles that haven't been captured
 	if (_x getVariable ["ownerSide", _sideX] == _sideX) then {
 		if (_x distance2D (_x getVariable "originalPos") < 100) then { deleteVehicle _x }
-		else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn A3A_fnc_VEHdespawner } };
+		else { if !(_x isKindOf "StaticWeapon") then { [_x] spawn FUNCMAIN(VEHdespawner) } };
 	};
 } forEach _vehiclesX;
 

@@ -33,7 +33,7 @@ if (_isRival) then {
 };
 
 //If groupleader is down, dont call support
-if !(_groupLeader call A3A_fnc_canFight) exitWith {};
+if !(_groupLeader call FUNCMAIN(canFight)) exitWith {};
 
 if((_group getVariable ["A3A_canCallSupportAt", -1]) > time) exitWith {};
 
@@ -56,14 +56,14 @@ _groupLeader setSkill ["courage", _oldCourage];
 _groupLeader setSkill ["commanding", _oldCourage];
 
 //If the group leader survived the call, proceed
-if(_groupLeader call A3A_fnc_canFight) then
+if(_groupLeader call FUNCMAIN(canFight)) then
 {
     // why here? Are we intercepting the radio traffic?
-    private _revealed = [getPosATL _groupLeader, side _group] call A3A_fnc_calculateSupportCallReveal;
+    private _revealed = [getPosATL _groupLeader, side _group] call FUNCMAIN(calculateSupportCallReveal);
     private _precision = if !(_target isEqualType objNull) then [{ 0 }, { _group knowsAbout _target }];
     //Starting the support
     ServerDebug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
-    [_side, _target, getPosATL _groupLeader, _precision, _revealed] remoteExec ["A3A_fnc_requestSupport", 2];
+    [_side, _target, getPosATL _groupLeader, _precision, _revealed] remoteExec [QFUNCMAIN(requestSupport), 2];
 }
 else
 {

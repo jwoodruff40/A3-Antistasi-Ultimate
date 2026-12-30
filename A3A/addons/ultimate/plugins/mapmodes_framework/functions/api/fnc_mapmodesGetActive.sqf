@@ -8,7 +8,7 @@
 		None; call with an empty array.
 	
 	Example:
-		[] call A3A_fnc_mapmodesGetActive;
+		[] call FUNCMAIN(mapmodesGetActive);
 	
 	Returns:
 		<String> Provider ID, or "" for default map, malformed arguments or no interface.

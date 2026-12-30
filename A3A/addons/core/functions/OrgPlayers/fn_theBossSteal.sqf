@@ -14,8 +14,8 @@ if (_resourcesFIA < MONEY_AMOUNT) exitWith {
 private _ratingLoss = round (MONEY_AMOUNT / 100);
 
 server setVariable ["resourcesFIA", _resourcesFIA - MONEY_AMOUNT, true];
-[-_ratingLoss,theBoss] call A3A_fnc_addScorePlayer;
-[MONEY_AMOUNT] call A3A_fnc_resourcesPlayer;
+[-_ratingLoss,theBoss] call FUNCMAIN(addScorePlayer);
+[MONEY_AMOUNT] call FUNCMAIN(resourcesPlayer);
 
 [
     localize "STR_notifiers_success_type",

@@ -15,7 +15,7 @@ params [
 
 if (!isServer && hasInterface) exitWith {
 	Error("fillLootCrate was not called on the server? Recalling on server");
-	_this remoteExec ["A3A_fnc_fillLootCrate", 2];
+	_this remoteExec [QFUNCMAIN(fillLootCrate), 2];
 };
 
 if (isNil "A3U_forbiddenItems") then {
@@ -184,7 +184,7 @@ if (_crateWepTypeMax != 0) then {
 			_crate addWeaponWithAttachmentsCargoGlobal [[ _loot, "", "", "", [], [], ""], _amount];
             Verbose_2("Adding %1 weapons of type %2",_amount,_loot);
 
-			private _magazines = [_loot, A3U_forbiddenItems] call A3A_fnc_compatibleMagazinesWithExceptions;
+			private _magazines = [_loot, A3U_forbiddenItems] call FUNCMAIN(compatibleMagazinesWithExceptions);
 			if (count _magazines < 1) exitWith {};
 			if (_loot in allShotguns) then { _magazines = [_magazines select 0] };		// prevent doomsday
 

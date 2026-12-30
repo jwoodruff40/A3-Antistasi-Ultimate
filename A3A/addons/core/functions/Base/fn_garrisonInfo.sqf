@@ -3,10 +3,10 @@
 params["_siteX"];
 
 private _garrison = garrison getVariable [_siteX,[]];
-private _size = [_siteX] call A3A_fnc_sizeMarker;
+private _size = [_siteX] call FUNCMAIN(sizeMarker);
 private _positionX = getMarkerPos _siteX;
 private _estatic = if (_siteX in roadblocksFIA) then {localize "STR_garrison_info_technicals"} else {localize "STR_garrison_info_statics"};
-private _limit = [_siteX] call A3A_fnc_getGarrisonLimit;
+private _limit = [_siteX] call FUNCMAIN(getGarrisonLimit);
 
 //sort garrison into unit types
 private _units = [ [],[],[],[],[],[],[],[],[],[],[] ];

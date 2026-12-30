@@ -16,7 +16,7 @@ Dependencies:
 
 Example:
     How to init (inside fn_initVarServer.sqf):
-        private _vehClassToCrew = call A3A_fnc_initVehClassToCrew;
+        private _vehClassToCrew = call FUNCMAIN(initVehClassToCrew);
         DECLARE_SERVER_VAR(A3A_vehClassToCrew,_vehClassToCrew);
 
     How to use:

@@ -9,7 +9,7 @@
  * Returns:
  *    Modified loadout array
  * Example Usage:
- *    [_loadout, "G_Tactical_Clear"] call A3A_fnc_setFacewear
+ *    [_loadout, "G_Tactical_Clear"] call FUNCMAIN(setFacewear)
  */
 
 params ["_loadout", "_facewear"];

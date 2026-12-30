@@ -27,16 +27,16 @@ ServerDebug_3("%1 attempting to create force with %2 transport and %3 attack veh
 
 private _data = switch (_qrfType) do {
     case "LAND": {
-        [_side, _base, _targPos, _resPool, _vehCount, _attackCount] call A3A_fnc_createAttackForceLand;
+        [_side, _base, _targPos, _resPool, _vehCount, _attackCount] call FUNCMAIN(createAttackForceLand);
     };
     case "AIR": {
-        [_side, _base, _targPos, _resPool, _vehCount, _attackCount] call A3A_fnc_createAttackForceAir;
+        [_side, _base, _targPos, _resPool, _vehCount, _attackCount] call FUNCMAIN(createAttackForceAir);
     };
     case "VEHAIRDROP": {
-        [_side, _base, _targPos, _resPool, _vehCount, _attackCount, 0, "Normal", true] call A3A_fnc_createAttackForceAir;
+        [_side, _base, _targPos, _resPool, _vehCount, _attackCount, 0, "Normal", true] call FUNCMAIN(createAttackForceAir);
     };
     case "ORBITAL": {
-        [_side, _base, _targPos, _resPool, _vehCount, _attackCount, 0, "Normal", true] call A3A_fnc_createAttackForceOrbital;
+        [_side, _base, _targPos, _resPool, _vehCount, _attackCount, 0, "Normal", true] call FUNCMAIN(createAttackForceOrbital);
     };
 };
 
@@ -44,7 +44,7 @@ _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 ServerInfo_1("Spawn performed: Vehicles %1",_vehicles apply { typeOf _x });
 
 // Update the resource usage for the final value
-[_estResources - _resources, _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
+[_estResources - _resources, _side, _resPool] remoteExec [QFUNCMAIN(addEnemyResources), 2];
 
 // Find nearest garrison marker and use that as attempted capture/garrison target if close
 private _nearMrk = call {
@@ -61,7 +61,7 @@ private _soldiers = [];
 
 while {true} do
 {
-    private _curSoldiers = { !fleeing _x and _x call A3A_fnc_canFight } count _soldiers;
+    private _curSoldiers = { !fleeing _x and _x call FUNCMAIN(canFight) } count _soldiers;
     if (_curSoldiers <= count _soldiers * 0.25) exitWith {
         ServerInfo_1("QRF %1 has been defeated, starting retreat",_supportName);
     };
@@ -85,15 +85,15 @@ while {true} do
     };
 
     // Attempt to flip marker in case it was left empty
-    if (!isNil "_nearMrk") then { [_nearMrk, sidesX getVariable _nearMrk] remoteExec ["A3A_fnc_zoneCheck", 2] };
+    if (!isNil "_nearMrk") then { [_nearMrk, sidesX getVariable _nearMrk] remoteExec [QFUNCMAIN(zoneCheck), 2] };
     sleep 30;
 };
 
 
-{ [_x] spawn A3A_fnc_VEHDespawner } forEach _vehicles;
-{ [_x] spawn A3A_fnc_enemyReturnToBase } forEach _crewGroups;
+{ [_x] spawn FUNCMAIN(VEHDespawner) } forEach _vehicles;
+{ [_x] spawn FUNCMAIN(enemyReturnToBase) } forEach _crewGroups;
 {
-    if (isNil "_nearMrk") then { [_x] spawn A3A_fnc_enemyReturnToBase; continue };
-    [_x, _nearMrk] spawn A3A_fnc_enemyReturnToBase;
+    if (isNil "_nearMrk") then { [_x] spawn FUNCMAIN(enemyReturnToBase); continue };
+    [_x, _nearMrk] spawn FUNCMAIN(enemyReturnToBase);
     sleep 10;
 } forEach _cargoGroups;

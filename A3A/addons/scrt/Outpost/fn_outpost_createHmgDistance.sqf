@@ -45,11 +45,11 @@ _veh lock 3;
 
 sleep 1;
 
-[_veh,"Move_Outpost_Static"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _veh];
+[_veh,"Move_Outpost_Static"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian], _veh];
 
-private _groupX = [_positionX, teamPlayer, _garrison,true,false] call A3A_fnc_spawnGroup;
+private _groupX = [_positionX, teamPlayer, _garrison,true,false] call FUNCMAIN(spawnGroup);
 private _groupXUnits = units _groupX;
-_groupXUnits apply { [_x,_markerX] spawn A3A_fnc_FIAinitBases; };
+_groupXUnits apply { [_x,_markerX] spawn FUNCMAIN(FIAinitBases); };
 
 private _crewManIndex = _groupXUnits findIf  {(_x getVariable "unitType") == (A3A_faction_reb get "unitRifle")};
 if (_crewManIndex != -1) then {
@@ -61,7 +61,7 @@ if (_crewManIndex != -1) then {
 _groupX setBehaviour "AWARE";
 _groupX setCombatMode "YELLOW"; 
 
-[_veh, teamPlayer] call A3A_fnc_AIVEHinit;
+[_veh, teamPlayer] call FUNCMAIN(AIVEHinit);
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelHmgEmpl", true]] call FUNCMAIN(triggerLocalEvent);
 
@@ -75,7 +75,7 @@ if (units _groupX findIf {alive _x} == -1) then {
 	hmgpostsFIA = hmgpostsFIA - [_markerX]; publicVariable "hmgpostsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_emplacement_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };

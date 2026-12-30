@@ -14,7 +14,7 @@ _side = sidesX getVariable [_base, sideUnknown];
 if (spawner getVariable _base != 2 || {_base in forcedSpawn}) exitWith {false};
 
 //To far away for land convoy or not the same island
-if(!_isAirport && {(getMarkerPos _base) distance2D (getMarkerPos _target) > distanceForLandAttack || {!([_base, _target] call A3A_fnc_arePositionsConnected)}}) exitWith {false};
+if(!_isAirport && {(getMarkerPos _base) distance2D (getMarkerPos _target) > distanceForLandAttack || {!([_base, _target] call FUNCMAIN(arePositionsConnected))}}) exitWith {false};
 
 //To far away for air convoy
 if(_isAirport && {(getMarkerPos _base) distance2D (getMarkerPos _target) > distanceForAirAttack}) exitWith {false};
@@ -25,8 +25,8 @@ if (_target in (killZones getVariable [_base, []])) exitWith {false};
 _targetIsBase = _target in outposts || {_target in milbases};
 _reinfMarker = [reinforceMarkerInvaders, reinforceMarkerOccupants] select (_side == Occupants);
 
-_targetReinforcements = [_target] call A3A_fnc_getRequested;
-_reinfCount = [_targetReinforcements, true] call A3A_fnc_countGarrison;
+_targetReinforcements = [_target] call FUNCMAIN(getRequested);
+_reinfCount = [_targetReinforcements, true] call FUNCMAIN(countGarrison);
 
 _maxSend = garrison getVariable [format ["%1_recruit", _base], 0];
 

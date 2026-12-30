@@ -9,7 +9,7 @@
  * Returns:
  *    Modified loadout
  * Example Usage:
- *    [_loadout, ["RADIO", "GPS", "Map", "WATCH", ["Compass", "ItemCompass"], "NVG"]] call A3A_fnc_loadout_addEquipment
+ *    [_loadout, ["RADIO", "GPS", "Map", "WATCH", ["Compass", "ItemCompass"], "NVG"]] call FUNCMAIN(loadout_addEquipment)
  */
 
 params ["_loadout", "_equipment"];

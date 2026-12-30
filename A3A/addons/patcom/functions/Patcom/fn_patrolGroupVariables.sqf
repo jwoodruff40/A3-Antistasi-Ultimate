@@ -14,7 +14,7 @@
     Public: No
 
     Example: 
-        [_group] call A3A_fnc_patrolGroupVariables;
+        [_group] call FUNCMAIN(patrolGroupVariables);
 
     License: MIT License
 */
@@ -78,7 +78,7 @@ if ((side leader _group) == civilian) then {
     if (PATCOM_DEBUG) then {
         {
             _x addEventHandler ["PathCalculated", {
-                _this spawn A3A_fnc_debug3DPath;
+                _this spawn FUNCMAIN(debug3DPath);
             }];
         } forEach (units _group);
     };

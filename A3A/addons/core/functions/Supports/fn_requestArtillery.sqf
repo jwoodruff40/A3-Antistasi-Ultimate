@@ -14,7 +14,7 @@ Arguments:
     <NUMBER> Optional, minimum delay in seconds before setup (Default: Calculated based on tier/aggro).
 
 Examples:
-    [Occupants, getposATL _rebelUnit, "attack", 1, 0, 300] remoteExec ["A3A_fnc_requestArtillery", 2];
+    [Occupants, getposATL _rebelUnit, "attack", 1, 0, 300] remoteExec [QFUNCMAIN(requestArtillery), 2];
 */
 #include "..\..\script_component.hpp"
 
@@ -59,7 +59,7 @@ private _availParams = [_target, _side, 200, keys _supportTypesHM];
     if (_class != "AREA") then { continue };            // only care about area-effect for requestArtillery
 
     // call the availability function for each support type
-    private _availFunc = missionNamespace getVariable format ["A3A_fnc_SUP_%1Available", _x];
+    private _availFunc = missionNamespace getVariable QGVARMAIN(format [ARR_2(QQUOTE(SUP_%1Available),_x)]);
     private _targWeight = _availParams call _availFunc;
     if (_targWeight <= 0) then { continue };         // support type unavailable
 
@@ -82,7 +82,7 @@ while {_supportCreated == "" and _weightedSupports isNotEqualTo []} do
     _weightedSupports deleteAt _index;            // delete both type and weight
   
     // params ["_type", "_side", "_caller", "_maxSpend", "_target", "_targPos", "_reveal", ["_delay", -1]];
-    _supportCreated = [_supportChoice, _side, _resPool, 200, _target, _targPos, _reveal, _delay] call A3A_fnc_createSupport;
+    _supportCreated = [_supportChoice, _side, _resPool, 200, _target, _targPos, _reveal, _delay] call FUNCMAIN(createSupport);
 };
 
 if (_supportCreated == "") then {

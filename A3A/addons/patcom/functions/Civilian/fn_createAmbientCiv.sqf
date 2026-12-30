@@ -15,7 +15,7 @@
     Public: No
 
     Example: 
-        [[_marker], "A3A_fnc_createAmbientCiv"] call A3A_fnc_scheduler;
+        [[_marker], QFUNCMAIN(createAmbientCiv)] call FUNCMAIN(scheduler);
 
     License: MIT License
 */
@@ -48,8 +48,8 @@ private _special = [];
 private _buildings = [];
 private _building = objNull;
 private _positionX = getMarkerPos (_markerX);
-private _locationRadius = [_markerX] call A3A_fnc_sizeMarker;
-private _dayState = [] call A3A_fnc_getDayState;
+private _locationRadius = [_markerX] call FUNCMAIN(sizeMarker);
+private _dayState = [] call FUNCMAIN(getDayState);
 
 _buildings = nearestObjects [_positionX, ["House"], _locationRadius];
 
@@ -71,13 +71,13 @@ if (_faction isEqualTo A3A_faction_reb && {_civNonHuman}) exitWith {
 
     for "_i" from 1 to _numCiv do {
         private _groupX = createGroup _groupSide;
-        private _spawnPosition = [_positionX, 10, 150, 3, 0, -1, 0] call A3A_fnc_getSafePos;
-        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _spawnPosition, [],0, "NONE"] call A3A_fnc_createUnit;
+        private _spawnPosition = [_positionX, 10, 150, 3, 0, -1, 0] call FUNCMAIN(getSafePos);
+        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _spawnPosition, [],0, "NONE"] call FUNCMAIN(createUnit);
         _civUnit setPosATL _spawnPosition;
         _civilianGroups pushBack _groupX;
         _civilians pushBack _civUnit;
-        [_civUnit] spawn A3A_fnc_civilianInitEH;
-        [_groupX] call A3A_fnc_patrolLoop;
+        [_civUnit] spawn FUNCMAIN(civilianInitEH);
+        [_groupX] call FUNCMAIN(patrolLoop);
     };
 
     // need to repaste this so civs actually get removed
@@ -118,15 +118,15 @@ if (_civNonHuman) exitWith
 
     for "_i" from 1 to _numCiv do {
         private _groupX = createGroup _groupSide;
-        private _spawnPosition = [_positionX, 10, 30, 3, 0, -1, 0] call A3A_fnc_getSafePos;
+        private _spawnPosition = [_positionX, 10, 30, 3, 0, -1, 0] call FUNCMAIN(getSafePos);
 
-        private _civUnit = [_groupX, FactionGet(civ,"unitSpecial"), _spawnPosition, [],0, "NONE"] call A3A_fnc_createUnit;
+        private _civUnit = [_groupX, FactionGet(civ,"unitSpecial"), _spawnPosition, [],0, "NONE"] call FUNCMAIN(createUnit);
 
         _civUnit setPosATL _spawnPosition;
         _civilianGroups pushBack _groupX;
         _special pushBack _civUnit;
-        [_civUnit] spawn A3A_fnc_civilianInitEH;
-        [_groupX] call A3A_fnc_patrolLoop;
+        [_civUnit] spawn FUNCMAIN(civilianInitEH);
+        [_groupX] call FUNCMAIN(patrolLoop);
     };
 
     // need to repaste this so civs actually get removed
@@ -139,13 +139,13 @@ if (_civNonHuman) exitWith
 }; // This ensures the zombies are always aggro to the city owner
 
 if (random 100 < ((aggressionOccupants) + (aggressionInvaders)) && {_civNonHuman isEqualTo false}) then {
-    private _spawnPosition = [_positionX, 10, 150, 3, 0, -1, 0] call A3A_fnc_getSafePos;
+    private _spawnPosition = [_positionX, 10, 150, 3, 0, -1, 0] call FUNCMAIN(getSafePos);
     private _groupX = createGroup _groupSide;
     _civilianGroups pushBack _groupX;
-    private _civPress = [_groupX, FactionGet(civ,"unitPress"), _spawnPosition, [],0, "NONE"] call A3A_fnc_createUnit;
-    [_civPress] spawn A3A_fnc_civilianInitEH;
+    private _civPress = [_groupX, FactionGet(civ,"unitPress"), _spawnPosition, [],0, "NONE"] call FUNCMAIN(createUnit);
+    [_civPress] spawn FUNCMAIN(civilianInitEH);
     _civilians pushBack _civPress;
-    [_groupX, "Patrol_Area", 5, 50, 300, false, [], false] call A3A_fnc_patrolLoop;
+    [_groupX, "Patrol_Area", 5, 50, 300, false, [], false] call FUNCMAIN(patrolLoop);
 };
 
 for "_i" from 1 to _numCiv do {
@@ -163,57 +163,57 @@ for "_i" from 1 to _numCiv do {
         if (_housePositions isNotEqualTo []) then {
             _posHouse = selectRandom _housePositions;
         } else {
-            _posHouse = [_positionX, 10, 150, 3, 0, -1, 0] call A3A_fnc_getSafePos;
+            _posHouse = [_positionX, 10, 150, 3, 0, -1, 0] call FUNCMAIN(getSafePos);
         };
 
         private _groupX = createGroup _groupSide;
 
-        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _posHouse, [], 0, "NONE"] call A3A_fnc_createUnit;
+        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _posHouse, [], 0, "NONE"] call FUNCMAIN(createUnit);
 
         _civUnit setPosATL _posHouse;
         _civilianGroups pushBack _groupX;
         _civilians pushBack _civUnit;
-        [_civUnit] spawn A3A_fnc_civilianInitEH;
-        [_civUnit] call A3A_fnc_dialogCivAction;
+        [_civUnit] spawn FUNCMAIN(civilianInitEH);
+        [_civUnit] call FUNCMAIN(dialogCivAction);
 
         // Actions to do during the evening hours of spawn.
         if (_dayState == "EVENING" || {_dayState == "NIGHT"}) then {
-            private _light = [_building] call A3A_fnc_createRoomLight;
+            private _light = [_building] call FUNCMAIN(createRoomLight);
             _lightSources pushBack _light;
         };
 
         // Actions to do during the morning hours of spawn.
         if (_dayState == "MORNING") then {
             if (4 > random 10) then {
-                private _soundSource = [_building] call A3A_fnc_createMusicSource;
+                private _soundSource = [_building] call FUNCMAIN(createMusicSource);
                 _soundSources pushBack _soundSource;
             };
-            private _light = [_building] call A3A_fnc_createRoomLight;
+            private _light = [_building] call FUNCMAIN(createRoomLight);
             _lightSources pushBack _light;
         };
 
         // Actions to do during the day hours of spawn
         if (_dayState == "DAY") then {
             if (7 > random 10) then {
-                private _soundSource = [_building] call A3A_fnc_createMusicSource;
+                private _soundSource = [_building] call FUNCMAIN(createMusicSource);
                 _soundSources pushBack _soundSource;
             };
 
-            [_groupX] call A3A_fnc_patrolLoop;
+            [_groupX] call FUNCMAIN(patrolLoop);
         };
 
     } else {
         private _groupX = createGroup _groupSide;
-        private _spawnPosition = [_positionX, 10, 150, 3, 0, -1, 0] call A3A_fnc_getSafePos;
+        private _spawnPosition = [_positionX, 10, 150, 3, 0, -1, 0] call FUNCMAIN(getSafePos);
 
-        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _spawnPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _spawnPosition, [], 0, "NONE"] call FUNCMAIN(createUnit);
 
         _civUnit setPosATL _spawnPosition;
         _civilianGroups pushBack _groupX;
         _civilians pushBack _civUnit;
-        [_civUnit] spawn A3A_fnc_civilianInitEH;
-        [_civUnit] call A3A_fnc_dialogCivAction;
-        [_groupX] call A3A_fnc_patrolLoop;
+        [_civUnit] spawn FUNCMAIN(civilianInitEH);
+        [_civUnit] call FUNCMAIN(dialogCivAction);
+        [_groupX] call FUNCMAIN(patrolLoop);
     };
 };
 

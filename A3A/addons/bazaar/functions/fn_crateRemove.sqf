@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 // SERVER: removes a Bazaar crate from the world for good (unpacked,
 // delivered, seized, failed run, reset) without leaving its vehicle
 // believing it still carries it: ACE cargo gets its own removal (frees the
@@ -14,7 +15,7 @@ isNil { private _i = ABZ_crates find _c; if (_i > -1) then { ABZ_crates deleteAt
 // runs - seconds later on a busy server): it disappears for the players at
 // once, and is really removed only after it has stayed free for ~30s. A load
 // that started meanwhile has attached it, and it is unloaded properly below.
-if (isNull attachedTo _c && {!isNil "A3A_Logistics_fnc_unload"} && {(_c getVariable ["ABZ_removing", 0]) < 10}) exitWith {
+if (isNull attachedTo _c && {!isNil QEFUNC(Logistics,unload)} && {(_c getVariable ["ABZ_removing", 0]) < 10}) exitWith {
 	_c setVariable ["ABZ_removing", (_c getVariable ["ABZ_removing", 0]) + 1];
 	_c hideObjectGlobal true;
 	_c enableSimulationGlobal false;
@@ -22,7 +23,7 @@ if (isNull attachedTo _c && {!isNil "A3A_Logistics_fnc_unload"} && {(_c getVaria
 };
 private _v = attachedTo _c;
 private _inAce = !isNull _v && {_c in (_v getVariable ["ace_cargo_loaded", []])};
-if (!isNull _v && {alive _v} && {!_inAce} && {!isNil "A3A_Logistics_fnc_unload"} && {_v getVariable ["LoadingCargo", false]}) exitWith {
+if (!isNull _v && {alive _v} && {!_inAce} && {!isNil QEFUNC(Logistics,unload)} && {_v getVariable ["LoadingCargo", false]}) exitWith {
 	[
 		{ params ["_c", "_v"]; isNull _c || {!alive _v} || {!(_v getVariable ["LoadingCargo", false])} },
 		{ params ["_c"]; [_c] call ABZ_fnc_crateRemove },

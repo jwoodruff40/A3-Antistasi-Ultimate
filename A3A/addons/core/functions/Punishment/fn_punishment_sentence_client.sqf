@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 /*
 Function:
 	A3A_fnc_punishment_sentence_client
@@ -19,7 +21,7 @@ Returns:
 	<BOOLEAN> true after 5 seconds if it hasn't crashed; false if the detainee disconnected or died; nil if it has crashed.
 
 Examples:
-	[_UID,_timeLeft] remoteExec ["A3A_fnc_punishment_sentence_client",_detainee,false];
+	[_UID,_timeLeft] remoteExec [QFUNCMAIN(punishment_sentence_client),_detainee,false];
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -32,7 +34,7 @@ if (_timeLeft < 5) then {_timeLeft = 5;}; // Sometimes something somewhere might
 
 for "_timeLeft" from _timeLeft to _timeLeft-4 step -1 do {
 	if (!isPlayer _detainee) exitWith {false};
-	[localize "FF Punishment", format [localize "STR_A3A_punishment_client_notification",_timeLeft], true] call A3A_fnc_customHint;
+	[localize "FF Punishment", format [localize "STR_A3A_punishment_client_notification",_timeLeft], true] call FUNCMAIN(customHint);
 	uiSleep 1;
 };
 true;

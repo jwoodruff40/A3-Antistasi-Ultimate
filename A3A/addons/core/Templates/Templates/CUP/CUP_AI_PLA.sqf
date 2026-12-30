@@ -191,10 +191,10 @@ _loadoutData set ["sniHats", ["PLA_Patrol_cap"]];
 _loadoutData set ["facewear", ["", "PLA_Balaclava_Alt_Olive", "PLA_Balaclava_Alt_1_Olive", "PLA_Balaclava_Alt_Black", "PLA_Balaclava_Alt_1_Black"]];
 
 //Item *set* definitions. These are added in their entirety to unit loadouts. No randomisation is applied.
-_loadoutData set ["items_medical_basic", ["BASIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_standard", ["STANDARD"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_medical_medic", ["MEDIC"] call A3A_fnc_itemset_medicalSupplies];
-_loadoutData set ["items_miscEssentials", [] call A3A_fnc_itemset_miscEssentials];
+_loadoutData set ["items_medical_basic", ["BASIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_standard", ["STANDARD"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_medical_medic", ["MEDIC"] call FUNCMAIN(itemset_medicalSupplies)];
+_loadoutData set ["items_miscEssentials", [] call FUNCMAIN(itemset_miscEssentials)];
 
 //Unit type specific item sets. Add or remove these, depending on the unit types in use.
 _loadoutData set ["items_squadLeader_extras", []];

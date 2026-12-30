@@ -5,7 +5,7 @@ private _playerX = _this select 1;
 private _recruiting = _this select 3 select 0;
 private _recruitToSquad = _this select 3 select 1;
 
-[_unit,"remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_unit];
+[_unit,"remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_unit];
 
 if (!alive _unit) exitWith {};
 
@@ -67,7 +67,7 @@ else {
     _modAggro = [-3, 30];
 
 	[player, _sideX] call SCRT_fnc_common_givePrisonerReleasePaycheck;
-	[5,player] call A3A_fnc_addScorePlayer;
+	[5,player] call FUNCMAIN(addScorePlayer);
 };
 
 
@@ -86,21 +86,21 @@ if (_joinPlyGroup) then {
 	private _posUnit = position _unit;
 	deleteVehicle _unit;
 
-	private _recruit = [group player, "loadouts_reb_militia_Unarmed", _posUnit, [], 0, "NONE", _identityUnit] call A3A_fnc_createUnit;
-	[_recruit, true] spawn A3A_fnc_FIAinit;
+	private _recruit = [group player, "loadouts_reb_militia_Unarmed", _posUnit, [], 0, "NONE", _identityUnit] call FUNCMAIN(createUnit);
+	[_recruit, true] spawn FUNCMAIN(FIAinit);
 	_recruit setUnitLoadout [ [], [], [], [_uniformUnit, []], [], [], "", "", [], ["","","","","",""] ];
 	_recruit disableAI "AUTOCOMBAT"; // ? not sure what this does. But it's used after creating a unit in fn_reinfPlayer.
 	sleep 1;
 	_recruit setVariable ["unitType", "loadouts_reb_militia_Rifleman", true]; // * allows the AI to be dismissed or garrisoned. Needs to be set AFTER FIAinit so we don't equip the rebel.
 } else {
-	[_unit, _fleeSide] remoteExec ["A3A_fnc_fleeToSide", _unit];
+	[_unit, _fleeSide] remoteExec [QFUNCMAIN(fleeToSide), _unit];
 
 	private _group = group _unit;		// Group should be surrender-specific now
 	sleep 100;
 	if (alive _unit && {!(_unit getVariable ["incapacitated", false])}) then
 	{
-		([_sideX] + _modAggro) remoteExec ["A3A_fnc_addAggression",2];
-		if (_modHR) then { [1,0] remoteExec ["A3A_fnc_resourcesFIA",2] };
+		([_sideX] + _modAggro) remoteExec [QFUNCMAIN(addAggression),2];
+		if (_modHR) then { [1,0] remoteExec [QFUNCMAIN(resourcesFIA),2] };
 	};
 
 	deleteVehicle _unit;

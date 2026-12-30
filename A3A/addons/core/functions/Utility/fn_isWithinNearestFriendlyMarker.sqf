@@ -18,10 +18,10 @@ Optional:
 Example:
     (begin example)
     // Returns true if player is near a friendly marker very far away, false otherwise.
-    [player] call A3A_fnc_isWithinNearestFriendlyMarker;
+    [player] call FUNCMAIN(isWithinNearestFriendlyMarker);
 
     // Returns true if player is near a friendly marker 500m away, false otherwise.
-    [player, 500] call A3A_fnc_isWithinNearestFriendlyMarker;
+    [player, 500] call FUNCMAIN(isWithinNearestFriendlyMarker);
     (end example)
 
 Returns:
@@ -39,7 +39,7 @@ if !assert(params[
 if (_position isEqualType objNull && { !assert(!isNull _position) }) exitWith { false };
 
 private _limitDistance = param[1, -1, [0]];
-private _nearestMarker = [_position, _limitDistance] call A3A_fnc_nearestFriendlyMarker;
+private _nearestMarker = [_position, _limitDistance] call FUNCMAIN(nearestFriendlyMarker);
 
 (_nearestMarker isNotEqualTo "") &&
-{ [_position, _nearestMarker] call A3A_fnc_isWithinMarkerArea };
+{ [_position, _nearestMarker] call FUNCMAIN(isWithinMarkerArea) };

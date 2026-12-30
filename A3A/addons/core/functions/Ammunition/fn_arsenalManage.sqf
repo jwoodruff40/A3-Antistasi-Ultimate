@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 if (!isServer) exitWith {};
 #include "\a3\ui_f\hpp\defineresincldesign.inc"
 
@@ -58,7 +60,7 @@ private _categoriesToPublish = createHashMap;
 		private _item = _x select 0;
 		if (_item isEqualTo "A3AP_SelfReviveKit") exitWith {};
 
-		private _categories = _item call A3A_fnc_equipmentClassToCategories;
+		private _categories = _item call FUNCMAIN(equipmentClassToCategories);
 		if ("MissileLaunchers" in _categories && {allowGuidedLaunchers == 0}) exitWith {};
 		if ("Explosives" in _categories && {allowUnlockedExplosives == 0}) exitWith {};
 		if ("Backpacks" in _categories && {_item in allBackpacksTool}) exitWith {};			// should be UAV & static backpacks
@@ -66,7 +68,7 @@ private _categoriesToPublish = createHashMap;
 
 		if (_item in A3U_forbiddenItems && {getNumber (configFile >> "A3U" >> "forbiddenItems" >> _item >> "unlimited") isEqualTo 0}) exitWith {};
 
-		[_item, true] call A3A_fnc_unlockEquipment;
+		[_item, true] call FUNCMAIN(unlockEquipment);
 		_categoriesToPublish insert [true, _categories, []];
 
 		private _name = switch (true) do {
@@ -84,7 +86,7 @@ private _categoriesToPublish = createHashMap;
 			if (!isNil "_weaponMagazine") then {
 				if (not(_weaponMagazine in unlockedMagazines)) then {
 					_updated = format ["%1%2<br/>",_updated,getText (configFile >> "CfgMagazines" >> _weaponMagazine >> "displayName")];
-					private _categories = [_weaponMagazine, true] call A3A_fnc_unlockEquipment;
+					private _categories = [_weaponMagazine, true] call FUNCMAIN(unlockEquipment);
 					_categoriesToPublish insert [true, _categories, []];
 				};
 			};
@@ -92,7 +94,7 @@ private _categoriesToPublish = createHashMap;
 	};
 } forEach _allExceptNVs;
 
-call A3A_fnc_checkRadiosUnlocked;
+call FUNCMAIN(checkRadiosUnlocked);
 unlockedOptics = [unlockedOptics,[],{getNumber (configFile >> "CfgWeapons" >> _x >> "ItemInfo" >> "mass")},"DESCEND"] call BIS_fnc_sortBy;
 
 //NVG Unlocking is special
@@ -113,7 +115,7 @@ _sortedNVs sort true;		// sort by count, ascending
 
 while {_totalNV >= minWeaps} do {
 	private _nvToUnlock = (_sortedNVs deleteAt (count _sortedNVs - 1)) select 1;
-	private _categories = [_nvToUnlock, true] call A3A_fnc_unlockEquipment;
+	private _categories = [_nvToUnlock, true] call FUNCMAIN(unlockEquipment);
 	_categoriesToPublish insert [true, _categories, []];
 	_updated = format ["%1%2<br/>",_updated,getText (configFile >> "CfgWeapons" >> _nvToUnlock >> "displayName")];
 	_totalNV =_totalNV - minWeaps;		// arguably wrong but doesn't matter in practice

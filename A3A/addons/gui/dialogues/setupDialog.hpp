@@ -2,8 +2,8 @@
 class A3A_SetupDialog : A3A_TabbedDialog
 {
     idd = A3A_IDD_SETUPDIALOG;
-    onLoad = "['on'] call SCRT_fnc_ui_toggleMenuBlur;['onLoad'] spawn A3A_fnc_setupDialog";
-    onUnload = "['off'] call SCRT_fnc_ui_toggleMenuBlur;['onUnload'] call A3A_fnc_setupDialog";
+    onLoad = "['on'] call SCRT_fnc_ui_toggleMenuBlur;['onLoad'] spawn FUNCMAIN(setupDialog)";
+    onUnload = "['off'] call SCRT_fnc_ui_toggleMenuBlur;['onUnload'] call FUNCMAIN(setupDialog)";
 
     class Controls
     {
@@ -31,7 +31,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                 {
                     idc = A3A_IDC_SETUP_LOADGAMETABBUTTON;
                     text = "$STR_antistasi_dialogs_setup_loadgame_tab_button";
-                    onButtonClick = "['switchTab', ['loadgame']] call A3A_fnc_setupDialog;";
+                    onButtonClick = "['switchTab', ['loadgame']] call FUNCMAIN(setupDialog);";
                     x = 0;
                     y = 0;
                     w = QUOTE(30 * GRID_W);
@@ -42,7 +42,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                 {
                     idc = A3A_IDC_SETUP_FACTIONSTABBUTTON;
                     text = "$STR_antistasi_dialogs_setup_faction_tab_button";
-                    onButtonClick = "['switchTab', ['factions']] call A3A_fnc_setupDialog;";
+                    onButtonClick = "['switchTab', ['factions']] call FUNCMAIN(setupDialog);";
                     x = QUOTE(30 * GRID_W);
                     y = 0;
                     w = QUOTE(30 * GRID_W);
@@ -53,7 +53,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                 {
                     idc = A3A_IDC_SETUP_PARAMSTABBUTTON;
                     text = "$STR_antistasi_dialogs_setup_params_tab_button";
-                    onButtonClick = "['switchTab', ['params']] call A3A_fnc_setupDialog;";
+                    onButtonClick = "['switchTab', ['params']] call FUNCMAIN(setupDialog);";
                     x = QUOTE(60 * GRID_W);
                     y = 0;
                     w = QUOTE(30 * GRID_W);
@@ -63,7 +63,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                 class StartGame: A3A_Button {
                     idc = A3A_IDC_SETUP_STARTBUTTON;
                     text = "$STR_antistasi_dialogs_setup_start_game";
-                    onButtonClick = "['startGame'] call A3A_fnc_setupLoadgameTab";
+                    onButtonClick = "['startGame'] call FUNCMAIN(setupLoadgameTab)";
                     x = QUOTE(90 * GRID_W);
                     y = QUOTE(0 * GRID_H);
                     w = QUOTE(32 * GRID_W);
@@ -92,7 +92,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
         class LoadgameTab : A3A_DefaultControlsGroup
         {
             idc = A3A_IDC_SETUP_LOADGAMETAB;
-            onLoad = "['onLoad'] spawn A3A_fnc_setupLoadgameTab";
+            onLoad = "['onLoad'] spawn FUNCMAIN(setupLoadgameTab)";
             show = 0;
 
             class Controls
@@ -124,8 +124,8 @@ class A3A_SetupDialog : A3A_TabbedDialog
                 class SavedGamesTable : A3A_ControlsGroup       // hopefully has scrollbars
                 {
                     idc = A3A_IDC_SETUP_SAVESLISTBOX;
-                    onMouseButtonUp = "['saveListClick', _this] call A3A_fnc_setupLoadgameTab";
-                    onMouseButtonDblClick = "['saveListDoubleClick', _this] call A3A_fnc_setupLoadgameTab";
+                    onMouseButtonUp = "['saveListClick', _this] call FUNCMAIN(setupLoadgameTab)";
+                    onMouseButtonDblClick = "['saveListDoubleClick', _this] call FUNCMAIN(setupLoadgameTab)";
                     x = QUOTE(4 * GRID_W);
                     y = QUOTE(12 * GRID_H);
                     w = QUOTE(118 * GRID_W);
@@ -173,7 +173,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class DeleteButton: A3A_Button {
                             idc = A3A_IDC_SETUP_DELETEBUTTON;
                             text = "$STR_antistasi_dialogs_setup_delete_game";
-                            onButtonClick = "['deleteGame'] call A3A_fnc_setupLoadgameTab";
+                            onButtonClick = "['deleteGame'] call FUNCMAIN(setupLoadgameTab)";
                             x = QUOTE(0 * GRID_W);
                             y = QUOTE(10 * GRID_H);
                             w = QUOTE(30 * GRID_W);
@@ -182,7 +182,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class RenameButton: DeleteButton {
                             idc = A3A_IDC_SETUP_RENAMEBUTTON;
                             text = "$STR_antistasi_dialogs_setup_rename_game";
-                            onButtonClick = "['renameGame'] call A3A_fnc_setupLoadgameTab";
+                            onButtonClick = "['renameGame'] call FUNCMAIN(setupLoadgameTab)";
                             y = QUOTE(16 * GRID_H);
                         };
                         class ImportExportButton: DeleteButton {
@@ -221,7 +221,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         };
                         class NewGameCheck: A3A_CheckBox {
                             idc = A3A_IDC_SETUP_NEWGAMECHECKBOX;
-                            onCheckedChanged = "['newGameCheck'] call A3A_fnc_setupLoadgameTab";
+                            onCheckedChanged = "['newGameCheck'] call FUNCMAIN(setupLoadgameTab)";
                             x = 0;
                             y = QUOTE(6 * GRID_H);
                             w = QUOTE(4 * GRID_W);
@@ -237,7 +237,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         };
                         class CopyGameCheck: NewGameCheck {
                             idc = A3A_IDC_SETUP_COPYGAMECHECKBOX;
-                            onCheckedChanged = "['copyGameCheck'] call A3A_fnc_setupLoadgameTab";
+                            onCheckedChanged = "['copyGameCheck'] call FUNCMAIN(setupLoadgameTab)";
                             y = QUOTE(12 * GRID_H);
                         };
                         class CopyGameText: NewGameText {
@@ -247,7 +247,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         };
                         class OldParamsCheck: NewGameCheck {
                             idc = A3A_IDC_SETUP_OLDPARAMSCHECKBOX;
-                            onCheckedChanged = "['oldParamsCheck'] call A3A_fnc_setupLoadgameTab";
+                            onCheckedChanged = "['oldParamsCheck'] call FUNCMAIN(setupLoadgameTab)";
                             y = QUOTE(18 * GRID_H);
                         };
                         class OldParamsText: NewGameText {
@@ -257,7 +257,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         };
                         class NewNamespaceCheck: NewGameCheck {
                             idc = A3A_IDC_SETUP_NAMESPACECHECKBOX;
-                            onCheckedChanged = "['newNamespaceCheck'] call A3A_fnc_setupLoadgameTab";
+                            onCheckedChanged = "['newNamespaceCheck'] call FUNCMAIN(setupLoadgameTab)";
                             y = QUOTE(24 * GRID_H);
                         };
                         class NewNamespaceText: NewGameText {
@@ -268,7 +268,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class SetHQPosButton: A3A_Button {
                             idc = A3A_IDC_SETUP_HQPOSBUTTON;
                             text = "$STR_antistasi_dialogs_setup_set_hq_position";
-                            onButtonClick = "['setHQPos'] call A3A_fnc_setupLoadgameTab";
+                            onButtonClick = "['setHQPos'] call FUNCMAIN(setupLoadgameTab)";
                             x = 0;
                             y = QUOTE(40 * GRID_H);
                             w = QUOTE(30 * GRID_W);
@@ -277,7 +277,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class EditZonesButton: A3A_Button {
                             idc = A3A_IDC_SETUP_EDITZONES_BUTTON;
                             text = "$STR_antistasi_dialogs_setup_edit_zones";
-                            onButtonClick = "['editZones'] call A3A_fnc_setupLoadgameTab";
+                            onButtonClick = "['editZones'] call FUNCMAIN(setupLoadgameTab)";
                             x = 0;
                             y = QUOTE(32 * GRID_H);
                             w = QUOTE(30 * GRID_W);
@@ -291,7 +291,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
         class FactionsTab : A3A_DefaultControlsGroup
         {
             idc = A3A_IDC_SETUP_FACTIONSTAB;
-            //onLoad = "['onLoad'] spawn A3A_fnc_setupFactionsTab";
+            //onLoad = "['onLoad'] spawn FUNCMAIN(setupFactionsTab)";
             show = 0;
 
             class Controls
@@ -306,7 +306,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                 };
                 class RebelsListBox: A3A_Listbox_Small {
                     idc = A3A_IDC_SETUP_REBELSLISTBOX;
-                    onLBSelChanged = "['factionSelected', _this] call A3A_fnc_setupFactionsTab";
+                    onLBSelChanged = "['factionSelected', _this] call FUNCMAIN(setupFactionsTab)";
                     x = QUOTE(4 * GRID_W);
                     y = QUOTE(8 * GRID_H);
                     w = QUOTE(38 * GRID_W);
@@ -384,7 +384,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         };
                         class SwitchEnemyCheck: A3A_CheckBox {
                             idc = A3A_IDC_SETUP_SWITCHENEMYCHECK;
-                            onCheckedChanged = "['fillFactions'] call A3A_fnc_setupFactionsTab";
+                            onCheckedChanged = "['fillFactions'] call FUNCMAIN(setupFactionsTab)";
                             x = 0;
                             y = QUOTE(4 * GRID_H);
                             w = QUOTE(4 * GRID_W);
@@ -477,7 +477,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
         class ParamsTab : A3A_DefaultControlsGroup
         {
             idc = A3A_IDC_SETUP_PARAMSTAB;
-            onLoad = "['onLoad'] spawn A3A_fnc_setupParamsTab";
+            onLoad = "['onLoad'] spawn FUNCMAIN(setupParamsTab)";
             show = 0;
 
             class Controls
@@ -485,7 +485,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                 class ParamsTypesComboBox: A3A_ComboBox {
                     idc = A3A_IDC_SETUP_PARAMSTYPE;
                     colorBackground[] = {0,0,0,1};
-                    onLBSelChanged = "[""clearSearch""] call A3A_fnc_setupParamsTab";
+                    onLBSelChanged = "[""clearSearch""] call FUNCMAIN(setupParamsTab)";
                     x = QUOTE(4 * GRID_W);
                     y = QUOTE(4 * GRID_H);
                     w = QUOTE(118 * GRID_W);
@@ -535,7 +535,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         };
                         class ParamsSearchEditBox: A3A_Edit {
                             idc = A3A_IDC_SETUP_PARAMSSEARCH_EDITBOX;
-                            onEditChanged = "[""updateSearch""] call A3A_fnc_setupParamsTab";
+                            onEditChanged = "[""updateSearch""] call FUNCMAIN(setupParamsTab)";
                             x = 0;
                             y = QUOTE(4 * GRID_H);
                             w = QUOTE(26 * GRID_W);
@@ -544,7 +544,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class ParamsSearchButton: A3A_ActivePicture {
                             idc = A3A_IDC_SETUP_PARAMSSEARCH_BUTTON;
                             text = "\A3\ui_f\data\GUI\RscCommon\RscButtonSearch\search_start_ca.paa";
-                            onButtonClick = "[""clearSearch""] call A3A_fnc_setupParamsTab";
+                            onButtonClick = "[""clearSearch""] call FUNCMAIN(setupParamsTab)";
                             x = QUOTE(26 * GRID_W);
                             y = QUOTE(4 * GRID_H);
                             w = QUOTE(4 * GRID_W);
@@ -591,7 +591,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class ParamsGroupSize: A3A_ComboBox_Small {
                             idc = A3A_IDC_SETUP_PARAMSPRESETS_SIZE;
                             colorBackground[] = {0,0,0,1};
-                            onLBSelChanged = "['updatePresetSelections', [_this select 0, _this select 1]] call A3A_fnc_setupParamsTab";
+                            onLBSelChanged = "['updatePresetSelections', [_this select 0, _this select 1]] call FUNCMAIN(setupParamsTab)";
                             x = QUOTE(12 * GRID_W);
                             y = QUOTE(6 * GRID_H);
                             w = QUOTE(18 * GRID_W);
@@ -645,7 +645,7 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class PresetSaveButton: A3A_Button {
                             idc = A3A_IDC_SETUP_PARAMSPRESETS_CSTM_SAVEBUTTON;
                             text = "$STR_antistasi_dialogs_setup_params_presets_save_preset";
-                            onButtonClick = "['savePreset', []] call A3A_fnc_setupParamsTab";
+                            onButtonClick = "['savePreset', []] call FUNCMAIN(setupParamsTab)";
                             x = 0;
                             y = QUOTE(10 * GRID_H);
                             w = QUOTE(30 * GRID_W);
@@ -654,13 +654,13 @@ class A3A_SetupDialog : A3A_TabbedDialog
                         class PresetRenameButton: PresetSaveButton {
                             idc = A3A_IDC_SETUP_PARAMSPRESETS_CSTM_RENAMEBUTTON;
                             text = "$STR_antistasi_dialogs_setup_params_presets_rename_preset";
-                            onButtonClick = "['renamePreset', []] call A3A_fnc_setupParamsTab";
+                            onButtonClick = "['renamePreset', []] call FUNCMAIN(setupParamsTab)";
                             y = QUOTE(16 * GRID_H);
                         };
                         class PresetDeleteButton: PresetSaveButton {
                             idc = A3A_IDC_SETUP_PARAMSPRESETS_CSTM_DELETEBUTTON;
                             text = "$STR_antistasi_dialogs_setup_params_presets_delete_preset";
-                            onButtonClick = "['deletePreset', []] call A3A_fnc_setupParamsTab";
+                            onButtonClick = "['deletePreset', []] call FUNCMAIN(setupParamsTab)";
                             y = QUOTE(22 * GRID_H);
                         };
                         class PresetImportExportButton: PresetSaveButton {
@@ -730,15 +730,15 @@ class A3A_SetupDialog_InGame : A3A_SetupDialog
 class A3A_SetupHQPosDialog
 {
     idd = A3A_IDD_SETUPHQPOSDIALOG;
-    onLoad = "['onLoad'] spawn A3A_fnc_setupHQPosDialog";
-    onUnload = "['onUnload'] call A3A_fnc_setupHQPosDialog";
+    onLoad = "['onLoad'] spawn FUNCMAIN(setupHQPosDialog)";
+    onUnload = "['onUnload'] call FUNCMAIN(setupHQPosDialog)";
 
     class ControlsBackground
     {
         class HQMap : A3A_MapControl
         {
             idc = -1;
-            onMouseButtonUp = "['mouseUp', _this] spawn A3A_fnc_setupHQPosDialog";
+            onMouseButtonUp = "['mouseUp', _this] spawn FUNCMAIN(setupHQPosDialog)";
             x = QUOTE(safeZoneX);
             y = QUOTE(safeZoneY);
             w = QUOTE(safeZoneW);
@@ -768,8 +768,8 @@ class A3A_TextMultiCenter: A3A_Text
 class A3A_SetupConfirmDialog
 {
     idd = A3A_IDD_SETUPCONFIRMDIALOG;
-    onLoad = "['onLoad'] spawn A3A_fnc_setupConfirmDialog";
-    //onUnload = "['onUnload'] call A3A_fnc_setupConfirmDialog";        // nothing to do on cancel?
+    onLoad = "['onLoad'] spawn FUNCMAIN(setupConfirmDialog)";
+    //onUnload = "['onUnload'] call FUNCMAIN(setupConfirmDialog)";        // nothing to do on cancel?
 
     #undef DIALOG_X
     #undef DIALOG_Y
@@ -820,7 +820,7 @@ class A3A_SetupConfirmDialog
         {
             idc = A3A_IDC_SETUP_CONFIRMYES;
             text = "$STR_antistasi_dialogs_setup_confirm_yes";
-            onButtonClick = "['confirm'] call A3A_fnc_setupConfirmDialog";
+            onButtonClick = "['confirm'] call FUNCMAIN(setupConfirmDialog)";
             x = QUOTE(DIALOG_X + 46 * GRID_W);
             y = QUOTE(DIALOG_Y + 28 * GRID_H);
             w = QUOTE(30 * GRID_W);
@@ -832,15 +832,15 @@ class A3A_SetupConfirmDialog
 class A3A_SetupEditZonesDialog : A3A_SetupHQPosDialog
 {
     idd = A3A_IDD_EDITZONES_DIALOG;
-    onLoad = "['onLoad'] spawn A3A_fnc_setupEditZonesDialog";
-    onUnload = "['onUnload'] call A3A_fnc_setupEditZonesDialog";
+    onLoad = "['onLoad'] spawn FUNCMAIN(setupEditZonesDialog)";
+    onUnload = "['onUnload'] call FUNCMAIN(setupEditZonesDialog)";
 
     class ControlsBackground : ControlsBackground
     {
         class HQMap : HQMap
         {
             idc = -1;
-            onMouseButtonUp = "['mouseUp', _this] spawn A3A_fnc_setupEditZonesDialog";
+            onMouseButtonUp = "['mouseUp', _this] spawn FUNCMAIN(setupEditZonesDialog)";
             x = QUOTE(safeZoneX);
             y = QUOTE(safeZoneY);
             w = QUOTE(safeZoneW);
@@ -893,7 +893,7 @@ class A3A_SetupEditZonesDialog : A3A_SetupHQPosDialog
                 {
                     idc = A3A_IDC_EDITZONES_OUTPOSTSCHECKBOX;
                     checked = 1;
-                    onCheckedChanged = "['updateZoneVisibility'] call A3A_fnc_setupEditZonesDialog";
+                    onCheckedChanged = "['updateZoneVisibility'] call FUNCMAIN(setupEditZonesDialog)";
                     x = 0;
                     y = QUOTE(6 * GRID_H);
                     w = QUOTE(4 * GRID_W);

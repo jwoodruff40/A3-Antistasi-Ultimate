@@ -51,7 +51,7 @@ if (!(alive _playerUnit) || (_playerUnit getVariable ["incapacitated", false])) 
 };
 
 private _loadout = getUnitLoadout _playerUnit;
-if (_shouldStripLoadout) then { _loadout = _loadout call A3A_fnc_stripGearFromLoadout };
+if (_shouldStripLoadout) then { _loadout = _loadout call FUNCMAIN(stripGearFromLoadout) };
 _playerHM set ["loadoutPlayer", _loadout];
 
 private _scorePlayer = _playerUnit getVariable ["score", 0];
@@ -78,7 +78,7 @@ if (_globalSave) then
 		private _veh = objectParent _x;
 		if (isNull _veh || {_veh in staticsToSave}) then { continue };
 		if (_x == driver _veh || {_x == gunner _veh && {_veh isKindOf "LandVehicle" || {_veh isKindOf "Ship"}}}) then {
-			private _vehPrice = [typeOf _veh] call A3A_fnc_vehiclePrice;
+			private _vehPrice = [typeOf _veh] call FUNCMAIN(vehiclePrice);
 			_totalMoney = _totalMoney + _vehPrice;
 		};
 	};

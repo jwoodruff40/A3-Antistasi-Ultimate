@@ -31,7 +31,7 @@ private _fnc_placeObject = {
 
 	_target setVariable ["objectBeingMoved", false];
 
-    [_target,"Move_Outpost_Static"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian], _target];
+    [_target,"Move_Outpost_Static"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian], _target];
 };
 
 private _actionX = _caller addAction [(localize "STR_antistasi_actions_drop_here"), {
@@ -41,12 +41,12 @@ private _actionX = _caller addAction [(localize "STR_antistasi_actions_drop_here
 }, [_target, _fnc_placeObject],0,false,true,"",""];
 
 private _markerX = [(atpostsFIA + aapostsFIA + hmgpostsFIA), _caller] call BIS_fnc_nearestPosition;
-private _markerSize = [_markerX] call A3A_fnc_sizeMarker;
+private _markerSize = [_markerX] call FUNCMAIN(sizeMarker);
 private _markerPosition = getMarkerPos _markerX;
 
-[_target, "remove"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_target];
+[_target, "remove"] remoteExec [QFUNCMAIN(flagaction),[teamPlayer,civilian],_target];
 
-waitUntil {sleep 1; (_caller != attachedTo _target) or (!isNull objectParent _caller) or (_caller distance2D _markerPosition > (_markerSize + 4)) or !([_caller] call A3A_fnc_canFight) or (!isPlayer _caller)};
+waitUntil {sleep 1; (_caller != attachedTo _target) or (!isNull objectParent _caller) or (_caller distance2D _markerPosition > (_markerSize + 4)) or !([_caller] call FUNCMAIN(canFight)) or (!isPlayer _caller)};
 
 [_target, _caller, _actionX] call _fnc_placeObject;
 
@@ -60,4 +60,4 @@ private _direction =  getDir _target;
 private _position = getPosATL _target;
 staticPositions setVariable [_markerX, [_position, _direction], true];
 
-[(localize "STR_antistasi_actions_move_assets_static_position_header"), (localize "STR_antistasi_actions_move_assets_static_position_saved_hint")] call A3A_fnc_customHint;
+[(localize "STR_antistasi_actions_move_assets_static_position_header"), (localize "STR_antistasi_actions_move_assets_static_position_saved_hint")] call FUNCMAIN(customHint);

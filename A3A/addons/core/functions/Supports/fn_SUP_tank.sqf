@@ -20,11 +20,11 @@ Returns:
 
 params ["_suppName", "_side", "_resPool", "_maxSpend", "_target", "_targPos", "_reveal", "_delay"];
 
-private _base = [_side, _targPos] call A3A_fnc_availableBasesLand;
+private _base = [_side, _targPos] call FUNCMAIN(availableBasesLand);
 if (isNil "_base") exitWith { Info("Tanks cancelled because no land bases available"); -1 };
 
 // Prevent ground QRFs spawning on top of each other. Should be gone after a minute.
-[_base, 1] call A3A_fnc_addTimeForIdle;
+[_base, 1] call FUNCMAIN(addTimeForIdle);
 
 private _vehCount = 2 min ceil (_maxSpend / 200);
 private _estResources = _vehCount * 200;
@@ -42,9 +42,9 @@ if (_target isEqualType objNull and {!isNull _target}) then {
 // name, side, suppType, center, radius, [target, targpos]
 private _suppData = [_suppName, _side, "TANK", _targPos, 1000, _targArray];
 A3A_activeSupports pushBack _suppData;
-[_suppData, _resPool, _base, _vehCount, _delay, _estResources] spawn A3A_fnc_SUP_tankRoutine;
+[_suppData, _resPool, _base, _vehCount, _delay, _estResources] spawn FUNCMAIN(SUP_tankRoutine);
 
 private _approxTime = _delay + (markerPos _base distance2D _targPos) / (30 / 3.6);      // (badly) estimated travel time
-[_reveal, _side, "TANK", _targPos, _approxTime] spawn A3A_fnc_showInterceptedSetupCall;
+[_reveal, _side, "TANK", _targPos, _approxTime] spawn FUNCMAIN(showInterceptedSetupCall);
 
 _estResources;            // *estimated* resource cost of vehicles

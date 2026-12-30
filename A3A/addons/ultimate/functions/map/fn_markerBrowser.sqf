@@ -106,7 +106,7 @@ private _readHoverMetadata = {
     if (_meta isNotEqualTo []) exitWith { _meta };
 
     missionNamespace setVariable ["A3U_suppressNetworkForUI", true];
-    [_original] call A3A_fnc_mrkUpdate;
+    [_original] call FUNCMAIN(mrkUpdate);
     missionNamespace setVariable ["A3U_suppressNetworkForUI", false];
     
     _hoverMetaMap = missionNamespace getVariable ["A3U_mrkHoverMetaMap", createHashMap];

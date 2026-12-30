@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 // HandleDamage event handler for enemy (gov/inv) AIs
 
 params ["_unit","_part","_damage","_injurer","_projectile","_hitIndex","_instigator","_hitPoint"];
@@ -29,13 +31,13 @@ if (side group _injurer == teamPlayer) then
 		if ((behaviour leader _groupX != "COMBAT") and (behaviour leader _groupX != "STEALTH")) then
 		{
 			_groupX setVariable ["movedToCover",time + 120];
-			{[_x,_injurer] spawn A3A_fnc_unitGetToCover} forEach units _groupX;
+			{[_x,_injurer] spawn FUNCMAIN(unitGetToCover)} forEach units _groupX;
 		};
 	};
 
 	if (_part == "" && _damage < 1) then 
 	{
-		if (_damage > 0.6) then {[_unit,_injurer] spawn A3A_fnc_unitGetToCover};
+		if (_damage > 0.6) then {[_unit,_injurer] spawn FUNCMAIN(unitGetToCover)};
 	};
 
 	// Contact report generation for PvP players
@@ -49,7 +51,7 @@ if (side group _injurer == teamPlayer) then
 			private _lastAttackTime = garrison getVariable [_marker + "_lastAttack", -30];
 			if (_lastAttackTime + 30 < serverTime) then {
 				garrison setVariable [_marker + "_lastAttack", serverTime, true];
-				[_marker, teamPlayer, side group _unit, false, (_injurer getVariable ["isRival", false])] remoteExec ["A3A_fnc_underAttack", 2];
+				[_marker, teamPlayer, side group _unit, false, (_injurer getVariable ["isRival", false])] remoteExec [QFUNCMAIN(underAttack), 2];
 			};
 		};
 	};
@@ -77,15 +79,15 @@ private _makeUnconscious =
 	 //Make sure to pass group lead if unit is the leader
 	if (_unit == leader (group _unit)) then
 	{
-		private _index = (units (group _unit)) findIf {[_x] call A3A_fnc_canFight};
+		private _index = (units (group _unit)) findIf {[_x] call FUNCMAIN(canFight)};
 		if(_index != -1) then {
 			(group _unit) selectLeader ((units (group _unit)) select _index);
 		};
 	};
 	
-	[_unit, group _unit, _injurer] spawn A3A_fnc_AIreactOnKill;
+	[_unit, group _unit, _injurer] spawn FUNCMAIN(AIreactOnKill);
 
-	[_unit,_injurer] spawn A3A_fnc_unconsciousAAF;
+	[_unit,_injurer] spawn FUNCMAIN(unconsciousAAF);
 };
 
 if (side _injurer == teamPlayer) then

@@ -21,18 +21,18 @@
 
     Example(s):
         // Spawn LSV in nearby "safe" position
-        [getPos player, 0, "B_T_LSV_01_armed_F", resistance] call A3A_fnc_spawnVehicle params ["_vehicle", "_crew", "_group"];
+        [getPos player, 0, "B_T_LSV_01_armed_F", resistance] call FUNCMAIN(spawnVehicle) params ["_vehicle", "_crew", "_group"];
 
         // Spawn Helicopter at default height
-        private _vehicle = [getPos player, 69, "B_Heli_Transport_01_F", group player] call A3A_fnc_spawnVehicle select 0;
+        private _vehicle = [getPos player, 69, "B_Heli_Transport_01_F", group player] call FUNCMAIN(spawnVehicle) select 0;
         _vehicle enableSimulation false; // For inspecting spawn.
 
         // Spawn Helicopter above default height
-        private _vehicle = [getPos player vectorAdd [0,0,420], 69, "B_Heli_Transport_01_F", group player] call A3A_fnc_spawnVehicle select 0;
+        private _vehicle = [getPos player vectorAdd [0,0,420], 69, "B_Heli_Transport_01_F", group player] call FUNCMAIN(spawnVehicle) select 0;
         _vehicle enableSimulation false; // For inspecting spawn.
 
         // Spawn Helicopter bellow default height
-        private _vehicle = [getPos player vectorAdd [0,0,50], 69, "B_Heli_Transport_01_F", group player, true] call A3A_fnc_spawnVehicle select 0;
+        private _vehicle = [getPos player vectorAdd [0,0,50], 69, "B_Heli_Transport_01_F", group player, true] call FUNCMAIN(spawnVehicle) select 0;
         _vehicle enableSimulation false; // For inspecting spawn.
 
         // Release to check that helicopter RPM is stable.
@@ -82,8 +82,8 @@ if (_precise) then {
 _veh setVelocityModelSpace [0, _velocity, 0];
 
 if (isNil "_unitType") then {
-    _unitType = [_side, _veh] call A3A_fnc_crewTypeForVehicle;
+    _unitType = [_side, _veh] call FUNCMAIN(crewTypeForVehicle);
 };
 //Spawn the crew
-_group = [_group, _veh, _unitType] call A3A_fnc_createVehicleCrew;
+_group = [_group, _veh, _unitType] call FUNCMAIN(createVehicleCrew);
 [_veh, crew _veh, _group];

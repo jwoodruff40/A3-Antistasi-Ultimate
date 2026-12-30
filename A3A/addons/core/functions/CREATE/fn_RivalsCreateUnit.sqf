@@ -18,7 +18,7 @@
  * Returns:
  *    Object - created unit
  * Example Usage:
- *    [group, _type, position, markers, placement, special] call A3A_fnc_RivalsCreateUnit
+ *    [group, _type, position, markers, placement, special] call FUNCMAIN(RivalsCreateUnit)
 */
 
 params ["_group", "_type", "_position", ["_markers", []], ["_placement", 0], ["_special", "NONE"]];

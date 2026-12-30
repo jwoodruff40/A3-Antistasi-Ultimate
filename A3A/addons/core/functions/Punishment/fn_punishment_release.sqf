@@ -20,7 +20,7 @@ Returns:
 	<BOOLEAN> true if it hasn't crashed; false if invalid params; nil if it has crashed.
 
 Examples:
-	[_UID,"forgive"] remoteExecCall ["A3A_fnc_punishment_release",2]; // Forgive all sins and release from Ocean Gulag.
+	[_UID,"forgive"] remoteExecCall [QFUNCMAIN(punishment_release),2]; // Forgive all sins and release from Ocean Gulag.
 
 Author: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
@@ -33,18 +33,18 @@ if (!isServer) exitWith {
 	false;
 };
 
-private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call A3A_fnc_getNestedObject;
+private _varspace = [missionNamespace,"A3A_FFPun",_UID,locationNull] call FUNCMAIN(getNestedObject);
 private _name = _varspace getVariable ["name","NO NAME"];
 private _detainee = _varspace getVariable ["player",objNull];
 
 private _playerStats = format["Player: %1 [%2]", _name, _UID];
 
 private _releaseFromSentence = {
-	[_name] remoteExecCall ["A3A_fnc_punishment_removeActionForgive",0,false];
-	[_UID,"remove"] call A3A_fnc_punishment_oceanGulag;
+	[_name] remoteExecCall [QFUNCMAIN(punishment_removeActionForgive),0,false];
+	[_UID,"remove"] call FUNCMAIN(punishment_oceanGulag);
 };
 private _forgiveStats = {
-	private _varspace = [missionNamespace,"A3A_FFPun",_UID,"timeTotal",nil] call A3A_fnc_setNestedObject;
+	private _varspace = [missionNamespace,"A3A_FFPun",_UID,"timeTotal",nil] call FUNCMAIN(setNestedObject);
 	_varspace setVariable ["offenceTotal",nil];
 	_varspace setVariable ["overhead",nil];
 	_varspace setVariable ["sentenceEndTime",nil];
@@ -56,7 +56,7 @@ switch (_source) do {
 		call _releaseFromSentence;
         Info_1("RELEASE | %1",_playerStats);
 		if (isPlayer _detainee) then {
-			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_enough"] remoteExecCall ["A3A_fnc_customHint", _detainee, false];
+			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_enough"] remoteExecCall [QFUNCMAIN(customHint), _detainee, false];
 		};
 		true;
 	};
@@ -65,12 +65,12 @@ switch (_source) do {
 		call _releaseFromSentence;
         Info_1("FORGIVE | %1",_playerStats);
 		if (isPlayer _detainee) then {
-			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_admin_forgive"] remoteExecCall ["A3A_fnc_customHint", _detainee, false];
+			[localize "STR_A3A_punishment_FF_header", localize "STR_A3A_punishment_admin_forgive"] remoteExecCall [QFUNCMAIN(customHint), _detainee, false];
 		};
 		true;
 	};
 	case "forgive": {
-		[missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",0] call A3A_fnc_setNestedObject;
+		[missionNamespace,"A3A_FFPun",_UID,"sentenceEndTime",0] call FUNCMAIN(setNestedObject);
 		true;
 	};
 	default {

@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_target", "_caller"];
 
 if !([_caller, _target] call A3U_fnc_canLockpick) exitWith {};
@@ -12,5 +14,5 @@ if (_closestZone isNotEqualTo teamPlayer) then {
 
     _caller setCaptive false;
 
-    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_aborted"] call A3A_fnc_customHint;
+    [localize "STR_A3AU_action_lockpick_title", localize "STR_A3AU_action_lockpick_aborted"] call FUNCMAIN(customHint);
 };

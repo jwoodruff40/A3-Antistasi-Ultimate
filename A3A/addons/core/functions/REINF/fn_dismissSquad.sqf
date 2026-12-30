@@ -15,7 +15,7 @@ private _leave = false;
 	exitWith { _leave = true; };
 } forEach _groups;
 
-if (_leave) exitWith {[localize "STR_generic_dismiss_squads", localize "STR_A3A_reinf_dismiss_squad_no_special_squads"] call A3A_fnc_customHint;};
+if (_leave) exitWith {[localize "STR_generic_dismiss_squads", localize "STR_A3A_reinf_dismiss_squad_no_special_squads"] call FUNCMAIN(customHint);};
 
 private _pos = getMarkerPos respawnTeamPlayer;
 
@@ -48,10 +48,10 @@ private _assignedVehicles =	[];
                 private _assemblesTo = getText (configFile/"CfgVehicles"/_backpck/"assembleInfo"/"assembleTo");
 				switch (true) do
 				{
-					case (_assemblesTo in (FactionGet(reb,"staticMortars"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call A3A_fnc_vehiclePrice)/2};
-					case (_assemblesTo in (FactionGet(reb,"staticAA"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call A3A_fnc_vehiclePrice)/2};
-					case (_assemblesTo in (FactionGet(reb,"staticMGs"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call A3A_fnc_vehiclePrice)/2};
-					case (_assemblesTo in (FactionGet(reb,"staticAT"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call A3A_fnc_vehiclePrice)/2};
+					case (_assemblesTo in (FactionGet(reb,"staticMortars"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call FUNCMAIN(vehiclePrice))/2};
+					case (_assemblesTo in (FactionGet(reb,"staticAA"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call FUNCMAIN(vehiclePrice))/2};
+					case (_assemblesTo in (FactionGet(reb,"staticMGs"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call FUNCMAIN(vehiclePrice))/2};
+					case (_assemblesTo in (FactionGet(reb,"staticAT"))): {_resourcesFIA = _resourcesFIA + ([_assemblesTo] call FUNCMAIN(vehiclePrice))/2};
 				};
 			};
 		};
@@ -66,15 +66,15 @@ private _assignedVehicles =	[];
 	[_veh, clientOwner, call HR_GRG_dLock, player] remoteExecCall ["HR_GRG_fnc_addVehicle",2];
 	{
 		if !(typeOf _x in FactionGet(all,"vehiclesReb")) then { continue };
-		_resourcesFIA = _resourcesFIA + (([typeOf _x] call A3A_fnc_vehiclePrice) / 2);
+		_resourcesFIA = _resourcesFIA + (([typeOf _x] call FUNCMAIN(vehiclePrice)) / 2);
 		deleteVehicle _x;
 	} forEach attachedObjects _veh;
 
 	uiSleep 1; // If vehicle is still alive (hasn't been garaged), just sell it
 	if (alive _veh) then {
-		_resourcesFIA = _resourcesFIA + (([typeOf _x] call A3A_fnc_vehiclePrice) / 2);
+		_resourcesFIA = _resourcesFIA + (([typeOf _x] call FUNCMAIN(vehiclePrice)) / 2);
 		deleteVehicle _veh;
 	};
 } forEach _assignedVehicles;
 
-[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
+[_hr,_resourcesFIA] remoteExec [QFUNCMAIN(resourcesFIA),2];

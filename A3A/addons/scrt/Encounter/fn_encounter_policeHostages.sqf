@@ -52,9 +52,9 @@ private _vehicleDir = _roadDir;
 
 // Spawn police vehicle
 private _policeVeh = selectRandom (A3A_faction_occ get "vehiclesPolice");
-private _vehData = [_vehiclePos, _vehicleDir, _policeVeh, Occupants] call A3A_fnc_spawnVehicle;
+private _vehData = [_vehiclePos, _vehicleDir, _policeVeh, Occupants] call FUNCMAIN(spawnVehicle);
 private _policeVehicle = _vehData#0;
-[_policeVehicle, Occupants] call A3A_fnc_AIVEHinit;
+[_policeVehicle, Occupants] call FUNCMAIN(AIVEHinit);
 [_policeVehicle, ["BeaconsStart", 1]] remoteExecCall ["animate", 0, _policeVehicle];
 
 // Positions for hostages (right side of the road)
@@ -67,7 +67,7 @@ private _hostageCount = 2 + floor random 3;
 
 for "_i" from 0 to (_hostageCount - 1) do {
     private _pos = _hostageArea getPos [1.5 * _i, _hostageDir]; 
-    private _hostage = [_hostageGroup, FactionGet(civ,"unitMan"), _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
+    private _hostage = [_hostageGroup, FactionGet(civ,"unitMan"), _pos, [], 0, "NONE"] call FUNCMAIN(createUnit);
 	_hostage disableAI "PATH";
     _hostage setCaptive true;
     _hostage switchMove "AmovPercMstpSnonWnonDnon_AmovPercMstpSsurWnonDnon";
@@ -77,12 +77,12 @@ for "_i" from 0 to (_hostageCount - 1) do {
 // Police officer in front of the vehicle
 private _policeGroup = createGroup [Occupants, true];
 private _frontPos = _policeVehicle getPos [3.5, _vehicleDir]; // 3m in front of vehicle
-private _staticCop = [_policeGroup, FactionGet(occ,"unitPoliceGrunt"), _frontPos, [], 0, "NONE"] call A3A_fnc_createUnit;
+private _staticCop = [_policeGroup, FactionGet(occ,"unitPoliceGrunt"), _frontPos, [], 0, "NONE"] call FUNCMAIN(createUnit);
 _staticCop setDir (_vehicleDir - 180);
 doStop _staticCop;
 
 // Patrolling police officer
-private _patrolCop = [_policeGroup, FactionGet(occ,"unitPoliceGrunt"), _policeVehicle getPos [-3, _vehicleDir - 90], [], 0, "NONE"] call A3A_fnc_createUnit;
+private _patrolCop = [_policeGroup, FactionGet(occ,"unitPoliceGrunt"), _policeVehicle getPos [-3, _vehicleDir - 90], [], 0, "NONE"] call FUNCMAIN(createUnit);
 
 // For the patrolling police officer
 [_patrolCop, _hostageArea] spawn {
@@ -105,8 +105,8 @@ waitUntil {
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D _roadPos < 1400} == -1}
 };
 
-{ [_x] spawn A3A_fnc_vehDespawner } forEach _vehicles;
-{ [_x] spawn A3A_fnc_groupDespawner } forEach _groups;
+{ [_x] spawn FUNCMAIN(vehDespawner) } forEach _vehicles;
+{ [_x] spawn FUNCMAIN(groupDespawner) } forEach _groups;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

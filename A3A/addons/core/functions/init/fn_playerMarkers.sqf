@@ -1,13 +1,15 @@
+#include "..\..\script_component.hpp"
+
 
 while {true} do
 {
-    waitUntil {sleep 0.5; (visibleMap or visibleGPS) and ([player] call A3A_fnc_hasRadio)};
+    waitUntil {sleep 0.5; (visibleMap or visibleGPS) and ([player] call FUNCMAIN(hasRadio))};
     private _markedIDs = [];
 
     while {visibleMap or visibleGPS} do
     {
         // Delete markers for inactive IDs
-        private _activePlayers = call A3A_fnc_playableUnits;        // Note: does not include dead players
+        private _activePlayers = call FUNCMAIN(playableUnits);        // Note: does not include dead players
         private _activeIDs = _activePlayers apply { getPlayerID _x };
         {
             deleteMarkerLocal format ["A3A_playerMrk_%1", _x];

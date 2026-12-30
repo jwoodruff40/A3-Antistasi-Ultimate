@@ -15,7 +15,7 @@
     Public: No
 
     Example: 
-        _spawnedCivilians = [_markerX, 4] call A3A_fnc_createResourceCiv;
+        _spawnedCivilians = [_markerX, 4] call FUNCMAIN(createResourceCiv);
 
     License: MIT License
 */
@@ -27,7 +27,7 @@ private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", f
 
 if ("seaport" in _markerX && {_civNonHuman}) exitWith {};
 
-private _daystate = [] call A3A_fnc_getDayState;
+private _daystate = [] call FUNCMAIN(getDayState);
 
 if (_markerX in destroyedSites) exitWith {
     ServerDebug("_markerX in destroyedSites and civilian workers have not spawned.");
@@ -44,17 +44,17 @@ private _groupX = createGroup civilian;
 private _positionX = getMarkerPos (_markerX);
 
 for "_i" from 1 to _maxResourceCivilians do {
-    private _spawnPosition = [_positionX, 10, 50, 2, 0, -1, 0] call A3A_fnc_getSafePos;
+    private _spawnPosition = [_positionX, 10, 50, 2, 0, -1, 0] call FUNCMAIN(getSafePos);
     if (_spawnPosition isEqualTo [0,0]) then {
         ServerDebug("Resource Civilian could not be spawned because no valid spawn position was found.");
         continue;
     };
-    private _civUnit = [_groupX, FactionGet(civ,"unitWorker"), _spawnPosition, [],0, "NONE"] call A3A_fnc_createUnit;
+    private _civUnit = [_groupX, FactionGet(civ,"unitWorker"), _spawnPosition, [],0, "NONE"] call FUNCMAIN(createUnit);
     _civUnit setVariable ["markerX", _markerX, true];
     _civs pushBack _civUnit;
 
     // Add event handlers to civilian units.
-    [_civUnit] spawn A3A_fnc_civilianInitEH;
+    [_civUnit] spawn FUNCMAIN(civilianInitEH);
 
     sleep 0.5;
     _civUnit addEventHandler ["Killed",
@@ -63,16 +63,16 @@ for "_i" from 1 to _maxResourceCivilians do {
 
             if (units group _unit findIf { alive _x } == -1) then {
                 private _markerX = _unit getVariable "markerX";
-                private _nameX = [_markerX] call A3A_fnc_localizar;
+                private _nameX = [_markerX] call FUNCMAIN(localizar);
                 destroyedSites pushBackUnique _markerX;
                 publicVariable "destroyedSites";
-                [_markerX] call A3A_fnc_mrkUpdate;
+                [_markerX] call FUNCMAIN(mrkUpdate);
                 ["TaskFailed", ["", format [localize "STR_notifiers_resourcefactory_destoyed", _nameX]]] remoteExec ["BIS_fnc_showNotification",[teamPlayer, civilian]];
             };
         }
     ];
 };
 
-[_groupX] call A3A_fnc_patrolLoop;
+[_groupX] call FUNCMAIN(patrolLoop);
 private _spawnedCivilians = [_groupX, _civs];
 _spawnedCivilians

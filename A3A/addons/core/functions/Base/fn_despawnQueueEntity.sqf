@@ -23,11 +23,11 @@ Optional:
 Example:
     (begin example)
     // Make sure someUnit is cleaned after death
-    [someUnit] call A3A_fnc_despawnQueueEntity;
+    [someUnit] call FUNCMAIN(despawnQueueEntity);
     // Always delete some object created by e.g. an encounter after TTL
-    [someObject, true] call A3A_fnc_despawnQueueEntity;
+    [someObject, true] call FUNCMAIN(despawnQueueEntity);
     // Queue with custom TTL of 2 minutes
-    [someUnit, false, 120] call A3A_fnc_despawnQueueEntity;
+    [someUnit, false, 120] call FUNCMAIN(despawnQueueEntity);
     (end example)
 
 Returns:

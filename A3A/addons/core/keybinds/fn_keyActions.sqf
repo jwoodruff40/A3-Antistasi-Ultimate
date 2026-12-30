@@ -6,7 +6,7 @@ private _hadDialog = dialog;
 
 switch (_key) do {
     case QGVAR(customHintDismiss): {
-        [] call A3A_fnc_customHintDismiss;
+        [] call FUNCMAIN(customHintDismiss);
     };
 
     // Actions below here aren't valid until the game is started and client init is complete
@@ -32,7 +32,7 @@ switch (_key) do {
         if (player getVariable ["owner",player] != player) exitWith {};
         if (player isEqualTo theBoss) then {
             GVAR(keys_battleMenu) = true; //used to block certain actions when menu is open
-            [] spawn A3A_fnc_artySupport;
+            [] spawn FUNCMAIN(artySupport);
             [] spawn { sleep 1; GVAR(keys_battleMenu) = false; };
         };
     };
@@ -49,11 +49,11 @@ switch (_key) do {
         _keyName = _keyName select [1, count _keyName - 2];
 
         if (ctrlShown _infoBarControl) then {
-            ["KEYS", true] call A3A_fnc_disableInfoBar;
-            [localize "STR_antistasi_dialogs_toggle_info_bar_title", format [localize "STR_antistasi_dialogs_toggle_info_bar_body_off", _keyName], false] call A3A_fnc_customHint;
+            ["KEYS", true] call FUNCMAIN(disableInfoBar);
+            [localize "STR_antistasi_dialogs_toggle_info_bar_title", format [localize "STR_antistasi_dialogs_toggle_info_bar_body_off", _keyName], false] call FUNCMAIN(customHint);
         } else {
-            ["KEYS", false] call A3A_fnc_disableInfoBar;
-            [localize "STR_antistasi_dialogs_toggle_info_bar_title", format [localize "STR_antistasi_dialogs_toggle_info_bar_body_on", _keyName] , false] call A3A_fnc_customHint;
+            ["KEYS", false] call FUNCMAIN(disableInfoBar);
+            [localize "STR_antistasi_dialogs_toggle_info_bar_title", format [localize "STR_antistasi_dialogs_toggle_info_bar_body_on", _keyName] , false] call FUNCMAIN(customHint);
         };
     #endif
     };
@@ -62,10 +62,10 @@ switch (_key) do {
         if (!A3A_hasACEHearing) then {
             if (soundVolume <= 0.5) then {
                 0.5 fadeSound 1;
-                [localize "STR_A3A_keyActions_ear_plugs_header", localize "STR_A3A_keyActions_ear_plugs_off", true] call A3A_fnc_customHint;
+                [localize "STR_A3A_keyActions_ear_plugs_header", localize "STR_A3A_keyActions_ear_plugs_off", true] call FUNCMAIN(customHint);
             } else {
                 0.5 fadeSound 0.1;
-                [localize "STR_A3A_keyActions_ear_plugs_header", localize "STR_A3A_keyActions_ear_plugs_on", true] call A3A_fnc_customHint;
+                [localize "STR_A3A_keyActions_ear_plugs_header", localize "STR_A3A_keyActions_ear_plugs_on", true] call FUNCMAIN(customHint);
             };
         };
     };

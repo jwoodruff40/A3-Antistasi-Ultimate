@@ -16,13 +16,13 @@ private _limit = if (_difficultX) then {
 
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
 if !(_civNonHuman) exitWith {
-	["CON"] remoteExec ["A3A_fnc_missionRequest",2];
+	["CON"] remoteExec [QFUNCMAIN(missionRequest),2];
     Info("Current civ faction is not non-human. Rerolling");
 };
 
 private _markerSide = sidesX getVariable [_markerX, sideUnknown];
 
-private _nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call FUNCMAIN(localizar);
 private _textX = "";
 private _taskName = "";
 
@@ -57,7 +57,7 @@ private _taskId = "CON" + str A3A_taskCount;
 	"Target",
 	true
 ] call BIS_fnc_taskCreate;
-[_taskId, "CON", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "CON", "CREATED"] remoteExecCall [QFUNCMAIN(taskUpdate), 2];
 
 waitUntil {
 	sleep 5;
@@ -65,7 +65,7 @@ waitUntil {
 };
 
 if (dateToNumber date > _dateLimitNum) exitWith {
-	[_taskId, "CON", "FAILED", true] call A3A_fnc_taskSetState;
+	[_taskId, "CON", "FAILED", true] call FUNCMAIN(taskSetState);
 };
 
 // Handle side change for inv/occ
@@ -83,33 +83,33 @@ waitUntil {
 };
 
 if (dateToNumber date > _dateLimitNum) then {
-	[_taskId, "CON", "FAILED", true] call A3A_fnc_taskSetState;
+	[_taskId, "CON", "FAILED", true] call FUNCMAIN(taskSetState);
 } else {
-	[_taskId, "CON", "SUCCEEDED", true] call A3A_fnc_taskSetState;
+	[_taskId, "CON", "SUCCEEDED", true] call FUNCMAIN(taskSetState);
 
 	if (_difficultX) then {
-		[0,800] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0,20,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-		[1800, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[0,800] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0,20,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[1800, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		{ 
-			[450, _x] call A3A_fnc_addMoneyPlayer;
-			[20, _x] call A3A_fnc_addScorePlayer;
+			[450, _x] call FUNCMAIN(addMoneyPlayer);
+			[20, _x] call FUNCMAIN(addScorePlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
-		[20, theBoss] call A3A_fnc_addScorePlayer;
-        [200,theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[20, theBoss] call FUNCMAIN(addScorePlayer);
+        [200,theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	} else {
-		[0,600] remoteExec ["A3A_fnc_resourcesFIA",2];
-		[0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-		[1200, _markerSide] remoteExec ["A3A_fnc_timingCA",2];
+		[0,600] remoteExec [QFUNCMAIN(resourcesFIA),2];
+		[0,10,_positionX] remoteExec [QFUNCMAIN(citySupportChange),2];
+		[1200, _markerSide] remoteExec [QFUNCMAIN(timingCA),2];
 		{ 
-			[250, _x] call A3A_fnc_addMoneyPlayer;
-			[10, _x] call A3A_fnc_addScorePlayer;
+			[250, _x] call FUNCMAIN(addMoneyPlayer);
+			[10, _x] call FUNCMAIN(addScorePlayer);
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
-		[10, theBoss] call A3A_fnc_addScorePlayer;
-        [100, theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[10, theBoss] call FUNCMAIN(addScorePlayer);
+        [100, theBoss, true] call FUNCMAIN(addMoneyPlayer);
 	};
 };
 
-[_taskId, "CON", 1200] spawn A3A_fnc_taskDelete;
+[_taskId, "CON", 1200] spawn FUNCMAIN(taskDelete);
 
-[_groupZombies] spawn A3A_fnc_groupDespawner;
+[_groupZombies] spawn FUNCMAIN(groupDespawner);
