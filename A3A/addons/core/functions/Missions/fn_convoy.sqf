@@ -5,12 +5,12 @@ if (!isServer and hasInterface) exitWith {};
 if (missionNamespace getVariable ["A3A_convoyInProgress", false]) exitWith {};
 params ["_mrkDest", "_mrkOrigin", ["_convoyType", ""], ["_resPool", "legacy"], ["_startDelay", -1], ["_visible", false]];
 
-private _difficult = random 10 < tierWar;
-private _sideX = [Invaders, Occupants] select (sidesX getVariable [_mrkOrigin,sideUnknown] == Occupants);
-private _milFaction = Faction(_sideX);
-private _rebFaction = Faction(teamPlayer);
-private _civFaction = Faction(civilian);
-private _civDisabled = (_civFaction getOrDefault ["attributeLowCiv", false] || {_civFaction getOrDefault ["attributeCivNonHuman", false]});
+_difficult = random 10 < tierWar;
+_sideX = [Invaders, Occupants] select (sidesX getVariable [_mrkOrigin,sideUnknown] == Occupants);
+_milFaction = Faction(_sideX);
+_rebFaction = Faction(teamPlayer);
+_civFaction = Faction(civilian);
+_civDisabled = (_civFaction getOrDefault ["attributeLowCiv", false] || {_civFaction getOrDefault ["attributeCivNonHuman", false]});
 
 
 private _posSpawn = getMarkerPos _mrkOrigin;			// used for spawning infantry before moving them into vehicles
@@ -57,7 +57,7 @@ switch (true) do {
             _convoyTypes pushBack "Reinforcements";
         };
     };
-    default {
+    Default {
         _convoyTypes pushBack "Prisoners";
         if (((count (garrison getVariable [_mrkDest, []]))/2) >= [_mrkDest] call A3A_fnc_garrisonSize) then {
             _convoyTypes pushBack "Reinforcements";
@@ -79,8 +79,8 @@ private _vehiclePool = [];
 
 // * Cleanup the civilian and rebel equipment hashmaps (remove vehicle arrays that are nil or empty) before attempting to select a vehicle from them
 {
-    if (_x in _civFaction && {(_civFaction get _x) isEqualTo []}) then { _civFaction deleteAt _x };
-    if (_x in _rebFaction && {(_rebFaction get _x) isEqualTo []}) then { _rebFaction deleteAt _x };
+    if (_x in _civFaction && {(_civFaction get _x) isequalto []}) then { _civFaction deleteAt _x };
+    if (_x in _rebFaction && {(_rebFaction get _x) isEqualTo []}) then { _rebFaction deleteat _x };
 } forEach ["vehiclesCivMedical", "vehiclesCivIndustrial", "vehiclesCivSupply"];
 
 //// add check for warlevel vehicles and replace stuff with militia vehicles and/or do randomization vehicle groups like vehiclesArmor
@@ -178,10 +178,10 @@ if (_visible) then {
 	{ 
 		private _waypointPosition = _x select 0;  
 		private _marker = createMarker [format ["%1convoyNode%2", random 10000, random 10000], _waypointPosition]; 
-		_marker setMarkerTypeLocal "hd_dot"; 
-		_marker setMarkerSizeLocal [1, 1]; 
-		_marker setMarkerTextLocal ""; 
-		_marker setMarkerColorLocal _markerColor; 
+		_marker setMarkerType "hd_dot"; 
+		_marker setMarkerSize [1, 1]; 
+		_marker setMarkerText ""; 
+		_marker setMarkerColor _markerColor; 
 		_marker setMarkerAlpha 1; 
 		_markers pushBack _marker;
 	} forEach _route;
@@ -291,7 +291,7 @@ if (_convoyType == "Money") then
             clearItemCargoGlobal _supObj;
             clearBackpackCargoGlobal _supObj;
             _supObj setDamage 0.75;
-            _supObj lockInventory true; // * don't want pesky inquisitive players to know there's not actually anything in here lol
+            _supObj lockinventory true; // * don't want pesky inquisitive players to know there's not actually anything in here lol
             _supObj call A3A_Logistics_fnc_addLoadAction;
             (_canLoad + [true]) call A3A_Logistics_fnc_load;
         };

@@ -113,7 +113,7 @@ private _nearHouses = call {
     nearestTerrainObjects [_targPos, ["HOUSE"], 100, false];
 };
 private _maxHouses = (1 + random 5) ^ 2;
-Debug_4("Total friendlies %1, max friendlies %2, total houses %3, max houses %4",count _nearFriendlies,_maxFriendlies,count _nearHouses,_maxHouses);
+Debug_4("Total friendlies %1, max friendlies %2, total houses %3, max houses %4",count _nearFriendlies,_maxFriendlies,count _nearHouses,_maxHouses,count [1,2,3]);
 
 
 // Build hashmap of active supports with spare targets capable of hitting the area

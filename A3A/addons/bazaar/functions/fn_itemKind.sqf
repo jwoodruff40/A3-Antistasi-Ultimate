@@ -23,10 +23,18 @@ private _wear = ["Uniform", "Vest", "Headgear", "Glasses", "Backpack"];
 
 private _kind = switch (_type) do {
 	case "Weapon": {
-		["", "weapon"] select (_sub in ["AssaultRifle", "Rifle", "SubmachineGun", "Shotgun", "Handgun", "MachineGun", "SniperRifle", "RocketLauncher", "MissileLauncher"])
+		if (_sub in ["AssaultRifle", "Rifle", "SubmachineGun", "Shotgun", "Handgun", "MachineGun", "SniperRifle", "RocketLauncher", "MissileLauncher"]) then {
+			"weapon"
+		} else {
+			""
+		};
 	};
 	case "Magazine": {
-		["", "ammo"] select (_sub in ["Bullet", "ShotgunShell", "Grenade", "SmokeShell", "Flare", "Shell", "Rocket", "Missile"])
+		if (_sub in ["Bullet", "ShotgunShell", "Grenade", "SmokeShell", "Flare", "Shell", "Rocket", "Missile"]) then {
+			"ammo"
+		} else {
+			""
+		};
 	};
 	case "Mine": { "ammo" };
 	case "Item";

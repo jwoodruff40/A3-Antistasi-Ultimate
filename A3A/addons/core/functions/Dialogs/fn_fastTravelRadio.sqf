@@ -7,7 +7,7 @@ params [
     ["_quickMarker", "", [""]]
 ];
 
-private _markersX = markersX + [respawnTeamPlayer];
+_markersX = markersX + [respawnTeamPlayer];
 
 // private _titleStr = localize "STR_A3A_fn_dialogs_ftradio_title";
 private _titleStr = "Fast Travel";

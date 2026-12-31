@@ -108,7 +108,7 @@ if !(_rs isEqualType []) then { _rs = [] };
 	if !(_x isEqualType [] && {count _x >= 10}) then { continue };
 	_x params [["_runId", -1, [0]], ["_uid", "", [""]], ["_owner", "", [""]], ["_srcId", -1, [0]], ["_destId", -1, [0]], ["_pay", 0, [0]], ["_left", 0, [0]], ["_pos", [], [[]]], ["_srcTown", "", [""]], ["_srcName", "", [""]], ["_srcPos", [0, 0, 0], [[]]], ["_shot", false, [false]]];
 	if (_runId < 0 || {_uid == ""} || {count _pos < 2} || {_left <= 0}) then { continue };
-	if ((ABZ_runs findIf { (_x select 1) == _uid }) > -1) then { continue };	// one per player
+	if ({(_x select 1) == _uid} count ABZ_runs > 0) then { continue };
 	private _d = [_destId] call ABZ_fnc_vendorEntry;
 	if (_d isEqualTo []) then { continue };
 	private _crate = [_pos, _runId, _owner, _d select 5, _d select 1] call ABZ_fnc_runSpawnCrate;
