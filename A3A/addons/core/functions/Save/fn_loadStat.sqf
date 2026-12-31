@@ -21,7 +21,7 @@ if (isNil '_varValue') exitWith {};
 
 switch (_varName) do {
     case 'version': {
-        private _s = _varValue splitString ".";
+        _s = _varValue splitString ".";
         if (count _s < 2) exitWith {
             Error_1("Bad version string: %1",_varValue);
         };
