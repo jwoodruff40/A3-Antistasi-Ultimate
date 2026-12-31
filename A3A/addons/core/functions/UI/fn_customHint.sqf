@@ -48,12 +48,12 @@ params [
     ["_isSilent", false, [false]],
     ["_iconData", ["",1], [ [] ], 2]  // Will be used for GUI control version of customHints. Images can be baked into the message via XML or parseText so that the default header is not present. (See example `Pre-parse FooBar`)
 ];
-private _filename = "fn_customHint.sqf";
+_filename = "fn_customHint.sqf";
 
 if (!hasInterface) exitWith {false;}; // Disabled for server & HC.
 if (isNil {A3A_customHint_InitComplete}) then { [] call A3A_fnc_customHintInit; };
 
-private _structuredText = parseText "";
+_structuredText = parseText "";
 if (_bodyText isEqualType parseText "") then {
     _structuredText = _bodyText;
 } else {
@@ -67,13 +67,13 @@ if (_bodyText isEqualType parseText "") then {
 }; //
 
 if (A3A_customHintEnable) then {
-    private _index = A3A_customHint_MSGs findIf {(_x #0) isEqualTo _headerText}; // Temporary solution until an programming-interface is added for counters and timers.
+    _index = A3A_customHint_MSGs findIf {(_x #0) isEqualTo _headerText}; // Temporary solution until an programming-interface is added for counters and timers.
     if (_index isEqualTo -1) then {
         A3A_customHint_MSGs pushBack [_headerText,_structuredText,_isSilent];
     } else {
         A3A_customHint_MSGs set [_index,[_headerText,_structuredText,_isSilent]];
     };
-    private _lastMSGIndex = count A3A_customHint_MSGs - 1;
+    _lastMSGIndex = count A3A_customHint_MSGs - 1;
     if (A3A_customHint_MSGs #(_lastMSGIndex)#0 isEqualTo _headerText) then {
         A3A_customHint_UpdateTime = serverTime;
     };

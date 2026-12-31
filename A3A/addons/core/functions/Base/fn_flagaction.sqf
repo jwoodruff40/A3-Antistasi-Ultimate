@@ -283,7 +283,7 @@ switch _typeX do
     };
     case "Intel_Rivals_Laptop":
     {
-        _flag addAction [
+        _flag addaction [
             format ["<img image='\a3\ui_f\data\igui\cfg\holdactions\holdaction_hack_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_millaptop_getdata_text"],
             SCRT_fnc_rivals_searchDataOnLaptop,
             nil,
@@ -291,7 +291,7 @@ switch _typeX do
             true,
             false,
             "",
-            "isPlayer _this && (_target getVariable ['laptopSearchDone', false] != true)",
+            {isPlayer _this && (_target getVariable ['laptopSearchDone', false] != true)},
             4
         ];
     };
@@ -300,8 +300,6 @@ switch _typeX do
         _flag addAction [localize "STR_antistasi_actions_move_static_weapon_emplacement", SCRT_fnc_common_moveOutpostStatic, nil, 4, true, false, "", "isPlayer _this", 4];
     };
 
-    #define VEHICLE_STATIC_COND(aiFlagVar1) \
-        QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call A3A_fnc_isMember} && {[ARR_2(_target,aiFlagVar1)] call A3A_fnc_canAIMountVehicle})
     #define MOVE_ASSET_COND \
         QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call A3A_fnc_isMember} &&\
         {_target getVariable[ARR_2(QQUOTE(ownerSide),teamPlayer)] == teamPlayer} && {locked _target < 2} && {isNull attachedTo _target} &&\
@@ -317,7 +315,6 @@ switch _typeX do
         _flag addAction [localize "STR_antistasi_actions_move_vehicle_allow_ai", A3A_fnc_unlockStatic, nil, 1, false, true, "", VEHICLE_STATIC_COND(true), 4];
         _flag addAction [localize "STR_antistasi_actions_move_vehicle_prevent_ai", A3A_fnc_lockStatic, nil, 1, false, true, "", VEHICLE_STATIC_COND(false), 4];
     };
-    #undef VEHICLE_STATIC_COND
 
     case "rivals_quest":
     {
